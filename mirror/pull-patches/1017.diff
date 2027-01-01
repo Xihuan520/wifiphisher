@@ -1,0 +1,12 @@
+diff --git a/tox.ini b/tox.ini
+index 274b1d2e..115580ae 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -14,6 +14,7 @@ deps =
+     mock
+     pyric
+     pytest
++    new stuff
+ 
+ [testenv:docs]
+ deps =

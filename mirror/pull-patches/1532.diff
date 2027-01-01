@@ -1,0 +1,3440 @@
+diff --git a/acc.py b/acc.py
+new file mode 100644
+index 00000000..f4197311
+--- /dev/null
++++ b/acc.py
+@@ -0,0 +1,20 @@
++a = 0
++my_dic = dict()
++name = "wifiphisher/data/wifiphisher-mac-prefixes"
++with open(name, "r") as f:
++    hand = f.readlines()
++    for line in range(len(hand)):
++        if not hand[line].startswith("#"):
++            separated_line = hand[line].rstrip('\n').split('|')
++            mac_identifier = separated_line[0]
++            vendor = separated_line[1]
++            logo = separated_line[2]
++            if not logo:
++                a+=1
++                try:
++                    my_dic[vendor] += 1
++                except KeyError:
++                    my_dic[vendor] = 1
++
++print sorted(my_dic.items(),key=lambda x:x[1])
++print a
+diff --git a/t.py b/t.py
+new file mode 100644
+index 00000000..a63ee525
+--- /dev/null
++++ b/t.py
+@@ -0,0 +1,21 @@
++
++a = 0
++name = "wifiphisher/data/wifiphisher-mac-prefixes"
++with open(name, "r") as f:
++    hand = f.readlines()
++    for line in range(len(hand)):
++        if not hand[line].startswith("#"):
++            # separate vendor and MAC addresses and add it
++            # to the dictionary
++            separated_line = hand[line].rstrip('\n').split('|')
++            mac_identifier = separated_line[0]
++            vendor = separated_line[1]
++            logo = separated_line[2]
++            if vendor == "Juniper Networks" and not logo:
++                a += 1
++                hand[line] = mac_identifier + "|" + vendor + "|" + "juniper_networks.svg\n"
++print a
++
++with open(name, "w") as fi:
++    for l in hand:
++        fi.write(l)
+diff --git a/tests/test_interfaces.py b/tests/test_interfaces.py
+index e2416ef3..3e406061 100644
+--- a/tests/test_interfaces.py
++++ b/tests/test_interfaces.py
+@@ -1,1378 +1,480 @@
+ # pylint: skip-file
+ """ This module tests the interface module """
+ 
+-import unittest
+ import mock
++import pytest
++import pyric
+ import wifiphisher.common.interfaces as interfaces
+ import wifiphisher.common.constants as constants
+-import pyric
+-import dbus
+-import pytest
+ 
+-pytestmark = pytest.mark.skip('Skipping for now.')
+ 
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_has_mode_valid(mock_pyric):
++    """ Test has_mode function when interface has mode """
++    mock_pyric.getcard.return_value = "card"
++    mock_pyric.devmodes.return_value = ["monitor"]
+ 
+-class TestNetworkAdapter(unittest.TestCase):
+-    """ Tests NetworkAdapter class """
++    assert interfaces.has_mode("valid", "monitor") is True
+ 
+-    def setUp(self):
+-        """ Set up the tests """
+ 
+-        self.adapter_name = "wlan0"
+-        self.card = "CARD"
+-        self.mac_address = "00:00:00:00:00:00"
+-        self.adapter = interfaces.NetworkAdapter(self.adapter_name, self.card, self.mac_address)
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_has_mode_invalid(mock_pyric):
++    """ Test has_mode function when interface is invalid """
++    mock_pyric.getcard.side_effect = pyric.error(19, "No such device")
+ 
+-    def test_name_value(self):
+-        """ Test the name of the interface """
++    assert interfaces.has_mode("invalid", "monitor") is False
+ 
+-        message = "Failed to get correct adapter name!"
+-        self.assertEqual(self.adapter.name, self.adapter_name, message)
+ 
+-    def test_is_managed_by_nm_false(self):
+-        """
+-        Test is_managed_by_nm variable when adapter is not managed by NetworkManager
+-        """
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_has_mode_crash(mock_pyric):
++    """ Test has_mode function when it fails to get the modes """
++    mock_pyric.getcard.side_effect = "card"
++    mock_pyric.devmodes.side_effect = pyric.error(22, "Device busy")
+ 
+-        message = "Failed to get False for adaptor is not managed by NetworkManager"
+-        self.assertFalse(self.adapter.has_ap_mode, message)
++    assert interfaces.has_mode("valid", "monitor") is False
+ 
+-    def test_is_managed_by_nm_true(self):
+-        """
+-        Test is_managed_by_nm variable when adapter is managed by NetworkManager
+-        """
+ 
+-        self.adapter.is_managed_by_nm = True
+-        message = "Fail to get True when adapter is managed by NetworkManager"
+-        self.assertTrue(self.adapter.is_managed_by_nm, message)
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_has_mode_False(mock_pyric):
++    """ Test has_mode function when interface has mode """
++    mock_pyric.getcard.return_value = "card"
++    mock_pyric.devmodes.return_value = ["AP"]
+ 
+-    def test_is_managed_by_nm_set_invalid_value_error(self):
+-        """
+-        Test setting is_managed_by_nm variable with invalid value
+-        """
++    assert interfaces.has_mode("interface", "monitor") is False
+ 
+-        with self.assertRaises(interfaces.InvalidValueError):
+-            self.adapter.is_managed_by_nm = "Invalid Value"
+ 
+-    def test_has_ap_mode_false(self):
+-        """
+-        Test has_ap_mode variable when no AP mode support is available
+-        """
++@mock.patch("wifiphisher.common.interfaces.pyw")
++@mock.patch("wifiphisher.common.interfaces.random")
++def test_set_interface_mac_random_true(mock_random, mock_pyric):
++    """
++    Test set_interface_mac when not random option is given and should
++    result in valid mac address change
++    """
++    mock_random.randint.return_value = 1
++    mock_pyric.getcard.return_value = "card"
++    mock_pyric.up.return_value = None
++    mock_pyric.down.return_value = None
++    mock_pyric.modeset.return_value = None
++    mock_pyric.macget.return_value = "11:22:33:44:55:66"
+ 
+-        message = "Failed to get False for adapter with no AP support!"
+-        self.assertFalse(self.adapter.has_ap_mode, message)
++    result = interfaces.set_interface_mac("interface", generate_random=True)
++    assert result.status is True
++    assert result.old_mac_address == "11:22:33:44:55:66"
++    assert result.new_mac_address == "00:00:00:01:01:01"
+ 
+-    def test_has_ap_mode_true(self):
+-        """
+-        Test has_ap_mode variable when AP mode support is available
+-        """
+ 
+-        # set AP support to available
+-        self.adapter.has_ap_mode = True
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_mac_bad_mac(mock_pyric):
++    """
++    Test set_interface_mac when the provided mac address is bad and
++    should result in valid mac address change
++    """
++    mock_pyric.getcard.return_value = "card"
++    mock_pyric.up.return_value = None
++    mock_pyric.down.return_value = None
++    mock_pyric.modeset.return_value = None
++    mock_pyric.macget.return_value = "11:22:33:44:55:66"
++    mock_pyric.macset.side_effect = pyric.error(22, "Invalid mac address")
++    bad_mac = "11"
+ 
+-        message = "Failed to get True for adapter with AP support!"
+-        self.assertTrue(self.adapter.has_ap_mode, message)
++    result = interfaces.set_interface_mac(
++        "interface", bad_mac, generate_random=False)
++    assert result.status is False
+ 
+-    def test_has_ap_mode_set_invalid_value_error(self):
+-        """
+-        Test setting has_ap_mode variable with invalid value
+-        """
+ 
+-        with self.assertRaises(interfaces.InvalidValueError):
+-            self.adapter.has_ap_mode = "Invalid Value"
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_mac_bad_interface_invalid(mock_pyric):
++    """
++    Test set_interface_mac when a bad interface is given and should
++    result in no mac address change
++    """
++    mock_pyric.getcard.side_effect = pyric.error(1, "Bad Interface")
++    mock_pyric.up.side_effect = pyric.error(1, "Bad Interface")
++    mock_pyric.down.side_effect = pyric.error(1, "Bad Interface")
++    mock_pyric.modeset.side_effect = pyric.error(1, "Bad Interface")
++    mock_pyric.macget.side_effect = pyric.error(1, "Bad Interface")
+ 
+-    def test_has_monitor_mode_false(self):
+-        """
+-        Test has_monitor_mode variable when no monitor mode support
+-        is available
+-        """
++    result = interfaces.set_interface_mac(
++        "bad_interface", mac_address="11", generate_random=False)
++    assert result.status is False
+ 
+-        message = "Failed to get False for adapter with no monitor support!"
+-        self.assertFalse(self.adapter.has_monitor_mode, message)
+ 
+-    def test_has_monitor_mode_true(self):
+-        """
+-        Test has_monitor_mode variable when monitor mode support is available
+-        """
++@mock.patch("wifiphisher.common.interfaces.pyw")
++@mock.patch("wifiphisher.common.interfaces.random")
++def test_set_interface_mac_not_random_true(mock_random, mock_pyric):
++    """
++    Test set_interface_mac when not random option is given and should
++    result in valid mac address change
++    """
++    mock_pyric.getcard.return_value = "card"
++    mock_pyric.up.return_value = None
++    mock_pyric.down.return_value = None
++    mock_pyric.modeset.return_value = None
++    mock_pyric.macget.return_value = "11:22:33:44:55:66"
+ 
+-        # set monitor support to available
+-        self.adapter.has_monitor_mode = True
++    new_mac_address = "99:99:99:99:99:99"
+ 
+-        message = "Failed to get True for adapter with monitor support!"
+-        self.assertTrue(self.adapter.has_monitor_mode, message)
++    result = interfaces.set_interface_mac(
++        "interface", mac_address=new_mac_address, generate_random=False)
+ 
+-    def test_has_monitor_mode_set_invalid_value_error(self):
+-        """
+-        Test setting has_monitor_mode variable with invalid value
+-        """
+-
+-        with self.assertRaises(interfaces.InvalidValueError):
+-            self.adapter.has_monitor_mode = "Invalid Value"
+-
+-    def test_card_value(self):
+-        """
+-        Test card variable to get the pyric.Card object
+-        """
+-
+-        message = "Failed to get the card object"
+-        self.assertEqual(self.card, self.adapter.card, message)
+-
+-    def test_original_mac_address(self):
+-        """
+-        Test original_mac_address variable to make sure it is properly
+-        set
+-        """
+-
+-        message = "Failed to get the original MAC address"
+-        self.assertEqual(self.adapter.original_mac_address, self.mac_address, message)
+-
+-    def test_mac_address_original(self):
+-        """
+-        Test mac_address variable before a second address is specified
+-        """
+-
+-        message = "Failed to get the current MAC address before modification"
+-        self.assertEqual(self.adapter.mac_address, self.mac_address, message)
+-
+-    def test_mac_address_modified(self):
+-        """
+-        Test mac_address variable after a second address is specified
+-        """
+-
+-        new_mac_address = "11:11:11:11:11:11"
+-        self.adapter.mac_address = new_mac_address
+-
+-        message = "Failed to get the current MAC address after modification"
+-        self.assertEqual(self.adapter.mac_address, new_mac_address, message)
+-
+-
+-class TestIsManagedByNetworkManager(unittest.TestCase):
+-    """ Test is_managed_by_network_manager function """
+-
+-    def setUp(self):
+-        """ Setup the proxy and objects"""
+-
+-        # setup proxies
+-        self.network_manager_proxy = "NetworkManagerProxy"
+-        self.device_proxy_0 = "DeviceProxy_0"
+-        self.device_proxy_1 = "DeviceProxy_1"
+-
+-        # setup network_manager object
+-        self.network_manager = mock.MagicMock()
+-        self.network_manager.GetDevices.return_value = ['wlan0', 'wlan1']
+-        # setup for test enable_enable_network_manager
+-        # Get returns the attribute of NetworkingEnabled
+-        self.network_manager.Get.return_value = True
+-        self.network_manager.Enable.return_value = None
+-
+-        # setup device_0 object
+-        self.interface_0 = 'wlan0'
+-        self.device_0 = mock.MagicMock()
+-        self.device_0.Interface = self.interface_0
+-        self.device_0.Managed = True
+-
+-        # setup device_1 object
+-        self.interface_1 = 'wlan1'
+-        self.device_1 = mock.MagicMock()
+-        self.device_1.Interface = self.interface_1
+-        self.device_1.Managed = False
+-
+-        self.bus = mock.MagicMock()
+-        self.bus.get_object.side_effect = self.get_object()
+-
+-    def get_interface(self):
+-        """
+-        Simulate dbus.Interface
+-        """
+-
+-        def interface_side_effect(proxy, dbus_interface=None):
+-            if proxy == self.network_manager_proxy:
+-                return self.network_manager
+-            elif proxy == self.device_proxy_0:
+-                self.device_0.Get.side_effect = self.get_device_property(
+-                    self.device_0)
+-                return self.device_0
+-            elif proxy == self.device_proxy_1:
+-                self.device_1.Get.side_effect = self.get_device_property(
+-                    self.device_1)
+-                return self.device_1
+-
+-        return interface_side_effect
+-
+-    def get_device_property(self, device_obj):
+-        """
+-        Simulate the device.Get method to get the property of
+-        the device object
+-        """
+-        def device_side_effect(object_path, device_property):
+-            if device_obj == self.device_0:
+-                if device_property == 'Interface':
+-                    return self.interface_0
+-                elif device_property == 'Managed':
+-                    return self.device_0.Managed
+-            elif device_obj == self.device_1:
+-                if device_property == 'Interface':
+-                    return self.interface_1
+-                elif device_property == 'Managed':
+-                    return self.device_1.Managed
+-
+-        return device_side_effect
+-
+-    def get_object(self):
+-        """
+-        Simulate the get_object method to get the proxy object
+-        """
+-
+-        def bus_side_effect(proxy_object, obj_path):
+-            if obj_path == constants.NM_MANAGER_OBJ_PATH:
+-                return self.network_manager_proxy
+-            elif obj_path == self.interface_0:
+-                return self.device_proxy_0
+-            elif obj_path == self.interface_1:
+-                return self.device_proxy_1
+-
+-        return bus_side_effect
+-
+-    @mock.patch('dbus.Interface')
+-    @mock.patch('dbus.SystemBus')
+-    def test_is_managed_by_networkmanager_is_managed_true(
+-            self, fake_bus, fake_interface):
+-        """
+-        Test is_managed_by_networkmanager with the interface
+-        managed by NetworkManager
+-        """
+-
+-        fake_bus.return_value = self.bus
+-        fake_interface.side_effect = self.get_interface()
+-        is_managed = interfaces.is_managed_by_network_manager(self.interface_0)
+-
+-        message = "the managed property should be true"
+-        self.assertTrue(is_managed, message)
+-
+-    @mock.patch('dbus.Interface')
+-    @mock.patch('dbus.SystemBus')
+-    def test_is_managed_by_networkmanager_is_managed_false(
+-            self, fake_bus, fake_interface):
+-        """
+-        Test is_managed_by_networkmanager with the interface
+-        is not managed by NetworkManager
+-        """
+-
+-        fake_bus.return_value = self.bus
+-        fake_interface.side_effect = self.get_interface()
+-        is_managed = interfaces.is_managed_by_network_manager(self.interface_1)
+-
+-        message = "the managed property should be true"
+-        self.assertFalse(is_managed, message)
+-
+-    @mock.patch("wifiphisher.common.interfaces.dbus")
+-    def test_is_managed_by_network_manager_unexpected_error_error(self, my_dbus):
+-        """
+-        Test is_managed_by_network_manager function when an
+-        unexpected error happens and checks to see if the
+-        error is raised
+-        """
+-
+-        my_dbus.Interface.side_effect = KeyError
+-
+-        with self.assertRaises(KeyError):
+-            interfaces.is_managed_by_network_manager("wlan0")
+-
+-    @mock.patch('dbus.Interface')
+-    @mock.patch('dbus.SystemBus')
+-    def test_is_managed_by_networkmanager_is_managed_false(
+-            self, fake_bus, fake_interface):
+-        """
+-        Test is_managed_by_network_manager when dbus service is
+-        not running. It should raise dbus.exceptions.DbusException
+-        and we should just return False under this case.
+-        """
+-
+-        fake_bus.return_value = self.bus
+-        fake_interface.side_effect = dbus.exceptions.DBusException
+-        is_managed = interfaces.is_managed_by_network_manager(self.interface_1)
+-
+-        message = "the managed property should be false"
+-        self.assertFalse(is_managed, message)
+-
+-
+-class TestInterfacePropertyDetector(unittest.TestCase):
+-    """ Test interface_property_detector function"""
+-
+-    def setUp(self):
+-        """ Set up the tests """
+-
+-        # setup fake card
+-        card = "Card"
+-        mac_address = "00:00:00:00:00:00"
+-        self.adapter = interfaces.NetworkAdapter("wlan0", card, mac_address)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_interface_property_detector_has_monitor_mode(self, pyric):
+-        """
+-        Test interface_property_detector function when the interface
+-        has monitor mode support
+-        """
++    assert result.status is True
++    assert result.old_mac_address == "11:22:33:44:55:66"
++    assert result.new_mac_address == new_mac_address
+ 
+-        pyric.devmodes.return_value = ["monitor"]
+ 
+-        interfaces.interface_property_detector(self.adapter)
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_turn_interface_on_sucess(mock_pyric):
++    """
++    test turn_interface function by turning the device on and
++    returning success
++    """
++    mock_pyric.up.return_value = True
+ 
+-        message = "Failed to get monitor mode support when interface has support"
+-        self.assertTrue(self.adapter.has_monitor_mode, message)
++    assert interfaces.turn_interface("wlan", turn_on=True, card="card") is True
+ 
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_interface_property_detector_no_monitor_mode(self, pyric):
+-        """
+-        Test interface_property_detector function when the interface
+-        doesn't have monitor mode support
+-        """
+ 
+-        pyric.devmodes.return_value = []
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_turn_interface_on_fail(mock_pyric):
++    """
++    test turn_interface function by turning the device on and
++    returning a failure
++    """
++    mock_pyric.up.side_effect = pyric.error(1, "test")
++
++    assert interfaces.turn_interface(
++        "wlan", turn_on=True, card="card") is False
+ 
+-        interfaces.interface_property_detector(self.adapter)
+ 
+-        message = "Shows interface has monitor mode when it does not"
+-        self.assertFalse(self.adapter.has_monitor_mode, message)
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_turn_interface_off_fail(mock_pyric):
++    """
++    test turn_interface function by turning the device off and
++    returning a failure
++    """
++    mock_pyric.down.side_effect = pyric.error(1, "test")
+ 
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_interface_property_detector_has_ap_mode(self, pyric):
+-        """
+-        Test interface_property_detector function when the interface
+-        has AP mode support
+-        """
++    assert interfaces.turn_interface(
++        "wlan", turn_on=False, card="card") is False
+ 
+-        pyric.devmodes.return_value = ["AP"]
+ 
+-        interfaces.interface_property_detector(self.adapter)
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_turn_interface_off_success(mock_pyric):
++    """
++    test turn_interface function by turning the device on and
++    returning a failure
++    """
++    mock_pyric.down.return_value = True
++
++    assert interfaces.turn_interface(
++        "wlan", turn_on=False, card="card") is True
+ 
+-        message = "Failed to get AP mode support when interface has support"
+-        self.assertTrue(self.adapter.has_ap_mode, message)
+ 
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_interface_property_detector_no_ap_mode(self, pyric):
+-        """
+-        Test interface_property_detector function when the interface
+-        doesn't have AP mode support
+-        """
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_turn_interface_card_success(mock_pyric):
++    """
++    test turn_interface function by providing a card object and it
++    should succeed
++    """
++    # mock_pyric.getcard.return_value = True
+ 
+-        pyric.devmodes.return_value = []
++    assert interfaces.turn_interface(
++        "somecard", turn_on=False, card=None) is True
+ 
+-        interfaces.interface_property_detector(self.adapter)
+ 
+-        message = "Shows interface has AP mode when it does not"
+-        self.assertFalse(self.adapter.has_ap_mode, message)
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_get_interface_card_valid(mock_pyric):
++    """ test get_interface_card when interface is valid """
++    mock_pyric.getcard.return_value = "card"
+ 
++    result = interfaces.get_interface_card("valid_card")
+ 
+-class TestNetworkManager(unittest.TestCase):
+-    """ Tests NetworkManager class """
++    assert result == "card"
+ 
+-    def setUp(self):
+-        """
+-        Set up the tests
+-        """
+ 
+-        self.network_manager = interfaces.NetworkManager()
+-        self.mac_address = "00:00:00:00:00:00"
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_get_interface_card_invalid(mock_pyric):
++    """ test get_interface_card when interface is valid """
++    mock_pyric.getcard.side_effect = pyric.error(1, "Bad interface")
+ 
+-    def test_internet_access_enable_error(self):
+-        """
+-        Test internet_access_enable by passing invalid arguement
+-        """
++    result = interfaces.get_interface_card("valid_card")
+ 
+-        network_manager = interfaces.NetworkManager()
+-        with self.assertRaises(interfaces.InvalidValueError):
+-            network_manager.internet_access_enable = 'invalid'
++    assert result is None
+ 
+-    def test_is_interface_valid_mode_internet_true(self):
+-        """
+-        Test is_interface_valid when it is ethernet card thus
+-        the card is not found in self._name_to_object
+-        """
+-        interface_name = 'eth0'
+-        actual = self.network_manager.is_interface_valid(interface_name, mode="internet")
+-        message = "Failed to validate a valid interface " + interface_name
+ 
+-        self.assertTrue(actual, message)
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_mode_valid_name_mode(mock_pyric):
++    """
++    Test set_interface_mode when both interface name and mode are
++    valid
++    """
++    mock_pyric.getcard.return_value = "card"
++    mock_pyric.down.return_value = None
++    mock_pyric.up.return_value = None
++    mock_pyric.modeset.return_value = None
+ 
+-    def test_is_interface_valid_valid_true(self):
+-        """ Tests is_interface_valid method when interface is valid """
++    assert interfaces.set_interface_mode("valid", "AP") is True
+ 
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+ 
+-        self.network_manager._name_to_object[interface_name] = adapter
+-
+-        actual = self.network_manager.is_interface_valid(interface_name)
+-
+-        message = "Failed to validate a valid interface"
+-        self.assertTrue(actual, message)
+-
+-    def test_is_interface_valid_invalid_interface_error(self):
+-        """
+-        Test is_interface_valid method when interface is already been chosen
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        # mimic the card has been chosen
+-        self.network_manager._active.add(interface_name)
+-
+-        with self.assertRaises(interfaces.InvalidInterfaceError):
+-            self.network_manager.is_interface_valid(interface_name)
+-
+-    def test_is_interface_valid_no_interface_error(self):
+-        """
+-        Tests is_interface_valid method when interface is non existent
+-        """
+-
+-        interface_name = "wlan0"
+-
+-        with self.assertRaises(interfaces.InvalidInterfaceError):
+-            self.network_manager.is_interface_valid(interface_name)
+-
+-    def test_is_interface_valid_no_ap_error(self):
+-        """
+-        Tests is_interface_valid method when interface has no AP
+-        mode support but it is required
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        adapter.has_ap_mode = False
+-        self.network_manager._name_to_object[interface_name] = adapter
+-
+-        with self.assertRaises(interfaces.InvalidInterfaceError):
+-            self.network_manager.is_interface_valid(interface_name, "AP")
+-
+-    def test_is_interface_valid_has_ap_true(self):
+-        """
+-        Tests is_interface_valid method when interface has AP
+-        mode support and it is required
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        adapter.has_ap_mode = True
+-        self.network_manager._name_to_object[interface_name] = adapter
+-
+-        actual = self.network_manager.is_interface_valid(interface_name, "AP")
+-        message = "Failed to validate an interface with AP mode available and requested"
+-        self.assertTrue(actual, message)
+-
+-    def test_is_interface_valid_has_monitor_true(self):
+-        """
+-        Tests is_interface_valid method when interface has monitor
+-        mode support and it is required
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        adapter.has_monitor_mode = True
+-        self.network_manager._name_to_object[interface_name] = adapter
+-
+-        actual = self.network_manager.is_interface_valid(interface_name, "monitor")
+-        message = "Failed to validate an interface with monitor mode available and requested"
+-        self.assertTrue(actual, message)
+-
+-    def test_is_interface_valid_no_monitor_error(self):
+-        """
+-        Tests is_interface_valid method when interface has no monitor
+-        mode support and it is required
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        adapter.has_monitor_mode = False
+-        self.network_manager._name_to_object[interface_name] = adapter
+-
+-        with self.assertRaises(interfaces.InvalidInterfaceError):
+-            self.network_manager.is_interface_valid(interface_name, "monitor")
+-
+-    def test_is_interface_valid_mode_monitor_is_managed_by_nm_error(self):
+-        """
+-        Tests is_interface_valid when the adapter is required as monitor but
+-        is managed by NetworkManager
+-        """
+-
+-        interface_name = "wlan0"
+-        adapter = interfaces.NetworkAdapter(interface_name, "CARD", "00:00:00:00:00:00")
+-        adapter.is_managed_by_nm = True
+-        adapter.has_monitor_mode = True
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        self.network_manager.internet_access_enable = True
+-        with self.assertRaises(interfaces.InterfaceManagedByNetworkManagerError):
+-            self.network_manager.is_interface_valid(interface_name, "monitor")
+-
+-    def test_is_interface_valid_mode_monitor_is_managed_by_nm_true(self):
+-        """
+-        Tests is_interface_valid when the adapter is required as monitor and is not managed by
+-        NetworkManager
+-        """
+-
+-        interface_name = "wlan0"
+-        adapter = interfaces.NetworkAdapter(interface_name, "CARD", "00:00:00:00:00:00")
+-        adapter.is_managed_by_nm = False
+-        adapter.has_monitor_mode = True
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        actual = self.network_manager.is_interface_valid(interface_name, "monitor")
+-
+-        message = "Failed to validate an interface with monitor mode"
+-        self.assertTrue(actual, message)
+-
+-    def test_is_interface_valid_mode_ap_is_managed_by_nm_error(self):
+-        """
+-        Tests is_interface_valid when the adapter is required as AP but
+-        is managed by NetworkManager
+-        """
+-
+-        interface_name = "wlan0"
+-        adapter = interfaces.NetworkAdapter(interface_name, "CARD", "00:00:00:00:00:00")
+-        adapter.is_managed_by_nm = True
+-        adapter.has_ap_mode = True
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        self.network_manager.internet_access_enable = True
+-        self.assertRaises(
+-            interfaces.InterfaceManagedByNetworkManagerError,
+-            self.network_manager.is_interface_valid, interface_name, "AP")
+-
+-    def test_is_interface_valid_mode_ap_is_managed_by_nm_true(self):
+-        """
+-        Tests is_interface_valid when the adapter is required as monitor and is not managed by
+-        NetworkManager
+-        """
+-
+-        interface_name = "wlan0"
+-        adapter = interfaces.NetworkAdapter(interface_name, "CARD", "00:00:00:00:00:00")
+-        adapter.is_managed_by_nm = False
+-        adapter.has_ap_mode = True
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        actual = self.network_manager.is_interface_valid(interface_name, "AP")
+-
+-        message = "Failed to validate an interface with AP mode"
+-        self.assertTrue(actual, message)
+-
+-    def test_is_interface_valid_mode_internet_is_managed_by_nm_true(self):
+-        """
+-        Tests is_interface_valid when the adapter is internet mode
+-        """
+-
+-        interface_name = "wlan0"
+-        self.network_manager = interfaces.NetworkManager()
+-        adapter = interfaces.NetworkAdapter(interface_name, "CARD", "00:00:00:00:00:00")
+-        adapter.is_managed_by_nm = True
+-        self.network_manager._name_to_object[interface_name] = adapter
+-
+-        actual = self.network_manager.is_interface_valid(interface_name, "internet")
+-        message = "Failed to validate an interface with internet mode"
+-        self.assertTrue(actual, message)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_set_interface_mode_interface_none(self, pyric):
+-        """ Test set_interface_mode method under normal conditions """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        mode = "monitor"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name] = adapter
+-
+-        self.network_manager.set_interface_mode(interface_name, mode)
+-
+-        pyric.modeset.assert_called_once_with(interface_object, mode)
+-
+-    def test_get_interface_no_interface_error(self):
+-        """
+-        Tests get_interface method when no interface can be found
+-        """
+-
+-        with self.assertRaises(interfaces.InterfaceCantBeFoundError):
+-            self.network_manager.get_interface(True)
+-
+-    def test_get_interface_active_interface_error(self):
+-        """
+-        Tests get_interface method when no interface can be found
+-        because interface is active
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        self.network_manager._active.add(interface_name)
+-
+-        with self.assertRaises(interfaces.InterfaceCantBeFoundError):
+-            self.network_manager.get_interface(has_monitor_mode=True)
+-
+-    def test_get_interface_no_ap_available_error(self):
+-        """
+-        Tests get_interface method when interface with specified mode
+-        can't be found
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        adapter.has_ap_mode = False
+-        adapter.has_monitor_mode = False
+-        self.network_manager._name_to_object[interface_name] = adapter
+-
+-        with self.assertRaises(interfaces.InterfaceCantBeFoundError):
+-            self.network_manager.get_interface(True)
+-
+-    def test_get_interface_1_ap_interface(self):
+-        """
+-        Tests get_interface method when one interface supports AP
+-        and monitor and the other supports only AP
+-        """
+-
+-        interface_name_0 = "wlan0"
+-        interface_name_1 = "wlan1"
+-        interface_object = "Card Object"
+-        adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
+-        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name_0] = adapter_0
+-        self.network_manager._name_to_object[interface_name_1] = adapter_1
+-        adapter_0.has_monitor_mode = True
+-        adapter_0.has_ap_mode = True
+-        adapter_1.has_ap_mode = True
+-
+-        expected = interface_name_1
+-        actual = self.network_manager.get_interface(True, False)
+-        self.assertEqual(expected, actual)
+-
+-    def test_get_interface_1_mon_interface(self):
+-        """
+-        Tests get_interface method when one interface supports AP
+-        and monitor and the other supports only Monitor
+-        """
+-
+-        interface_name_0 = "wlan0"
+-        interface_name_1 = "wlan1"
+-        interface_object = "Card Object"
+-        adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
+-        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name_0] = adapter_0
+-        self.network_manager._name_to_object[interface_name_1] = adapter_1
+-        adapter_0.has_monitor_mode = True
+-        adapter_0.has_ap_mode = True
+-        adapter_1.has_monitor_mode = True
+-
+-        expected = interface_name_1
+-        actual = self.network_manager.get_interface(False, True)
+-        self.assertEqual(expected, actual)
+-
+-    def test_get_interface_1_ap_monitor_interface(self):
+-        """
+-        Tests get_interface method when interface with both AP and
+-        monitor mode are given as input
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        adapter.has_ap_mode = True
+-        adapter.has_monitor_mode = True
+-        self.network_manager._name_to_object[interface_name] = adapter
+-
+-        expected = interface_name
+-        actual = self.network_manager.get_interface(True, True)
+-
+-        self.assertEqual(expected, actual)
+-
+-    def test_get_interface_1_ap_monitor_is_managed_by_nm_error(self):
+-        """
+-        Tests get_interface method when interface with both AP and
+-        monitor mode are given as input but the adapter is managed
+-        by NetworkManager
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        adapter.has_ap_mode = True
+-        adapter.has_monitor_mode = True
+-        adapter.is_managed_by_nm = True
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        self.network_manager.internet_access_enable = True
+-
+-        self.assertRaises(
+-            interfaces.InterfaceManagedByNetworkManagerError,
+-            self.network_manager.get_interface, True, True)
+-
+-    def test_get_interface_2_ap_monitor_is_managed_by_nm_error(self):
+-        """
+-        Tests get_interface method when 2 interfaces with both AP and
+-        monitor mode are given as input but the adapters are both managed
+-        by NetworkManager
+-        """
+-
+-        interface_name_0 = "wlan0"
+-        interface_name_1 = "wlan1"
+-        interface_object = "Card Object"
+-        adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
+-        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name_0] = adapter_0
+-        self.network_manager._name_to_object[interface_name_1] = adapter_1
+-        self.network_manager.internet_access_enable = True
+-        adapter_0.has_monitor_mode = True
+-        adapter_1.has_monitor_mode = True
+-        adapter_0.has_ap_mode = True
+-        adapter_1.has_ap_mode = True
+-        adapter_0.is_managed_by_nm = True
+-        adapter_1.is_managed_by_nm = True
+-
+-        self.assertRaises(
+-            interfaces.InterfaceManagedByNetworkManagerError,
+-            self.network_manager.get_interface, True, True)
+-
+-    def test_get_interface_2_ap_monitor_is_managed_by_nm_1_ap_mon_interface(self):
+-        """
+-        Test get_interface method get the correct interface when 1
+-        card is managed and the other card is unmanaged by NetworkManager
+-        """
+-
+-        interface_name_0 = "wlan0"
+-        interface_name_1 = "wlan1"
+-        interface_object = "Card Object"
+-        adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
+-        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name_0] = adapter_0
+-        self.network_manager._name_to_object[interface_name_1] = adapter_1
+-        self.network_manager.internet_access_enable = True
+-        adapter_0.has_monitor_mode = True
+-        adapter_1.has_monitor_mode = True
+-        adapter_0.has_ap_mode = True
+-        adapter_1.has_ap_mode = True
+-        adapter_0.is_managed_by_nm = True
+-        adapter_1.is_managed_by_nm = False
+-
+-        expected = interface_name_1
+-        actual = self.network_manager.get_interface(True, True)
+-        self.assertEqual(expected, actual)
+-
+-    def test_get_interface_automatically_no_interface_error(self):
+-        """
+-        Tests get_interface_automatically method when no interface
+-        is found
+-        """
+-
+-        with self.assertRaises(interfaces.InterfaceCantBeFoundError):
+-            self.network_manager.get_interface_automatically()
+-
+-    def test_get_interface_automatically_2_monitor_error(self):
+-        """
+-        Tests get_interface_automatically method when two interfaces
+-        are available but only support monitor mode
+-        """
+-
+-        interface_name_0 = "wlan0"
+-        interface_name_1 = "wlan1"
+-        interface_object = "Card Object"
+-        adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
+-        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+-        adapter_0.has_monitor_mode = True
+-        adapter_1.has_monitor_mode = True
+-        self.network_manager._name_to_object[interface_name_0] = adapter_0
+-        self.network_manager._name_to_object[interface_name_1] = adapter_1
+-
+-        with self.assertRaises(interfaces.InterfaceCantBeFoundError):
+-            self.network_manager.get_interface_automatically()
+-
+-    def test_get_interface_automatically_2_ap_error(self):
+-        """
+-        Tests get_interface_automatically method when two interfaces
+-        are available but only support AP mode
+-        """
+-
+-        interface_name_0 = "wlan0"
+-        interface_name_1 = "wlan1"
+-        interface_object = "Card Object"
+-        adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
+-        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+-        adapter_0.has_ap_mode = True
+-        adapter_1.has_ap_mode = True
+-        self.network_manager._name_to_object[interface_name_0] = adapter_0
+-        self.network_manager._name_to_object[interface_name_1] = adapter_1
+-
+-        with self.assertRaises(interfaces.InterfaceCantBeFoundError):
+-            self.network_manager.get_interface_automatically()
+-
+-    def test_get_interface_automatically_1_ap_1_mon_interfaces(self):
+-        """
+-        Tests get_interface_automatically method when 1 AP and 1
+-        monitor interface are given as inputs
+-        """
+-
+-        interface_name_0 = "wlan0"
+-        interface_name_1 = "wlan1"
+-        interface_object = "Card Object"
+-        adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
+-        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+-        adapter_0.has_monitor_mode = True
+-        adapter_1.has_ap_mode = True
+-        self.network_manager._name_to_object[interface_name_0] = adapter_0
+-        self.network_manager._name_to_object[interface_name_1] = adapter_1
+-
+-        expected = (interface_name_0, interface_name_1)
+-        actual = self.network_manager.get_interface_automatically()
+-
+-        self.assertEqual(expected, actual)
+-
+-    def test_get_interface_automatically_1_ap_mon_1_mon_interfaces(self):
+-        """
+-        Tests get_interface_automatically method when 1 AP and monitor
+-        and 1 monitor interface are given as inputs
+-        """
+-
+-        interface_name_0 = "wlan0"
+-        interface_name_1 = "wlan1"
+-        interface_object = "Card Object"
+-        adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
+-        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+-        adapter_0.has_ap_mode = True
+-        adapter_0.has_monitor_mode = True
+-        adapter_1.has_ap_mode = True
+-        self.network_manager._name_to_object[interface_name_0] = adapter_0
+-        self.network_manager._name_to_object[interface_name_1] = adapter_1
+-
+-        expected = (interface_name_0, interface_name_1)
+-        actual = self.network_manager.get_interface_automatically()
+-
+-        self.assertEqual(expected, actual)
+-
+-    def test_get_interface_automatically_1_ap_1_mon_ap_interfaces(self):
+-        """
+-        Tests get_interface_automatically method when 1 AP and 1
+-        monitor and AP interface are given as inputs
+-        """
+-
+-        interface_name_0 = "wlan0"
+-        interface_name_1 = "wlan1"
+-        interface_object = "Card Object"
+-        adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
+-        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+-        adapter_0.has_monitor_mode = True
+-        adapter_1.has_ap_mode = True
+-        adapter_1.has_monitor_mode = True
+-        self.network_manager._name_to_object[interface_name_0] = adapter_0
+-        self.network_manager._name_to_object[interface_name_1] = adapter_1
+-
+-        expected = (interface_name_0, interface_name_1)
+-        actual = self.network_manager.get_interface_automatically()
+-
+-        self.assertEqual(expected, actual)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_unblock_interface_is_blocked_none(self, pyric):
+-        """
+-        Tests unblock_interface when the interface is blocked
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name] = adapter
+-
+-        pyric.isblocked.return_value = True
+-
+-        self.network_manager.unblock_interface(interface_name)
+-
+-        pyric.unblock.assert_called_once_with(interface_object)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_unblock_interface_not_blocked_none(self, pyric):
+-        """
+-        Tests unblock_interface when the interface is blocked
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name] = adapter
+-
+-        pyric.isblocked.return_value = False
+-
+-        self.network_manager.unblock_interface(interface_name)
+-
+-        pyric.unblock.assert_not_called()
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_set_interface_channel_normal_none(self, pyric):
+-        """
+-        Tests set_interface_channel method when setting a channel
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        channel = 4
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name] = adapter
+-
+-        self.network_manager.set_interface_channel(interface_name, channel)
+-
+-        pyric.chset.assert_called_once_with(interface_object, channel)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_start_no_interface_none(self, pyric):
+-        """
+-        Tests start method when no interface is found
+-        """
+-
+-        pyric.interfaces.return_value = []
+-
+-        # just checking to make sure no errors were produced
+-        self.assertIsNone(self.network_manager.start())
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_start_has_interface_none(self, pyric):
+-        """
+-        Tests start method when interface(s) has been found
+-        """
+-
+-        interface_name = "wlan0"
+-        pyric.interfaces.return_value = [interface_name]
+-
+-        # just checking to make sure no errors were produced
+-        self.assertIsNone(self.network_manager.start())
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw.getcard")
+-    def test_start_interface_not_compatible_none(self, pyw):
+-        """
+-        Tests start method when interface is not supported
+-        """
+-
+-        pyw.side_effect = pyric.error(93, "Device does not support nl80211")
+-        self.network_manager.start()
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw.getcard")
+-    def test_start_interface_no_such_device_none(self, pyw):
+-        """
+-        Tests start method when there is no such interface
+-        """
+-
+-        pyw.side_effect = pyric.error(19, "No such device")
+-
+-        # just checking to make sure error is not raised
+-        self.assertIsNone(self.network_manager.start())
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw.getcard")
+-    def test_start_interface_unidentified_error_error(self, pyw):
+-        """
+-        Tests start method when an unidentified error has happened
+-        while getting the card
+-        """
+-
+-        pyw.side_effect = pyric.error(2220, "This is a fake error")
+-
+-        with self.assertRaises(pyric.error) as error:
+-            self.network_manager.start()
+-
+-        the_exception = error.exception
+-        self.assertEqual(the_exception[0], 2220, "The error was not caught.")
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_on_exit_no_active_none(self, pyw):
+-        """
+-        Tests on_exit method when there are no active interfaces
+-        """
+-
+-        self.network_manager.on_exit()
+-        pyw.modeset.assert_not_called()
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_on_exit_has_active_none(self, pyric):
+-        """
+-        Tests on_exit method when there are active interfaces
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        mode = "managed"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        self.network_manager._active.add(interface_name)
+-
+-        self.network_manager.on_exit()
+-
+-        pyric.modeset.assert_called_once_with(interface_object, mode)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_set_interface_mac_invalid_mac_error(self, pyw):
+-        """
+-        Test set_interface_mac with an invalid MAC address to raise an
+-        error
+-        """
+-
+-        pyw.macset.side_effect = pyric.error(22, "Invalid mac address")
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        mac_address = "1"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        self.network_manager._active.add(interface_name)
+-
+-        with self.assertRaises(interfaces.InvalidMacAddressError):
+-            self.network_manager.set_interface_mac(interface_name, mac_address)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_set_interface_mac_valid_mac_none(self, pyw):
+-        """
+-        Test set_interface_mac with an valid MAC address to simulate
+-        normal operation
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        mac_address = "11:22:33:44:55:66"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        self.network_manager._active.add(interface_name)
+-
+-        operation = self.network_manager.set_interface_mac(interface_name, mac_address)
+-        message = "Failed when a valid mac address was provided"
+-        self.assertIsNone(operation, message)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_set_interface_unexpected_error(self, pyw):
+-        """
+-        Test set_interface_mac when an unexpected error occurs
+-        """
+-
+-        pyw.macset.side_effect = pyric.error(5534, "Unexpected error")
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        mac_address = "11:22:33:44:55:66"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        self.network_manager._active.add(interface_name)
+-
+-        with self.assertRaises(interfaces.InvalidMacAddressError):
+-            self.network_manager.set_interface_mac(interface_name, mac_address)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_set_interface_mac_random_none(self, pyw):
+-        """
+-        Test set_interface_mac_random under normal conditions
+-        """
+-
+-        new_mac_address = "00:11:22:33:44:55"
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        self.network_manager._active.add(interface_name)
+-
+-        with mock.patch("wifiphisher.common.interfaces.generate_random_address") as generator:
+-            generator.return_value = new_mac_address
+-            self.network_manager.set_interface_mac_random(interface_name)
+-
+-            pyw.macset.assert_called_once_with(interface_object, new_mac_address)
+-
+-    def test_get_interface_mac_address(self):
+-        """
+-        Test get_interface_mac under normal conditions
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        self.network_manager._active.add(interface_name)
+-
+-        self.assertEqual(self.network_manager.get_interface_mac(interface_name), self.mac_address)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_up_interface(self, pyric):
+-        """
+-        Test interface up
+-        """
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        self.network_manager.up_interface(interface_name)
+-        pyric.up.assert_called_once_with(adapter.card)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_down_interface(self, pyric):
+-        """
+-        Test interface down
+-        """
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        self.network_manager._name_to_object[interface_name] = adapter
+-        self.network_manager.down_interface(interface_name)
+-        pyric.down.assert_called_once_with(adapter.card)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_add_virtual_interface_success(self, pyric):
+-        """
+-        Test add_virtual_interface correctly add vif
+-        """
+-
+-        card = mock.Mock()
+-        pyric.down.return_value = None
+-        pyric.devadd.return_value = None
+-        actual = self.network_manager.add_virtual_interface(card)
+-        expected = 'wlan1'
+-        self.assertEqual(actual, expected)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_remove_vifs_added(self, pyric):
+-        card = mock.Mock()
+-        self.network_manager._vifs_add = set()
+-        self.network_manager._vifs_add.add(card)
+-        pyric.devdel.return_value = None
+-        self.network_manager.remove_vifs_added()
+-        pyric.devdel.assert_called_once()
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_add_virtual_interface_first_run_error_second_run_success(self, mock_pyric):
+-        """
+-        Test add_virtual_interface when the interface name already exist
+-        This case should return pyric.error for the first time
+-        """
+-
+-        card = mock.Mock()
+-        exceptions = iter([pyric.error(22, "interface name exists")])
+-
+-        def side_effect(*args):
+-            try:
+-                raise next(exceptions)
+-            except StopIteration:
+-                return
+-        mock_pyric.down.return_value = None
+-        mock_pyric.devadd.side_effect = side_effect
+-        expected = 'wlan2'
+-        actual = self.network_manager.add_virtual_interface(card)
+-        self.assertEqual(actual, expected)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_is_add_vif_required_one_phy_one_vif_tuple_card_true(self, pyric):
+-        """
+-        Test only has one card support both monitor and ap
+-        This case should return tuple of card and this the single phy case
+-        """
+-        args = mock.Mock()
+-        args.internetinterface = None
+-        args.wpspbc_assoc_interface = None
+-        card = mock.Mock()
+-        card.phy = "phy0"
+-        pyric.interfaces.return_value = ["wlan0"]
+-        pyric.iswireless.return_value = True
+-        pyric.getcard.return_value = card
+-        pyric.devmodes.return_value = ["monitor", "AP"]
+-        actual_card, is_single_perfect_card = interfaces.is_add_vif_required(args)
+-        self.assertEqual(actual_card, card)
+-        self.assertEqual(is_single_perfect_card, True)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_is_add_vif_required_one_phy_two_vifs_tuple_none_true(self, pyric):
+-        """
+-        Test only has one card support both monitor and ap but the number of
+-        virtual interfaces are already greater than 2
+-        """
+-
+-        args = mock.Mock()
+-        args.internetinterface = None
+-        args.wpspbc_assoc_interface = None
+-        card = mock.Mock()
+-        card.phy = "phy0"
+-        pyric.interfaces.return_value = ["wlan0", "wlan1"]
+-        pyric.iswireless.return_value = True
+-        pyric.getcard.return_value = card
+-        pyric.devmodes.return_value = ["monitor", "AP"]
+-        actual_card, is_single_perfect_card = interfaces.is_add_vif_required(args)
+-        self.assertEqual(actual_card, None)
+-        self.assertEqual(is_single_perfect_card, True)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_is_add_vif_required_two_phy_two_vifs_tuple_card_true(self, pyric):
+-        """
+-        Test the system has two cards but only one phy supports both AP and
+-        monitor
+-        """
+-
+-        card0 = mock.Mock()
+-        card0.phy = "phy0"
+-        card1 = mock.Mock()
+-        card1.phy = "phy1"
+-        args = mock.Mock()
+-        args.internetinterface = None
+-        args.wpspbc_assoc_interface = None
+-        card = mock.Mock()
+-
+-        pyric.interfaces.return_value = ["wlan0", "wlan1"]
+-        pyric.iswireless.return_value = True
+-
+-        def get_card_side_effect(value):
+-            if value == "wlan0":
+-                return card0
+-            else:
+-                return card1
+-
+-        def devmodes_side_effect(card):
+-            if card.phy == "phy0":
+-                return ["managed"]
+-            else:
+-                return ["monitor", "AP"]
+-
+-        pyric.getcard.side_effect = get_card_side_effect
+-        pyric.devmodes.side_effect = devmodes_side_effect
+-        actual_card, is_single_perfect_card = interfaces.is_add_vif_required(args)
+-        self.assertEqual(actual_card, card1)
+-        self.assertEqual(is_single_perfect_card, True)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_is_add_vif_required_two_phy_two_vifs_tuple_none_false(self, pyric):
+-        """
+-        Test the system has two cards and one card support AP and the other
+-        support monitor mode
+-        """
+-
+-        card0 = mock.Mock()
+-        card0.phy = "phy0"
+-        card1 = mock.Mock()
+-        card1.phy = "phy1"
+-        args = mock.Mock()
+-        args.internetinterface = None
+-
+-        pyric.interfaces.return_value = ["wlan0", "wlan1"]
+-        pyric.iswireless.return_value = True
+-
+-        def get_card_side_effect(value):
+-            if value == "wlan0":
+-                return card0
+-            else:
+-                return card1
+-
+-        def devmodes_side_effect(card):
+-            if card.phy == "phy0":
+-                return ["AP"]
+-            else:
+-                return ["monitor"]
+-
+-        pyric.getcard.side_effect = get_card_side_effect
+-        pyric.devmodes.side_effect = devmodes_side_effect
+-        actual_card, is_single_perfect_card = interfaces.is_add_vif_required(args)
+-        self.assertEqual(actual_card, None)
+-        self.assertEqual(is_single_perfect_card, False)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_is_add_vif_required_one_ap_one_internet_none_false(self, pyric):
+-        """
+-        Test the system has two cards and one card support AP the other card
+-        support monitor but that card is used as internet access
+-        """
+-
+-        card0 = mock.Mock()
+-        card0.phy = "phy0"
+-        card1 = mock.Mock()
+-        card1.phy = "phy1"
+-        args = mock.Mock()
+-        args.internetinterface = "wlan1"
+-
+-        pyric.interfaces.return_value = ["wlan0", "wlan1"]
+-        pyric.iswireless.return_value = True
+-
+-        def get_card_side_effect(value):
+-            if value == "wlan0":
+-                return card0
+-            else:
+-                return card1
+-
+-        def devmodes_side_effect(card):
+-            if card.phy == "phy0":
+-                return ["AP"]
+-            else:
+-                return ["monitor"]
+-
+-        pyric.getcard.side_effect = get_card_side_effect
+-        pyric.devmodes.side_effect = devmodes_side_effect
+-        actual_card, is_single_perfect_card = interfaces.is_add_vif_required(args)
+-        self.assertEqual(actual_card, None)
+-        self.assertEqual(is_single_perfect_card, False)
+-
+-
+-class TestGenerateRandomAddress(unittest.TestCase):
+-    """ Test generate_random_address function """
+-
+-    @mock.patch("wifiphisher.common.interfaces.random")
+-    def test_generate_random_address(self, random_module):
+-        """
+-        Test generate_random_address function to make sure that the
+-        values are correctly returned
+-        """
+-
+-        random_module.randint.side_effect = [10, 100, 200]
+-
+-        expected = "00:00:00:0a:64:c8"
+-        actual = interfaces.generate_random_address()
+-        self.assertEqual(actual, expected)
+-
+-
+-class TestIsWirelessInterface(unittest.TestCase):
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_is_wireless_interface_false(self, pyric):
+-        pyric.iswireless.return_value = False
+-        is_wireless = True
+-        interface = 'eth0'
+-        is_wireless = interfaces.is_wireless_interface(interface)
+-        message = interface +\
+-            " Shows interface is wireless adapter when it is not"
+-        self.assertFalse(is_wireless, message)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_is_wireless_interface_true(self, pyric):
+-        """
+-        Test is_wireless_interface and the adatper is wireless card
+-        """
+-        pyric.iswireless.return_value = True
+-        interface_name = 'wlan0'
+-        actual = interfaces.is_wireless_interface(interface_name)
+-        message = 'Fail to return true when the card is wireless card'
+-        self.assertTrue(actual, message)
+-
+-
+-@mock.patch("wifiphisher.common.interfaces.pyric.pyw")
+-def test_does_have_mode_has_mode(pyric):
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_mode_invalid_name_valid_mode(mock_pyric):
+     """
+-    Test does_have_mode function when the interface has the requested
+-    mode
++    Test set_interface_mode when interface name is invalid while
++    mode is valid
+     """
+-    pyric.getcard.return_value = None
+-    pyric.devmodes.return_value = ["AP", "monitor"]
++    mock_pyric.getcard.side_effect = pyric.error(19, "No such device")
++
++    assert interfaces.set_interface_mode("invalid", "AP") is False
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_mode_invalid_name_mode(mock_pyric):
++    """
++    Test set_interface_mode when interface name and mode are
++    both invalid
++    """
++    mock_pyric.getcard.side_effect = pyric.error(19, "No such device")
++    mock_pyric.down.side_effect = pyric.error(19, "No such device")
++    mock_pyric.up.side_effect = pyric.error(19, "No such device")
++    mock_pyric.modeset.side_effect = pyric.error(19, "No such device")
++
++    assert interfaces.set_interface_mode("valid", "not_valid_mode") is False
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_mode_valid_name_invalid_mode(mock_pyric):
++    """
++    Test set_interface_mode when interface name is valid while
++    mode is invalid
++    """
++    mock_pyric.getcard.return_value = "card"
++    mock_pyric.down.return_value = None
++    mock_pyric.up.return_value = None
++    mock_pyric.modeset.side_effect = pyric.error(22, "invalid mode")
++
++    assert interfaces.set_interface_mode("valid", "not_valid_mode") is False
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_mode_invalid_card(mock_pyric):
++    """
++    Test set_interface_mode when provided card is invalid
++    """
++    mock_pyric.down.side_effect = pyric.error(22, "Invalid card")
++    mock_pyric.up.side_effect = pyric.error(22, "Invalid card")
++    mock_pyric.modeset.side_effect = pyric.error(22, "Invalid card")
++    card = "card"
++
++    assert interfaces.set_interface_mode("valid", "AP", card) is False
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_mode_valid_card(mock_pyric):
++    """
++    Test set_interface_mode when provided card is valid
++    """
++    mock_pyric.validcard.return_value = False
++    mock_pyric.down.side_effect = pyric.error(22, "Invalid card")
++    mock_pyric.up.side_effect = pyric.error(22, "Invalid card")
++    mock_pyric.modeset.side_effect = pyric.error(22, "Invalid card")
++    card = "invalid_card"
++
++    assert interfaces.set_interface_mode("valid", "AP", card) is False
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_mode_turn_off_error(mock_pyric):
++    """
++    Test set_interface_mode when unable to turn off the device
++    """
++    mock_pyric.validcard.return_value = True
++    mock_pyric.down.side_effect = pyric.error(22, "Invalid card")
++    mock_pyric.up.return_value = None
++    mock_pyric.modeset.return_value = None
++    card = "valid_card"
++
++    assert interfaces.set_interface_mode("valid", "AP", card) is False
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_mode_turn_on_error(mock_pyric):
++    """
++    Test set_interface_mode when unable to turn on the device
++    """
++    mock_pyric.validcard.return_value = True
++    mock_pyric.down.return_value = None
++    mock_pyric.up.side_effect = pyric.error(22, "Invalid card")
++    mock_pyric.modeset.side_effect = None
++    card = "valid_card"
++
++    assert interfaces.set_interface_mode("valid", "AP", card) is False
+ 
+-    name = "wlan0"
+-    mode = "AP"
+-    message = "Failed to return True when interface had mode available"
+ 
+-    assert interfaces.does_have_mode(name, mode) == True, message
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_channel_valid_name_channel(mock_pyric):
++    """
++    Test set_interface_channel when both interface name and channel are
++    valid
++    """
++    mock_pyric.getcard.return_value = "card"
++    mock_pyric.validcard.return_value = True
++    mock_pyric.chset.return_value = None
++
++    assert interfaces.set_interface_channel("valid", 1) is True
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_channel_valid_name_invalid_channel(mock_pyric):
++    """
++    Test set_interface_channel when interface name is valid while
++    channel is invalid
++    """
++    mock_pyric.getcard.return_value = "card"
++    mock_pyric.validcard.return_value = True
++    mock_pyric.chset.side_effect = pyric.error(-1, "Cannot convert to integer")
++
++    assert interfaces.set_interface_channel("valid", 20) is False
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_channel_invalid_name_valid_channel(mock_pyric):
++    """
++    Test set_interface_channel when interface name is invalid while
++    channel is valid
++    """
++    mock_pyric.getcard.side_effect = pyric.error(22, "invalid interface")
++    mock_pyric.validcard.return_value = False
++    mock_pyric.chset.return_value = pyric.error(22, "invalid interface")
++
++    assert interfaces.set_interface_channel("invalid", 1) is False
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_channel_invalid_name_channel(mock_pyric):
++    """
++    Test set_interface_channel when both interface name and channel are
++    invalid
++    """
++    mock_pyric.getcard.side_effect = pyric.error(22, "invalid interface")
++    mock_pyric.validcard.return_value = False
++    mock_pyric.chset.return_value = pyric.error(22, "invalid interface")
++
++    assert interfaces.set_interface_channel("invalid", 20) is False
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_channel_invalid_card(mock_pyric):
++    """
++    Test set_interface_channel when an invalid card is provided
++    """
++    mock_pyric.getcard.side_effect = pyric.error(22, "invalid interface")
++    mock_pyric.validcard.return_value = False
++
++    assert interfaces.set_interface_channel("valid", 1, card="card") is False
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_set_interface_channel_valid_card(mock_pyric):
++    """
++    Test set_interface_channel when a valid card is provided
++    """
++    mock_pyric.getcard.return_value = "card"
++    mock_pyric.validcard.return_value = True
++    mock_pyric.chset.return_value = None
++
++    assert interfaces.set_interface_channel("valid", 1, card="card") is True
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_find_interface_available_physical_failed(mock_pyric):
++    """
++    Test find_interface function when there exists a physical interface
++    which is a match
++    """
++    mock_pyric.winterfaces.return_value = ["ap-mon", "ap"]
++    mock_pyric.getcard.return_value = "card"
++    mock_pyric.devmodes.side_effect = [["AP", "monitor"], ["AP"]]
++
++    assert interfaces.find_interface("monitor") == interfaces.FindResult(
++        "ap-mon", False)
+ 
+ 
+-@mock.patch("wifiphisher.common.interfaces.pyric.pyw")
+-def test_does_have_mode_has_not_mode(pyric):
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_find_interface_none_failed(mock_pyric):
+     """
+-    Test does_have_mode function when the interface doesn't have the
+-    requested mode
++    Test find_interface function when no interface exists
++    """
++    mock_pyric.winterfaces.return_value = []
++
++    assert interfaces.find_interface("monitor") == interfaces.FindResult(
++        "", False)
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_find_interface_available_virtual_success(mock_pyric):
+     """
+-    pyric.getcard.return_value = None
+-    pyric.devmodes.return_value = ["AP"]
++    Test find_interface function when there exists a virtual interface
++    which is a match. This uses the exclude to get the virtual
++    """
++    interface = "ap_mon"
++    mock_pyric.winterfaces.return_value = [interface]
++    mock_pyric.getcard.return_value = "card"
++    mock_pyric.devmodes.side_effect = [["AP", "monitor"]]
++
++    assert interfaces.find_interface(
++        "monitor", exclude=[interface]) == interfaces.FindResult(
++            interface, True)
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_find_interface_multiple_available_physical_success(mock_pyric):
++    """
++    Test find_interface function when there exists multiple physical
++    which are matches. This uses exclude function to reduce the number
++    """
++    excluded = "ap-mon"
++    should_select = "ap"
++    mock_pyric.winterfaces.return_value = [excluded, should_select]
++    mock_pyric.getcard.return_value = "card"
++    mock_pyric.devmodes.side_effect = [["AP", "monitor"], ["AP"]]
++
++    assert interfaces.find_interface(
++        "AP", exclude=[excluded]) == interfaces.FindResult(
++            should_select, False)
+ 
+-    name = "wlan0"
+-    mode = "monitor"
+-    message = "Failed to return False when interface didn't have mode available"
+ 
+-    assert interfaces.does_have_mode(name, mode) == False, message
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_find_interface_multiple_not_available_failed(mock_pyric):
++    """
++    Test find_interface function when there exists multiple physical
++    interface however none of them match
++    """
++    mock_pyric.winterfaces.return_value = ["ap-1", "ap-2"]
++    mock_pyric.getcard.return_value = "card"
++    mock_pyric.devmodes.side_effect = [["AP"], ["AP"]]
++
++    assert interfaces.find_interface("monitor") == interfaces.FindResult(
++        "", False)
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_validate_or_find_interface_valid_interface_valid_mode_return_valid(
++        mock_pyric):
++    """
++    """
++    interface_name = "test"
++    mode = "AP"
++    mock_pyric.isinterface.return_value = True
++    mock_pyric.devmodes.return_value = [mode]
++
++    assert interfaces.validate_or_find_interface(
++        interface_name, mode) == interfaces.FindResult(interface_name, False)
++
++
++@mock.patch("wifiphisher.common.interfaces.pyw")
++def test_validate_or_find_interface_no_interface_return_valid(mock_pyric):
++    """
++    """
++    interface_name = "test"
++    mode = "AP"
++    mock_pyric.winterfaces.return_value = [interface_name]
++    mock_pyric.devmodes.return_value = [mode]
+diff --git a/tox.ini b/tox.ini
+index f0e270ff..5e8a7aea 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -7,8 +7,9 @@
+ envlist = py27
+ 
+ [testenv:py27]
+-commands = py.test
++commands = py.test --cov=wifiphisher --cov-report=html
+ deps =
++    pytest-cov
+     scapy
+     sphinx
+     mock
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 23c44ed6..bc296fac 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -1,967 +1,359 @@
+-"""
+-This module was made to handle all the interface related operations of
++"""This module was made to handle all the interface related operations of
+ the program
+ """
+ 
+ import random
+-from collections import defaultdict
++import collections
++import subprocess
+ import logging
++from typing import NamedTuple, Tuple, Any, List, Optional
+ import pyric
+ import pyric.pyw as pyw
+-import dbus
+ import wifiphisher.common.constants as constants
+ 
+-logger = logging.getLogger("wifiphisher.interfaces")
++LOGGER = logging.getLogger("wifiphisher.interfaces")
+ 
++MacResult = NamedTuple("MacResult",
++                       [("status", bool), ("old_mac_address", str),
++                        ("new_mac_address", str)])
++FindResult = NamedTuple("FindResult", [("name", str), ("is_virtual", bool)])
++TwoInterfaceResult = NamedTuple(
++    "TwoInterfaceResult", [("status", bool), ("monitor_interface", str),
++                           ("ap_interface", str), ("monitor_virtual", bool),
++                           ("ap_virtual", bool)])
+ 
+-class InvalidInterfaceError(Exception):
+-    """ Exception class to raise in case of a invalid interface """
+ 
+-    def __init__(self, interface_name, mode=None):
+-        """
+-        Construct the class
++def set_interface_mac(interface_name, mac_address="", generate_random=True):
++    # type: (str, str, bool) -> MacResult
++    """ Set interface MAC address.
+ 
+-        :param self: A InvalidInterfaceError object
+-        :param interface_name: Name of an interface
+-        :type self: InvalidInterfaceError
+-        :type interface_name: str
+-        :return: None
+-        :rtype: None
+-        """
++    Set the specified MAC address for the interface if generate_random is
++    False otherwise set a random MAC address to the interface.
+ 
+-        message = "The provided interface \"{0}\" is invalid!".format(
+-            interface_name)
++    .. note: This method will set the interface to managed mode.
+ 
+-        # provide more information if mode is given
+-        if mode:
+-            message += "Interface {0} doesn't support {1} mode".format(
+-                interface_name, mode)
++    Example:
++        >>> set_interface_mac("valid", mac_address="11:22:33:44:55:66",
++                              generate_random=False)
++        MacResult(status=True, old_mac_address="12:34:56:78:90:11",
++                   new_mac_address="11:22:33:44:55:66")
+ 
+-        Exception.__init__(self, message)
++        >>> set_interface_mac("invalid", mac_address="11:22:33:44:55:66",
++                              generate_random=False)
++        MacResult(status=False, old_mac_address="00:00:00:00:00:00",
++                  new_mac_address="11:22:33:44:55:66")
++    """
++    status = False
++    old_mac_address = "00:00:00:00:00:00"
++    card = get_interface_card(interface_name)
++
++    if generate_random:
++        new_mac_address = "00:00:00:{:02x}:{:02x}:{:02x}".format(
++            random.randint(0, 255), random.randint(0, 255),
++            random.randint(0, 255))
++    else:
++        new_mac_address = mac_address
++
++    if card and set_interface_mode(interface_name, "managed", card):
++        try:
++            old_mac_address = pyw.macget(card)
++            pyw.macset(card, new_mac_address)
++            status = True
++        except pyric.error:
++            LOGGER.exception("Failed to change MAC address!")
+ 
++    return MacResult(status, old_mac_address, new_mac_address)
+ 
+-class InvalidMacAddressError(Exception):
+-    """
+-    Exception class to raise in case of specifying invalid mac address
+-    """
+ 
+-    def __init__(self, mac_address):
+-        """
+-        Construct the class
++def set_interface_mode(interface_name, mode, card=None):
++    # type: (str, str, Any) -> bool
++    """Set the specified mode for the interface
+ 
+-        :param self: A InvalidMacAddressError object
+-        :param mac_address: A MAC address
+-        :type self: InvalidMacAddressError
+-        :type mac_address: str
+-        :return: None
+-        :rtype: None
+-        """
+-        message = "The provided MAC address {0} is invalid".format(mac_address)
+-        Exception.__init__(self, message)
++    .. note: Available modes are unspecified, ibss, managed, AP
++        AP VLAN, wds, monitor, mesh, p2p.
+ 
++    Example:
++        >>> set_interface_mode("valid", "managed")
++        True
+ 
+-class InvalidValueError(Exception):
+-    """
+-    Exception class to raise in case of a invalid value is supplied
++        >>> set_interface_mode("invalid", "NOMODE")
++        False
+     """
++    interface_card = card
++    succeeded = False
+ 
+-    def __init__(self, value, correct_value_type):
+-        """
+-        Construct the class
++    if not card:
++        interface_card = get_interface_card(interface_name)
+ 
+-        :param self: A InvalidValueError object
+-        :param value_type: The value supplied
+-        :param correct_value_type: The correct value type
+-        :type self: InvalidValueError
+-        :type value_type: any
+-        :type correct_value_type: any
+-        :return: None
+-        :rtype: None
+-        """
++    if interface_card and pyw.validcard(interface_card) and turn_interface(
++            interface_name, turn_on=False, card=interface_card):
++        try:
++            pyw.modeset(interface_card, mode)
++        except pyric.error:
++            LOGGER.exception("Failed to set %s to %s", interface_name, mode)
++        else:
++            succeeded = turn_interface(
++                interface_name, turn_on=True, card=interface_card)
+ 
+-        value_type = type(value)
++    return succeeded
+ 
+-        message = ("Expected value type to be {0} while got {1}.".format(
+-            correct_value_type, value_type))
+-        Exception.__init__(self, message)
+ 
++def turn_interface(interface_name, turn_on=True, card=None):
++    # type: (str, bool, Any) -> bool
++    """Turn the interface on or off.
+ 
+-class InterfaceCantBeFoundError(Exception):
+-    """
+-    Exception class to raise in case of a invalid value is supplied
++    Turn the interface on if turn_on is True and off otherwise. Provide
++    card to speed up the process as it no longer needs to look it up.
+     """
++    interface_card = card
++    succeeded = False
+ 
+-    def __init__(self, interface_modes):
+-        """
+-        Construct the class
++    if not card:
++        interface_card = get_interface_card(interface_name)
+ 
+-        :param self: A InterfaceCantBeFoundError object
+-        :param interface_modes: Modes of interface required
+-        :type self: InterfaceCantBeFoundError
+-        :type interface_modes: tuple
+-        :return: None
+-        :rtype: None
+-        .. note: For interface_modes the tuple should contain monitor
+-            mode as first argument followed by AP mode
+-        """
++    if interface_card and pyw.validcard(interface_card):
++        try:
++            if turn_on:
++                pyw.up(interface_card)
++            else:
++                pyw.down(interface_card)
++        except pyric.error:
++            state = "ON" if turn_on else "OFF"
++            LOGGER.exception("Failed to turn %s %s!", interface_name, state)
++        else:
++            succeeded = True
+ 
+-        monitor_mode = interface_modes[0]
+-        ap_mode = interface_modes[1]
++    return succeeded
+ 
+-        message = "Failed to find an interface with "
+ 
+-        # add appropriate mode
+-        if monitor_mode:
+-            message += "monitor"
+-        elif ap_mode:
+-            message += "AP"
++def set_interface_channel(interface_name, channel, card=None):
++    # type: (str, int, Any) -> bool
++    """Set the channel for the interface.
+ 
+-        message += " mode"
++    Set the provided channel for interface_name. Card can be provided
++    to increase speeds as it no longer does a card lookup.
+ 
+-        Exception.__init__(self, message)
++    Example:
+ 
++        >>> set_interface_channel("valid", 2)
++        True
+ 
+-class InterfaceManagedByNetworkManagerError(Exception):
+-    """
+-    Exception class to raise in case of NetworkManager controls the AP or deauth interface
++        >>> set_interface_channel("invalid", 23)
++        False
+     """
+ 
+-    def __init__(self, interface_name):
+-        """
+-        Construct the class.
+-        :param self: An InterfaceManagedByNetworkManagerError object
+-        :param interface_name: Name of interface
+-        :type self: InterfaceManagedByNetworkManagerError
+-        :type interface_name: str
+-        :return: None
+-        :rtype: None
+-        """
+-
+-        message = (
+-            "Interface \"{0}\" is controlled by NetworkManager."
+-            "You need to manually set the devices that should be ignored by NetworkManager "
+-            "using the keyfile plugin (unmanaged-directive). For example, '[keyfile] "
+-            "unmanaged-devices=interface-name:\"{0}\"' needs to be added in your "
+-            "NetworkManager configuration file.".format(interface_name))
+-        Exception.__init__(self, message)
+-
+-
+-class NetworkAdapter(object):
+-    """ This class represents a network interface """
+-
+-    def __init__(self, name, card_obj, mac_address):
+-        """
+-        Setup the class with all the given arguments
+-
+-        :param self: A NetworkAdapter object
+-        :param name: Name of the interface
+-        :param card_obj: A pyric.pyw.Card object
+-        :param mac_address: The MAC address of interface
+-        :type self: NetworkAdapter
+-        :type name: str
+-        :type card_obj: pyric.pyw.Card
+-        :type mac_address: str
+-        :return: None
+-        :rtype: None
+-        """
+-
+-        # Setup the fields
+-        self._name = name
+-        self._has_ap_mode = False
+-        self._has_monitor_mode = False
+-        self._is_managed_by_nm = False
+-        self._card = card_obj
+-        self._original_mac_address = mac_address
+-        self._current_mac_address = mac_address
+-
+-    @property
+-    def name(self):
+-        """
+-        Return the name of the interface
+-
+-        :param self: A NetworkAdapter object
+-        :type self: NetworkAdapter
+-        :return: The name of the interface
+-        :rtype: str
+-        """
+-
+-        return self._name
+-
+-    @property
+-    def is_managed_by_nm(self):
+-        """
+-        Return whether the interface controlled by NetworkManager
+-
+-        :param self: A NetworkAdapter object
+-        :type self: NetworkAdapter
+-        :return: True if interface is controlled by NetworkManager
+-        :rtype: bool
+-        """
+-        return self._is_managed_by_nm
+-
+-    @is_managed_by_nm.setter
+-    def is_managed_by_nm(self, value):
+-        """
+-        Set whether the interface is controlled by NetworkManager
+-
+-        :param self: A NetworkAdapter object
+-        :param value: A value representing interface controlled by NetworkManager
+-        :type self: NetworkAdapter
+-        :type value: bool
+-        :return: None
+-        :rtype: None
+-        :raises InvalidValueError: When the given value is not bool
+-        """
+-
+-        if isinstance(value, bool):
+-            self._is_managed_by_nm = value
+-        else:
+-            raise InvalidValueError(value, bool)
+-
+-    @property
+-    def has_ap_mode(self):
+-        """
+-        Return whether the interface supports AP mode
+-
+-        :param self: A NetworkAdapter object
+-        :type self: NetworkAdapter
+-        :return: True if interface supports AP mode and False otherwise
+-        :rtype: bool
+-        """
+-
+-        return self._has_ap_mode
+-
+-    @has_ap_mode.setter
+-    def has_ap_mode(self, value):
+-        """
+-        Set whether the interface supports AP mode
+-
+-        :param self: A NetworkAdapter object
+-        :param value: A value representing AP mode support
+-        :type self: NetworkAdapter
+-        :type value: bool
+-        :return: None
+-        :rtype: None
+-        :raises InvalidValueError: When the given value is not bool
+-        """
+-
+-        if isinstance(value, bool):
+-            self._has_ap_mode = value
+-        else:
+-            raise InvalidValueError(value, bool)
+-
+-    @property
+-    def has_monitor_mode(self):
+-        """
+-        Return whether the interface supports monitor mode
+-
+-        :param self: A NetworkAdapter object
+-        :type self: NetworkAdapter
+-        :return: True if interface supports monitor mode and False otherwise
+-        :rtype: bool
+-        """
+-
+-        return self._has_monitor_mode
+-
+-    @has_monitor_mode.setter
+-    def has_monitor_mode(self, value):
+-        """
+-        Set whether the interface supports monitor mode
+-
+-        :param self: A NetworkAdapter object
+-        :param value: A value representing monitor mode support
+-        :type self: NetworkAdapter
+-        :type value: bool
+-        :return: None
+-        :rtype: None
+-        :raises InvalidValueError: When the given value is not bool
+-        """
+-
+-        if isinstance(value, bool):
+-            self._has_monitor_mode = value
+-        else:
+-            raise InvalidValueError(value, bool)
+-
+-    @property
+-    def card(self):
+-        """
+-        Return the card object associated with the interface
++    interface_card = card
++    succeeded = False
+ 
+-        :param self: A NetworkAdapter object
+-        :type self: NetworkAdapter
+-        :return: The card object
+-        :rtype: pyric.pyw.Card
+-        """
++    if not card:
++        interface_card = get_interface_card(interface_name)
+ 
+-        return self._card
++    if interface_card and pyw.validcard(interface_card):
++        try:
++            pyw.chset(interface_card, channel)
++        except pyric.error:
++            LOGGER.exception("Failed to set %s to channel %s", interface_name,
++                             channel)
++        else:
++            succeeded = True
+ 
+-    @property
+-    def mac_address(self):
+-        """
+-        Return the current MAC address of the interface
++    return succeeded
+ 
+-        :param self: A NetworkAdapter object
+-        :type self: NetworkAdapter
+-        :return: The MAC of the interface
+-        :rtype: str
+-        """
+ 
+-        return self._current_mac_address
++def find_interface(mode, exclude=[]):
++    # type: (str, List[str]) -> FindResult
++    """Return an interface with the given mode.
+ 
+-    @mac_address.setter
+-    def mac_address(self, value):
+-        """
+-        Set the MAC address of the interface
++    The function prioritizes physical interfaces over virtual ones.
+ 
+-        :param self: A NetworkAdapter object
+-        :param value: A value representing monitor mode support
+-        :type self: NetworkAdapter
+-        :type value: str
+-        :return: None
+-        :rtype: None
+-        """
++    .. note: exclude does not exclude the interface from search. It
++        only gives priority to other physical interfaces
+ 
+-        self._current_mac_address = value
++    :Example:
++        # assuming 2 interface
++        # name      modes
++        # wlan1 - AP, monitor
++        # wlan2 - monitor
++        >>> find_interface("monitor", exclude=["wlan1"])
++        FindResult(name='wlan2', is_virtual=False)
++    """
++    interface = ""
++    alternative_interface = ""
+ 
+-    @property
+-    def original_mac_address(self):
+-        """
+-        Return the original MAC address of the interface
++    for wireless_interface in pyw.winterfaces():
++        if has_mode(wireless_interface, mode):
++            if wireless_interface not in exclude:
++                interface = wireless_interface
++                break
++            elif not alternative_interface:
++                alternative_interface = wireless_interface
+ 
+-        :param self: A NetworkAdapter object
+-        :type self: NetworkAdapter
+-        :return: The original MAC of the interface
+-        :rtype: str
+-        """
++    if interface:
++        result = FindResult(interface, False)
++    elif alternative_interface:
++        result = FindResult(alternative_interface, True)
++    else:
++        result = FindResult("", False)
+ 
+-        return self._original_mac_address
++    return result
+ 
+ 
+-class NetworkManager(object):
+-    """
+-    This class represents a network manager where it handles all the management
+-    for the interfaces.
+-    """
++def validate_or_find_interface(interface_name, mode, exclude=[]):
++    # type: (str, str, List[str]) -> FindResult
++    """Validate or find an interface with given mode.
+ 
+-    def __init__(self):
+-        """
+-        Setup the class with all the given arguments.
+-
+-        :param self: A NetworkManager object
+-        :type self: NetworkManager
+-        :return: None
+-        :rtype: None
+-        """
+-
+-        self._name_to_object = dict()
+-        self._active = set()
+-        self._exclude_shutdown = set()
+-        self._internet_access_enable = False
+-        self._vifs_add = set()
+-
+-    @property
+-    def internet_access_enable(self):
+-        """
+-        Return whether the -iI option is used
+-
+-        :param self: A NetworkManager object
+-        :type self: NetworkManager
+-        :return: None
+-        :rtype: None
+-        """
+-        return self._internet_access_enable
+-
+-    @internet_access_enable.setter
+-    def internet_access_enable(self, value):
+-        """
+-        Set the internet access
+-
+-        :param self: A NetworkManager object
+-        :type self: NetworkManager
+-        :return: None
+-        :rtype: None
+-        """
+-
+-        if isinstance(value, bool):
+-            self._internet_access_enable = value
+-        else:
+-            raise InvalidValueError(value, bool)
+-
+-    def is_interface_valid(self, interface_name, mode=None):
+-        """
+-        Check if interface is valid
+-
+-        :param self: A NetworkManager object
+-        :param interface_name: Name of an interface
+-        :param mode: The mode of the interface to be checked
+-        :type self: NetworkManager
+-        :type interface_name: str
+-        :type mode: str
+-        :return: True if interface is valid
+-        :rtype: bool
+-        :raises InvalidInterfaceError: If the interface is invalid or the interface
+-        has been chosen in the set _active
+-        :raises InterfaceManagedByNetworkManagerError: If the card is managed and
+-                is being used as deauth/ap mode
+-        .. note: The available modes are monitor, AP, WPS and internet
+-            The internet adapter should be put in the _exclude_shutdown set
+-            so that it will not be shutdown after the program exits.
+-        """
++    If the provided interface is valid and has the given name return that
++    otherwise try to find an interface with that mode.
+ 
+-        try:
+-            interface_adapter = self._name_to_object[interface_name]
+-        except KeyError:
+-            # if mode is internet and not wireless card bypass the check
+-            if mode == "internet":
+-                return True
+-            else:
+-                raise InvalidInterfaceError(interface_name)
+-
+-        # add to _exclude_shutdown set if the card is internet adapter
+-        if mode == "internet" or mode == "WPS":
+-            self._exclude_shutdown.add(interface_name)
+-        # raise an error if interface doesn't support the mode
+-        if mode != "internet" and interface_adapter.is_managed_by_nm\
+-                and self.internet_access_enable:
+-            raise InterfaceManagedByNetworkManagerError(interface_name)
+-        if mode == "monitor" and not interface_adapter.has_monitor_mode:
+-            raise InvalidInterfaceError(interface_name, mode)
+-        elif mode == "AP" and not interface_adapter.has_ap_mode:
+-            raise InvalidInterfaceError(interface_name, mode)
+-
+-        # raise an error if interface is already in the _active set
+-        if interface_name in self._active:
+-            raise InvalidInterfaceError(interface_name)
+-
+-        self._active.add(interface_name)
+-        return True
+-
+-    def up_interface(self, interface_name):
+-        """
+-        Equivalent to ifconfig interface_name up
+-
+-        :param self: A NetworkManager object
+-        :param interface_name: Name of an interface
+-        :type self: NetworkManager
+-        :type interface_name: str
+-        :return: None
+-        :rtype: None
+-        ..note: Let the pywifiphisher decide when to up the
+-        interface since some cards cannot up two virtual interface
+-        with managed mode in the same time.
+-        """
+-
+-        card = self._name_to_object[interface_name].card
+-        pyw.up(card)
+-
+-    def down_interface(self, interface_name):
+-        """
+-        Equivalent to ifconfig interface_name down
+-
+-        :param self: A NetworkManager object
+-        :param interface_name: Name of an interface
+-        :type self: NetworkManager
+-        :type interface_name: str
+-        :return: None
+-        :rtype: None
+-        """
+-
+-        card = self._name_to_object[interface_name].card
+-        pyw.down(card)
+-
+-    def set_interface_mac(self, interface_name, mac_address):
+-        """
+-        Set the specified MAC address for the interface
+-
+-        :param self: A NetworkManager object
+-        :param interface_name: Name of an interface
+-        :param mac_address: A MAC address
+-        :type self: NetworkManager
+-        :type interface_name: str
+-        :type mac_address: str
+-        :return: None
+-        :rtype: None
+-        .. note: This method will set the interface to managed mode
+-        """
+-        self._name_to_object[interface_name].mac_address = mac_address
+-        card = self._name_to_object[interface_name].card
+-        self.set_interface_mode(interface_name, "managed")
+-
+-        self.down_interface(interface_name)
+-        # card must be turned off(down) before setting mac address
+-        try:
+-            pyw.macset(card, mac_address)
+-        # make sure to catch an invalid mac address
+-        except pyric.error as error:
+-            raise InvalidMacAddressError(mac_address)
+-
+-    def get_interface_mac(self, interface_name):
+-        """
+-        Return the MAC address of the interface
+-
+-        :param self: A NetworkManager object
+-        :param interface_name: Name of an interface
+-        :type self: NetworkManager
+-        :type interface_name: str
+-        :return: Interface MAC address
+-        :rtype: str
+-        """
+-
+-        return self._name_to_object[interface_name].mac_address
+-
+-    def set_interface_mac_random(self, interface_name):
+-        """
+-        Set random MAC address for the interface
+-
+-        :param self: A NetworkManager object
+-        :param interface_name: Name of an interface
+-        :type self: NetworkManager
+-        :type interface_name: str
+-        :return: None
+-        :rtype: None
+-        .. note: This method will set the interface to managed mode.
+-            Also the first 3 octets are always 00:00:00 by default
+-            Only set the mac address when card is in down state
+-        """
+-
+-        # generate a new mac address and set it to adapter's new address
+-        new_mac_address = generate_random_address()
+-        # change the mac address of adapter
+-        self.set_interface_mac(interface_name, new_mac_address)
+-
+-    def set_interface_mode(self, interface_name, mode):
+-        """
+-        Set the specified mode for the interface
+-
+-        :param self: A NetworkManager object
+-        :param interface_name: Name of an interface
+-        :param mode: Mode of an interface
+-        :type self: NetworkManager
+-        :type interface_name: str
+-        :type mode: str
+-        :return: None
+-        :rtype: None
+-        .. note: Available modes are unspecified, ibss, managed, AP
+-            AP VLAN, wds, monitor, mesh, p2p
+-            Only set the mode when card is in the down state
+-        """
+-
+-        card = self._name_to_object[interface_name].card
+-        self.down_interface(interface_name)
+-        # set interface mode between brining it down and up
+-        pyw.modeset(card, mode)
+-
+-    def get_interface(self, has_ap_mode=False, has_monitor_mode=False):
+-        """
+-        Return the name of a valid interface with modes supplied
+-
+-        :param self: A NetworkManager object
+-        :param has_ap_mode: AP mode support
+-        :param has_monitor_mode: Monitor mode support
+-        :type self: NetworkManager
+-        :type has_ap_mode: bool
+-        :type has_monitor_mode: bool
+-        :return: Name of valid interface
+-        :rtype: str
+-        .. raises InterfaceCantBeFoundError: When an interface with
+-            supplied modes can't be found
+-        .. raises InterfaceManagedByNetworkManagerError: When the chosen
+-        interface is managed by NetworkManager
+-        .. note: This method guarantees that an interface with perfect
+-            match will be returned if available
+-        """
+-
+-        possible_adapters = list()
+-        for interface, adapter in self._name_to_object.iteritems():
+-            # check to make sure interface is not active and not already in the possible list
+-            if (interface not in self._active) and (
+-                    adapter not in possible_adapters):
+-                # in case of perfect match case
+-                if (adapter.has_ap_mode == has_ap_mode
+-                        and adapter.has_monitor_mode == has_monitor_mode):
+-                    possible_adapters.insert(0, adapter)
+-
+-                # in case of requested AP mode and interface has AP mode (Partial match)
+-                elif has_ap_mode and adapter.has_ap_mode:
+-                    possible_adapters.append(adapter)
+-                # in case of requested monitor mode and interface has monitor mode (Partial match)
+-                elif has_monitor_mode and adapter.has_monitor_mode:
+-                    possible_adapters.append(adapter)
+-
+-        for adapter in possible_adapters:
+-            if ((not adapter.is_managed_by_nm and self.internet_access_enable)
+-                    or (not self.internet_access_enable)):
+-                chosen_interface = adapter.name
+-                self._active.add(chosen_interface)
+-                return chosen_interface
+-
+-        if possible_adapters:
+-            raise InterfaceManagedByNetworkManagerError("ALL")
+-        else:
+-            raise InterfaceCantBeFoundError((has_monitor_mode, has_ap_mode))
+-
+-    def get_interface_automatically(self):
+-        """
+-        Return a name of two interfaces
+-        :param self: A NetworkManager object
+-        :param self: NetworkManager
+-        :return: Name of monitor interface followed by AP interface
+-        :rtype: tuple
+-        """
+-
+-        monitor_interface = self.get_interface(has_monitor_mode=True)
+-        ap_interface = self.get_interface(has_ap_mode=True)
+-
+-        return (monitor_interface, ap_interface)
+-
+-    def unblock_interface(self, interface_name):
+-        """
+-        Unblock interface if it is blocked
+-
+-        :param self: A NetworkManager object
+-        :param interface_name: Name of an interface
+-        :type self: NetworkManager
+-        :type interface_name: str
+-        :return: None
+-        :rtype: None
+-        """
+-
+-        card = self._name_to_object[interface_name].card
+-
+-        # unblock card if it is blocked
+-        if pyw.isblocked(card):
+-            pyw.unblock(card)
+-
+-    def set_interface_channel(self, interface_name, channel):
+-        """
+-        Set the channel for the interface
+-
+-        :param self: A NetworkManager object
+-        :param interface_name: Name of an interface
+-        :param channel: A channel number
+-        :type self: NetworkManager
+-        :type interface_name: str
+-        :type channel: int
+-        :return: None
+-        :rtype: None
+-        """
+-
+-        card = self._name_to_object[interface_name].card
+-
+-        pyw.chset(card, channel)
+-
+-    def add_virtual_interface(self, card):
+-        """
+-        Add the virtual interface to the host system
+-        :param self: A NetworkManager object
+-        :param card: A pyw.Card object
+-        :type self: NetworkManager
+-        :type card: pyw.Card
+-        :return name of the interface
+-        :rtype str
+-        :..note: when add the interface it is possible raising the
+-        pyric.error causing by adding the duplicated wlan interface
+-        name.
+-        """
+-
+-        done_flag = True
+-        number = 0
+-        while done_flag:
+-            try:
+-                number += 1
+-                name = 'wlan' + str(number)
+-                pyw.down(card)
+-                monitor_card = pyw.devadd(card, name, 'monitor')
+-                done_flag = False
+-            # catch if wlan1 is already exist
+-            except pyric.error:
+-                pass
+-        self._vifs_add.add(monitor_card)
+-        return name
+-
+-    def remove_vifs_added(self):
+-        """
+-        Remove all the added virtual interfaces
+-        :param self: A NetworkManager object
+-        :type self: NetworkManager
+-        :return: None
+-        :rtype: None
+-        """
+-
+-        for card in self._vifs_add:
+-            pyw.devdel(card)
+-
+-    def start(self):
+-        """
+-        Start the network manager
+-
+-        :param self: A NetworkManager object
+-        :type self: NetworkManager
+-        :return: None
+-        :rtype: None
+-        """
+-
+-        # populate our dictionary with all the available interfaces on the system
+-        for interface in pyw.interfaces():
+-            try:
+-                card = pyw.getcard(interface)
+-                mac_address = pyw.macget(card)
+-                adapter = NetworkAdapter(interface, card, mac_address)
+-                self._name_to_object[interface] = adapter
+-                interface_property_detector(adapter)
+-            # ignore devices that are not supported(93) and no such device(19)
+-            except pyric.error as error:
+-                if error[0] == 93 or error[0] == 19:
+-                    pass
+-                else:
+-                    raise error
+-
+-    def on_exit(self):
+-        """
+-        Perform a clean up for the class
+-
+-        :param self: A NetworkManager object
+-        :type self: NetworkManager
+-        :return: None
+-        :rtype: None
+-        ..note: The cards in _exclude_shutdown will not set to the original mac address
+-                since these cards are not changed the mac addresses by the program.
+-        """
+-
+-        for interface in self._active:
+-            if interface not in self._exclude_shutdown:
+-                adapter = self._name_to_object[interface]
+-                mac_address = adapter.original_mac_address
+-                self.set_interface_mac(interface, mac_address)
+-        # remove all the virtual added virtual interfaces
+-        self.remove_vifs_added()
+-
+-
+-def is_add_vif_required(args):
+-    """
+-    Return the card if only that card support both monitor and ap
+-    :param args: Arguemnt from pywifiphisher
+-    :type args: parse.args
+-    :return: tuple of card and is_frequency_hop_allowed
+-    :rtype: tuple
++    Example:
++        >>> validate_or_find_interface("valid", "monitor")
++        FindResult(name='valid', is_virtual=False)
+     """
++    name = ""
++    is_virtual = False
+ 
+-    def get_perfect_card(phy_map_vifs, vif_score_tups):
+-        """
+-        Get the perfect card that both supports ap and monitor when we
+-        have only one phy interface can do that
+-        :param phy_map_vifs: phy number maps to the virtual interfaces
+-        :param vif_score_tups: list of tuple containing card and score
+-        :type phy_map_vifs: dict
+-        :type vif_score_tups: list
+-        :return tuple of card and single_perfect_phy_case
+-        :rtype: tuple
+-        """
+-        # case 1 : one phy maps to one virtual interface
+-        if len(phy_map_vifs) == 1 and len(phy_map_vifs.values()[0]) == 1:
+-            # only take the first tuple
+-            vif_score_tuple = vif_score_tups[0]
+-            card = vif_score_tuple[0]
+-            score = vif_score_tuple[1]
+-            # if this card support both monitor and AP mode
+-            if score == 2:
+-                return card, True
+-        # case 2 : one phy maps to multiple virtual interfaces
+-        # we don't need to create one more virtual interface in this case
+-        elif len(phy_map_vifs) == 1 and len(phy_map_vifs.values()[0]) > 1:
+-            return None, True
+-        # case 3 : we have multiple phy interfaces but only
+-        # one card support both monitor and AP and the other
+-        # ones just support the managed mode only
+-        elif len(phy_map_vifs) > 1:
+-            if vif_score_tups[0][1] == 2 and vif_score_tups[1][1] == 0:
+-                return vif_score_tups[0][0], True
+-        return None, False
+-
+-    # map the phy interface to virtual interfaces
+-    # i.e. phy0 to wlan0
+-    phy_to_vifs = defaultdict(list)
+-    # store the phy number for the internet access
+-    invalid_phy_number = list()
+-    # record the invalid_phy_number when it is wireless card
+-    if args.internetinterface and pyw.iswireless(args.internetinterface):
+-        card = pyw.getcard(args.internetinterface)
+-        invalid_phy_number.append(card.phy)
+-
+-    if args.wpspbc_assoc_interface:
+-        card = pyw.getcard(args.wpspbc_assoc_interface)
+-        invalid_phy_number.append(card.phy)
+-
+-    # map the phy# to the virtual interface tuples
+-    for vif in [vif for vif in pyw.interfaces() if pyw.iswireless(vif)]:
+-        # excluding the card that used for internet accessing
+-        # setup basic card information
+-        score = 0
+-        card = pyw.getcard(vif)
+-        phy_number = card.phy
+-        if phy_number in invalid_phy_number:
+-            continue
+-
+-        supported_modes = pyw.devmodes(card)
+-
+-        if "monitor" in supported_modes:
+-            score += 1
+-        if "AP" in supported_modes:
+-            score += 1
+-
+-        phy_to_vifs[phy_number].append((card, score))
+-
+-    # each phy number map to a sublist containing (card, score)
+-    vif_score_tuples = [sublist[0] for sublist in phy_to_vifs.values()]
+-    # sort with score
+-    vif_score_tuples = sorted(vif_score_tuples, key=lambda tup: -tup[1])
+-
+-    perfect_card, is_single_perfect_phy = get_perfect_card(
+-        phy_to_vifs, vif_score_tuples)
+-
+-    return perfect_card, is_single_perfect_phy
+-
+-
+-def get_network_manager_objects(system_bus):
+-    """
+-    Get the required objects that implement the given interface_paths
++    if interface_name and pyw.isinterface(interface_name) and has_mode(
++            interface_name, mode):
++        name = interface_name
++        is_virtual = False
++    elif not interface_name:
++        result = find_interface(mode, exclude)
++        if result.name:
++            name = result.name
++            is_virtual = result.is_virtual
+ 
+-    :param system_bus: SystemBus used to control the NetworkManager
+-    :type system_bus: dbus.SystemBus
+-    :return tuple of network manager and property accesser
+-    :rtype: tuple
+-    """
++    return FindResult(name, is_virtual)
+ 
+-    # get the network manager proxy
+-    network_manager_proxy = system_bus.get_object(
+-        constants.NM_APP_PATH, constants.NM_MANAGER_OBJ_PATH)
+-    # get the network manager object that implements the NM_MANAGER_INTERFACE
+-    network_manager = dbus.Interface(
+-        network_manager_proxy,
+-        dbus_interface=constants.NM_MANAGER_INTERFACE_PATH)
+-    # get the network manager prperty accesser
+-    prop_accesser = dbus.Interface(
+-        network_manager_proxy, dbus_interface=dbus.PROPERTIES_IFACE)
+-    return network_manager, prop_accesser
+ 
++def try_freeing_interface(interface_name):
++    # type: (str) -> bool
++    """Try to free interface_name from network manager
+ 
+-def is_managed_by_network_manager(interface_name):
+-    """
+-    Check if the interface is managed by NetworkManager
+-
+-    :param interface_name: An interface name
+-    :type interface_name: str
+-    :return if managed by NetworkManager return True
+-    :rtype: bool
+-    .. note: When the NetworkManager service is not running, using bus.get_object
+-        will raise the exception. It's safe to pass this exception since when
+-        NetworkManger doesn't run, the manage property will be unmanaged.
+-
+-        We first create the network_manager_proxy first, and use it to get the
+-        network_manager object that implements the interface NM_MANAGER_INTERFACE_PATH.
+-        This network_manager object can then get all the assoicated devices, and we can
+-        uses these devices' paths to get the device objects. After finding the target
+-        device object we can then check if this device is managed by NetworkManager or not.
++    Return True if interface_name is not controlled by network
++    manager and False otherwise. This function will try to
++    free the interface regardless of if it is managed or not.
++
++    Example:
++        >>> try_freeing_interface("managed")
++        True
+     """
++    succeeded = False
+ 
+-    bus = dbus.SystemBus()
+-    is_managed = False
+     try:
+-        # we only need the first returning value for network manager object
+-        network_manager = get_network_manager_objects(bus)[0]
+-        # get all the wireless devices
+-        devices = network_manager.GetDevices()
+-        for dev_obj_path in devices:
+-            # get the device proxy object
+-            device_proxy = bus.get_object(constants.NM_APP_PATH, dev_obj_path)
+-
+-            # get the device object that implements the PROPERTIES_IFACE interface
+-            device = dbus.Interface(
+-                device_proxy, dbus_interface=dbus.PROPERTIES_IFACE)
+-
+-            # check if the device is the target interface
+-            if device.Get(constants.NM_DEV_INTERFACE_PATH,
+-                          'Interface') == interface_name:
+-                is_managed = device.Get(constants.NM_DEV_INTERFACE_PATH,
+-                                        'Managed')
+-                break
+-    except dbus.exceptions.DBusException:
+-        # NetworkManager service is not running so the devices must be unmanaged
+-        pass
+-    return bool(is_managed)
++        subprocess.check_call(
++            ["nmcli", "dev", "set", interface_name, "managed", "no"],
++            stdout=constants.DN,
++            stderr=constants.DN)
++    except subprocess.CalledProcessError:
++        LOGGER.exception("Failed to remove %s from network manager",
++                         interface_name)
++    else:
++        succeeded = True
++
++    return succeeded
+ 
+ 
+-def interface_property_detector(network_adapter):
++def create_virtual_interface(interface_name):
++    # type: (str) -> str
++    """Create a new virtual interface for interface_name
++
++    .. note: New virtual interface will be in managed mode and turned off
+     """
+-    Add appropriate properties of the interface such as supported modes
+-    and wireless type(wireless)
++    succeeded = False
++    card = get_interface_card(interface_name)
++    new_interface_name = "wifiphisher{}".format(random.randint(1, 10000))
++
++    if card and turn_interface(interface_name, turn_on=False, card=card):
++        try:
++            pyw.devadd(card, new_interface_name, "managed")
++        except pyric.error:
++            LOGGER.exception("Unable to create a virtual interface for %s",
++                             interface_name)
++        else:
++            succeeded = True
++
++    return new_interface_name if succeeded else ""
++
+ 
+-    :param network_adapter: A NetworkAdapter object
+-    :type interface_name: NetworkAdapter
+-    :return: None
+-    :rtype: None
++def setup_interfaces(monitor_interface, ap_interface, internet_interface):
++    # type: (str, str, str) -> TwoInterfaceResult
+     """
++    """
++    final_extention_interface = ""
++    final_server_interface = ""
++
++    extention_interface, extention_virtual = validate_or_find_interface(
++        monitor_interface, "monitor")
++    server_interface, server_virtual = validate_or_find_interface(
++        ap_interface, "AP", [monitor_interface])
++
++    if extention_interface and server_interface and not try_freeing_interface(
++            extention_interface) and not try_freeing_interface(server_interface):
++        if extention_virtual:
++            final_extention_interface = create_virtual_interface(
++                extention_interface)
++        else:
++            final_extention_interface = extention_interface
+ 
+-    supported_modes = pyw.devmodes(network_adapter.card)
++        if server_virtual:
++            final_server_interface = create_virtual_interface(server_interface)
++        else:
++            final_server_interface = server_interface
+ 
+-    # check for monitor, AP and wireless mode support
+-    if "monitor" in supported_modes:
+-        network_adapter.has_monitor_mode = True
+-    if "AP" in supported_modes:
+-        network_adapter.has_ap_mode = True
++    return TwoInterfaceResult(
++        bool(final_extention_interface
++             and final_server_interface), final_extention_interface,
++        final_server_interface, extention_virtual, server_virtual)
+ 
+-    interface_name = network_adapter.name
+-    network_adapter.is_managed_by_nm = is_managed_by_network_manager(
+-        interface_name)
+ 
++def has_mode(interface_name, mode):
++    # type: (str, str) -> bool
++    """Return whether the provided interface has the provided mode.
+ 
+-def is_wireless_interface(interface_name):
+-    """
+-    Check if the interface is wireless interface
++    :Example:
++        >>> has_mode("DoesNotExist", "AP")
++        False
+ 
+-    :param interface_name: Name of an interface
+-    :type interface_name: str
+-    :return: True if the interface is wireless interface
+-    :rtype: bool
++        >>> has_mode("HasAP", "AP")
++        True
+     """
++    modes = []  # type: List[str]
+ 
+-    if pyw.iswireless(interface_name):
+-        return True
+-    return False
++    card = get_interface_card(interface_name)
+ 
++    if card:
++        try:
++            modes = pyw.devmodes(card)
++        except pyric.error:
++            LOGGER.exception("Failed to retrieve %s modes", interface_name)
+ 
+-def generate_random_address():
+-    """
+-    Make and return the randomized MAC address
++    return mode in modes
+ 
+-    :return: A MAC address
+-    :rtype str
+-    .. warning: The first 3 octets are 00:00:00 by default
+-    """
+ 
+-    mac_address = constants.DEFAULT_OUI + ":{:02x}:{:02x}:{:02x}".format(
+-        random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
+-    return mac_address
++def get_interface_card(interface_name):
++    # type: (str) -> Optional[pyw.Card]
++    """Return the card object for the given interface.
+ 
++    Try to get the card for the provided interface. It will handle
++    the case if the interface is invalid or non-existent.
++
++    .. note: If the status is False the card is guaranteed to be None
+ 
+-def does_have_mode(interface, mode):
+-    """
+-    Return whether the provided interface has the mode
+-
+-    :param interface: Name of the interface
+-    :param mode: Mode of operation
+-    :type interface: str
+-    :type mode: str
+-    :return: True if interface has the mode and False otherwise
+-    :rtype: bool
+     :Example:
+ 
+-        >>> does_have_mode("wlan0", "AP")
+-        True
++        >>> result = get_interface_card("valid_card")
++        >>> result
++        (status=True, card=Card(phy=0,dev=valid_card, ifindex=3))
+ 
+-        >>> does_have_mode("wlan1", "monitor")
+-        False
++        >>> result = get_interface_card("bad_card")
++        >>> result
++        (status=False, card=None)
+     """
+-    card = pyric.pyw.getcard(interface)
++    card = None
+ 
+-    return mode in pyric.pyw.devmodes(card)
++    try:
++        card = pyw.getcard(interface_name)
++    except pyric.error:
++        LOGGER.exception("Failed to get the card object for %s",
++                         interface_name)
++    return card
+diff --git a/wifiphisher/common/interfaces.py.bak b/wifiphisher/common/interfaces.py.bak
+new file mode 100644
+index 00000000..63eb0ee4
+--- /dev/null
++++ b/wifiphisher/common/interfaces.py.bak
+@@ -0,0 +1,329 @@
++"""
++This module was made to handle all the interface related operations of
++the program
++"""
++
++import random
++import collections
++import logging
++import pyric
++import pyric.pyw as pyw
++import dbus
++import wifiphisher.common.constants as constants
++
++LOGGER = logging.getLogger("wifiphisher.interfaces")
++
++"""
++    def add_virtual_interface(self, card):
++        Add the virtual interface to the host system
++        :param self: A NetworkManager object
++        :param card: A pyw.Card object
++        :type self: NetworkManager
++        :type card: pyw.Card
++        :return name of the interface
++        :rtype str
++        :..note: when add the interface it is possible raising the
++        pyric.error causing by adding the duplicated wlan interface
++        name.
++
++        done_flag = True
++        number = 0
++        while done_flag:
++            try:
++                number += 1
++                name = 'wlan' + str(number)
++                pyw.down(card)
++                monitor_card = pyw.devadd(card, name, 'monitor')
++                done_flag = False
++            # catch if wlan1 is already exist
++            except pyric.error:
++                pass
++        self._vifs_add.add(monitor_card)
++        return name
++
++    def remove_vifs_added(self):
++        Remove all the added virtual interfaces
++        :param self: A NetworkManager object
++        :type self: NetworkManager
++        :return: None
++        :rtype: None
++
++        for card in self._vifs_add:
++            pyw.devdel(card)
++"""
++
++
++def set_interface_mac(interface_name, mac_address=None, generate_random=True):
++    """
++    Set the specified MAC address for the interface if generate_random is
++    False otherwise set a random MAC address to the interface
++
++    :param interface_name: Name of an interface
++    :param mac_address: A MAC address
++    :param generate_random: Whether a random MAC address should be
++        generated or not
++    :type interface_name: str
++    :type mac_address: str
++    :type random: bool
++    :return: True if operation was successful and False otherwise
++    :rtype: bool
++    .. note: This method will set the interface to managed mode
++    """
++    address = mac_address
++    succeeded = False
++
++    if generate_random:
++        address = "00:00:00:{:02x}:{:02x}:{:02x}".format(
++            random.randint(0, 255), random.randint(0, 255),
++            random.randint(0, 255))
++
++    if address:
++        card = pyw.getcard(interface_name)
++        set_interface_mode(interface_name, "managed", card)
++
++        try:
++            pyw.macset(card, address)
++            succeeded = True
++        except pyric.error as error:
++            LOGGER.warning(
++                "MAC address was not changed due to this error:\n{}".format(
++                    error))
++
++    return succeeded
++
++
++def set_interface_mode(interface_name, mode, card=None):
++    """
++    Set the specified mode for the interface
++
++    :param interface_name: Name of an interface
++    :param mode: Mode of an interface
++    :param card: The card for the interface
++    :type interface_name: str
++    :type mode: str
++    :type card: pyric.devinfo
++    :return: True if successful and False otherwise
++    :rtype: bool
++    .. note: Available modes are unspecified, ibss, managed, AP
++        AP VLAN, wds, monitor, mesh, p2p.
++    """
++    interface_card = card
++    succeeded = False
++
++    if not card:
++        interface_card = pyw.getcard(interface_name)
++
++    turn_interface(interface_name, on=False, card=interface_card)
++
++    try:
++        pyw.modeset(interface_card, mode)
++        succeeded = True
++    except pyric.error as error:
++        LOGGER.warning("Failed to set {} to {}:\n{}".format(
++            interface_name, mode, error))
++
++    turn_interface(interface_name, on=True, card=interface_card)
++
++    return succeeded
++
++
++def turn_interface(interface_name, on=True, card=None):
++    """
++    Turn the interface up or down based on the on parameter
++
++    :param interface_name: Name of an interface
++    :param on: Turn on or off
++    :param card: The card for the interface
++    :type interface_name: str
++    :type on: bool
++    :type card: pyric.devinfo
++    :return: True if operation was successful and False otherwise
++    :rtype: bool
++    """
++    interface_card = card
++    succeeded = False
++
++    if not card:
++        interface_card = pyw.getcard(interface_name)
++
++    try:
++        if on:
++            pyw.up(interface_card)
++        else:
++            pyw.down(interface_card)
++        succeeded = True
++    except pyric.error as error:
++        LOGGER.warning("Failed to turn {} {}:\n{}".format(
++            interface_name, "ON" if on else "OFF", error))
++
++    return succeeded
++
++
++def set_interface_channel(interface_name, channel, card=None):
++    """
++    Set the channel for the interface
++
++    :param interface_name: Name of an interface
++    :param channel: A channel number
++    :param card: The card for the interface
++    :type interface_name: str
++    :type channel: int
++    :type card: pyric.devinfo
++    :return: True if operation was successful and False otherwise
++    :rtype: bool
++    """
++
++    interface_card = card
++    succeeded = False
++
++    if not card:
++        interface_card = pyw.getcard(interface_name)
++
++    try:
++        pyw.chset(interface_card, channel)
++    except pyric.error as error:
++        LOGGER.warning("Failed to set {} to channel {}:\n{}".format(
++            interface_name, channel, error))
++
++    return succeeded
++
++
++def find_interface(mode, exclude=[]):
++    """
++    """
++    interface = None
++    alternative_interface = None
++    all_wireless_interfaces = pyw.winterfaces()
++    result_tuple = collections.namedtuple("result",
++                                          "status, interface_name, is_virtual")
++    result = result_tuple(True, None, False)
++
++    for wireless in all_wireless_interfaces:
++        has_mode = has_modes(wireless, mode)
++
++        if has_mode and wireless not in exclude:
++            interface = wireless
++            break
++        elif not alternative_interface and has_mode:
++            alternative_interface = wireless
++
++    if interface:
++        result.interface_name = interface
++    elif alternative_interface:
++        result.interface_name = alternative_interface
++        result.is_virtual = True
++    else:
++        result.status = False
++
++    return result
++
++
++def setup_interfaces(monitor_interface=None,
++                     ap_interface=None,
++                     internet_interface=None):
++    """
++    """
++    result_tuple = collections.namedtuple("result", [
++        "status", "monitor_interface", "monitor_virtual", "ap_interface",
++        "ap_virtual", "internet_interface", "error_message"
++    ])
++    result = result_tuple(True, None, False, None, False, None, None)
++
++    if monitor_interface and ap_interface:
++        if monitor_interface == ap_interface:
++            result.status = False
++            result.error_message = "Monitor interface and AP interface can not be the same"
++        elif not is_interface_valid(monitor_interface, "monitor"):
++            result.status = False
++            result.error_message = "Monitor interface {} is invalid".format(
++                monitor_interface)
++        elif not is_interface_valid(ap_interface, "AP"):
++            result.status = False
++            result.error_message = "AP interface {} is invalid".format(
++                ap_interface)
++        else:
++            result.monitor_interface = monitor_interface
++            result.ap_interface = ap_interface
++    elif monitor_interface:
++        if is_interface_valid(monitor_interface, "monitor"):
++            find_result = find_interface("AP", exclude=[monitor_interface])
++
++            if find_result.status:
++                result.status = True
++                result.monitor_interface = monitor_interface
++                result.ap_interface = find_result.interface_name
++                result.ap_virtual = find_result.is_virtual
++            else:
++                result.status = False
++                result.error_message = "Failed to find an interface with AP mode"
++        else:
++            result.status = False
++            result.error_message = "Monitor interface {} is invalid".format(
++                monitor_interface)
++    elif ap_interface:
++        if is_interface_valid(ap_interface, "AP"):
++            find_result = find_interface("monitor", exclude=[ap_interface])
++
++            if find_result.status:
++                result.status = True
++                result.ap_interface = ap_interface
++                result.monitor_interface = find_result.interface_name
++                result.monitor_virtual = find_result.is_virtual
++            else:
++                result.status = False
++                result.error_message = "Failed to find an interface with monitor mode"
++        else:
++            result.status = False
++            result.error_message = "AP interface {} is invalid".format(
++                monitor_interface)
++    else:
++        find_mon_result = find_interface("monitor")
++        find_ap_result = find_interface(
++            "AP",
++            exclude=[find_mon_result.interface_name]
++            if find_mon_result.status else [])
++        if not find_mon_result.status:
++            result.status = False
++            result.error_message = "Failed to find an interface with monitor mode"
++        elif not find_ap_result.status:
++            result.status = False
++            result.error_message = "Failed to find an interface with AP mode"
++        else:
++            result.monitor_interface = find_mon_result.interface_name
++            result.monitor_virtual = find_mon_result.is_virtual
++            result.ap_interface = find_ap_result.interface_name
++            result.ap_virtual = find_ap_result.is_virtual
++
++    if internet_interface and result.status and not pyw.isinterface(internet_interface):
++        result.status = False
++        result.error_message = "Internet interface {} is invalid".format(internet_interface)
++
++    return result
++
++
++def is_interface_valid(interface_name, mode):
++    """
++    """
++    return pyw.isinterface(interface_name) and has_modes(interface_name, mode)
++
++
++def has_modes(interface, mode):
++    """
++    Return whether the provided interface has the provided modes
++
++    :param interface: Name of the interface
++    :param mode: Modes of operation
++    :type interface: str
++    :type mode: list
++    :return: True if interface has the mode and False otherwise
++    :rtype: bool
++    :Example:
++
++        >>> does_have_mode("wlan0", ["AP"])
++        True
++
++        >>> does_have_mode("wlan1", ["monitor", "AP"])
++        False
++    """
++    card = pyw.getcard(interface)
++    return mode in pyw.devmodes(card)

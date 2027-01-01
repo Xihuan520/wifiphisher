@@ -1,0 +1,38 @@
+diff --git a/README.md b/README.md
+index 322f3c05..f5c740c5 100644
+--- a/README.md
++++ b/README.md
+@@ -88,6 +88,7 @@ Following are all the options along with their descriptions (also available with
+ |-e ESSID| --essid ESSID|	Enter the ESSID of the rogue Access Point. This option will skip Access Point selection phase. Example: --essid 'Free WiFi'|
+ |-p PHISHINGSCENARIO| --phishingscenario PHISHINGSCENARIO	|Choose the phishing scenario to run.This option will skip the scenario selection phase. Example: -p firmware_upgrade|
+ |-pK PRESHAREDKEY| --presharedkey PRESHAREDKEY|	Add WPA/WPA2 protection on the rogue Access Point. Example: -pK s3cr3tp4ssw0rd|
++|-qS| --quitonsuccess|	Stop the script after successfully retrieving one pair of credentials.|
+ 
+ 
+ 
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 8bda05ff..b2ff8309 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -109,6 +109,12 @@ def parse_args():
+         "--presharedkey",
+         help=("Add WPA/WPA2 protection on the rogue Access Point. " +
+               "Example: -pK s3cr3tp4ssw0rd"))
++    parser.add_argument(
++        "-qS",
++        "--quitonsuccess",
++        help=("Stop the script after successfully retrieving one pair of "
++              "credentials"),
++        action='store_true')
+ 
+     return parser.parse_args()
+ 
+@@ -983,7 +989,7 @@ def run():
+                     if os.path.isfile('/tmp/wifiphisher-webserver.tmp'):
+                         proc = check_output(['tail', '-5', '/tmp/wifiphisher-webserver.tmp'])
+                         print term.move(18,0) + proc
+-                    if phishinghttp.terminate:
++                    if phishinghttp.terminate and args.quitonsuccess:
+                         shutdown(template, network_manager)
+     except KeyboardInterrupt:
+         shutdown(template, network_manager)

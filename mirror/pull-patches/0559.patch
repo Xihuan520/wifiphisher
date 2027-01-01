@@ -1,0 +1,36 @@
+From 8eba2aabf4bb2d55aaab5e4dcf78b96027d2d342 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Tue, 4 Apr 2017 15:51:02 -0400
+Subject: [PATCH] chore(editorconfig): Add editorconfig file
+
+Add the editorconfig file in order to be more consistant while writing any document in the
+repository.
+---
+ .editorconfig | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+ create mode 100644 .editorconfig
+
+diff --git a/.editorconfig b/.editorconfig
+new file mode 100644
+index 00000000..946e7afc
+--- /dev/null
++++ b/.editorconfig
+@@ -0,0 +1,18 @@
++root = true
++
++[*]
++end_of_line = lf
++insert_final_newline = true
++
++[*.py]
++indent_style = space
++indent_size = 4
++charset = utf-8
++trim_trailing_whitespace = true
++
++[*.md]
++trim_trailing_whitespace = false
++
++[{.travis.yml}]
++indent_style = space
++indent_size = 2

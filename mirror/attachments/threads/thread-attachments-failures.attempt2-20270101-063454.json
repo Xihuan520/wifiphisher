@@ -1,0 +1,2042 @@
+[
+  {
+    "url": "http://www.ieee.org/netstorage/standards/oui.txt",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0005-issue.json",
+      "issues/0022-issue.json"
+    ],
+    "sha1": "838e4cee2aed8ea4",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "empty response from http://www.ieee.org/netstorage/standards/oui.txt"
+  },
+  {
+    "url": "https://github.com/user-attachments/assets/eb65f4aa-3953-4c46-9506-a8f5e6e9943e",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1670-issue.json"
+    ],
+    "sha1": "5be14583be01d687",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/user-attachments/assets/eb65f4aa-3953-4c46-9506-a8f5e6e9943e: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "https://travis-ci.org/wifiphisher/wifiphisher.svg?branch=master",
+    "sources": [
+      "external-urls.json",
+      "github/failures.jsonl",
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1727-issue.json",
+      "pulls/0481-pr.json",
+      "pulls/0515-pr.json",
+      "pulls/0610-pr.json",
+      "pulls/0626-pr.json",
+      "pulls/1728-pr.json"
+    ],
+    "sha1": "8084bfb36d7aed88",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 404 for https://travis-ci.org/wifiphisher/wifiphisher.svg?branch=master: b'file not found'"
+  },
+  {
+    "url": "https://github.com/wifiphisher/wifiphisher/assets/124583317/ccb58698-d88f-4e67-9af8-71facfb2744a",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1444-issue.json",
+      "issues/1474-issue.json",
+      "issues/1625-issue.json"
+    ],
+    "sha1": "4fe5a7618ca3e275",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/wifiphisher/wifiphisher/assets/124583317/ccb58698-d88f-4e67-9af8-71facfb2744a: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "https://github.com/wifiphisher/wifiphisher/assets/45071609/8423b14e-f203-4152-ab41-6ebebaac3b80",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1629-issue.json"
+    ],
+    "sha1": "f1cce6286e3914ab",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/wifiphisher/wifiphisher/assets/45071609/8423b14e-f203-4152-ab41-6ebebaac3b80: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "https://github.com/wifiphisher/wifiphisher/assets/170214264/7928ba96-2791-4309-a0e2-9e92ee30c9c3",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1651-issue.json"
+    ],
+    "sha1": "37de07ecb0755884",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/wifiphisher/wifiphisher/assets/170214264/7928ba96-2791-4309-a0e2-9e92ee30c9c3: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "https://github.com/wifiphisher/wifiphisher/assets/113381014/e55b071d-c8d0-4f7f-8a86-4e165099497c",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1588-issue.json"
+    ],
+    "sha1": "e5d30666693479ec",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/wifiphisher/wifiphisher/assets/113381014/e55b071d-c8d0-4f7f-8a86-4e165099497c: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "https://www.ucl.ac.uk/isd/how-to/wifi-networks/images/win10-2-connect-eduroam-.png",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0263-issue.json",
+      "pulls/0273-pr.json"
+    ],
+    "sha1": "94ecca1353459610",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://www.ucl.ac.uk/isd/how-to/wifi-networks/images/win10-2-connect-eduroam-.png: b'<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content'"
+  },
+  {
+    "url": "http://i.snag.gy/sWMgL.jpg",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "issues/0005-issue.json"
+    ],
+    "sha1": "63b84f15de11275a",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 503 for http://i.snag.gy/sWMgL.jpg: b'upstream connect error or disconnect/reset before headers. reset reason: remote connection failure'"
+  },
+  {
+    "url": "https://github.com/wifiphisher/wifiphisher/assets/132409179/824b3008-ef18-4ceb-8f66-6e141e04a584",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1630-issue.json"
+    ],
+    "sha1": "f23a1654fdab8f46",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/wifiphisher/wifiphisher/assets/132409179/824b3008-ef18-4ceb-8f66-6e141e04a584: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "http://s23.postimg.org/hqsaz1zyj/image.png",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0145-issue.json"
+    ],
+    "sha1": "329455758ce1cc95",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for http://s23.postimg.org/hqsaz1zyj/image.png: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "url": "http://s23.postimg.org/iewk499aj/image.png",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0145-issue.json"
+    ],
+    "sha1": "6e5b6a41c8062f39",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for http://s23.postimg.org/iewk499aj/image.png: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "url": "https://github.com/user-attachments/assets/1cc2c6ac-a9d2-4584-9b28-6e03cd19072b",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1669-issue.json"
+    ],
+    "sha1": "efcc58d0f6b030e8",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/user-attachments/assets/1cc2c6ac-a9d2-4584-9b28-6e03cd19072b: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "https://github.com/wifiphisher/wifiphisher/assets/132409179/7eaffb64-4e10-4f66-9565-6f179ae88fed",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1630-issue.json"
+    ],
+    "sha1": "1a210476c91a658e",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/wifiphisher/wifiphisher/assets/132409179/7eaffb64-4e10-4f66-9565-6f179ae88fed: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "https://api.travis-ci.com/wifiphisher/wifiphisher.svg?branch=master",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1727-issue.json"
+    ],
+    "sha1": "723ab4091dc572d6",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 404 for https://api.travis-ci.com/wifiphisher/wifiphisher.svg?branch=master: b'file not found'"
+  },
+  {
+    "url": "http://s17.postimg.org/n00nox4sf/Screenshot_from_2015_08_17_00_00_17.png",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "issues/0129-issue.json"
+    ],
+    "sha1": "536695c62aba4535",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for http://s17.postimg.org/n00nox4sf/Screenshot_from_2015_08_17_00_00_17.png: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "url": "http://i.imgur.com/AcEioYf.jpg",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0341-issue.json",
+      "issues/0351-issue.json"
+    ],
+    "sha1": "49b73926d3e11963",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 503 for http://i.imgur.com/AcEioYf.jpg: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'"
+  },
+  {
+    "url": "https://upload.wikimedia.org/wikipedia/de/6/68/Fritz%21_Logo.svg",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0768-issue.json"
+    ],
+    "sha1": "3e0aa075aecb8f00",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 503 for https://upload.wikimedia.org/wikipedia/de/6/68/Fritz%21_Logo.svg: b'upstream connect error or disconnect/reset before headers. reset reason: connection timeout'"
+  },
+  {
+    "url": "https://github.com/user-attachments/assets/cc176c90-32c4-48af-a8eb-ea45bceb639d",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1718-issue.json"
+    ],
+    "sha1": "e44750d4665ccab8",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/user-attachments/assets/cc176c90-32c4-48af-a8eb-ea45bceb639d: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "https://github.com/user-attachments/assets/af48b619-0174-4a1f-8cd5-805bf1ab8ae4",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1669-issue.json"
+    ],
+    "sha1": "4f51a69b6f088927",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/user-attachments/assets/af48b619-0174-4a1f-8cd5-805bf1ab8ae4: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "http://s16.postimg.org/6p7ckbkut/20150829_004026.jpg",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0145-issue.json"
+    ],
+    "sha1": "364ecddc8b42b351",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for http://s16.postimg.org/6p7ckbkut/20150829_004026.jpg: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "url": "https://github.com/user-attachments/assets/32843681-d120-4638-8678-9df29d2f57fc",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1670-issue.json"
+    ],
+    "sha1": "df880d44fc5f65bf",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/user-attachments/assets/32843681-d120-4638-8678-9df29d2f57fc: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "https://github.com/user-attachments/assets/df168c02-fe3a-4966-a4cc-585ba8f45514",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1718-issue.json"
+    ],
+    "sha1": "6764fad898cc2649",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/user-attachments/assets/df168c02-fe3a-4966-a4cc-585ba8f45514: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "https://github.com/user-attachments/assets/8b2ad376-e50d-43c5-850c-8c002c8ba0d4",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1718-issue.json"
+    ],
+    "sha1": "d10fc1f99ec88f43",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/user-attachments/assets/8b2ad376-e50d-43c5-850c-8c002c8ba0d4: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "https://github.com/wifiphisher/wifiphisher/assets/132409179/d1001376-06f6-4be4-98e3-de456273ae24",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1630-issue.json"
+    ],
+    "sha1": "5a43896a05826dc7",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/wifiphisher/wifiphisher/assets/132409179/d1001376-06f6-4be4-98e3-de456273ae24: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "https://api.travis-ci.org/wifiphisher/wifiphisher.svg?branch=master",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1727-issue.json"
+    ],
+    "sha1": "4c6aca4339fd08f4",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 404 for https://api.travis-ci.org/wifiphisher/wifiphisher.svg?branch=master: b'{}\\n'"
+  },
+  {
+    "url": "http://users.suse.com/~lnussel/The_Evil_Twin_problem_with_WPA2-Enterprise_v1.1.pdf",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0127-issue.json",
+      "issues/0128-issue.json"
+    ],
+    "sha1": "64fbfca7d88bac3e",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for http://users.suse.com/~lnussel/The_Evil_Twin_problem_with_WPA2-Enterprise_v1.1.pdf: b'<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content'"
+  },
+  {
+    "url": "https://github.com/wifiphisher/wifiphisher/assets/39735654/217c16c1-b179-4a4d-8fcd-cce737f159ca",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1646-issue.json"
+    ],
+    "sha1": "f8c54392bc1dc6ac",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/wifiphisher/wifiphisher/assets/39735654/217c16c1-b179-4a4d-8fcd-cce737f159ca: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "http://4.bp.blogspot.com/-dw9MiaM5GmE/VaFd4t_QmZI/AAAAAAAAFuM/OTMfLTcdUeA/s320/starbucks.png",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0604-issue.json"
+    ],
+    "sha1": "c40f2f75c9ec425f",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 503 for http://4.bp.blogspot.com/-dw9MiaM5GmE/VaFd4t_QmZI/AAAAAAAAFuM/OTMfLTcdUeA/s320/starbucks.png: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'"
+  },
+  {
+    "url": "https://github.com/user-attachments/assets/68f1f3bb-9ab7-4db0-a3d1-e8e8308d0ae2",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1699-issue.json"
+    ],
+    "sha1": "4c5b6e287ced9ede",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://github.com/user-attachments/assets/68f1f3bb-9ab7-4db0-a3d1-e8e8308d0ae2: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Only one auth mechanism allowed; only the X-Amz-Algorithm query parameter, Signature query string'"
+  },
+  {
+    "url": "http://s3.postimg.org/oesa6ez9e/anbqybrv_Ghostbin_2015_01_08_22_30_24.jpg",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "issues/0029-issue.json"
+    ],
+    "sha1": "51d23de8b036c081",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for http://s3.postimg.org/oesa6ez9e/anbqybrv_Ghostbin_2015_01_08_22_30_24.jpg: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "url": "http://s10.postimg.org/fktlp4oll/image.png",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0145-issue.json"
+    ],
+    "sha1": "050301ea0bf59acc",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for http://s10.postimg.org/fktlp4oll/image.png: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "url": "https://s12.postimg.org/le6p6yq2l/Screenshot_at_2017-05-10_02-49-43.png",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0439-issue.json",
+      "issues/0562-issue.json",
+      "issues/0609-issue.json"
+    ],
+    "sha1": "19b1cc5801a072a0",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for https://s12.postimg.org/le6p6yq2l/Screenshot_at_2017-05-10_02-49-43.png: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "url": "https://i.imgur.com/MdYVPQ0.png",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/1171-issue.json"
+    ],
+    "sha1": "a3880822c056d573",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 503 for https://i.imgur.com/MdYVPQ0.png: b'upstream connect error or disconnect/reset before headers. reset reason: connection timeout'"
+  },
+  {
+    "url": "http://i62.tinypic.com/23r01z9.png",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "issues/0129-issue.json"
+    ],
+    "sha1": "35b70d1e5e334e21",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for http://i62.tinypic.com/23r01z9.png: <urlopen error [Errno -5] No address associated with hostname>"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/16268280/12005415/c43359a2-abe7-11e5-8fa7-7123d7297e10.png",
+    "sources": [
+      "issues/0184-issue.json"
+    ],
+    "sha1": "c8ee646a22dad093",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/16268280/12005415/c43359a2-abe7-11e5-8fa7-7123d7297e10.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>CXCWWECVAGXRSFP7</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/16202123/12007746/cd769182-ac0a-11e5-8a6b-c838ad93297b.png",
+    "sources": [
+      "issues/0190-issue.json"
+    ],
+    "sha1": "30e7d5dd24aadf4b",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/16202123/12007746/cd769182-ac0a-11e5-8a6b-c838ad93297b.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>CXCM0DNCKJQ5BH21</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/16202123/12007892/22b8d55e-ac12-11e5-86f2-58a260fd29b8.png",
+    "sources": [
+      "issues/0190-issue.json"
+    ],
+    "sha1": "9c2df01d34a7eb23",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/16202123/12007892/22b8d55e-ac12-11e5-86f2-58a260fd29b8.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>FWVH7Q7H7QXHXBBH</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/16202123/12007699/4630e346-ac08-11e5-8eb1-6e41e0d7acb9.png",
+    "sources": [
+      "issues/0190-issue.json"
+    ],
+    "sha1": "9b7b12aec7cb8437",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/16202123/12007699/4630e346-ac08-11e5-8eb1-6e41e0d7acb9.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>FWVZW8XJSZBXY0A2</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/16202123/12007899/855f7316-ac12-11e5-9b5c-3ae6ae04d8b7.png",
+    "sources": [
+      "issues/0190-issue.json"
+    ],
+    "sha1": "24fec728c9a00204",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/16202123/12007899/855f7316-ac12-11e5-9b5c-3ae6ae04d8b7.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>FWVXCNGAC0T7ECDG</'"
+  },
+  {
+    "url": "https://s2.postimg.org/n6jzjsy7t/Screenshot_at_2017-05-10_02-34-55.png",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0439-issue.json",
+      "issues/0562-issue.json",
+      "issues/0609-issue.json"
+    ],
+    "sha1": "fc6434b2afdc3143",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for https://s2.postimg.org/n6jzjsy7t/Screenshot_at_2017-05-10_02-34-55.png: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/16202123/12007652/ab9ea96e-ac05-11e5-8221-d20a0783fc1a.png",
+    "sources": [
+      "issues/0190-issue.json"
+    ],
+    "sha1": "b265dea1e70f3956",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/16202123/12007652/ab9ea96e-ac05-11e5-8221-d20a0783fc1a.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>2DPJMCD4V6J2Z6SP</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/16202123/12007838/0706d0de-ac0f-11e5-98ee-04b36ac66390.png",
+    "sources": [
+      "issues/0190-issue.json"
+    ],
+    "sha1": "3d555b7bd0fe1e57",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/16202123/12007838/0706d0de-ac0f-11e5-98ee-04b36ac66390.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>2DPM5K2FQPKKFTDD</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/16202123/12007810/8b88fe4c-ac0d-11e5-8e2d-797ab149ccdc.png",
+    "sources": [
+      "issues/0190-issue.json"
+    ],
+    "sha1": "b9ebcd58295f30ec",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/16202123/12007810/8b88fe4c-ac0d-11e5-8e2d-797ab149ccdc.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>2DPSW6EGHQMVW7NK</'"
+  },
+  {
+    "url": "http://s23.postimg.org/50o2lys0b/image.png",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0145-issue.json"
+    ],
+    "sha1": "4272d1eca6299c17",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for http://s23.postimg.org/50o2lys0b/image.png: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "url": "http://i57.tinypic.com/avsrc9.png",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "issues/0129-issue.json"
+    ],
+    "sha1": "f0c6b05be9215b96",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for http://i57.tinypic.com/avsrc9.png: <urlopen error [Errno -5] No address associated with hostname>"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/25098133/36072931-0cd046b2-0f63-11e8-8201-568916f000d4.png",
+    "sources": [
+      "issues/0209-issue.json"
+    ],
+    "sha1": "1b0de6335748a77b",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/25098133/36072931-0cd046b2-0f63-11e8-8201-568916f000d4.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>XG4AWJ7ZW6FVFYN7</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/25098133/36071594-5831576c-0f4b-11e8-8d13-97ba45a351c7.png",
+    "sources": [
+      "issues/0209-issue.json"
+    ],
+    "sha1": "e6088a458295ae62",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/25098133/36071594-5831576c-0f4b-11e8-8d13-97ba45a351c7.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>XG40GXFFCSP25RKD</'"
+  },
+  {
+    "url": "https://github.com/caixiawang/wifiphisher/blob/master/image/8.png?raw=true",
+    "sources": [
+      "issues/0221-issue.json"
+    ],
+    "sha1": "1bd89cdc15d553b8",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 404 for https://github.com/caixiawang/wifiphisher/blob/master/image/8.png?raw=true: b'\\n\\n\\n\\n\\n\\n\\n\\n<!DOCTYPE html>\\n<html\\n  lang=\"en\"\\n  \\n  data-color-mode=\"auto\" data-light-theme=\"light\" data-dark-theme=\"dark\"\\n  data-a11y-animated-images=\"system\" data-a11y-link-underlines'"
+  },
+  {
+    "url": "https://github.com/caixiawang/wifiphisher/blob/master/image/9.png?raw=true",
+    "sources": [
+      "issues/0221-issue.json"
+    ],
+    "sha1": "155cfd8dafc14282",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 404 for https://github.com/caixiawang/wifiphisher/blob/master/image/9.png?raw=true: b'\\n\\n\\n\\n\\n\\n\\n\\n<!DOCTYPE html>\\n<html\\n  lang=\"en\"\\n  \\n  data-color-mode=\"auto\" data-light-theme=\"light\" data-dark-theme=\"dark\"\\n  data-a11y-animated-images=\"system\" data-a11y-link-underlines'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/10120471/13685542/d7d5c7c2-e708-11e5-8394-34c210181315.png",
+    "sources": [
+      "issues/0220-issue.json"
+    ],
+    "sha1": "d109871c0aa8ed0e",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/10120471/13685542/d7d5c7c2-e708-11e5-8394-34c210181315.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>J93DBPEP441QVHWP</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/17426160/14585602/42906bec-0498-11e6-9938-e9cf2370bb58.png",
+    "sources": [
+      "issues/0213-issue.json"
+    ],
+    "sha1": "9ee412fc91dc3cf3",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/17426160/14585602/42906bec-0498-11e6-9938-e9cf2370bb58.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>J93EXEGCTC67YPVG</'"
+  },
+  {
+    "url": "https://github.com/caixiawang/wifiphisher/blob/master/image/7.png?raw=true",
+    "sources": [
+      "issues/0221-issue.json"
+    ],
+    "sha1": "634de08b5e850ee4",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 404 for https://github.com/caixiawang/wifiphisher/blob/master/image/7.png?raw=true: b'\\n\\n\\n\\n\\n\\n\\n\\n<!DOCTYPE html>\\n<html\\n  lang=\"en\"\\n  \\n  data-color-mode=\"auto\" data-light-theme=\"light\" data-dark-theme=\"dark\"\\n  data-a11y-animated-images=\"system\" data-a11y-link-underlines'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24898383/21721753/d9a9e868-d47d-11e6-9c9e-53271bb9c072.png",
+    "sources": [
+      "issues/0238-issue.json"
+    ],
+    "sha1": "03ab0a3e38e470f7",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24898383/21721753/d9a9e868-d47d-11e6-9c9e-53271bb9c072.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>J6QJRMB9DDFQA92K</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/17736083/13704088/19e21a26-e768-11e5-94ac-39198a5c4a08.jpg",
+    "sources": [
+      "issues/0223-issue.json"
+    ],
+    "sha1": "8726845b4348825e",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/17736083/13704088/19e21a26-e768-11e5-94ac-39198a5c4a08.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>J6QZGT03MK8A6GJ1</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24898383/21718101/253561dc-d469-11e6-8313-9f33b55f2dfc.png",
+    "sources": [
+      "issues/0238-issue.json"
+    ],
+    "sha1": "6a2f9f35429c2aa2",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24898383/21718101/253561dc-d469-11e6-8313-9f33b55f2dfc.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>J6QZQSCFJQ6NV1KT</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24898383/21718099/21b1924c-d469-11e6-98c3-b2bf020fbf72.png",
+    "sources": [
+      "issues/0238-issue.json"
+    ],
+    "sha1": "477011a54426c7a3",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24898383/21718099/21b1924c-d469-11e6-98c3-b2bf020fbf72.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>5F2775EGWYB0EJNS</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/18633909/14769226/04563bde-0a44-11e6-90cc-42f9e7551c6d.png",
+    "sources": [
+      "issues/0249-issue.json"
+    ],
+    "sha1": "170469a3d32d4231",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/18633909/14769226/04563bde-0a44-11e6-90cc-42f9e7551c6d.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>5F2D7F31T6X4465Q</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24898383/21718172/c4182c08-d469-11e6-8139-ea82bc774213.png",
+    "sources": [
+      "issues/0238-issue.json"
+    ],
+    "sha1": "b4d99133d6efeb93",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24898383/21718172/c4182c08-d469-11e6-8139-ea82bc774213.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>5F26CQER4DQEVNDT</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/15816485/14641314/3fe7c24c-0663-11e6-8d5e-45c883d685ed.png",
+    "sources": [
+      "issues/0246-issue.json"
+    ],
+    "sha1": "e2ecf11319cd7fb6",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/15816485/14641314/3fe7c24c-0663-11e6-8d5e-45c883d685ed.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>5F24T769SZ73KWD1</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/19312240/15233125/55b02100-18a6-11e6-8799-ff766cdb35b2.png",
+    "sources": [
+      "issues/0259-issue.json"
+    ],
+    "sha1": "b4e731dbe7772f2f",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/19312240/15233125/55b02100-18a6-11e6-8799-ff766cdb35b2.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>RVV2GWYD1YS06PG4</'"
+  },
+  {
+    "url": "http://wind8apps.com/wp-content/uploads/2014/10/DNS-PROBE-FINISHED-NO-INTERNET-issue-on-Windows-8-and-Windows-10.png",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0263-issue.json",
+      "pulls/0273-pr.json"
+    ],
+    "sha1": "d102f7305a9b3bbd",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for http://wind8apps.com/wp-content/uploads/2014/10/DNS-PROBE-FINISHED-NO-INTERNET-issue-on-Windows-8-and-Windows-10.png: <urlopen error [Errno -3] Temporary failure in name resolution>"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/14946862/106180554-5c81da00-6194-11eb-8064-f2076016ae44.png",
+    "sources": [
+      "issues/0266-issue.json"
+    ],
+    "sha1": "cae22388dbe666b7",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/14946862/106180554-5c81da00-6194-11eb-8064-f2076016ae44.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>RVV2J9DYNATVGH2B</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/20683008/17179857/f385ab02-541a-11e6-8106-a14e2315c1ab.png",
+    "sources": [
+      "issues/0278-issue.json"
+    ],
+    "sha1": "5e725fa343ba6a7c",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/20683008/17179857/f385ab02-541a-11e6-8106-a14e2315c1ab.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>RVV1NE9T8JABZM41</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/20683008/17178567/4986761c-5416-11e6-964b-c7198d5b9f47.png",
+    "sources": [
+      "issues/0278-issue.json"
+    ],
+    "sha1": "d011ca175a61d734",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/20683008/17178567/4986761c-5416-11e6-964b-c7198d5b9f47.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>RVV0HEMASQN7KZPX</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/20683008/17184074/a4594290-542a-11e6-9c78-7205930f4743.png",
+    "sources": [
+      "issues/0278-issue.json"
+    ],
+    "sha1": "4a6289a4000059ca",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/20683008/17184074/a4594290-542a-11e6-9c78-7205930f4743.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>RVV3HFVT436QXZW6</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/20683008/17188226/73ff56a4-543c-11e6-8ec2-7fe6e0492d02.png",
+    "sources": [
+      "issues/0278-issue.json"
+    ],
+    "sha1": "242f383a40c530b0",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/20683008/17188226/73ff56a4-543c-11e6-8ec2-7fe6e0492d02.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>Z2VKP4MYFKVQ211K</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/20683008/17183740/2aea2362-5429-11e6-8ce7-4dcf7ad14c0e.png",
+    "sources": [
+      "issues/0278-issue.json"
+    ],
+    "sha1": "8e6285cfdaced3d3",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/20683008/17183740/2aea2362-5429-11e6-8ce7-4dcf7ad14c0e.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>Z2VXJTEWB0B6ESFN</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/20683008/17184076/a61c1dfa-542a-11e6-9a6d-3bf3c9dd8321.png",
+    "sources": [
+      "issues/0278-issue.json"
+    ],
+    "sha1": "ce71d5c704f3e2eb",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/20683008/17184076/a61c1dfa-542a-11e6-9a6d-3bf3c9dd8321.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>T4YGE83PDA74KCPD</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24878620/24200302/cd7ad522-0f1d-11e7-9f83-de81c4c0e356.jpg",
+    "sources": [
+      "issues/0341-issue.json"
+    ],
+    "sha1": "db46490a62ee8713",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 400 for https://cloud.githubusercontent.com/assets/24878620/24200302/cd7ad522-0f1d-11e7-9f83-de81c4c0e356.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>InvalidArgument</Code><Message>Unsupported Authorization Type</Message><ArgumentName>Authorization</ArgumentName><ArgumentValue>'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24878620/23407296/5bfee7a8-fdd4-11e6-8946-81633250ae1b.jpg",
+    "sources": [
+      "issues/0341-issue.json"
+    ],
+    "sha1": "d12c855b04216122",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24878620/23407296/5bfee7a8-fdd4-11e6-8946-81633250ae1b.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>T4YZSKMFDHP1F9VZ</'"
+  },
+  {
+    "url": "https://i.stack.imgur.com/ExYdl.png",
+    "sources": [
+      "github/finalization-failures.jsonl",
+      "github/issues-index.json",
+      "issues/0820-issue.json"
+    ],
+    "sha1": "489414f6c9b01b70",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 503 for https://i.stack.imgur.com/ExYdl.png: b'upstream connect error or disconnect/reset before headers. reset reason: connection timeout'"
+  },
+  {
+    "url": "http://i.ebayimg.com/images/i/201536977655-0-1/s-l1000.jpg",
+    "sources": [
+      "issues/0351-issue.json"
+    ],
+    "sha1": "5518289afca7482c",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 404 for http://i.ebayimg.com/images/i/201536977655-0-1/s-l1000.jpg: b''"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24878620/23405625/2ef00222-fdcc-11e6-8429-bb6ea3f94810.jpg",
+    "sources": [
+      "issues/0341-issue.json"
+    ],
+    "sha1": "df6642323f1863c8",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24878620/23405625/2ef00222-fdcc-11e6-8429-bb6ea3f94810.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>EDCB3DNC4ETH0CFD</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24878620/23405617/284b3824-fdcc-11e6-840e-9827ae2486d2.jpg",
+    "sources": [
+      "issues/0341-issue.json"
+    ],
+    "sha1": "4ec8cb4a600c6ec1",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24878620/23405617/284b3824-fdcc-11e6-840e-9827ae2486d2.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>EDC3KG1A50ZC9DPE</'"
+  },
+  {
+    "url": "http://go.microsoft.com/logos/facebook-logo.png",
+    "sources": [
+      "issues/0364-issue.json"
+    ],
+    "sha1": "bef5e514e64b39c7",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 404 for http://go.microsoft.com/logos/facebook-logo.png: b'<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\\n<head>\\n<meta http-equiv=\"C'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24878620/23407399/cdc6f02e-fdd4-11e6-897f-4c3e44961088.jpg",
+    "sources": [
+      "issues/0341-issue.json"
+    ],
+    "sha1": "f19d8592952edf7e",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24878620/23407399/cdc6f02e-fdd4-11e6-897f-4c3e44961088.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>EDC7JCKTG1JEMM4K</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24878620/23405607/1ea5ea08-fdcc-11e6-968b-ac093c1059d2.jpg",
+    "sources": [
+      "issues/0341-issue.json"
+    ],
+    "sha1": "d696e54066454347",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24878620/23405607/1ea5ea08-fdcc-11e6-968b-ac093c1059d2.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>EDCACDY06WJDSP1T</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24878620/24200354/fbcd579c-0f1d-11e7-8c4c-f916c6efb620.jpg",
+    "sources": [
+      "issues/0341-issue.json"
+    ],
+    "sha1": "a55e1d56395ed614",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24878620/24200354/fbcd579c-0f1d-11e7-8c4c-f916c6efb620.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>EDC2Z8HY2YYQKV27</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/22785351/19298696/53203724-906d-11e6-925c-aa657d4230b7.PNG",
+    "sources": [
+      "issues/0352-issue.json"
+    ],
+    "sha1": "ab022e004ac4a9f5",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/22785351/19298696/53203724-906d-11e6-925c-aa657d4230b7.PNG: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>0XGP2JVPAQMJDNSR</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/22785351/19298697/53256168-906d-11e6-81b7-b00d9aa9db8d.PNG",
+    "sources": [
+      "issues/0352-issue.json"
+    ],
+    "sha1": "ea2d50e32c87ad0c",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/22785351/19298697/53256168-906d-11e6-81b7-b00d9aa9db8d.PNG: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>0XGGEMX59HDQ8V07</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/23649192/20591870/b4a7cf42-b265-11e6-9841-a09c119f31e7.jpg",
+    "sources": [
+      "issues/0364-issue.json"
+    ],
+    "sha1": "11d2c1c13c9afc58",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/23649192/20591870/b4a7cf42-b265-11e6-9841-a09c119f31e7.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>0XGHC0ESBSCDRVR8</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/6182530/36739979-2f42d280-1c1c-11e8-9406-61ec79ec115d.png",
+    "sources": [
+      "issues/0389-issue.json"
+    ],
+    "sha1": "14eaf6b4142ffba2",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/6182530/36739979-2f42d280-1c1c-11e8-9406-61ec79ec115d.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>QBG1K9GH38KP5EFG</'"
+  },
+  {
+    "url": "https://github.com/sophron/wifiphisher/blob/master/docs/wifiphisher.txt",
+    "sources": [
+      "issues/0378-issue.json"
+    ],
+    "sha1": "86855cc0396d45c2",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 404 for https://github.com/sophron/wifiphisher/blob/master/docs/wifiphisher.txt: b'\\n\\n\\n\\n  \\n\\n<!DOCTYPE html>\\n<html\\n  lang=\"en\"\\n  \\n  data-color-mode=\"auto\" data-light-theme=\"light\" data-dark-theme=\"dark\"\\n  data-a11y-animated-images=\"system\" data-a11y-link-underlines'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24898383/21721730/b107beda-d47d-11e6-9fb7-4237b42cb100.png",
+    "sources": [
+      "issues/0392-issue.json"
+    ],
+    "sha1": "5db64710c7ea1cd7",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24898383/21721730/b107beda-d47d-11e6-9fb7-4237b42cb100.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>QK99M07G6T1JFKJ6</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24898383/21720264/389ec17a-d476-11e6-96ef-ce9c3b3c2ee0.png",
+    "sources": [
+      "issues/0392-issue.json"
+    ],
+    "sha1": "c84cff3c956334e9",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24898383/21720264/389ec17a-d476-11e6-96ef-ce9c3b3c2ee0.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>QK9A9YDMY2WTAKW3</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/29265684/29548569-6718dc24-86f1-11e7-869d-3e85744bea7f.png",
+    "sources": [
+      "issues/0427-issue.json"
+    ],
+    "sha1": "4359873867f08ea7",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/29265684/29548569-6718dc24-86f1-11e7-869d-3e85744bea7f.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>J1DZ32RD5HR6E8BQ</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/29265684/29548571-6a4913d2-86f1-11e7-915b-45c63b3e8adb.png",
+    "sources": [
+      "issues/0427-issue.json"
+    ],
+    "sha1": "69363ce1111b10bf",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/29265684/29548571-6a4913d2-86f1-11e7-915b-45c63b3e8adb.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>J1DTF3Z84VKSXJKF</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/25259626/22788611/b34a42d0-eee0-11e6-9e13-aefe5ae8a9a8.png",
+    "sources": [
+      "issues/0435-issue.json"
+    ],
+    "sha1": "1e62ca8d073ae112",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/25259626/22788611/b34a42d0-eee0-11e6-9e13-aefe5ae8a9a8.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>J1DZZ3K9ZJ357BZC</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/25259626/22788536/62f9dfc0-eee0-11e6-9241-6f23ac616276.png",
+    "sources": [
+      "issues/0435-issue.json"
+    ],
+    "sha1": "dd0334d4750a745d",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/25259626/22788536/62f9dfc0-eee0-11e6-9241-6f23ac616276.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>41XANQTEWK3KREK4</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/7389032/22778807/818f6590-eeb8-11e6-8803-3cfb08f7d70d.PNG",
+    "sources": [
+      "issues/0435-issue.json"
+    ],
+    "sha1": "0d390d95d4ce4f85",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/7389032/22778807/818f6590-eeb8-11e6-8803-3cfb08f7d70d.PNG: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>41XFZ2PY98FY9X8J</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/7389032/22790442/7eb94632-eee6-11e6-94b9-8eb38dc1b342.PNG",
+    "sources": [
+      "issues/0435-issue.json"
+    ],
+    "sha1": "51b2e9bf27d89e48",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/7389032/22790442/7eb94632-eee6-11e6-94b9-8eb38dc1b342.PNG: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>41XAM34F5KW6A7D2</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/25528842/22688040/6c626a7e-ed22-11e6-8de8-9c3d10098ac2.png",
+    "sources": [
+      "issues/0438-issue.json"
+    ],
+    "sha1": "03a4c7c08f829c97",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/25528842/22688040/6c626a7e-ed22-11e6-8de8-9c3d10098ac2.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>J5RW890TATJC9BVT</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/25528842/22686415/ff5af618-ed1b-11e6-858b-5ec748a8b948.jpg",
+    "sources": [
+      "issues/0438-issue.json"
+    ],
+    "sha1": "92b8f75831efd4d5",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/25528842/22686415/ff5af618-ed1b-11e6-858b-5ec748a8b948.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>J5RQ2DNEQSH322YJ</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/25528842/22686438/0e370aa0-ed1c-11e6-86c2-8466c0bd8b87.jpg",
+    "sources": [
+      "issues/0438-issue.json"
+    ],
+    "sha1": "221e1c811a92731f",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/25528842/22686438/0e370aa0-ed1c-11e6-86c2-8466c0bd8b87.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>J5RRPPSJH537QR6J</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/25528842/22686439/0e5cbae8-ed1c-11e6-9c7a-92409fdbe5f2.jpg",
+    "sources": [
+      "issues/0438-issue.json"
+    ],
+    "sha1": "52a3d7fb95aa5850",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/25528842/22686439/0e5cbae8-ed1c-11e6-9c7a-92409fdbe5f2.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>QD230VGWF2RRVC5B</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/23059427/26192083/9e27b41a-3bb0-11e7-8432-5682f094683f.png",
+    "sources": [
+      "issues/0439-issue.json"
+    ],
+    "sha1": "36c1257d5c0a36bb",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/23059427/26192083/9e27b41a-3bb0-11e7-8432-5682f094683f.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>QD2ERWFPVGJWGVB5</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/23059427/26191498/64b2d586-3bae-11e7-8d3d-55df365a06cb.png",
+    "sources": [
+      "issues/0439-issue.json"
+    ],
+    "sha1": "15918c5196b3bcf7",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/23059427/26191498/64b2d586-3bae-11e7-8d3d-55df365a06cb.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>FGAR6KNY8C5VHYW1</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/23059427/26192239/30933216-3bb1-11e7-8317-93144b525d99.png",
+    "sources": [
+      "issues/0439-issue.json"
+    ],
+    "sha1": "f4bc3369e803a740",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/23059427/26192239/30933216-3bb1-11e7-8317-93144b525d99.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>FGAW93HFYW9401WK</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/23059427/26191775/887988a6-3baf-11e7-8592-31d4d42c78e8.png",
+    "sources": [
+      "issues/0439-issue.json"
+    ],
+    "sha1": "0bbb568958ad1e81",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/23059427/26191775/887988a6-3baf-11e7-8592-31d4d42c78e8.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>FGAKY8XRBD8S983F</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24944751/22758225/ad34c528-ee45-11e6-9ce1-04dd916657f2.png",
+    "sources": [
+      "issues/0441-issue.json"
+    ],
+    "sha1": "2ea2fa0167a7f350",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24944751/22758225/ad34c528-ee45-11e6-9ce1-04dd916657f2.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>AQ2GA1V908QA2ZTK</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/25112506/22865586/5c39b8f2-f135-11e6-8e44-ed4d3a8c3297.gif",
+    "sources": [
+      "issues/0441-issue.json"
+    ],
+    "sha1": "7d42b9ec071d29a0",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/25112506/22865586/5c39b8f2-f135-11e6-8e44-ed4d3a8c3297.gif: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>AQ2WSH53V3YN0A8H</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/25308061/22853003/ae632790-f017-11e6-8be0-4f4158bfb9db.png",
+    "sources": [
+      "issues/0443-issue.json"
+    ],
+    "sha1": "6f0a0159350506c8",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/25308061/22853003/ae632790-f017-11e6-8be0-4f4158bfb9db.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>AQ2GZ9QBGY24W1Q4</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/25308061/22830078/3ddeb3bc-ef73-11e6-88c8-f6f02dedc5c7.jpg",
+    "sources": [
+      "issues/0443-issue.json"
+    ],
+    "sha1": "07b599010f12c64f",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/25308061/22830078/3ddeb3bc-ef73-11e6-88c8-f6f02dedc5c7.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>AQ2ZSA3PAW3FBC9K</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24878620/23103449/88181f6c-f6cc-11e6-8912-b4ac85927baf.jpg",
+    "sources": [
+      "issues/0457-issue.json"
+    ],
+    "sha1": "3e2e62be2d87833d",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24878620/23103449/88181f6c-f6cc-11e6-8912-b4ac85927baf.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>K90KHYGZGBTXDENA</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/25308061/22829744/08d697c6-ef72-11e6-86e1-cfd230dcbe75.png",
+    "sources": [
+      "issues/0443-issue.json"
+    ],
+    "sha1": "fa3e40cbbd8e3e95",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/25308061/22829744/08d697c6-ef72-11e6-86e1-cfd230dcbe75.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>AXM6HXZ35XA4G5B5</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24878620/23103446/7076fab8-f6cc-11e6-987e-b1bef8f882d2.jpg",
+    "sources": [
+      "issues/0457-issue.json"
+    ],
+    "sha1": "1e4541feefbf9144",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24878620/23103446/7076fab8-f6cc-11e6-987e-b1bef8f882d2.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>K90JEXEZ97TBW6NW</'"
+  },
+  {
+    "url": "https://abload.de/img/data2epjn.jpg",
+    "sources": [
+      "issues/0453-issue.json"
+    ],
+    "sha1": "d851e397429975c5",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 410 for https://abload.de/img/data2epjn.jpg: b'<!DOCTYPE html>\\n<html lang=\"de\">\\n<head>\\n<meta charset=\"utf-8\">\\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\\n<meta name=\"viewport\" content=\"width=device-width, initial-scal'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24878620/23103444/6be0cf60-f6cc-11e6-8f03-fd071b898381.jpg",
+    "sources": [
+      "issues/0457-issue.json"
+    ],
+    "sha1": "72a92f3f4249327e",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24878620/23103444/6be0cf60-f6cc-11e6-8f03-fd071b898381.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>E3VVVAF12WNF19WY</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/554314/23095630/9c28388c-f615-11e6-884e-da3bc55d5002.png",
+    "sources": [
+      "issues/0460-issue.json"
+    ],
+    "sha1": "966294162c6ef139",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/554314/23095630/9c28388c-f615-11e6-884e-da3bc55d5002.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>E3VWQJACTR8GRNEW</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/6182530/25368899/a150ef2c-29b2-11e7-9de6-cb06fb2a3eda.png",
+    "sources": [
+      "issues/0478-issue.json"
+    ],
+    "sha1": "179a6563565a8747",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/6182530/25368899/a150ef2c-29b2-11e7-9de6-cb06fb2a3eda.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>KYAPXZ4GR8J0YB3H</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/59505169/71786568-ab356280-2fda-11ea-98ca-88b7ea54ade9.png",
+    "sources": [
+      "issues/0478-issue.json"
+    ],
+    "sha1": "a887df07f92d1cf9",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/59505169/71786568-ab356280-2fda-11ea-98ca-88b7ea54ade9.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>KYAXWXBJDZ8WYTCF</'"
+  },
+  {
+    "url": "http://www.howtogeek.com/wp-content/uploads/2014/11/img_54668625eabd3.png",
+    "sources": [
+      "issues/0264-issue.json"
+    ],
+    "sha1": "ea7bdfa2d29fbe7d",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 503 for http://www.howtogeek.com/wp-content/uploads/2014/11/img_54668625eabd3.png: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/25384952/23481234/bc2020c4-fe98-11e6-8829-a1850e8c9d20.png",
+    "sources": [
+      "issues/0478-issue.json"
+    ],
+    "sha1": "696e19c3a327434f",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/25384952/23481234/bc2020c4-fe98-11e6-8829-a1850e8c9d20.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>P7XY69KB48P8NKGC</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/6182530/25369174/a6951f74-29b4-11e7-8812-61adbd7b0e58.png",
+    "sources": [
+      "issues/0478-issue.json"
+    ],
+    "sha1": "9582cee14c0e2f57",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/6182530/25369174/a6951f74-29b4-11e7-8812-61adbd7b0e58.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>P7XWBYHM912Q4B9P</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/6182530/25369034/6a7f62f2-29b3-11e7-8111-5de7a852f06d.png",
+    "sources": [
+      "issues/0478-issue.json"
+    ],
+    "sha1": "10fc11ceffb70db0",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/6182530/25369034/6a7f62f2-29b3-11e7-8111-5de7a852f06d.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>J0DGVF3P2ASXFJR9</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/25384952/23577021/7b85f6b0-0082-11e7-9449-c0cf102b2eab.png",
+    "sources": [
+      "issues/0483-issue.json"
+    ],
+    "sha1": "b7fddbd7bf3c70b0",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/25384952/23577021/7b85f6b0-0082-11e7-9449-c0cf102b2eab.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>J0DH8FSWNRPVBD48</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/59505169/71786537-6f020200-2fda-11ea-8061-8ea845d899a0.png",
+    "sources": [
+      "issues/0478-issue.json"
+    ],
+    "sha1": "1fee9beff9a26b10",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/59505169/71786537-6f020200-2fda-11ea-8061-8ea845d899a0.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>J0DS65G44VQWXWVG</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/6182530/28995679-28843520-7a22-11e7-81c1-b99b611d78b9.png",
+    "sources": [
+      "issues/0494-issue.json"
+    ],
+    "sha1": "bfef42214213d995",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/6182530/28995679-28843520-7a22-11e7-81c1-b99b611d78b9.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>1YN3ZGDYHW6AJN48</'"
+  },
+  {
+    "url": "https://s29.postimg.org/d1aiv9cx3/Screenshot_from_2017_01_11_22_09_01.png",
+    "sources": [
+      "issues/0407-issue.json"
+    ],
+    "sha1": "482b55aa851d5dfc",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for https://s29.postimg.org/d1aiv9cx3/Screenshot_from_2017_01_11_22_09_01.png: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/20546638/23944741/951418c0-097c-11e7-8efd-2b5172a9d140.png",
+    "sources": [
+      "issues/0495-issue.json"
+    ],
+    "sha1": "f1bb8baf651997e8",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/20546638/23944741/951418c0-097c-11e7-8efd-2b5172a9d140.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>1YN9BEAX6KCEZZBD</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/6182530/25417540/5933519c-2a77-11e7-88b0-dbc9c0dece6d.gif",
+    "sources": [
+      "issues/0497-issue.json"
+    ],
+    "sha1": "52eeaeeea99870ec",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/6182530/25417540/5933519c-2a77-11e7-88b0-dbc9c0dece6d.gif: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>2TDFVS1DPN1WMJKZ</'"
+  },
+  {
+    "url": "https://s29.postimg.org/4q59wp207/Screenshot_from_2017_01_11_22_11_30.png",
+    "sources": [
+      "issues/0407-issue.json"
+    ],
+    "sha1": "43cbe2ae15581a0f",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for https://s29.postimg.org/4q59wp207/Screenshot_from_2017_01_11_22_11_30.png: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24898383/24336556/084eefae-12dd-11e7-8dc3-533b485e4850.png",
+    "sources": [
+      "issues/0537-issue.json"
+    ],
+    "sha1": "aa57d697fe2c6219",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24898383/24336556/084eefae-12dd-11e7-8dc3-533b485e4850.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>N75KG5CAZX67T0VE</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24898383/24120163/b7c5e760-0e07-11e7-9d4a-88e46b608842.png",
+    "sources": [
+      "issues/0524-issue.json"
+    ],
+    "sha1": "5e3128bdd7eb5798",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24898383/24120163/b7c5e760-0e07-11e7-9d4a-88e46b608842.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>N75PA3NV7QPTMH6A</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/25112506/25066332/ef1f7774-21f0-11e7-8a6d-5ebfc065841d.png",
+    "sources": [
+      "issues/0537-issue.json"
+    ],
+    "sha1": "de3a38efa0c1ed0e",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/25112506/25066332/ef1f7774-21f0-11e7-8a6d-5ebfc065841d.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>WATG2B24TR8XHV8X</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24898383/24336559/0c7d53fe-12dd-11e7-8d0a-aa290915862d.png",
+    "sources": [
+      "issues/0537-issue.json"
+    ],
+    "sha1": "ed21358e9183a01f",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24898383/24336559/0c7d53fe-12dd-11e7-8d0a-aa290915862d.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>WATWR35Z52YGDBBP</'"
+  },
+  {
+    "url": "http://imgpost.me/img/p/jpg/2inIRLRdEKXyBRebTVq1JT8ge8Vx8WeY.jpg",
+    "sources": [
+      "issues/0441-issue.json"
+    ],
+    "sha1": "23005c42780490d3",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for http://imgpost.me/img/p/jpg/2inIRLRdEKXyBRebTVq1JT8ge8Vx8WeY.jpg: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/24898383/24574388/67b4f354-16dd-11e7-9f2d-26ebc4372bcd.png",
+    "sources": [
+      "issues/0550-issue.json"
+    ],
+    "sha1": "8f05790c52d31688",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/24898383/24574388/67b4f354-16dd-11e7-9f2d-26ebc4372bcd.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>3ZXXHTAWT320TD1V</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/22353301/24604325/a185d3fe-1864-11e7-9b5c-aa6e9bfe3bdd.jpg",
+    "sources": [
+      "issues/0557-issue.json"
+    ],
+    "sha1": "9f55ccfc845f067b",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/22353301/24604325/a185d3fe-1864-11e7-9b5c-aa6e9bfe3bdd.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>C2W60JJ5ETZM4MX2</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/6182530/25169788/e7023568-251a-11e7-9b20-63639457cc84.png",
+    "sources": [
+      "issues/0560-issue.json"
+    ],
+    "sha1": "66b9129282f5e62c",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/6182530/25169788/e7023568-251a-11e7-9b20-63639457cc84.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>P3MX63B3EQN69ZZY</'"
+  },
+  {
+    "url": "https://s3.postimg.org/svb5mi4wj/Screenshot_from_2017_03_04_10_47_12.png",
+    "sources": [
+      "issues/0491-issue.json"
+    ],
+    "sha1": "037dd7f1127277c7",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for https://s3.postimg.org/svb5mi4wj/Screenshot_from_2017_03_04_10_47_12.png: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/6182530/25116772/6400ee86-2441-11e7-8a49-c0ff940c50dd.png",
+    "sources": [
+      "issues/0560-issue.json"
+    ],
+    "sha1": "78aa9404121adf91",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/6182530/25116772/6400ee86-2441-11e7-8a49-c0ff940c50dd.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>BF72TS8CRMHRXRMY</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/6182530/25159329/ba1fefa6-24e1-11e7-97ae-66405f639766.png",
+    "sources": [
+      "issues/0560-issue.json"
+    ],
+    "sha1": "1361d21c7d663d90",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/6182530/25159329/ba1fefa6-24e1-11e7-97ae-66405f639766.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>HB5HQ23R3VDQDWM0</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/6182530/25159262/2d4a8b5e-24e1-11e7-8ab6-15218b744de2.png",
+    "sources": [
+      "issues/0560-issue.json"
+    ],
+    "sha1": "dd01af63b7802b67",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/6182530/25159262/2d4a8b5e-24e1-11e7-8ab6-15218b744de2.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>HB5YCY7XBMJFMTAW</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/6182530/27008572-0660ceea-4ea8-11e7-875c-05517f216051.png",
+    "sources": [
+      "issues/0562-issue.json"
+    ],
+    "sha1": "4872f7c3aa3bd02b",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/6182530/27008572-0660ceea-4ea8-11e7-875c-05517f216051.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>40D5MDS24M3MCAZH</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/6182530/27008559-83f66500-4ea7-11e7-96ee-81dd22730f94.png",
+    "sources": [
+      "issues/0562-issue.json"
+    ],
+    "sha1": "80726be10abf2aca",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/6182530/27008559-83f66500-4ea7-11e7-96ee-81dd22730f94.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>Y5BYBREJC93TGH77</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/6182530/25908726/7f3adc22-35dd-11e7-8cfa-a4c0773d2382.png",
+    "sources": [
+      "issues/0562-issue.json"
+    ],
+    "sha1": "a314dfa58e8e72cc",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/6182530/25908726/7f3adc22-35dd-11e7-8cfa-a4c0773d2382.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>HCPBSR0C2MTM0H98</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/6182530/25768677/26dc65d2-323b-11e7-81cd-d40a3029560c.png",
+    "sources": [
+      "issues/0562-issue.json"
+    ],
+    "sha1": "9153370d4b0b9775",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/6182530/25768677/26dc65d2-323b-11e7-81cd-d40a3029560c.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>HCP1XB31YRJ6BAH7</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/20546638/30249424-aa1c5c4e-963c-11e7-9d46-86e69c047ee9.png",
+    "sources": [
+      "issues/0579-issue.json"
+    ],
+    "sha1": "b4fb5382db9add35",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/20546638/30249424-aa1c5c4e-963c-11e7-9d46-86e69c047ee9.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>59Z4GX09GSQGEJKJ</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/20546638/30248990-28b25622-9632-11e7-874f-7f0bfc05922f.png",
+    "sources": [
+      "issues/0579-issue.json"
+    ],
+    "sha1": "58af5100324245d7",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/20546638/30248990-28b25622-9632-11e7-874f-7f0bfc05922f.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>NP7VF1F31YBWWR0K</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/25112506/25446679/42f3dbbe-2a80-11e7-8dfb-3b3204781a22.PNG",
+    "sources": [
+      "issues/0588-issue.json"
+    ],
+    "sha1": "e660d7b7ecd87bdd",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/25112506/25446679/42f3dbbe-2a80-11e7-8dfb-3b3204781a22.PNG: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>VQ5HGYPAP84RZCFM</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/26697043/27851982-75a9319e-615d-11e7-99be-2cac9de6cb4c.png",
+    "sources": [
+      "issues/0604-issue.json"
+    ],
+    "sha1": "10bedbadc29c5c91",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/26697043/27851982-75a9319e-615d-11e7-99be-2cac9de6cb4c.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>VQ5Y34VE8MN4S0S7</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/6182530/27089389-ca081b1a-508c-11e7-9d38-7e68db59bd5e.png",
+    "sources": [
+      "issues/0604-issue.json"
+    ],
+    "sha1": "d9bb3675743b85dc",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/6182530/27089389-ca081b1a-508c-11e7-9d38-7e68db59bd5e.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>X2ZT0ZB84TN8DWW8</'"
+  },
+  {
+    "url": "https://cloud.githubusercontent.com/assets/28632591/25964904/a4969578-36b0-11e7-921f-86823c7144f5.jpeg",
+    "sources": [
+      "issues/0608-issue.json"
+    ],
+    "sha1": "d5038889beeaacac",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://cloud.githubusercontent.com/assets/28632591/25964904/a4969578-36b0-11e7-921f-86823c7144f5.jpeg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>C4TMDKR676BT31VW</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/22445469/27069622-f00e3f28-5015-11e7-94d8-b923cfc328fd.png",
+    "sources": [
+      "issues/0604-issue.json"
+    ],
+    "sha1": "2aec9847aba233b2",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/22445469/27069622-f00e3f28-5015-11e7-94d8-b923cfc328fd.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>C4TX6MRGEFS7CZ5B</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/6182530/27190467-206ede76-5227-11e7-8605-85ad19d5e15b.png",
+    "sources": [
+      "issues/0611-issue.json"
+    ],
+    "sha1": "438013405e937d25",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/6182530/27190467-206ede76-5227-11e7-8605-85ad19d5e15b.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>BNEW7P260V1QHE0R</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/25112506/26875452-e6e5d548-4b4f-11e7-8198-0b84f7f6e854.png",
+    "sources": [
+      "issues/0627-issue.json"
+    ],
+    "sha1": "5f084786ab0ea0a5",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/25112506/26875452-e6e5d548-4b4f-11e7-8198-0b84f7f6e854.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>ATNFKMEHQJ0QJRKW</'"
+  },
+  {
+    "url": "http://10.0.0.1:8080/static/payload/file.apk",
+    "sources": [
+      "issues/0549-issue.json"
+    ],
+    "sha1": "134ebda12465ff5c",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 503 for http://10.0.0.1:8080/static/payload/file.apk: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'"
+  },
+  {
+    "url": "http://10.0.0.1:8080/static/payload/file.ipa",
+    "sources": [
+      "issues/0549-issue.json"
+    ],
+    "sha1": "4cb545a6972b19b8",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 503 for http://10.0.0.1:8080/static/payload/file.ipa: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/28822593/27206358-56b372b6-5237-11e7-90e0-23999431693b.jpg",
+    "sources": [
+      "issues/0643-issue.json"
+    ],
+    "sha1": "6b6da693a3f85056",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/28822593/27206358-56b372b6-5237-11e7-90e0-23999431693b.jpg: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>23Q3FPTHXW0CY4QB</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/13728103/27619625-b466861a-5b78-11e7-8f55-642f0a0420aa.png",
+    "sources": [
+      "issues/0649-issue.json"
+    ],
+    "sha1": "8cdb64501e9129d7",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/13728103/27619625-b466861a-5b78-11e7-8f55-642f0a0420aa.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>QXQRHE7T9HPSB40V</'"
+  },
+  {
+    "url": "http://10.0.0.1:8080/static/payload/file.exe",
+    "sources": [
+      "issues/0549-issue.json"
+    ],
+    "sha1": "a4b9ce6766576be9",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 503 for http://10.0.0.1:8080/static/payload/file.exe: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'"
+  },
+  {
+    "url": "http://10.0.0.1:8080/static/payload/file.dmg",
+    "sources": [
+      "issues/0549-issue.json"
+    ],
+    "sha1": "aabeb56ce7518368",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 503 for http://10.0.0.1:8080/static/payload/file.dmg: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/13728103/27618649-67506766-5b72-11e7-9d18-397b2ac0a0cc.png",
+    "sources": [
+      "issues/0649-issue.json"
+    ],
+    "sha1": "c71f40d5216a77a3",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/13728103/27618649-67506766-5b72-11e7-9d18-397b2ac0a0cc.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>QXQXQM7WR0RSKH1G</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/13728103/27618113-495cfa74-5b6f-11e7-8572-ea226d1ae8cf.png",
+    "sources": [
+      "issues/0649-issue.json"
+    ],
+    "sha1": "4c56cbc8a8968a2f",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/13728103/27618113-495cfa74-5b6f-11e7-8572-ea226d1ae8cf.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>E1MZN0A4ASC3X4S5</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/13728103/27618376-e63f0c1e-5b70-11e7-8c7a-278069e68132.png",
+    "sources": [
+      "issues/0649-issue.json"
+    ],
+    "sha1": "7899854133af3859",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/13728103/27618376-e63f0c1e-5b70-11e7-8c7a-278069e68132.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>E1MNXA4JJNHJZCDM</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/13728103/27468488-f773b122-579e-11e7-887a-391587ca2c95.png",
+    "sources": [
+      "issues/0649-issue.json"
+    ],
+    "sha1": "b21e2040497d8551",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/13728103/27468488-f773b122-579e-11e7-887a-391587ca2c95.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>E1MNDZAKQMHKHZG7</'"
+  },
+  {
+    "url": "https://anonimag.es/i/Screenshot_20170228_1451319d3a6.png",
+    "sources": [
+      "issues/0475-issue.json"
+    ],
+    "sha1": "a8a649f7b1f36345",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for https://anonimag.es/i/Screenshot_20170228_1451319d3a6.png: <urlopen error [Errno -3] Temporary failure in name resolution>"
+  },
+  {
+    "url": "https://anonimag.es/i/Screenshot_20170228_145135e7160.png",
+    "sources": [
+      "issues/0475-issue.json"
+    ],
+    "sha1": "3d4c8dd31381d635",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "network error for https://anonimag.es/i/Screenshot_20170228_145135e7160.png: <urlopen error [Errno -3] Temporary failure in name resolution>"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/25112506/27509015-e685085c-58c0-11e7-90d3-70d318fac8e5.png",
+    "sources": [
+      "issues/0651-issue.json"
+    ],
+    "sha1": "02c3ad39e2a2dd50",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/25112506/27509015-e685085c-58c0-11e7-90d3-70d318fac8e5.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>9V65SJBMS742AW6W</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/20546638/57193142-641d3c00-6f38-11e9-8d6c-45126bdfcd69.png",
+    "sources": [
+      "issues/0652-issue.json"
+    ],
+    "sha1": "26f70c60c9d85031",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/20546638/57193142-641d3c00-6f38-11e9-8d6c-45126bdfcd69.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>9V697GRM278QNR3K</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/20546638/57193134-47810400-6f38-11e9-9b77-e616a2517aea.png",
+    "sources": [
+      "issues/0652-issue.json"
+    ],
+    "sha1": "7a1258f955f3703c",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/20546638/57193134-47810400-6f38-11e9-9b77-e616a2517aea.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>9V668FNY9216RQZM</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/6182530/28373332-a5b8cdae-6cd4-11e7-9e5f-afec0bd28407.png",
+    "sources": [
+      "issues/0678-issue.json"
+    ],
+    "sha1": "b3d9b61e51cd620e",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/6182530/28373332-a5b8cdae-6cd4-11e7-9e5f-afec0bd28407.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>9V68H7X3P1FBW7X5</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/6182530/28373790-c7d3fba6-6cd5-11e7-9780-a917b3c79c79.png",
+    "sources": [
+      "issues/0678-issue.json"
+    ],
+    "sha1": "f831d2ed18402f8e",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/6182530/28373790-c7d3fba6-6cd5-11e7-9780-a917b3c79c79.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>9V66SKCWMANYWP80</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/6182530/28373180-4844a922-6cd4-11e7-8a62-0ed648daba84.png",
+    "sources": [
+      "issues/0678-issue.json"
+    ],
+    "sha1": "b239c609f398465a",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/6182530/28373180-4844a922-6cd4-11e7-8a62-0ed648daba84.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>Z4MPYY49ATQG4RSV</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/6182530/28520497-484f24ac-70a2-11e7-84b8-90f1974bf17a.gif",
+    "sources": [
+      "issues/0683-issue.json"
+    ],
+    "sha1": "26f057e25054b1eb",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/6182530/28520497-484f24ac-70a2-11e7-84b8-90f1974bf17a.gif: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>Z4MKSXPGJ78RTVW3</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/20546638/30241458-eb9a9cee-9583-11e7-9ebf-1f48e342f52a.png",
+    "sources": [
+      "issues/0709-issue.json"
+    ],
+    "sha1": "923ad7a37d2f6d1c",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/20546638/30241458-eb9a9cee-9583-11e7-9ebf-1f48e342f52a.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>Z4MJ0PKTMCQYKV0S</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/6182530/28975295-16317ce0-796c-11e7-9858-b3c46da51640.png",
+    "sources": [
+      "issues/0691-issue.json"
+    ],
+    "sha1": "6422d228a7099873",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/6182530/28975295-16317ce0-796c-11e7-9858-b3c46da51640.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>Z4MNDR64SSH5RYWA</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/44212923/184224624-cc3b2255-d7b9-4de0-b2f6-5f9a5e550537.png",
+    "sources": [
+      "issues/0710-issue.json"
+    ],
+    "sha1": "ecbadd31e561087e",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/44212923/184224624-cc3b2255-d7b9-4de0-b2f6-5f9a5e550537.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>Z4MV0PJB4G8Y83DQ</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/18681023/29620981-0ba60468-8852-11e7-888b-6afeb1e7334e.png",
+    "sources": [
+      "issues/0715-issue.json"
+    ],
+    "sha1": "bbcac3ea1aea16c6",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/18681023/29620981-0ba60468-8852-11e7-888b-6afeb1e7334e.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>FV12TJQQV96DT86J</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/18681023/29660237-625d19f8-88f3-11e7-8dbe-7168aea1a9ca.png",
+    "sources": [
+      "issues/0716-issue.json"
+    ],
+    "sha1": "2cd4cb7c8d4b557b",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/18681023/29660237-625d19f8-88f3-11e7-8dbe-7168aea1a9ca.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>FV1CQCT9B5P01EW0</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/17963460/30491944-2d8a20ce-9a3f-11e7-9892-bb92e8e16a28.png",
+    "sources": [
+      "issues/0745-issue.json"
+    ],
+    "sha1": "6b1336741a777180",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/17963460/30491944-2d8a20ce-9a3f-11e7-9892-bb92e8e16a28.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>FV10GV9E1VD36ZBQ</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/33333848/32354725-f4c92a32-c022-11e7-8c9b-2749a335af4d.png",
+    "sources": [
+      "issues/0773-issue.json"
+    ],
+    "sha1": "19121a07b1223c5e",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/33333848/32354725-f4c92a32-c022-11e7-8c9b-2749a335af4d.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>FV16T1XGW5DRF9WH</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/6182530/30481862-476a438e-9a53-11e7-9ebd-e644e13e06b0.png",
+    "sources": [
+      "issues/0735-issue.json"
+    ],
+    "sha1": "354a6f5498510dde",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/6182530/30481862-476a438e-9a53-11e7-9ebd-e644e13e06b0.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>FV100XAVYY4HWKS1</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/20546638/30421837-5346fb04-993e-11e7-98f1-2fbc6a95a2b5.png",
+    "sources": [
+      "issues/0735-issue.json"
+    ],
+    "sha1": "7097b2db2e3ae7e3",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/20546638/30421837-5346fb04-993e-11e7-98f1-2fbc6a95a2b5.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>FV17749TPPDGGS1W</'"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/17963460/30455457-4d894f3e-99a0-11e7-9b57-527ef43b3db2.png",
+    "sources": [
+      "issues/0745-issue.json"
+    ],
+    "sha1": "396f970680d1825c",
+    "local_path": "",
+    "ok": false,
+    "status": null,
+    "error": "HTTP 403 for https://user-images.githubusercontent.com/17963460/30455457-4d894f3e-99a0-11e7-9b57-527ef43b3db2.png: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>AWS authentication requires a valid Date or x-amz-date header</Message><RequestId>FE9ET5T1G2SGFW5B</'"
+  }
+]

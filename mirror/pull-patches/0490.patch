@@ -1,0 +1,27 @@
+From 8fb42efb892ef0d0e03b56bc268aeb5aed85c8e4 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Fri, 3 Mar 2017 20:03:59 -0500
+Subject: [PATCH] fix(pywifiphisher): fix a bug where ap logo path was used
+ with None
+
+This patch fixes bug #489 where logo path was requsted with a None MAC address. This problem only
+occured when user is using the --essid option.
+---
+ wifiphisher/pywifiphisher.py | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 202b4e52..3e31bfc0 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -786,7 +786,9 @@ def run():
+ 
+     template.merge_context({'APs': APs_context})
+ 
+-    ap_logo_path = template.use_file(mac_matcher.get_vendor_logo_path(ap_mac))
++    # only get logo path if MAC address is present
++    if ap_mac:
++        ap_logo_path = template.use_file(mac_matcher.get_vendor_logo_path(ap_mac))
+ 
+     template.merge_context({
+         'target_ap_channel': args.channel or "",

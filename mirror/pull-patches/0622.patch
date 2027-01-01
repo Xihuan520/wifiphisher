@@ -1,0 +1,36 @@
+From 37690f945ab89c5355c84f05feeea2fcbbe99052 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Thu, 1 Jun 2017 10:51:04 -0400
+Subject: [PATCH] chore: simplify issue template
+
+Simplify the issue template as it is currently really bloated
+and users will likely to ignore it.
+---
+ ISSUE_TEMPLATE.md | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/ISSUE_TEMPLATE.md b/ISSUE_TEMPLATE.md
+index cb0fb2b7..8e33d418 100644
+--- a/ISSUE_TEMPLATE.md
++++ b/ISSUE_TEMPLATE.md
+@@ -1,16 +1,7 @@
+-Before opening a new issue, please make sure that what you are about to report has not been reported already. If not, use the following template for reporting:
++**Steps to Reproduce**:
+ 
+-**Version**: Use `git show | grep commit` command and paste here the output.
++**Expected behaviour**:
+ 
+-**Distribution**: On which GNU/Linux distribution are you using the tool? (e.g. Kali Linux, Gentoo, Debian)
+-If you know the bug happens on all distributions please mention it. Otherwise, let us know the distribution that you found the bug on.
++**actual behaviour**:
+ 
+-**Summary**: Describe the bug in a short paragraph.
+-
+-**Description**: Give a more analytical description here. If the bug you are about to report has to do with the WiFi jamming module, please specify the network cards you are using. If the bug has to do with the rogue Access Point (eg NAT or IP addressing issues), also post the output of the `ifconfig -a` and `iwconfig` commands. Finally, if the bug is about the phishing pages or our HTTP minimal server, please specify the browser you are using to connect to it.
+-
+-**Steps to Reproduce**: The minimal set of steps necessary to trigger the bug.
+-
+-**Expected VS actual behavior**: How were you expecting the tool to behave and what actually happened?
+-
+-**Script output**: Paste the output of the tool, including any stack traces.
++**output**:

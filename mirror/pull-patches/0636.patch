@@ -1,0 +1,70 @@
+From c27f78be4bbbad69281857a3dce6113b19a60e12 Mon Sep 17 00:00:00 2001
+From: Anakin <anakin1028@gmail.com>
+Date: Sun, 11 Jun 2017 23:43:23 +0800
+Subject: [PATCH] fix(phishinghttp):filter out the invalid POST request
+
+Trying to unescape every POST request causes error and with this
+patch it will filter out those unwanted requests so we only
+unescape the correct ones.
+
+fixes #562.
+---
+ wifiphisher/common/constants.py    |  5 ++++-
+ wifiphisher/common/phishinghttp.py | 22 ++++++++++++++--------
+ 2 files changed, 18 insertions(+), 9 deletions(-)
+
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index 4529d227..a3ab687e 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -46,8 +46,11 @@
+ GR = '\033[37m'  # gray
+ T = '\033[93m'   # tan
+ 
+-#NM DBus Marcos
++# NM DBus Marcos
+ NM_APP_PATH = 'org.freedesktop.NetworkManager'
+ NM_MANAGER_OBJ_PATH = '/org/freedesktop/NetworkManager'
+ NM_MANAGER_INTERFACE_PATH = 'org.freedesktop.NetworkManager'
+ NM_DEV_INTERFACE_PATH = 'org.freedesktop.NetworkManager.Device'
++
++# Phishinghttp
++VALID_POST_CONTENT_TYPE = "application/x-www-form-urlencoded"
+diff --git a/wifiphisher/common/phishinghttp.py b/wifiphisher/common/phishinghttp.py
+index e7b6254f..019944cb 100644
+--- a/wifiphisher/common/phishinghttp.py
++++ b/wifiphisher/common/phishinghttp.py
+@@ -57,19 +57,25 @@ def post(self):
+         :type self: tornado.web.RequestHandler
+         :return: None
+         :rtype: None
++        ..note: we only serve the Content-Type which starts with
++        "application/x-www-form-urlencoded" as a valid post request
+         """
+ 
+         global terminate
+-        post_data = tornado.escape.url_unescape(self.request.body)
+ 
+-        # log the data
+-        log_file_path = "/tmp/wifiphisher-webserver.tmp"
+-        with open(log_file_path, "a+") as log_file:
+-            log_file.write("[{0}*{1}] {2}POST{1} request from {0}{3}{1} with {0}{4}{1}\n".format(
+-                T, W, O, self.request.remote_ip, post_data))
++        # check if this is a valid phishing post request
++        if self.request.headers["Content-Type"].startswith(VALID_POST_CONTENT_TYPE):
++
++            post_data = tornado.escape.url_unescape(self.request.body)
++
++            # log the data
++            log_file_path = "/tmp/wifiphisher-webserver.tmp"
++            with open(log_file_path, "a+") as log_file:
++                log_file.write("[{0}*{1}] {2}POST{1} request from {0}{3}{1} with {0}{4}{1}\n"
++                               .format(T, W, O, self.request.remote_ip, post_data))
+ 
+-        creds.append(post_data)
+-        terminate = True
++            creds.append(post_data)
++            terminate = True
+ 
+ 
+ def runHTTPServer(ip, port, ssl_port, t):

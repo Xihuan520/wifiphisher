@@ -1,0 +1,626 @@
+diff --git a/tests/test_deauth.py b/tests/test_deauth.py
+index 1b3ba079..c9c776f9 100644
+--- a/tests/test_deauth.py
++++ b/tests/test_deauth.py
+@@ -1,6 +1,7 @@
+ # pylint: skip-file
+ """ This module tests the deauth module in extensions """
+ import collections
++from collections import defaultdict
+ import unittest
+ import mock
+ import scapy.layers.dot11 as dot11
+@@ -84,25 +85,28 @@ def test_get_packet_broadcast(self):
+         packet.FCfield = 0x0
+ 
+         # run the method
+-        result = self.deauth_obj0.get_packet(packet)
++        pkts_to_send = self.deauth_obj0.get_packet(packet)
+         message0 = "Failed to return an correct channel"
+         message1 = "Failed to return an correct packets"
+ 
+-        # check channel
+-        self.assertEqual(result[0], [self.target_channel], message0)
++        # check channel: target channel should be one key of
++        # the result
++        self.assertEqual(self.target_channel in pkts_to_send, True,
++                         message0)
+ 
+         # check the packets
+         # check the disassoction packet
+-        self.assertEqual(result[1][0].subtype, 10, message1)
+-        self.assertEqual(result[1][0].addr1, constants.WIFI_BROADCAST, message1)
+-        self.assertEqual(result[1][0].addr2, self.target_bssid, message1)
+-        self.assertEqual(result[1][0].addr3, self.target_bssid, message1)
++        result = pkts_to_send[self.target_channel]
++        self.assertEqual(result[0].subtype, 10, message1)
++        self.assertEqual(result[0].addr1, constants.WIFI_BROADCAST, message1)
++        self.assertEqual(result[0].addr2, self.target_bssid, message1)
++        self.assertEqual(result[0].addr3, self.target_bssid, message1)
+ 
+         # check the deauthentication packet
+-        self.assertEqual(result[1][1].subtype, 12, message1)
+-        self.assertEqual(result[1][1].addr1, constants.WIFI_BROADCAST, message1)
+-        self.assertEqual(result[1][1].addr2, self.target_bssid, message1)
+-        self.assertEqual(result[1][1].addr3, self.target_bssid, message1)
++        self.assertEqual(result[1].subtype, 12, message1)
++        self.assertEqual(result[1].addr1, constants.WIFI_BROADCAST, message1)
++        self.assertEqual(result[1].addr2, self.target_bssid, message1)
++        self.assertEqual(result[1].addr3, self.target_bssid, message1)
+ 
+     def test_get_packet_second_run_non_releavent_client_empty(self):
+         """
+@@ -211,70 +215,74 @@ def test_get_packet_multiple_clients_multiple_packets(self):
+         self.deauth_obj0._deauth_bssids.add(self.target_bssid)
+ 
+         # run the method
+-        result0 = self.deauth_obj0.get_packet(self.packet)
++        pkts_to_send0 = self.deauth_obj0.get_packet(self.packet)
++        result0 = pkts_to_send0[self.target_channel]
+ 
+         # change the values for the next run
+         self.packet.addr1 = receiver1
+         self.packet.addr2 = sender1
+         self.packet.addr3 = bssid1
+ 
+-        result1 = self.deauth_obj0.get_packet(self.packet)
++        # result1 will accumulate the result from result 0
++        pkts_to_send1 = self.deauth_obj0.get_packet(self.packet)
++        result1 = pkts_to_send1[self.target_channel]
+ 
+         message0 = "Failed to return an correct channel"
+         message1 = "Failed to return an correct packets"
+ 
+         # check channel
+-        self.assertEqual(result0[0], [self.target_channel], message0)
++        self.assertEqual(self.target_channel in pkts_to_send0, True,
++                         message0)
+ 
+         # check the packets for the first client
+         # check the disassociation packet
+-        self.assertEqual(result0[1][0].subtype, 10, message1)
+-        self.assertEqual(result0[1][0].addr1, self.target_bssid, message1)
+-        self.assertEqual(result0[1][0].addr2, receiver0, message1)
+-        self.assertEqual(result0[1][0].addr3, self.target_bssid, message1)
++        self.assertEqual(result0[0].subtype, 10, message1)
++        self.assertEqual(result0[0].addr1, self.target_bssid, message1)
++        self.assertEqual(result0[0].addr2, receiver0, message1)
++        self.assertEqual(result0[0].addr3, self.target_bssid, message1)
+ 
+         # check the deauthentication packet
+-        self.assertEqual(result0[1][1].subtype, 12, message1)
+-        self.assertEqual(result0[1][1].addr1, self.target_bssid, message1)
+-        self.assertEqual(result0[1][1].addr2, receiver0, message1)
+-        self.assertEqual(result0[1][1].addr3, self.target_bssid, message1)
++        self.assertEqual(result0[1].subtype, 12, message1)
++        self.assertEqual(result0[1].addr1, self.target_bssid, message1)
++        self.assertEqual(result0[1].addr2, receiver0, message1)
++        self.assertEqual(result0[1].addr3, self.target_bssid, message1)
+ 
+         # check the disassociation packet
+-        self.assertEqual(result0[1][2].subtype, 10, message1)
+-        self.assertEqual(result0[1][2].addr1, receiver0, message1)
+-        self.assertEqual(result0[1][2].addr2, self.target_bssid, message1)
+-        self.assertEqual(result0[1][2].addr3, self.target_bssid, message1)
++        self.assertEqual(result0[2].subtype, 10, message1)
++        self.assertEqual(result0[2].addr1, receiver0, message1)
++        self.assertEqual(result0[2].addr2, self.target_bssid, message1)
++        self.assertEqual(result0[2].addr3, self.target_bssid, message1)
+ 
+         # check the deauthentication packet
+-        self.assertEqual(result0[1][3].subtype, 12, message1)
+-        self.assertEqual(result0[1][3].addr1, receiver0, message1)
+-        self.assertEqual(result0[1][3].addr2, self.target_bssid, message1)
+-        self.assertEqual(result0[1][3].addr3, self.target_bssid, message1)
++        self.assertEqual(result0[3].subtype, 12, message1)
++        self.assertEqual(result0[3].addr1, receiver0, message1)
++        self.assertEqual(result0[3].addr2, self.target_bssid, message1)
++        self.assertEqual(result0[3].addr3, self.target_bssid, message1)
+ 
+         # check the packets for the second client
+         # check the disassociation packet
+-        self.assertEqual(result1[1][0].subtype, 10, message1)
+-        self.assertEqual(result1[1][0].addr1, sender1, message1)
+-        self.assertEqual(result1[1][0].addr2, self.target_bssid, message1)
+-        self.assertEqual(result1[1][0].addr3, self.target_bssid, message1)
++        self.assertEqual(result1[4].subtype, 10, message1)
++        self.assertEqual(result1[4].addr1, sender1, message1)
++        self.assertEqual(result1[4].addr2, self.target_bssid, message1)
++        self.assertEqual(result1[4].addr3, self.target_bssid, message1)
+ 
+         # check the deauthentication packet
+-        self.assertEqual(result1[1][1].subtype, 12, message1)
+-        self.assertEqual(result1[1][1].addr1, sender1, message1)
+-        self.assertEqual(result1[1][1].addr2, self.target_bssid, message1)
+-        self.assertEqual(result1[1][1].addr3, self.target_bssid, message1)
++        self.assertEqual(result1[5].subtype, 12, message1)
++        self.assertEqual(result1[5].addr1, sender1, message1)
++        self.assertEqual(result1[5].addr2, self.target_bssid, message1)
++        self.assertEqual(result1[5].addr3, self.target_bssid, message1)
+ 
+         # check the disassociation packet
+-        self.assertEqual(result1[1][2].subtype, 10, message1)
+-        self.assertEqual(result1[1][2].addr1, self.target_bssid, message1)
+-        self.assertEqual(result1[1][2].addr2, sender1, message1)
+-        self.assertEqual(result1[1][2].addr3, self.target_bssid, message1)
++        self.assertEqual(result1[6].subtype, 10, message1)
++        self.assertEqual(result1[6].addr1, self.target_bssid, message1)
++        self.assertEqual(result1[6].addr2, sender1, message1)
++        self.assertEqual(result1[6].addr3, self.target_bssid, message1)
+ 
+         # check the deauthentication packet
+-        self.assertEqual(result1[1][3].subtype, 12, message1)
+-        self.assertEqual(result1[1][3].addr1, self.target_bssid, message1)
+-        self.assertEqual(result1[1][3].addr2, sender1, message1)
+-        self.assertEqual(result1[1][3].addr3, self.target_bssid, message1)
++        self.assertEqual(result1[7].subtype, 12, message1)
++        self.assertEqual(result1[7].addr1, self.target_bssid, message1)
++        self.assertEqual(result1[7].addr2, sender1, message1)
++        self.assertEqual(result1[7].addr3, self.target_bssid, message1)
+ 
+     def test_get_packet_essid_flag_client_client_packet(self):
+         """
+@@ -296,39 +304,40 @@ def test_get_packet_essid_flag_client_client_packet(self):
+         self.deauth_obj1._deauth_bssids.add(bssid)
+ 
+         # run the method
+-        result = self.deauth_obj1.get_packet(self.packet)
++        pkts_to_send = self.deauth_obj1.get_packet(self.packet)
++        result = pkts_to_send[self.target_channel]
+ 
+         message0 = "Failed to return an correct channel"
+         message1 = "Failed to return an correct packets"
+ 
+         # check channel
+-        self.assertEqual(result[0], [self.target_channel], message0)
++        self.assertEqual(self.target_channel in pkts_to_send, True, message0)
+ 
+         # check the packets
+ 
+         # check the disassociation packet
+-        self.assertEqual(result[1][0].subtype, 10, message1)
+-        self.assertEqual(result[1][0].addr1, sender, message1)
+-        self.assertEqual(result[1][0].addr2, receiver, message1)
+-        self.assertEqual(result[1][0].addr3, bssid, message1)
++        self.assertEqual(result[0].subtype, 10, message1)
++        self.assertEqual(result[0].addr1, sender, message1)
++        self.assertEqual(result[0].addr2, receiver, message1)
++        self.assertEqual(result[0].addr3, bssid, message1)
+ 
+         # check the deauthentication packet
+-        self.assertEqual(result[1][1].subtype, 12, message1)
+-        self.assertEqual(result[1][1].addr1, sender, message1)
+-        self.assertEqual(result[1][1].addr2, receiver, message1)
+-        self.assertEqual(result[1][1].addr3, bssid, message1)
++        self.assertEqual(result[1].subtype, 12, message1)
++        self.assertEqual(result[1].addr1, sender, message1)
++        self.assertEqual(result[1].addr2, receiver, message1)
++        self.assertEqual(result[1].addr3, bssid, message1)
+ 
+         # check the disassociation packet
+-        self.assertEqual(result[1][2].subtype, 10, message1)
+-        self.assertEqual(result[1][2].addr1, receiver, message1)
+-        self.assertEqual(result[1][2].addr2, sender, message1)
+-        self.assertEqual(result[1][2].addr3, bssid, message1)
++        self.assertEqual(result[2].subtype, 10, message1)
++        self.assertEqual(result[2].addr1, receiver, message1)
++        self.assertEqual(result[2].addr2, sender, message1)
++        self.assertEqual(result[2].addr3, bssid, message1)
+ 
+         # check the deauthentication packet
+-        self.assertEqual(result[1][3].subtype, 12, message1)
+-        self.assertEqual(result[1][3].addr1, receiver, message1)
+-        self.assertEqual(result[1][3].addr2, sender, message1)
+-        self.assertEqual(result[1][3].addr3, bssid, message1)
++        self.assertEqual(result[3].subtype, 12, message1)
++        self.assertEqual(result[3].addr1, receiver, message1)
++        self.assertEqual(result[3].addr2, sender, message1)
++        self.assertEqual(result[3].addr3, bssid, message1)
+ 
+     def test_get_packet_essid_flag_our_own_ap_empty_list(self):
+         """
+diff --git a/tests/test_extensions.py b/tests/test_extensions.py
+index 5b70a90d..d654a87a 100644
+--- a/tests/test_extensions.py
++++ b/tests/test_extensions.py
+@@ -21,15 +21,18 @@
+ CONTENTS_EXTENSION_1 = """
+ import os
+ import importlib
++from collections import defaultdict
+ import struct
+ 
+ class Extension1(object):
+ 
+     def __init__(self, shared_data):
+         self.data = shared_data
++        self._packets_to_send = defaultdict(list)
+ 
+     def get_packet(self, pkt):
+-        return (["1"], [self.data.one])
++        self._packets_to_send["1"] = [self.data.one]
++        return self._packets_to_send
+ 
+     def send_output(self):
+         return ["one", "two"]
+@@ -38,19 +41,41 @@ def send_output(self):
+ CONTENTS_EXTENSION_2 = """
+ import os
+ import importlib
++from collections import defaultdict
+ import struct
+ 
+ class Extension2(object):
+ 
+     def __init__(self, shared_data):
+-        self.vars = [2, 3, 4]
++        self._packets_to_send = defaultdict(list)
+ 
+     def get_packet(self, pkt):
+-        return (["1"], self.vars)
++        self._packets_to_send["1"] = [2, 3, 4]
++        return self._packets_to_send
+ 
+     def send_output(self):
+         return ["three", "four", "five"]
+ """
++# add extension for testing the channel ["*"]
++CONTENTS_EXTENSION_3 = """
++import os
++import importlib
++from collections import defaultdict
++import struct
++
++class Extension3(object):
++
++    def __init__(self, shared_data):
++        self._packets_to_send = defaultdict(list)
++
++    def get_packet(self, pkt):
++        self._packets_to_send["*"] = [5, 6, 7, 8]
++        return self._packets_to_send
++
++    def send_output(self):
++        return []
++"""
++
+ 
+ class TestExtensionManager(unittest.TestCase):
+ 
+@@ -65,8 +90,12 @@ def setUp(self):
+         with open("tests/extensions/extension2.py", "w") as f:
+             f.write(CONTENTS_EXTENSION_2)
+             f.close()
++        with open("tests/extensions/extension3.py", "w") as f:
++            f.write(CONTENTS_EXTENSION_3)
++            f.close()
+ 
+-    @mock.patch("wifiphisher.common.constants.DEFAULT_EXTENSIONS", ["extension1"])
++    @mock.patch("wifiphisher.common.constants.DEFAULT_EXTENSIONS",
++                ["extension1"])
+     @mock.patch(
+         "wifiphisher.common.constants.EXTENSIONS_LOADPATH",
+         "tests.extensions.")
+@@ -97,7 +126,7 @@ def test_single_extension(self):
+ 
+     @mock.patch(
+         "wifiphisher.common.constants.DEFAULT_EXTENSIONS", [
+-            "extension1", "extension2"])
++            "extension1", "extension2", "extension3"])
+     @mock.patch(
+         "wifiphisher.common.constants.EXTENSIONS_LOADPATH",
+         "tests.extensions.")
+@@ -123,6 +152,7 @@ def test_multiple_extensions(self):
+         # Packets to send have been merged from the two extensions
+         # Validate with get_packet()
+         assert em._packets_to_send["1"] == [1, 2, 3, 4]
++        assert em._packets_to_send["*"] == [5, 6, 7, 8]
+         # Output has also been merged in one list.
+         # Validate with send_output()
+         assert em.get_output() == ["one", "two", "three", "four", "five"]
+diff --git a/tests/test_lure10.py b/tests/test_lure10.py
+index 193e6c39..a86e751e 100644
+--- a/tests/test_lure10.py
++++ b/tests/test_lure10.py
+@@ -2,6 +2,7 @@
+ 
+ import io
+ import collections
++from collections import defaultdict
+ import unittest
+ import mock
+ import wifiphisher.extensions.lure10 as lure10
+@@ -29,26 +30,30 @@ def setUp(self):
+ 
+     def test_get_packet_first_run_no_argument_empty(self):
+         """
+-        Test get_packet method on the first run when the lure10_exploit argument
+-        is not given and the expected result is (["*"], [])
++        Test get_packet method on the first run when the
++        lure10_exploit argument is not given and the expected
++        result is defaultdict{"*": []}
+         """
+ 
+         actual = self._object1.get_packet(self.pkt)
+ 
+-        expected = (["*"], [])
++        expected = defaultdict(list)
++        expected["*"] = []
+ 
+         self.assertEqual(actual, expected)
+ 
+     def test_get_packet_secon_run_no_argument_emtpy(self):
+         """
+-        Test get_packet method on the second run when the lure10_exploit argument
+-        is not given and the expected result is (["*"], [])
++        Test get_packet method on the second run when the
++        lure10_exploit argument is not given and the expected
++        result is defaultdict{"*": []}
+         """
+ 
+         self._object1.get_packet(self.pkt)
+         actual = self._object1.get_packet(self.pkt)
+ 
+-        expected = (["*"], [])
++        expected = defaultdict(list)
++        expected["*"] = []
+ 
+         self.assertEqual(actual, expected)
+ 
+@@ -63,17 +68,20 @@ def test_get_packet_first_run_argument_packet(self):
+ 
+         content = io.StringIO(u"{} one\n{} two".format(bssid0, bssid1))
+         with mock.patch("wifiphisher.extensions.lure10.open", return_value=content, create=True):
+-            result = list(self._object0.get_packet(self.pkt))
++            pkts_to_send = self._object0.get_packet(self.pkt)
++
++        result = pkts_to_send["*"]
+ 
+-        self.assertEqual(result[1][0].subtype, 8)
+-        self.assertEqual(result[1][0].addr1, constants.WIFI_BROADCAST)
+-        self.assertEqual(result[1][0].addr2, bssid0)
+-        self.assertEqual(result[1][0].addr3, bssid0)
++        # result is the frame list
++        self.assertEqual(result[0].subtype, 8)
++        self.assertEqual(result[0].addr1, constants.WIFI_BROADCAST)
++        self.assertEqual(result[0].addr2, bssid0)
++        self.assertEqual(result[0].addr3, bssid0)
+ 
+-        self.assertEqual(result[1][1].subtype, 8)
+-        self.assertEqual(result[1][1].addr1, constants.WIFI_BROADCAST)
+-        self.assertEqual(result[1][1].addr2, bssid1)
+-        self.assertEqual(result[1][1].addr3, bssid1)
++        self.assertEqual(result[1].subtype, 8)
++        self.assertEqual(result[1].addr1, constants.WIFI_BROADCAST)
++        self.assertEqual(result[1].addr2, bssid1)
++        self.assertEqual(result[1].addr3, bssid1)
+ 
+     def test_get_packet_second_run_argument_empty(self):
+         """
+@@ -86,11 +94,12 @@ def test_get_packet_second_run_argument_empty(self):
+ 
+         content = io.StringIO(u"{} one\n{} two".format(bssid0, bssid1))
+         with mock.patch("wifiphisher.extensions.lure10.open", return_value=content, create=True):
+-            self._object0.get_packet(self.pkt)
++            first_run_frames = self._object0.get_packet(self.pkt)
+ 
+         actual = self._object0.get_packet(self.pkt)
+-
+-        expected = (["*"], [])
++        # the frames collected from second run should be same as
++        # in the first run
++        expected = first_run_frames
+ 
+         self.assertEqual(actual, expected)
+ 
+diff --git a/wifiphisher/common/extensions.py b/wifiphisher/common/extensions.py
+index e9912aed..1c88ae81 100644
+--- a/wifiphisher/common/extensions.py
++++ b/wifiphisher/common/extensions.py
+@@ -7,6 +7,7 @@
+ import threading
+ import logging
+ import collections
++from collections import defaultdict
+ import scapy.layers.dot11 as dot11
+ import scapy.arch.linux as linux
+ import wifiphisher.common.constants as constants
+@@ -78,8 +79,7 @@ def __init__(self, network_manager):
+         self._interface = None
+         self._socket = None
+         self._should_continue = True
+-        self._packets_to_send = {str(k): [] for k in range(1, 14)}
+-        self._packets_to_send["*"] = []
++        self._packets_to_send = defaultdict(list)
+         self._channels_to_hop = []
+         self._current_channel = "1"
+         self._listen_thread = threading.Thread(target=self._listen)
+@@ -210,6 +210,7 @@ def init_extensions(self, shared_data):
+         shared_data = collections.namedtuple('GenericDict',
+                                              shared_data.keys())(**shared_data)
+         self._shared_data = shared_data
++
+         # Initialize all extensions with the shared data
+         for extension in self._extensions_str:
+             mod = importlib.import_module(
+@@ -321,12 +322,14 @@ def _process_packet(self, pkt):
+         :rtype: None
+         """
+ 
++        # clear the _packets_to_send on every run of the
++        # sniffed frame
++        self._packets_to_send = defaultdict(list)
++        channels = [str(ch) for ch in constants.ALL_2G_CHANNELS] + ["*"]
+         for extension in self._extensions:
+-            channel_nums, received_packets = extension.get_packet(pkt)
+-            num_of_packets = len(received_packets)
+-            if received_packets and num_of_packets > 0:
+-                for c_num in channel_nums:
+-                    self._packets_to_send[c_num] += received_packets
++            ext_pkts = extension.get_packet(pkt)
++            for channel in channels:
++                self._packets_to_send[channel] += ext_pkts[channel]
+ 
+     def _stopfilter(self, pkt):
+         """
+@@ -372,7 +375,6 @@ def _send(self):
+         :return: None
+         :rtype: None
+         """
+-
+         while self._should_continue:
+             for pkt in self._packets_to_send[self._current_channel] + \
+                     self._packets_to_send["*"]:
+diff --git a/wifiphisher/extensions/deauth.py b/wifiphisher/extensions/deauth.py
+index 801fcdc5..5c5ef876 100644
+--- a/wifiphisher/extensions/deauth.py
++++ b/wifiphisher/extensions/deauth.py
+@@ -6,6 +6,7 @@
+ """
+ 
+ import logging
++from collections import defaultdict
+ import scapy.layers.dot11 as dot11
+ import wifiphisher.common.constants as constants
+ 
+@@ -35,6 +36,8 @@ def __init__(self, data):
+         self._data = data
+         # the bssids having the same ESSID
+         self._deauth_bssids = set()
++        # channel mapping to the frames list
++        self._packets_to_send = defaultdict(list)
+ 
+     @staticmethod
+     def _craft_packet(sender, receiver, bssid):
+@@ -130,7 +133,6 @@ def get_packet(self, packet):
+         :rtype: tuple
+         """
+ 
+-        channels = list()
+         packets_to_send = list()
+ 
+         # basic malformed frame check
+@@ -138,12 +140,12 @@ def get_packet(self, packet):
+             # Discard WDS frame
+             ds_value = packet.FCfield & 3
+             if ds_value == 3:
+-                return ([], [])
++                return self._packets_to_send
+             receiver = packet.addr1
+             sender = packet.addr2
+         except AttributeError:
+             logger.debug("Malformed frame doesn't contain address fields")
+-            return ([], [])
++            return self._packets_to_send
+ 
+         # obtain the channel for this packet
+         try:
+@@ -152,13 +154,11 @@ def get_packet(self, packet):
+ 
+             # check if this is valid channel
+             if channel not in constants.ALL_2G_CHANNELS:
+-                return ([], [])
+-
+-            channels.append(str(channel))
++                return self._packets_to_send
+         except (TypeError, IndexError):
+             # just return empty channel and packet
+             logger.debug("Malformed frame doesn't contain channel field")
+-            return ([], [])
++            return self._packets_to_send
+ 
+         bssid = self._extract_bssid(packet)
+         # check beacon if this is our target deauthing BSSID
+@@ -173,7 +173,7 @@ def get_packet(self, packet):
+             self._deauth_bssids.add(bssid)
+ 
+         if bssid not in self._deauth_bssids:
+-            return ([], [])
++            return self._packets_to_send
+ 
+         clients = self._add_clients(sender, receiver, bssid)
+         if clients:
+@@ -181,7 +181,9 @@ def get_packet(self, packet):
+             packets_to_send += clients[1]
+             logger.info("Client with BSSID {} is now getting deauthenticated".format(clients[0]))
+ 
+-        return (channels, packets_to_send)
++        self._packets_to_send[str(channel)] += packets_to_send
++
++        return self._packets_to_send
+ 
+     def _add_clients(self, sender, receiver, bssid):
+         """
+diff --git a/wifiphisher/extensions/handshakeverify.py b/wifiphisher/extensions/handshakeverify.py
+index d6e553a9..2e29bf1e 100644
+--- a/wifiphisher/extensions/handshakeverify.py
++++ b/wifiphisher/extensions/handshakeverify.py
+@@ -9,6 +9,7 @@
+ import hashlib
+ import logging
+ from collections import deque
++from collections import defaultdict
+ from pbkdf2 import PBKDF2
+ import scapy.layers.dot11 as dot11
+ import wifiphisher.common.constants as constants
+@@ -92,6 +93,8 @@ def __init__(self, data):
+         self._is_captured = False
+         # check if the capture given by user is processed
+         self._is_first = True
++        # channel map to frame list
++        self._packets_to_send = defaultdict(list)
+ 
+     @staticmethod
+     def _prf512(key, const_a, const_b):
+@@ -304,7 +307,7 @@ def get_packet(self, packet):
+             else:
+                 break
+ 
+-        return [["*"], []]
++        return self._packets_to_send
+ 
+     def send_output(self):
+         """
+diff --git a/wifiphisher/extensions/lure10.py b/wifiphisher/extensions/lure10.py
+index d381eb5d..4f370c0b 100644
+--- a/wifiphisher/extensions/lure10.py
++++ b/wifiphisher/extensions/lure10.py
+@@ -7,6 +7,7 @@
+ """
+ 
+ import logging
++from collections import defaultdict
+ import wifiphisher.common.constants as constants
+ import scapy.layers.dot11 as dot11
+ 
+@@ -32,6 +33,8 @@ def __init__(self, shared_data):
+ 
+         self.first_run = True
+         self.data = shared_data
++        # store channel to frame list
++        self._packets_to_send = defaultdict(list)
+ 
+     def get_packet(self, pkt):
+         """
+@@ -51,6 +54,10 @@ def get_packet(self, pkt):
+         beacons = list()
+         bssid = str()
+ 
++        # initiliate the _packets_to_send in first run
++        if self.first_run:
++            self._packets_to_send["*"] = beacons
++
+         # only run this code once
+         if self.first_run and self.data.args.lure10_exploit:
+             # locate the lure10 file
+@@ -81,8 +88,8 @@ def get_packet(self, pkt):
+ 
+                     # make sure this block is never executed again and the notification occurs
+                     self.first_run = False
+-
+-        return (["*"], beacons)
++            self._packets_to_send["*"] = beacons
++        return self._packets_to_send
+ 
+     def send_output(self):
+         """

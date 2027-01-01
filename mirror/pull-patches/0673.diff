@@ -1,0 +1,18 @@
+diff --git a/wifiphisher/extensions/lure10.py b/wifiphisher/extensions/lure10.py
+index 0bd7cbd4..2fa35b30 100644
+--- a/wifiphisher/extensions/lure10.py
++++ b/wifiphisher/extensions/lure10.py
+@@ -86,10 +86,12 @@ def send_output(self):
+         """
+ 
+         if self.data.args.lure10_exploit and self.first_output:
++
++            self.first_output = False
++
+             return ["Lure10 - Sending " +
+                     str(self.beacons_num) +
+                     " beacons to spoof location service"]
+-            self.first_output = False
+ 
+     def send_channels(self):
+         """

@@ -1,0 +1,52 @@
+From 557086e86a5d38c71078ad017a63e88032e02d67 Mon Sep 17 00:00:00 2001
+From: Jan van Esdonk <dev@vanesdonk.de>
+Date: Thu, 15 Dec 2016 20:26:33 +0000
+Subject: [PATCH] keep running after successful attack as default, quitting
+ selectable as flag
+
+rephrase --quitonsuccess help text
+
+document new --quitonsuccess argument
+---
+ README.md                    | 1 +
+ wifiphisher/pywifiphisher.py | 8 +++++++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index a0f8e12b..d7ae7838 100644
+--- a/README.md
++++ b/README.md
+@@ -86,6 +86,7 @@ Following are all the options along with their descriptions (also available with
+ |-e ESSID| --essid ESSID|	Enter the ESSID of the rogue Access Point. This option will skip Access Point selection phase. Example: --essid 'Free WiFi'|
+ |-p PHISHINGSCENARIO| --phishingscenario PHISHINGSCENARIO	|Choose the phishing scenario to run.This option will skip the scenario selection phase. Example: -p firmware_upgrade|
+ |-pK PRESHAREDKEY| --presharedkey PRESHAREDKEY|	Add WPA/WPA2 protection on the rogue Access Point. Example: -pK s3cr3tp4ssw0rd|
++|-qS| --quitonsuccess|	Stop the script after successfully retrieving one pair of credentials.|
+ 
+ 
+ 
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 45ecef60..d8fcdd8c 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -106,6 +106,12 @@ def parse_args():
+         "--presharedkey",
+         help=("Add WPA/WPA2 protection on the rogue Access Point. " + 
+               "Example: -pK s3cr3tp4ssw0rd"))
++    parser.add_argument(
++        "-qS",
++        "--quitonsuccess",
++        help=("Stop the script after successfully retrieving one pair of "
++              "credentials"),
++        action='store_true')
+ 
+     return parser.parse_args()
+ 
+@@ -992,7 +998,7 @@ def run():
+             else:
+                 lines = "\n" * LINES_OUTPUT
+             print lines
+-            if phishinghttp.terminate:
++            if phishinghttp.terminate and args.quitonsuccess:
+                 time.sleep(3)
+                 shutdown(template, network_manager)
+             time.sleep(0.5)

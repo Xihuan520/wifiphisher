@@ -1,0 +1,23 @@
+From a0a34eda2bb981b9107838e58a53023822311713 Mon Sep 17 00:00:00 2001
+From: Victor Ramos Mello <772792+m0nad@users.noreply.github.com>
+Date: Fri, 18 Feb 2022 13:38:31 +0100
+Subject: [PATCH] Fix WiFi Connect's OS Detection issue
+
+Javascript from the WiFI Connect Plugin presents the iOS page independent of the OS used. This commit fixes this.
+---
+ wifiphisher/data/phishing-pages/wifi_connect/html/index.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/data/phishing-pages/wifi_connect/html/index.html b/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
+index 26460045..b2ec31db 100644
+--- a/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
++++ b/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
+@@ -201,7 +201,7 @@
+             document.write("<link rel='stylesheet' href='/static/style.css'>");
+             document.write("<link href='/static/opensans.css' rel='stylesheet' type='text/css'>");
+         }
+-        else if (resolvedOs = "iOS") {
++        else if (resolvedOs == "iOS") {
+             document.write("<link rel='stylesheet' href='/static/ios.css'>");
+         }
+         else {

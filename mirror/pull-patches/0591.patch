@@ -1,0 +1,118 @@
+From c44dade7a14cf535f58779c96935fbcb04ed92c0 Mon Sep 17 00:00:00 2001
+From: Anakin_Tung <Anakin_Tung@novatek.com.tw>
+Date: Tue, 18 Apr 2017 19:56:28 +0800
+Subject: [PATCH 1/3] Fixed the bug for getting the channel# for a malformed
+ beacon. When the beacon is malformed, one cannot index the Dot11Elt and also
+ cannot get the correct channel#.
+
+---
+ wifiphisher/common/recon.py | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 25b250c6..39b3309e 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -212,7 +212,11 @@ def _create_ap_with_info(self, packet):
+         """
+ 
+         elt_section = packet[dot11.Dot11Elt]
+-        channel = str(ord(packet[dot11.Dot11Elt:3].info))
++        try:
++            channel = str(ord(packet[dot11.Dot11Elt:3].info))
++        except (TypeError, IndexError):
++            return
++
+         mac_address = packet.addr3
+         name = None
+         encryption_type = None
+
+From 4efea79277c0c288d2df6402232556a9d8c35f9a Mon Sep 17 00:00:00 2001
+From: Anakin_Tung <Anakin_Tung@novatek.com.tw>
+Date: Tue, 25 Apr 2017 15:23:51 +0800
+Subject: [PATCH 2/3] Fixed the rssi output not correctly during ap selection
+
+---
+ wifiphisher/common/recon.py | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 39b3309e..e454e3f2 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -199,6 +199,22 @@ def _process_packets(self, packet):
+         elif packet.haslayer(dot11.Dot11):
+             self._find_clients(packet)
+ 
++    def _parse_rssi(self, packet):
++        """
++        Parse the rssi info from the packet
++
++        :param self: An AccessPointFinder object
++        :param packet: A scapy.layers.RadioTap object
++        :type self: AccessPointFinder
++        :type packet: scapy.layers.RadioTap
++        :return: rssi
++        :rtype: int
++        """
++        tmp = ord(packet.notdecoded[-4:-3])
++        tmp1 = ord(packet.notdecoded[-2:-1])
++        rssi = -(256 - max(tmp, tmp1))
++        return rssi
++
+     def _create_ap_with_info(self, packet):
+         """
+         Create and add an access point using the extracted information
+@@ -223,7 +239,7 @@ def _create_ap_with_info(self, packet):
+         non_decodable_name = "<contains non-printable chars>"
+ 
+         # find the signal strength
+-        rssi = -(256 - ord(packet.notdecoded[-4:-3]))
++        rssi = self._parse_rssi(packet)
+         new_signal_strength = self._calculate_signal_strength(rssi)
+ 
+         # get the name of the access point
+
+From c9d30b01f22c52a0bfd0dc1878e078c7abe102b8 Mon Sep 17 00:00:00 2001
+From: Anakin <anakin@example.com>
+Date: Thu, 27 Apr 2017 16:04:13 +0800
+Subject: [PATCH 3/3] fix(recon): malformed beacon frame
+
+Fix an issue where a malfomed beacon frame caused an AttributeError because the info filed was missing. Now a check has been added to prevent this.
+
+see #591
+---
+ wifiphisher/common/recon.py | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index e454e3f2..7a63c80f 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -179,15 +179,17 @@ def _process_packets(self, packet):
+ 
+         # check the type of the packet
+         if packet.haslayer(dot11.Dot11Beacon):
+-            # if the packet has no info (hidden ap) add MAC address of it to the list
+-            # note \00 used for when ap is hidden and shows only the length of the name
+-            # see issue #506
+-            if not packet.info or "\00" in packet.info:
+-                if packet.addr3 not in self._hidden_networks:
+-                    self._hidden_networks.append(packet.addr3)
+-            # otherwise get it's name and encryption
+-            else:
+-                self._create_ap_with_info(packet)
++            #check if the packet has info field to prevent processing malform beacon
++            if hasattr(packet.payload, 'info'):
++                # if the packet has no info (hidden ap) add MAC address of it to the list
++                # note \00 used for when ap is hidden and shows only the length of the name
++                # see issue #506
++                if not packet.info or "\00" in packet.info:
++                    if packet.addr3 not in self._hidden_networks:
++                        self._hidden_networks.append(packet.addr3)
++                # otherwise get it's name and encryption
++                else:
++                    self._create_ap_with_info(packet)
+ 
+         # if packet is a probe response and it's hidden add the
+         # access point

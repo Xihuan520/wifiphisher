@@ -74,7 +74,355 @@
     "state_reason": null
   },
   "comments": [],
-  "timeline": [],
+  "timeline": [
+    {
+      "sha": "b1fb109c4700d3cc3bae2808568633f1e1210938",
+      "node_id": "C_kwDOAXXT5toAKGIxZmIxMDljNDcwMGQzY2MzYmFlMjgwODU2ODYzM2YxZTEyMTA5Mzg",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b1fb109c4700d3cc3bae2808568633f1e1210938",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b1fb109c4700d3cc3bae2808568633f1e1210938",
+      "author": {
+        "name": "Josep Alsina",
+        "email": "josepalsinasio@gmail.com",
+        "date": "2021-12-28T11:06:32Z"
+      },
+      "committer": {
+        "name": "Josep Alsina",
+        "email": "josepalsinasio@gmail.com",
+        "date": "2021-12-28T11:06:32Z"
+      },
+      "tree": {
+        "sha": "e9a0fc4cb6efb9eea97b70522b824c7a163c0ec0",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/e9a0fc4cb6efb9eea97b70522b824c7a163c0ec0"
+      },
+      "message": "minifix parameter",
+      "parents": [
+        {
+          "sha": "88699b69f71c94ef95554e785453e59947f16756",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/88699b69f71c94ef95554e785453e59947f16756",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/88699b69f71c94ef95554e785453e59947f16756"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "329fbae2a855ee651924b0423a9c674adef8c281",
+      "node_id": "C_kwDOAXXT5toAKDMyOWZiYWUyYTg1NWVlNjUxOTI0YjA0MjNhOWM2NzRhZGVmOGMyODE",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/329fbae2a855ee651924b0423a9c674adef8c281",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/329fbae2a855ee651924b0423a9c674adef8c281",
+      "author": {
+        "name": "Josep Alsina",
+        "email": "josepalsinasio@gmail.com",
+        "date": "2021-12-28T19:55:27Z"
+      },
+      "committer": {
+        "name": "Josep Alsina",
+        "email": "josepalsinasio@gmail.com",
+        "date": "2021-12-28T19:55:27Z"
+      },
+      "tree": {
+        "sha": "2a7ad7b7c0a71df1e6a06156c1257e189fca8268",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/2a7ad7b7c0a71df1e6a06156c1257e189fca8268"
+      },
+      "message": "fix -dC param format in docs",
+      "parents": [
+        {
+          "sha": "b1fb109c4700d3cc3bae2808568633f1e1210938",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b1fb109c4700d3cc3bae2808568633f1e1210938",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b1fb109c4700d3cc3bae2808568633f1e1210938"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "7646a6a848ceda58b6281c58a5c46a47d784c779",
+      "node_id": "C_kwDOAXXT5toAKDc2NDZhNmE4NDhjZWRhNThiNjI4MWM1OGE1YzQ2YTQ3ZDc4NGM3Nzk",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/7646a6a848ceda58b6281c58a5c46a47d784c779",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/7646a6a848ceda58b6281c58a5c46a47d784c779",
+      "author": {
+        "name": "Josep Alsina",
+        "email": "josepalsinasio@gmail.com",
+        "date": "2022-01-12T22:25:47Z"
+      },
+      "committer": {
+        "name": "Josep Alsina",
+        "email": "josepalsinasio@gmail.com",
+        "date": "2022-01-12T22:25:47Z"
+      },
+      "tree": {
+        "sha": "2ceb42b280aa4176b23f8bdedb06451c67c0f0b4",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/2ceb42b280aa4176b23f8bdedb06451c67c0f0b4"
+      },
+      "message": "ammend w/o sudo",
+      "parents": [
+        {
+          "sha": "329fbae2a855ee651924b0423a9c674adef8c281",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/329fbae2a855ee651924b0423a9c674adef8c281",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/329fbae2a855ee651924b0423a9c674adef8c281"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "actor": {
+        "login": "josep11",
+        "id": 5558911,
+        "node_id": "MDQ6VXNlcjU1NTg5MTE=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/5558911?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/josep11",
+        "html_url": "https://github.com/josep11",
+        "followers_url": "https://api.github.com/users/josep11/followers",
+        "following_url": "https://api.github.com/users/josep11/following{/other_user}",
+        "gists_url": "https://api.github.com/users/josep11/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/josep11/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/josep11/subscriptions",
+        "organizations_url": "https://api.github.com/users/josep11/orgs",
+        "repos_url": "https://api.github.com/users/josep11/repos",
+        "events_url": "https://api.github.com/users/josep11/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/josep11/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2022-01-12T22:28:36Z",
+      "updated_at": "2022-01-12T22:28:36Z",
+      "source": {
+        "type": "issue",
+        "issue": {
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1486",
+          "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+          "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1486/labels{/name}",
+          "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1486/comments",
+          "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1486/events",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1486",
+          "id": 1089802516,
+          "node_id": "PR_kwDOAXXT5s4wVPXw",
+          "number": 1486,
+          "title": "minifix parameter",
+          "user": {
+            "login": "josep11",
+            "id": 5558911,
+            "node_id": "MDQ6VXNlcjU1NTg5MTE=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/5558911?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/josep11",
+            "html_url": "https://github.com/josep11",
+            "followers_url": "https://api.github.com/users/josep11/followers",
+            "following_url": "https://api.github.com/users/josep11/following{/other_user}",
+            "gists_url": "https://api.github.com/users/josep11/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/josep11/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/josep11/subscriptions",
+            "organizations_url": "https://api.github.com/users/josep11/orgs",
+            "repos_url": "https://api.github.com/users/josep11/repos",
+            "events_url": "https://api.github.com/users/josep11/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/josep11/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "labels": [
+            {
+              "id": 132748450,
+              "node_id": "MDU6TGFiZWwxMzI3NDg0NTA=",
+              "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/invalid",
+              "name": "invalid",
+              "color": "d4c5f9",
+              "default": true,
+              "description": null,
+              "archived_at": null,
+              "archived_by": null
+            }
+          ],
+          "state": "closed",
+          "locked": false,
+          "assignees": [],
+          "milestone": null,
+          "comments": 4,
+          "created_at": "2021-12-28T11:07:29Z",
+          "updated_at": "2022-01-21T08:34:21Z",
+          "closed_at": "2022-01-07T17:42:35Z",
+          "assignee": null,
+          "author_association": "NONE",
+          "issue_field_values": [],
+          "type": null,
+          "active_lock_reason": null,
+          "draft": false,
+          "repository": {
+            "id": 24499174,
+            "node_id": "MDEwOlJlcG9zaXRvcnkyNDQ5OTE3NA==",
+            "name": "wifiphisher",
+            "full_name": "wifiphisher/wifiphisher",
+            "private": false,
+            "owner": {
+              "login": "wifiphisher",
+              "id": 25661467,
+              "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+              "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/wifiphisher",
+              "html_url": "https://github.com/wifiphisher",
+              "followers_url": "https://api.github.com/users/wifiphisher/followers",
+              "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+              "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+              "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+              "repos_url": "https://api.github.com/users/wifiphisher/repos",
+              "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+              "type": "Organization",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "html_url": "https://github.com/wifiphisher/wifiphisher",
+            "description": "The Rogue Access Point Framework",
+            "fork": false,
+            "url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+            "forks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/forks",
+            "keys_url": "https://api.github.com/repos/wifiphisher/wifiphisher/keys{/key_id}",
+            "collaborators_url": "https://api.github.com/repos/wifiphisher/wifiphisher/collaborators{/collaborator}",
+            "teams_url": "https://api.github.com/repos/wifiphisher/wifiphisher/teams",
+            "hooks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/hooks",
+            "issue_events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events{/number}",
+            "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/events",
+            "assignees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/assignees{/user}",
+            "branches_url": "https://api.github.com/repos/wifiphisher/wifiphisher/branches{/branch}",
+            "tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tags",
+            "blobs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/blobs{/sha}",
+            "git_tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/tags{/sha}",
+            "git_refs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/refs{/sha}",
+            "trees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees{/sha}",
+            "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/{sha}",
+            "languages_url": "https://api.github.com/repos/wifiphisher/wifiphisher/languages",
+            "stargazers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/stargazers",
+            "contributors_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contributors",
+            "subscribers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscribers",
+            "subscription_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscription",
+            "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits{/sha}",
+            "git_commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits{/sha}",
+            "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/comments{/number}",
+            "issue_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments{/number}",
+            "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/{+path}",
+            "compare_url": "https://api.github.com/repos/wifiphisher/wifiphisher/compare/{base}...{head}",
+            "merges_url": "https://api.github.com/repos/wifiphisher/wifiphisher/merges",
+            "archive_url": "https://api.github.com/repos/wifiphisher/wifiphisher/{archive_format}{/ref}",
+            "downloads_url": "https://api.github.com/repos/wifiphisher/wifiphisher/downloads",
+            "issues_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues{/number}",
+            "pulls_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls{/number}",
+            "milestones_url": "https://api.github.com/repos/wifiphisher/wifiphisher/milestones{/number}",
+            "notifications_url": "https://api.github.com/repos/wifiphisher/wifiphisher/notifications{?since,all,participating}",
+            "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels{/name}",
+            "releases_url": "https://api.github.com/repos/wifiphisher/wifiphisher/releases{/id}",
+            "deployments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/deployments",
+            "created_at": "2014-09-26T12:47:28Z",
+            "updated_at": "2027-01-01T06:21:29Z",
+            "pushed_at": "2026-12-18T01:50:03Z",
+            "git_url": "git://github.com/wifiphisher/wifiphisher.git",
+            "ssh_url": "git@github.com:wifiphisher/wifiphisher.git",
+            "clone_url": "https://github.com/wifiphisher/wifiphisher.git",
+            "svn_url": "https://github.com/wifiphisher/wifiphisher",
+            "homepage": "https://wifiphisher.org",
+            "size": 12891,
+            "stargazers_count": 15156,
+            "watchers_count": 15156,
+            "language": "Python",
+            "has_issues": true,
+            "has_projects": false,
+            "has_downloads": false,
+            "has_wiki": false,
+            "has_pages": true,
+            "has_discussions": true,
+            "forks_count": 2762,
+            "mirror_url": null,
+            "archived": false,
+            "disabled": false,
+            "open_issues_count": 355,
+            "license": {
+              "key": "gpl-3.0",
+              "name": "GNU General Public License v3.0",
+              "spdx_id": "GPL-3.0",
+              "url": "https://api.github.com/licenses/gpl-3.0",
+              "node_id": "MDc6TGljZW5zZTk="
+            },
+            "allow_forking": true,
+            "is_template": false,
+            "web_commit_signoff_required": false,
+            "has_pull_requests": true,
+            "pull_request_creation_policy": "all",
+            "topics": [
+              "access-point",
+              "attack",
+              "malware",
+              "phishing",
+              "python",
+              "redteaming",
+              "rogue",
+              "security",
+              "wifi",
+              "wifiphisher"
+            ],
+            "visibility": "public",
+            "forks": 2762,
+            "open_issues": 355,
+            "watchers": 15156,
+            "default_branch": "master",
+            "permissions": {
+              "admin": false,
+              "maintain": false,
+              "push": false,
+              "triage": false,
+              "pull": true
+            }
+          },
+          "pull_request": {
+            "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1486",
+            "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1486",
+            "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/1486.diff",
+            "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/1486.patch",
+            "merged_at": null
+          },
+          "body": null,
+          "reactions": {
+            "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1486/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1486/timeline",
+          "performed_via_github_app": null,
+          "state_reason": null
+        }
+      },
+      "event": "cross-referenced"
+    }
+  ],
   "pull": {
     "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1492",
     "id": 820130565,
@@ -343,6 +691,31 @@
   },
   "reviews": [],
   "review_comments": [],
-  "files": [],
+  "files": [
+    {
+      "sha": "8f7febf85d9a06c9277b9c4f7fe6fe62797dfee9",
+      "filename": "README.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/7646a6a848ceda58b6281c58a5c46a47d784c779/README.md",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/7646a6a848ceda58b6281c58a5c46a47d784c779/README.md",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/README.md?ref=7646a6a848ceda58b6281c58a5c46a47d784c779",
+      "patch": "@@ -87,7 +87,7 @@ By running the tool without any options, it will find the right interfaces and i\n ***\n \n ```shell\n-wifiphisher -aI wlan0 -jI wlan4 -p firmware-upgrade --handshake-capture handshake.pcap\n+wifiphisher -aI wlan0 -eI wlan4 -p firmware-upgrade --handshake-capture handshake.pcap\n ```\n \n Use wlan0 for spawning the rogue Access Point and wlan4 for DoS attacks. Select the target network manually from the list and perform the \"Firmware Upgrade\" scenario. Verify that the captured Pre-Shared Key is correct by checking it against the handshake in the handshake.pcap file.\n@@ -138,7 +138,7 @@ Following are all the options along with their descriptions (also available with\n |-iNM| --no-mac-randomization| Do not change any MAC address.|\n |-hC|--handshake-capture|Capture of the WPA/WPA2 handshakes for verifying passphrase. Requires cowpatty. Example: -hC capture.pcap|\n |-dE ESSID|--deauth-essid ESSID|Deauth all the BSSIDs in the WLAN with that ESSID.|\n-|-dC CHANNELS| --deauth-channels CHANNELS|Channels to deauth. Example: --deauth-channels 1,3,7|\n+|-dC CHANNELS| --deauth-channels CHANNELS|Channels to deauth. Example: --deauth-channels 1 3 7|\n ||--logging| Enable logging. Output will be saved to wifiphisher.log file.|\n |-lP LOGPATH| --logpath LOGPATH| Determine the full path of the logfile.|\n |-cP CREDENTIAL_LOG_PATH|--credential-log-path CREDENTIAL_LOG_PATH|Determine the full path of the file that will store any captured credentials|"
+    },
+    {
+      "sha": "ad845106c9fb0398b37ca330b30cf6e221c27ed0",
+      "filename": "wifiphisher/pywifiphisher.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/7646a6a848ceda58b6281c58a5c46a47d784c779/wifiphisher%2Fpywifiphisher.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/7646a6a848ceda58b6281c58a5c46a47d784c779/wifiphisher%2Fpywifiphisher.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fpywifiphisher.py?ref=7646a6a848ceda58b6281c58a5c46a47d784c779",
+      "patch": "@@ -117,7 +117,7 @@ def parse_args():\n         nargs=\"+\",\n         type=int,\n         help=(\"Channels to deauth. \" +\n-              \"Example: --deauth-channels 1,3,7\"))\n+              \"Example: --deauth-channels 1 3 7\"))\n     parser.add_argument(\n         \"-e\",\n         \"--essid\","
+    }
+  ],
   "commits": []
 }

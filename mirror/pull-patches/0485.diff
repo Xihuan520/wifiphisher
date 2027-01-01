@@ -1,0 +1,12 @@
+diff --git a/.travis.yml b/.travis.yml
+index 909b4101..13099162 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -4,6 +4,7 @@ python:
+   - "2.7"
+ 
+ before_install:
++  - sudo apt-get -qq update
+   - sudo apt-get install -y hostapd dnsmasq
+ 
+ install:

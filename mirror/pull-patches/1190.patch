@@ -1,0 +1,19 @@
+From 789b7a83caf66f7c1289cc27441a124b2b4da0d7 Mon Sep 17 00:00:00 2001
+From: Christian Clauss <cclauss@me.com>
+Date: Mon, 21 Oct 2019 16:58:26 +0200
+Subject: [PATCH] xrange() was removed in Python 3 in favor of range()
+
+---
+ wifiphisher/common/tui.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/tui.py b/wifiphisher/common/tui.py
+index 69df5126..8110c2ef 100644
+--- a/wifiphisher/common/tui.py
++++ b/wifiphisher/common/tui.py
+@@ -1003,4 +1003,4 @@ def line_splitter(num_of_words, line):
+     """
+     pieces = line.split()
+     return (" ".join(pieces[i:i + num_of_words])
+-            for i in xrange(0, len(pieces), num_of_words))
++            for i in range(0, len(pieces), num_of_words))

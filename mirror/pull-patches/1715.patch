@@ -1,0 +1,18 @@
+From 4cc265c5658f63abcadb22a5fb3d7fd051a4b2dc Mon Sep 17 00:00:00 2001
+From: lucidai2545-sys <lucidai2545@gmail.com>
+Date: Wed, 20 May 2026 17:29:59 -0500
+Subject: [PATCH] Update wifiphisher
+
+---
+ bin/wifiphisher | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/bin/wifiphisher b/bin/wifiphisher
+index cd2c71c8..e8fbc240 100755
+--- a/bin/wifiphisher
++++ b/bin/wifiphisher
+@@ -22,3 +22,4 @@ path_to_project_root = os.path.abspath(os.path.join(dir_of_executable, '..'))
+ sys.path.insert(0, path_to_project_root)
+ os.chdir(path_to_project_root)
+ run()
++

@@ -1,0 +1,29 @@
+From 0cf80b31f2ca3dae4660ef494703cd8ca3dd3dd8 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Tue, 21 Mar 2017 13:13:30 -0400
+Subject: [PATCH] feat(pywifiphisher):remove timeinterval argument
+
+This patch will remove the timeinterval argument from the command
+line argument section of wifiphisher. It is deprecated and no
+longer applies.
+---
+ wifiphisher/pywifiphisher.py | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index c89cb291..79618a49 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -61,11 +61,7 @@ def parse_args():
+               "Example: -iI ppp0"
+               )
+     )
+-    parser.add_argument(
+-        "-t",
+-        "--timeinterval",
+-        help=("Choose the time interval between DEAUTH packets being sent")
+-    )
++
+     parser.add_argument(
+         "-dP",
+         "--deauthpackets",

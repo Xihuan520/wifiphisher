@@ -1,0 +1,28 @@
+From c68857091366c7fbde2e898808cea448c486da51 Mon Sep 17 00:00:00 2001
+From: Anakin_Tung <Anakin_Tung@novatek.com.tw>
+Date: Tue, 18 Apr 2017 19:56:28 +0800
+Subject: [PATCH] Fixed the bug for getting the channel# for a malformed
+ beacon. When the beacon is malformed, one cannot index the Dot11Elt and also
+ cannot get the correct channel#.
+
+---
+ wifiphisher/common/recon.py | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 25b250c6..39b3309e 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -212,7 +212,11 @@ def _create_ap_with_info(self, packet):
+         """
+ 
+         elt_section = packet[dot11.Dot11Elt]
+-        channel = str(ord(packet[dot11.Dot11Elt:3].info))
++        try:
++            channel = str(ord(packet[dot11.Dot11Elt:3].info))
++        except (TypeError, IndexError):
++            return
++
+         mac_address = packet.addr3
+         name = None
+         encryption_type = None

@@ -1,0 +1,74 @@
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html b/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html
+index ceb5f709..5cf4eab3 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html
+@@ -193,7 +193,7 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade</h2>
+   <!-- Start footer -->
+   <footer class="footer">
+     <div class="container text-center">
+-      <p class="text-muted">© {{ target_ap_vendor }} 2019, All Rights Reserved.</p>
++      <p class="text-muted">© {{ target_ap_vendor }} <script>document.write(new Date().getFullYear())</script>, All Rights Reserved.</p>
+     </div>
+   </footer>
+   <!-- End footer -->
+@@ -413,10 +413,7 @@ <h4 class="modal-title">Information</h4>
+ 			input.disabled = true;
+ 		}
+   }
+-  
+-// update copyright year
+-var theDate=new Date(); 
+-document.getElementsByClassName("text-muted")[0].innerHTML = "© {{ target_ap_vendor }} " + theDate.getFullYear() + ", All Rights Reserved.";
++ 
+ 
+ </script>
+ </body>
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html b/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
+index 83c76336..f06c81cb 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
+@@ -207,7 +207,7 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade In Progres
+   <!-- Start footer -->
+   <footer class="footer">
+     <div class="container text-center">
+-      <p class="text-muted">©  2019, All Rights Reserved.</p>
++      <p class="text-muted">©  <script>document.write(new Date().getFullYear())</script>, All Rights Reserved.</p>
+     </div>
+   </footer>
+   <!-- End footer -->
+@@ -315,11 +315,6 @@ <h4 class="modal-title">Information</h4>
+ // start the progress bar
+ fakeProgress($('#instance'), duration, onDone);
+ 
+-// update copyright year
+-var theDate=new Date(); 
+-document.getElementsByClassName("text-muted")[0].innerHTML = "©  " + theDate.getFullYear() + ", All Rights Reserved.";
+-
+-
+ </script>
+ </body>
+ </html>
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html b/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
+index e54536e1..f06c81cb 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
+@@ -207,7 +207,7 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade In Progres
+   <!-- Start footer -->
+   <footer class="footer">
+     <div class="container text-center">
+-      <p class="text-muted">©  2019, All Rights Reserved.</p>
++      <p class="text-muted">©  <script>document.write(new Date().getFullYear())</script>, All Rights Reserved.</p>
+     </div>
+   </footer>
+   <!-- End footer -->
+@@ -315,10 +315,6 @@ <h4 class="modal-title">Information</h4>
+ // start the progress bar
+ fakeProgress($('#instance'), duration, onDone);
+ 
+-// update copyright year
+-var theDate=new Date(); 
+-document.getElementsByClassName("text-muted")[0].innerHTML = "©  " + theDate.getFullYear() + ", All Rights Reserved.";
+-
+ </script>
+ </body>
+ </html>

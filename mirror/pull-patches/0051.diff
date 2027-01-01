@@ -1,0 +1,20 @@
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 53de2316..5b175f34 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -674,13 +674,13 @@ def get_hostapd():
+ 
+ if __name__ == "__main__":
+ 
++    # Parse args
++    args = parse_args()
+     # Are you root?
+     if os.geteuid():
+         sys.exit('[' + R + '-' + W + '] Please run as root')
+     # Get hostapd if needed
+     get_hostapd()
+-    # Parse args
+-    args = parse_args()
+ 
+     # Start HTTP server in a background thread
+     Handler = HTTPRequestHandler

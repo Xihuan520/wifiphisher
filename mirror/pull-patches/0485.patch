@@ -1,0 +1,22 @@
+From 623acbb5c043928fa0441aa6e5fd6d17f93c6d0b Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Fri, 3 Mar 2017 15:37:14 -0500
+Subject: [PATCH] chore(travis): make sure travis install latest software
+
+This patch will make sure that travis installs the latest version of all the dependencies.
+---
+ .travis.yml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/.travis.yml b/.travis.yml
+index 909b4101..13099162 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -4,6 +4,7 @@ python:
+   - "2.7"
+ 
+ before_install:
++  - sudo apt-get -qq update
+   - sudo apt-get install -y hostapd dnsmasq
+ 
+ install:

@@ -1,0 +1,374 @@
+diff --git a/tests/test_firewall.py b/tests/test_firewall.py
+new file mode 100644
+index 00000000..0bbdea7b
+--- /dev/null
++++ b/tests/test_firewall.py
+@@ -0,0 +1,90 @@
++import mock
++import wifiphisher.common.firewall as firewall
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_run_command_no_error(popen):
++    """
++    Test run_command which results in no errors
++    """
++    popen.return_value.communicate.return_value = (None, "")
++
++    command = "ls -l".split()
++
++    assert firewall.run_command(command) == (True, None)
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_run_command_error(popen):
++    """
++    Test run_command which results in an errors
++    """
++    error_message = "SOME ERROR"
++    popen.return_value.communicate.return_value = (None, error_message)
++
++    command = "ls -l".split()
++
++    assert firewall.run_command(command) == (False, error_message)
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_clear_rules_no_error(popen):
++    """
++    Test clear_rules which results in no errors
++    """
++    popen.return_value.communicate.return_value = (None, "")
++
++    assert firewall.clear_rules() == (True, None)
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_clear_rules_error(popen):
++    """
++    Test clear_rules which results in an error
++    """
++    error_message = "ERROR"
++    popen.return_value.communicate.return_value = (None, error_message)
++
++    assert firewall.clear_rules() == (False, error_message)
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_redirect_to_localhost_no_error(popen):
++    """
++    Test redirect_to_localhost which results in no error
++    """
++    popen.return_value.communicate.return_value = (None, "")
++
++    assert firewall.redirect_to_localhost() == (True, None)
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_redirect_to_localhost_error(popen):
++    """
++    Test redirect_to_localhost which results in an error
++    """
++    error_message = "ERROR"
++    popen.return_value.communicate.return_value = (None, error_message)
++
++    assert firewall.redirect_to_localhost() == (False, error_message)
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_enable_internet_no_error(popen):
++    """
++    Test enable_internet which results in no error
++    """
++    popen.return_value.communicate.return_value = (None, "")
++
++    assert firewall.enable_internet("wlan0", "eth0") == (True, None)
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_enable_internet_error(popen):
++    """
++    Test enable_internet which results in an error
++    """
++    error_message = "ERROR"
++    popen.return_value.communicate.return_value = (None, error_message)
++
++    assert firewall.enable_internet("wlan0", "eth0") == (False, error_message)
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index d6418fd2..a9891b5c 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -2,6 +2,7 @@
+ # -*- coding: utf-8 -*-
+ #pylint: skip-file
+ import os
++import collections
+ 
+ dir_of_executable = os.path.dirname(__file__)
+ path_to_project_root = os.path.abspath(
+@@ -132,3 +133,6 @@
+ 
+ # Fourway handshake extension
+ CONST_A = "Pairwise key expansion"
++
++RESULT = collections.namedtuple("Result", "status, error_message")
++RESULT_NO_ERROR = RESULT(True, None)
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index c1bdea2e..44732050 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -1,46 +1,125 @@
+-#pylint: skip-file
+ import subprocess
+-from wifiphisher.common.constants import *
+-
+-class Fw():
+-
+-    def __init__(self):
+-        pass
+-
+-    def nat(self, internal_interface, external_interface):
+-        subprocess.call(
+-            ('iptables -t nat -A POSTROUTING -o %s -j MASQUERADE'
+-            % (external_interface,)),
+-            shell=True)
+-
+-        subprocess.call(
+-            ('iptables -A FORWARD -i %s -o %s -j ACCEPT'
+-            % (internal_interface, external_interface)),
+-            shell=True)
+-
+-    def clear_rules(self):
+-        subprocess.call('iptables -F', shell=True)
+-        subprocess.call('iptables -X', shell=True)
+-        subprocess.call('iptables -t nat -F', shell=True)
+-        subprocess.call('iptables -t nat -X', shell=True)
+-
+-    def redirect_requests_localhost(self):
+-        subprocess.call(
+-            ('iptables -t nat -A PREROUTING -p tcp --dport 80 -j DNAT --to-destination %s:%s'
+-             % (NETWORK_GW_IP, PORT)),
+-            shell=True)
+-        subprocess.call(
+-            ('iptables -t nat -A PREROUTING -p udp --dport 53 -j DNAT --to-destination %s:%s'
+-             % (NETWORK_GW_IP, 53)),
+-            shell=True)
+-        subprocess.call(
+-            ('iptables -t nat -A PREROUTING -p tcp --dport 53 -j DNAT --to-destination %s:%s'
+-             % (NETWORK_GW_IP, 53)),
+-            shell=True)
+-        subprocess.call(
+-            ('iptables -t nat -A PREROUTING -p tcp --dport 443 -j DNAT --to-destination %s:%s'
+-             % (NETWORK_GW_IP, SSL_PORT)),
+-            shell=True)
+-
+-    def on_exit(self):
+-        self.clear_rules()
++import wifiphisher.common.constants as constants
++
++
++def run_command(command):
++    """
++    Run the given command and return status of completion and any
++    possible errors
++
++    :param command: The command that should be run
++    :type command: list
++    :return: A namedtuple containing completion status followed by an error
++        or None
++    :rtype: namedtuple(status=bool, error_message=None or str)
++    :raises OSError: In case the command does not exist
++    :Example:
++
++        >>> command = ["ls", "-l"]
++        >>> run_command(command)
++        Result(status=True, error_message=None)
++
++        >>> command = ["ls", "---"]
++        >>> run_command(command)
++        Result(status=False, error_message="ls: cannot access ' ---'")
++    """
++    _, error = subprocess.Popen(
++        command, stdout=subprocess.PIPE, stderr=subprocess.PIPE).communicate()
++
++    return (constants.RESULT(False, error)
++            if error else constants.RESULT_NO_ERROR)
++
++
++def clear_rules():
++    """
++    Clear(reset) all the firewall rules back to default state and
++    return a tuple containing completion status followed by the first
++    error that occurred or None
++
++    :return: A tuple containing completion status followed by an error
++        or None
++    :rtype: namedtuple(status=bool, error_message=None or str)
++    :Example:
++
++        >>> clear_rules()
++        Result(status=True, error_message=None)
++
++        >>> clear_rules()
++        Result(status=False, error_message="SOME ERROR HAPPENED")
++    """
++    base0 = "iptables -{}"
++    base1 = "iptables -t nat -{}"
++    commands = [
++        base0.format("F").split(),
++        base0.format("X").split(),
++        base1.format("F").split(),
++        base1.format("X").split()
++    ]
++
++    error = list(filter(lambda result: result[1], map(run_command, commands)))
++
++    return error[0] if error else constants.RESULT_NO_ERROR
++
++
++def redirect_to_localhost():
++    """
++    Configure firewall such that all request are redirected to local
++    host
++
++    :return: A namedtuple containing completion status followed by an error
++        or None
++    :rtype: Result(status=bool, error_message=None or str)
++    :Example:
++
++        >>> redirect_to_localhost()
++        Result(status=True, error_message=None)
++
++        >>> redirect_to_localhost()
++        Result(status=False, error_message="SOME ERROR HAPPNED")
++    """
++    base = "iptables -t nat -A PREROUTING -p {} --dport {} -j DNAT --to-destination {}:{}"
++    commands = [
++        base.format("tcp", 80, constants.NETWORK_GW_IP,
++                    constants.PORT).split(),
++        base.format("tcp", 53, constants.NETWORK_GW_IP, 53).split(),
++        base.format("tcp", constants.SSL_PORT, constants.NETWORK_GW_IP,
++                    constants.SSL_PORT).split(),
++        base.format("udp", 53, constants.NETWORK_GW_IP, 53).split(),
++        "sysctl -w net.ipv4.conf.all.route_localnet=1".split()
++    ]
++
++    error = list(filter(lambda result: result[1], map(run_command, commands)))
++
++    return error[0] if error else constants.RESULT_NO_ERROR
++
++
++def enable_internet(in_interface, out_interface):
++    """
++    Enable internet by forwarding connection to out_interface
++
++    :param in_interface: Name of an interface for input
++    :param out_interface: Name of an interface for output
++    :type in_interface: str
++    :type out_interface: str
++    :return: A namedtuple containing completion status followed by an error
++        or None
++    :rtype: Result(status=bool, error_message=None or str)
++    :Example:
++
++        >>> enable_internet("wlan0", "eth0")
++        Result(True, None)
++
++        >>> enable_internet("wlan1", "wlan2")
++        Result(False, "SOME ERROR HAPPENED")
++    """
++    commands = [
++        "iptables -t nat -A POSTROUTING -o {} -j MASQUERADE".format(
++            out_interface).split(),
++        "iptables -A FORWARD -i {} -o {} -j ACCEPT".format(
++            in_interface,
++            out_interface).split(), "sysctl -w net.ipv4.ip_forward=1".split()
++    ]
++
++    error = list(filter(lambda result: result[1], map(run_command, commands)))
++
++    return error[0] if error else constants.RESULT_NO_ERROR
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 34e2ba2e..10115e37 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -161,27 +161,6 @@ def setup_logging(args):
+         should_roll_over and root_logger.handlers[0].doRollover()
+         logger.info("Starting Wifiphisher")
+ 
+-def set_ip_fwd():
+-    """
+-    Set kernel variables.
+-    """
+-    Popen(
+-        ['sysctl', '-w', 'net.ipv4.ip_forward=1'],
+-        stdout=DN,
+-        stderr=PIPE
+-    )
+-
+-
+-def set_route_localnet():
+-    """
+-    Set kernel variables.
+-    """
+-    Popen(
+-        ['sysctl', '-w', 'net.ipv4.conf.all.route_localnet=1'],
+-        stdout=DN,
+-        stderr=PIPE
+-    )
+-
+ 
+ def kill_interfering_procs():
+     """
+@@ -229,7 +208,6 @@ def __init__(self):
+         self.network_manager = interfaces.NetworkManager()
+         self.template_manager = phishingpage.TemplateManager()
+         self.access_point = accesspoint.AccessPoint()
+-        self.fw = firewall.Fw()
+         self.em = extensions.ExtensionManager(self.network_manager)
+         self.opmode = opmode.OpMode()
+ 
+@@ -251,7 +229,13 @@ def stop(self):
+         self.access_point.on_exit()
+         self.network_manager.on_exit()
+         self.template_manager.on_exit()
+-        self.fw.on_exit()
++
++        clear_rules_result = firewall.clear_rules()
++        if not clear_rules_result.status:
++            message = ("Failed to reset the routing rules:\n{}"
++                       .format(clear_rules_result.error_message))
++            print(message)
++            logger.error(message)
+ 
+         if os.path.isfile('/tmp/wifiphisher-webserver.tmp'):
+             os.remove('/tmp/wifiphisher-webserver.tmp')
+@@ -386,12 +370,23 @@ def start(self):
+                 logger.info("Changing {} MAC address to {}".format(mon_iface, mon_mac))
+                 print ("[{0}+{1}] Changing {2} MAC addr to {3}".format(G, W, mon_iface, mon_mac))
+ 
+-        if self.opmode.internet_sharing_enabled():
+-            self.fw.nat(ap_iface, args.internetinterface)
+-            set_ip_fwd()
++        enable_internet_result = firewall.enable_internet(ap_iface, args.internetinterface)
++        if (self.opmode.internet_sharing_enabled() and
++                not enable_internet_result.status):
++            message = ("Failed to enable internet with the following error:\n{}"
++                       .format(enable_internet_result.error_message))
++            print(message)
++            logger.error(message)
++            self.stop()
+         else:
+-            self.fw.redirect_requests_localhost()
+-        set_route_localnet()
++            redirect_to_localhost_result = firewall.redirect_to_localhost()
++
++            if not redirect_to_localhost_result.status:
++                message = ("Failed to redirect all request to local host:\n{}"
++                           .format(redirect_to_localhost_result.error_message))
++                print(message)
++                logger.error(message)
++                self.stop()
+ 
+         print '[' + T + '*' + W + '] Cleared leases, started DHCP, set up iptables'
+         time.sleep(1)

@@ -1,0 +1,22 @@
+wlx6cfdb9882614  IEEE 802.11  ESSID:off/any  
+          Mode:Managed  Access Point: Not-Associated   Tx-Power=20 dBm   
+          Retry short  long limit:2   RTS thr:off   Fragment thr:off
+          Encryption key:off
+          Power Management:off
+          
+wlp2s0    IEEE 802.11  ESSID:"2,4G_from_Bill_Gates"  
+          Mode:Managed  Frequency:2.422 GHz  Access Point: 10:50:72:21:69:28   
+          Bit Rate=72.2 Mb/s   Tx-Power=20 dBm   
+          Retry short limit:7   RTS thr=2347 B   Fragment thr:off
+          Encryption key:off
+          Power Management:on
+          Link Quality=70/70  Signal level=-32 dBm  
+          Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
+          Tx excessive retries:0  Invalid misc:20   Missed beacon:0
+
+wlx0013ef3f006e  IEEE 802.11  ESSID:off/any  
+          Mode:Managed  Access Point: Not-Associated   Tx-Power=20 dBm   
+          Retry short  long limit:2   RTS thr:off   Fragment thr:off
+          Encryption key:off
+          Power Management:off
+          

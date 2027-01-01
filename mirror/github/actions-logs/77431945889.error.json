@@ -1,0 +1,8 @@
+{
+  "run_id": 26302793786,
+  "job_id": 77431945889,
+  "returncode": 1,
+  "stdout": "{\"message\":\"Server Error\",\"documentation_url\":\"https://docs.github.com/rest/actions/workflow-jobs#download-job-logs-for-a-workflow-run\",\"status\":\"410\"}",
+  "stderr": "gh: Server Error (HTTP 410)\n",
+  "at": "2027-01-01T06:25:51.557445+00:00"
+}

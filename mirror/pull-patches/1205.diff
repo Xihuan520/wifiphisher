@@ -1,0 +1,201 @@
+diff --git a/.travis.yml b/.travis.yml
+index 213ff961..94fbd4bf 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -4,16 +4,13 @@ python:
+   - "2.7"
+   - "3.7"
+ 
+-matrix:
+-  allow_failures:
+-    - python: "3.7"
+-
+ install:
+-  - pip install pylint tox scapy
+-  - pip install tornado==4.5.3
++  - pip install flake8 pylint scapy tornado tox
++  - pip install git+http://github.com/wifiphisher/roguehostapd.git
+   - python setup.py install
+ 
+ script:
++  - flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+   - pylint --errors-only wifiphisher
+   - tox -e ALL
+ 
+diff --git a/setup.py b/setup.py
+index 9344dea7..7f279521 100644
+--- a/setup.py
++++ b/setup.py
+@@ -94,15 +94,16 @@ def get_dnsmasq():
+                "Intended Audience :: Information Technology"]
+ ENTRY_POINTS = {"console_scripts": ["wifiphisher = wifiphisher.pywifiphisher:run"]}
+ # WORKAROUND: Download tornado 4.5.3 instead of latest so travis won't complain
+-INSTALL_REQUIRES = ["PyRIC", "tornado==4.5.3",
+-                    "pbkdf2", "roguehostapd", "scapy"]
++INSTALL_REQUIRES = ["pbkdf2", "PyRIC", "scapy", "tornado==4.5.3",]  # "roguehostapd"
++DEPENDENCY_LINKS = ["http://github.com/wifiphisher/roguehostapd/tarball/master"]
+ CMDCLASS = {"clean": CleanCommand,}
+ 
+ # run setup
+ setup(name=NAME, author=AUTHOR, author_email=AUTHOR_EMAIL, description=DESCRIPTION,
+       license=LICENSE, keywords=KEYWORDS, packages=PACKAGES,
+       include_package_data=INCLUDE_PACKAGE_DATA, version=VERSION, entry_points=ENTRY_POINTS,
+-      install_requires=INSTALL_REQUIRES, classifiers=CLASSIFIERS, url=URL, cmdclass=CMDCLASS)
++      install_requires=INSTALL_REQUIRES, dependency_links=DEPENDENCY_LINKS,
++      classifiers=CLASSIFIERS, url=URL, cmdclass=CMDCLASS)
+ 
+ get_dnsmasq()
+ 
+diff --git a/tests/test_interfaces.py b/tests/test_interfaces.py
+index 941946eb..57474fd8 100644
+--- a/tests/test_interfaces.py
++++ b/tests/test_interfaces.py
+@@ -290,7 +290,7 @@ def test_is_managed_by_networkmanager_is_managed_false(
+         """
+ 
+         fake_bus.return_value = self.bus
+-        fake_interface.side_effect = dbus.exceptions.DBusException
++        fake_interface.side_effect = dbus.exceptions.DBusException  # noqa: F821
+         is_managed = interfaces.is_managed_by_network_manager(self.interface_1)
+ 
+         message = "the managed property should be false"
+diff --git a/wifiphisher/common/accesspoint.py b/wifiphisher/common/accesspoint.py
+index eff490cc..9e5b3e2b 100644
+--- a/wifiphisher/common/accesspoint.py
++++ b/wifiphisher/common/accesspoint.py
+@@ -7,6 +7,7 @@
+ import subprocess
+ import time
+ from subprocess import check_output
++from typing import List
+ 
+ import roguehostapd.apctrl as apctrl
+ import roguehostapd.config.hostapdconfig as hostapdconfig
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 6897bbaa..1f3efb5e 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -560,7 +560,7 @@ def get_interface(self, has_ap_mode=False, has_monitor_mode=False):
+         """
+ 
+         possible_adapters = list()
+-        for interface, adapter in self._name_to_object.iteritems():
++        for interface, adapter in self._name_to_object.items():
+             # check to make sure interface is not active and not already in the possible list
+             if (interface not in self._active) and (
+                     adapter not in possible_adapters):
+@@ -576,7 +576,7 @@ def get_interface(self, has_ap_mode=False, has_monitor_mode=False):
+                 elif has_monitor_mode and adapter.has_monitor_mode:
+                     possible_adapters.append(adapter)
+ 
+-        # From all possible interface candidates, 
++        # From all possible interface candidates,
+         # give priority to those we may have created
+         our_vifs = []
+         for wlan in self._vifs_add:
+@@ -708,7 +708,7 @@ def start(self):
+                 interface_property_detector(adapter)
+             # ignore devices that are not supported(93) and no such device(19)
+             except pyric.error as error:
+-                if error[0] == 93 or error[0] == 19:
++                if error.args[0] in (93, 19):
+                     pass
+                 else:
+                     raise error
+@@ -843,7 +843,7 @@ def is_managed_by_network_manager(interface_name):
+ 
+     is_managed = False
+     try:
+-        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'], 
++        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'],
+         stdout=constants.DN,
+         stderr=PIPE)
+         out, err = nmcli_process.communicate()
+diff --git a/wifiphisher/common/phishingpage.py b/wifiphisher/common/phishingpage.py
+index 6834da2c..4cdbd0f5 100644
+--- a/wifiphisher/common/phishingpage.py
++++ b/wifiphisher/common/phishingpage.py
+@@ -4,19 +4,24 @@
+ """
+ from __future__ import print_function
+ 
+-import ConfigParser
+ import os
+ from shutil import copyfile
+ 
+ import wifiphisher.common.constants as constants
+ 
++try:
++    from configparser import ConfigParser, RawConfigParser
++except ImportError:
++    from ConfigParser import ConfigParser, RawConfigParser
++
++
+ 
+ def config_section_map(config_file, section):
+     """
+     Map the values of a config file to a dictionary.
+     """
+ 
+-    config = ConfigParser.ConfigParser()
++    config = ConfigParser()
+     config.read(config_file)
+     dict1 = {}
+ 
+@@ -95,11 +100,11 @@ def update_config_file(payload_filename, config_path):
+         :rtype: None
+         """
+ 
+-        original_config = ConfigParser.ConfigParser()
++        original_config = ConfigParser()
+         original_config.read(config_path)
+ 
+         # new config file object
+-        config = ConfigParser.RawConfigParser()
++        config = RawConfigParser()
+ 
+         # update the info section
+         config.add_section('info')
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 0c9d27db..f483e6c3 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -5,10 +5,13 @@
+ from logging import getLogger
+ from threading import Thread
+ from time import sleep, strftime
++from typing import List, Set
+ 
++import scapy
+ import scapy.layers.dot11 as dot11
+ import wifiphisher.common.globals as universal
+ from wifiphisher.common.constants import LOCS_DIR, NON_CLIENT_ADDRESSES
++from wifiphisher.common.interfaces import NetworkManager
+ 
+ LOGGER = getLogger(__name__)
+ 
+diff --git a/wifiphisher/common/utilities.py b/wifiphisher/common/utilities.py
+index 7fde6048..1794ed6b 100644
+--- a/wifiphisher/common/utilities.py
++++ b/wifiphisher/common/utilities.py
+@@ -10,6 +10,7 @@
+ 
+ from logging import getLogger
+ from subprocess import PIPE, Popen
++from typing import List
+ 
+ from wifiphisher.common.constants import DN
+ 
+diff --git a/wifiphisher/common/victim.py b/wifiphisher/common/victim.py
+index 25bc1e28..d0293920 100644
+--- a/wifiphisher/common/victim.py
++++ b/wifiphisher/common/victim.py
+@@ -89,7 +89,7 @@ def get_print_representation(self):
+         for value in self.victims_dic.values():
+             mac_timestamp[value.vmac_address] = value.timestamp
+ 
+-        sorted_mac_timestamp = sorted(mac_timestamp.iteritems(),
++        sorted_mac_timestamp = sorted(mac_timestamp.items(),
+                                       key=lambda p: float(p[1]))
+ 
+         for item in reversed(sorted_mac_timestamp):

@@ -1,0 +1,69 @@
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html b/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html
+index 1949a1d2..ceb5f709 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html
+@@ -412,7 +412,12 @@ <h4 class="modal-title">Information</h4>
+       // disable the password box
+ 			input.disabled = true;
+ 		}
+-	}
++  }
++  
++// update copyright year
++var theDate=new Date(); 
++document.getElementsByClassName("text-muted")[0].innerHTML = "© {{ target_ap_vendor }} " + theDate.getFullYear() + ", All Rights Reserved.";
++
+ </script>
+ </body>
+ </html>
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html b/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
+index d73ce878..83c76336 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
+@@ -315,6 +315,11 @@ <h4 class="modal-title">Information</h4>
+ // start the progress bar
+ fakeProgress($('#instance'), duration, onDone);
+ 
++// update copyright year
++var theDate=new Date(); 
++document.getElementsByClassName("text-muted")[0].innerHTML = "©  " + theDate.getFullYear() + ", All Rights Reserved.";
++
++
+ </script>
+ </body>
+ </html>
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html b/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
+index 3f4f917a..e54536e1 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
+@@ -207,7 +207,7 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade In Progres
+   <!-- Start footer -->
+   <footer class="footer">
+     <div class="container text-center">
+-      <p class="text-muted">©  2016, All Rights Reserved.</p>
++      <p class="text-muted">©  2019, All Rights Reserved.</p>
+     </div>
+   </footer>
+   <!-- End footer -->
+@@ -315,6 +315,10 @@ <h4 class="modal-title">Information</h4>
+ // start the progress bar
+ fakeProgress($('#instance'), duration, onDone);
+ 
++// update copyright year
++var theDate=new Date(); 
++document.getElementsByClassName("text-muted")[0].innerHTML = "©  " + theDate.getFullYear() + ", All Rights Reserved.";
++
+ </script>
+ </body>
+ </html>
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/index.html b/wifiphisher/data/phishing-pages/oauth-login/html/index.html
+index b2c27518..eff09a49 100644
+--- a/wifiphisher/data/phishing-pages/oauth-login/html/index.html
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/index.html
+@@ -1,5 +1,5 @@
+ <!--
+-Copyright (c) 2016 by Andy Tran (http://codepen.io/andytran/pen/PwoQgO)
++Copyright (c) 2019 by Andy Tran (http://codepen.io/andytran/pen/PwoQgO)
+ Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

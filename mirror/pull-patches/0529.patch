@@ -1,0 +1,55 @@
+From 28a79c73084ff03f96168f9f00eb8ed8df5e118c Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Tue, 21 Mar 2017 13:04:08 -0400
+Subject: [PATCH] feat(pywifiphisher):remove skip argument
+
+This patch will remove the skip argument from the command line
+argument section of wifiphisher. It is removed because it is
+deprecated and no longer applies.
+---
+ wifiphisher/pywifiphisher.py | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 85117293..c89cb291 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -37,11 +37,7 @@
+ def parse_args():
+     # Create the arguments
+     parser = argparse.ArgumentParser()
+-    parser.add_argument(
+-        "-s",
+-        "--skip",
+-        help="Skip deauthing this MAC address. Example: -s 00:11:BB:33:44:AA"
+-    )
++
+     parser.add_argument(
+         "-jI",
+         "--jamminginterface",
+@@ -548,7 +544,7 @@ def stop(self):
+ 
+         if os.path.isfile('/tmp/wifiphisher-webserver.tmp'):
+             os.remove('/tmp/wifiphisher-webserver.tmp')
+-     
++
+         print '[' + R + '!' + W + '] Closing'
+         sys.exit(0)
+ 
+@@ -692,13 +688,13 @@ def start(self):
+         # mode for network discovery before (e.g. when --nojamming is enabled).
+         self.network_manager.set_interface_mode(ap_iface, "managed")
+         # Start AP
+-        self.access_point.set_interface(ap_iface.get_name())        
++        self.access_point.set_interface(ap_iface.get_name())
+         self.access_point.set_channel(channel)
+         self.access_point.set_essid(essid)
+         if args.presharedkey:
+-            self.access_point.set_psk(args.presharedkey)              
++            self.access_point.set_psk(args.presharedkey)
+         if args.internetinterface:
+-            self.access_point.set_internet_interface(args.presharedkey)              
++            self.access_point.set_internet_interface(args.presharedkey)
+         print '[' + T + '*' + W + '] Starting the fake access point...'
+         try:
+             self.access_point.start()

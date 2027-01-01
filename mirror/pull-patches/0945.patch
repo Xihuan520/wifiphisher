@@ -1,0 +1,496 @@
+From 5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8 Mon Sep 17 00:00:00 2001
+From: Unknown <dissfalling@gmail.com>
+Date: Sun, 10 Jun 2018 17:23:52 +0300
+Subject: [PATCH 01/13] Locale checker
+
+---
+ wifiphisher/common/interfaces.py | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 57a42fd5..68d246c6 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -10,9 +10,18 @@
+ import pyric
+ import pyric.pyw as pyw
+ import wifiphisher.common.constants as constants
++import locale
+ 
+ logger = logging.getLogger("wifiphisher.interfaces")
+ 
++# definition of the system language and language constants
++current_locale = locale.getdefaultlocale()
++
++state_unmanaged = "unmanaged"
++
++if current_locale[0] == "ru_RU":
++    state_unmanaged = "не настроенно".splitlines()
++
+ 
+ class InvalidInterfaceError(Exception):
+     """ Exception class to raise in case of a invalid interface """
+@@ -836,11 +845,11 @@ def is_managed_by_network_manager(interface_name):
+     try:
+         out = check_output(["nmcli", "dev"])
+         for l in out.splitlines():
+-            #TODO: If the device is managed and user has nmcli installed, 
++            #TODO: If the device is managed and user has nmcli installed,
+             # we can probably do a "nmcli dev set wlan0 managed no"
+-            if interface_name in l and "unmanaged" not in l:
++            if interface_name in l and state_unmanaged not in l:
+                 is_managed = True
+-    # NetworkManager service is not running so the devices must be unmanaged 
++    # NetworkManager service is not running so the devices must be unmanaged
+     # (CalledProcessError)
+     # Or nmcli is not installed...
+     except:
+
+From 833d4d6e5665a7856d743c8757e9a9019fc97c0b Mon Sep 17 00:00:00 2001
+From: Unknown <dissfalling@gmail.com>
+Date: Sun, 10 Jun 2018 17:53:16 +0300
+Subject: [PATCH 02/13] ASCII fix
+
+---
+ wifiphisher/common/interfaces.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 68d246c6..ed948d17 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -20,7 +20,7 @@
+ state_unmanaged = "unmanaged"
+ 
+ if current_locale[0] == "ru_RU":
+-    state_unmanaged = "не настроенно".splitlines()
++    state_unmanaged = "\xd0\xbd\xd0\xb5 \xd0\xbd\xd0\xb0\xd1\x81\xd1\x82\xd1\x80\xd0\xbe\xd0\xb5\xd0\xbd\xd0\xbd\xd0\xbe" # не настроенно
+ 
+ 
+ class InvalidInterfaceError(Exception):
+
+From 0a03c9246d57fe085957bcbfbc8032b00cb50ef8 Mon Sep 17 00:00:00 2001
+From: Unknown <dissfalling@gmail.com>
+Date: Sun, 10 Jun 2018 20:09:15 +0300
+Subject: [PATCH 03/13] utf-8 source encoding
+
+---
+ wifiphisher/common/interfaces.py | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index ed948d17..9167f945 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -1,3 +1,5 @@
++# -*- coding: utf-8 -*-
++
+ """
+ This module was made to handle all the interface related operations of
+ the program
+@@ -20,7 +22,7 @@
+ state_unmanaged = "unmanaged"
+ 
+ if current_locale[0] == "ru_RU":
+-    state_unmanaged = "\xd0\xbd\xd0\xb5 \xd0\xbd\xd0\xb0\xd1\x81\xd1\x82\xd1\x80\xd0\xbe\xd0\xb5\xd0\xbd\xd0\xbd\xd0\xbe" # не настроенно
++    state_unmanaged = "не настроенно".splitlines()
+ 
+ 
+ class InvalidInterfaceError(Exception):
+
+From 47b74422a0b55796aa627e48af1eac28c4b051bd Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Mon, 11 Jun 2018 12:02:40 -0400
+Subject: [PATCH 04/13] Add python3 branch to travis check
+
+Since python3 branch was added to move the code to python3 the travis
+must be run on there as well.
+seealso #937
+---
+ .travis.yml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/.travis.yml b/.travis.yml
+index af3be07b..4a967948 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -20,6 +20,7 @@ script:
+ branches:
+   only:
+   - master
++  - python3
+ 
+ notifications:
+   email:
+
+From 42b9ede33ace83241bbfd19cdd29803586d7049f Mon Sep 17 00:00:00 2001
+From: Unknown <dissfalling@gmail.com>
+Date: Tue, 12 Jun 2018 09:12:36 +0300
+Subject: [PATCH 05/13] Manually changing the language constant of the terminal
+
+Popen required because native BASH methods ('export' etc.) unsupported by functions like 'check_output'
+---
+ wifiphisher/common/interfaces.py | 34 ++++++++++++++++++--------------
+ 1 file changed, 19 insertions(+), 15 deletions(-)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 9167f945..070aa3db 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -8,22 +8,15 @@
+ import random
+ from collections import defaultdict
+ from subprocess import check_output
++from subprocess import Popen
++from subprocess import PIPE
+ import logging
+ import pyric
+ import pyric.pyw as pyw
+ import wifiphisher.common.constants as constants
+-import locale
+ 
+ logger = logging.getLogger("wifiphisher.interfaces")
+ 
+-# definition of the system language and language constants
+-current_locale = locale.getdefaultlocale()
+-
+-state_unmanaged = "unmanaged"
+-
+-if current_locale[0] == "ru_RU":
+-    state_unmanaged = "не настроенно".splitlines()
+-
+ 
+ class InvalidInterfaceError(Exception):
+     """ Exception class to raise in case of a invalid interface """
+@@ -845,12 +838,23 @@ def is_managed_by_network_manager(interface_name):
+ 
+     is_managed = False
+     try:
+-        out = check_output(["nmcli", "dev"])
+-        for l in out.splitlines():
+-            #TODO: If the device is managed and user has nmcli installed,
+-            # we can probably do a "nmcli dev set wlan0 managed no"
+-            if interface_name in l and state_unmanaged not in l:
+-                is_managed = True
++        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'], stdout=PIPE);
++        out, err = nmcli_process.communicate();
++
++        if err == None:
++            for l in out.splitlines():
++                #TODO: If the device is managed and user has nmcli installed,
++                # we can probably do a "nmcli dev set wlan0 managed no"
++                if interface_name in l:
++                    if interface_name in l and "unmanaged" not in l:
++                        is_managed = True
++                else:
++                    logger.error('Error obtaining base process output')
++                    logger.error('Ignored checking for managed devices by NM')
++        else:
++            logger.error('Error opening the base process')
++            logger.error('Ignored checking for managed devices by NM')
++
+     # NetworkManager service is not running so the devices must be unmanaged
+     # (CalledProcessError)
+     # Or nmcli is not installed...
+
+From 33b7725f775aa32e6d17356f916b8010eccd7f3d Mon Sep 17 00:00:00 2001
+From: Unknown <dissfalling@gmail.com>
+Date: Tue, 12 Jun 2018 09:20:23 +0300
+Subject: [PATCH 06/13] Closing basic process
+
+---
+ wifiphisher/common/interfaces.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 070aa3db..9f891936 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -855,6 +855,8 @@ def is_managed_by_network_manager(interface_name):
+             logger.error('Error opening the base process')
+             logger.error('Ignored checking for managed devices by NM')
+ 
++        nmcli_process.stdout.close();
++
+     # NetworkManager service is not running so the devices must be unmanaged
+     # (CalledProcessError)
+     # Or nmcli is not installed...
+
+From d6ff3ee85b048b75f367134a73cadbba66d06649 Mon Sep 17 00:00:00 2001
+From: Unknown <dissfalling@gmail.com>
+Date: Thu, 14 Jun 2018 10:09:32 +0300
+Subject: [PATCH 07/13] Fix optimisation
+
+---
+ wifiphisher/common/interfaces.py | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 9f891936..4d08b5b8 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -838,22 +838,20 @@ def is_managed_by_network_manager(interface_name):
+ 
+     is_managed = False
+     try:
+-        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'], stdout=PIPE);
+-        out, err = nmcli_process.communicate();
++        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'], stdout=PIPE)
++        out, err = nmcli_process.communicate()
+ 
+-        if err == None:
++        if err == None and out != "":
+             for l in out.splitlines():
+                 #TODO: If the device is managed and user has nmcli installed,
+                 # we can probably do a "nmcli dev set wlan0 managed no"
+                 if interface_name in l:
+-                    if interface_name in l and "unmanaged" not in l:
++                    if "unmanaged" not in l:
+                         is_managed = True
+                 else:
+-                    logger.error('Error obtaining base process output')
+-                    logger.error('Ignored checking for managed devices by NM')
++                    logger.error("Failed to make NetworkManager ignore interface %s", interface_name)
+         else:
+-            logger.error('Error opening the base process')
+-            logger.error('Ignored checking for managed devices by NM')
++            logger.error("Failed to check if interface %s is managed by NetworkManager", interface_name)
+ 
+         nmcli_process.stdout.close();
+ 
+
+From 0c113eb637154579a50d6565334625bb01b807bd Mon Sep 17 00:00:00 2001
+From: Unknown <dissfalling@gmail.com>
+Date: Sun, 10 Jun 2018 17:23:52 +0300
+Subject: [PATCH 08/13] Locale checker
+
+---
+ wifiphisher/common/interfaces.py | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 57a42fd5..68d246c6 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -10,9 +10,18 @@
+ import pyric
+ import pyric.pyw as pyw
+ import wifiphisher.common.constants as constants
++import locale
+ 
+ logger = logging.getLogger("wifiphisher.interfaces")
+ 
++# definition of the system language and language constants
++current_locale = locale.getdefaultlocale()
++
++state_unmanaged = "unmanaged"
++
++if current_locale[0] == "ru_RU":
++    state_unmanaged = "не настроенно".splitlines()
++
+ 
+ class InvalidInterfaceError(Exception):
+     """ Exception class to raise in case of a invalid interface """
+@@ -836,11 +845,11 @@ def is_managed_by_network_manager(interface_name):
+     try:
+         out = check_output(["nmcli", "dev"])
+         for l in out.splitlines():
+-            #TODO: If the device is managed and user has nmcli installed, 
++            #TODO: If the device is managed and user has nmcli installed,
+             # we can probably do a "nmcli dev set wlan0 managed no"
+-            if interface_name in l and "unmanaged" not in l:
++            if interface_name in l and state_unmanaged not in l:
+                 is_managed = True
+-    # NetworkManager service is not running so the devices must be unmanaged 
++    # NetworkManager service is not running so the devices must be unmanaged
+     # (CalledProcessError)
+     # Or nmcli is not installed...
+     except:
+
+From 77dcec5a6ca9927eacd9c7169197bcc687a672e3 Mon Sep 17 00:00:00 2001
+From: Unknown <dissfalling@gmail.com>
+Date: Sun, 10 Jun 2018 17:53:16 +0300
+Subject: [PATCH 09/13] ASCII fix
+
+---
+ wifiphisher/common/interfaces.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 68d246c6..ed948d17 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -20,7 +20,7 @@
+ state_unmanaged = "unmanaged"
+ 
+ if current_locale[0] == "ru_RU":
+-    state_unmanaged = "не настроенно".splitlines()
++    state_unmanaged = "\xd0\xbd\xd0\xb5 \xd0\xbd\xd0\xb0\xd1\x81\xd1\x82\xd1\x80\xd0\xbe\xd0\xb5\xd0\xbd\xd0\xbd\xd0\xbe" # не настроенно
+ 
+ 
+ class InvalidInterfaceError(Exception):
+
+From dff66f63548c97517959684770a08280ceddbb35 Mon Sep 17 00:00:00 2001
+From: Unknown <dissfalling@gmail.com>
+Date: Sun, 10 Jun 2018 20:09:15 +0300
+Subject: [PATCH 10/13] utf-8 source encoding
+
+---
+ wifiphisher/common/interfaces.py | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index ed948d17..9167f945 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -1,3 +1,5 @@
++# -*- coding: utf-8 -*-
++
+ """
+ This module was made to handle all the interface related operations of
+ the program
+@@ -20,7 +22,7 @@
+ state_unmanaged = "unmanaged"
+ 
+ if current_locale[0] == "ru_RU":
+-    state_unmanaged = "\xd0\xbd\xd0\xb5 \xd0\xbd\xd0\xb0\xd1\x81\xd1\x82\xd1\x80\xd0\xbe\xd0\xb5\xd0\xbd\xd0\xbd\xd0\xbe" # не настроенно
++    state_unmanaged = "не настроенно".splitlines()
+ 
+ 
+ class InvalidInterfaceError(Exception):
+
+From 2020ea86c52eaedea6d7c502bb9067192cdc46c4 Mon Sep 17 00:00:00 2001
+From: Unknown <dissfalling@gmail.com>
+Date: Tue, 12 Jun 2018 09:12:36 +0300
+Subject: [PATCH 11/13] Manually changing the language constant of the terminal
+
+Popen required because native BASH methods ('export' etc.) unsupported by functions like 'check_output'
+---
+ wifiphisher/common/interfaces.py | 34 ++++++++++++++++++--------------
+ 1 file changed, 19 insertions(+), 15 deletions(-)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 9167f945..070aa3db 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -8,22 +8,15 @@
+ import random
+ from collections import defaultdict
+ from subprocess import check_output
++from subprocess import Popen
++from subprocess import PIPE
+ import logging
+ import pyric
+ import pyric.pyw as pyw
+ import wifiphisher.common.constants as constants
+-import locale
+ 
+ logger = logging.getLogger("wifiphisher.interfaces")
+ 
+-# definition of the system language and language constants
+-current_locale = locale.getdefaultlocale()
+-
+-state_unmanaged = "unmanaged"
+-
+-if current_locale[0] == "ru_RU":
+-    state_unmanaged = "не настроенно".splitlines()
+-
+ 
+ class InvalidInterfaceError(Exception):
+     """ Exception class to raise in case of a invalid interface """
+@@ -845,12 +838,23 @@ def is_managed_by_network_manager(interface_name):
+ 
+     is_managed = False
+     try:
+-        out = check_output(["nmcli", "dev"])
+-        for l in out.splitlines():
+-            #TODO: If the device is managed and user has nmcli installed,
+-            # we can probably do a "nmcli dev set wlan0 managed no"
+-            if interface_name in l and state_unmanaged not in l:
+-                is_managed = True
++        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'], stdout=PIPE);
++        out, err = nmcli_process.communicate();
++
++        if err == None:
++            for l in out.splitlines():
++                #TODO: If the device is managed and user has nmcli installed,
++                # we can probably do a "nmcli dev set wlan0 managed no"
++                if interface_name in l:
++                    if interface_name in l and "unmanaged" not in l:
++                        is_managed = True
++                else:
++                    logger.error('Error obtaining base process output')
++                    logger.error('Ignored checking for managed devices by NM')
++        else:
++            logger.error('Error opening the base process')
++            logger.error('Ignored checking for managed devices by NM')
++
+     # NetworkManager service is not running so the devices must be unmanaged
+     # (CalledProcessError)
+     # Or nmcli is not installed...
+
+From 3a30064dad92da860690073c387c83574ffe09e9 Mon Sep 17 00:00:00 2001
+From: Unknown <dissfalling@gmail.com>
+Date: Tue, 12 Jun 2018 09:20:23 +0300
+Subject: [PATCH 12/13] Closing basic process
+
+---
+ wifiphisher/common/interfaces.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 070aa3db..9f891936 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -855,6 +855,8 @@ def is_managed_by_network_manager(interface_name):
+             logger.error('Error opening the base process')
+             logger.error('Ignored checking for managed devices by NM')
+ 
++        nmcli_process.stdout.close();
++
+     # NetworkManager service is not running so the devices must be unmanaged
+     # (CalledProcessError)
+     # Or nmcli is not installed...
+
+From 791ba6779c96507d6fa8a0ec0f90300c4aecd446 Mon Sep 17 00:00:00 2001
+From: Unknown <dissfalling@gmail.com>
+Date: Thu, 14 Jun 2018 10:09:32 +0300
+Subject: [PATCH 13/13] Fix optimisation
+
+---
+ wifiphisher/common/interfaces.py | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 9f891936..4d08b5b8 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -838,22 +838,20 @@ def is_managed_by_network_manager(interface_name):
+ 
+     is_managed = False
+     try:
+-        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'], stdout=PIPE);
+-        out, err = nmcli_process.communicate();
++        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'], stdout=PIPE)
++        out, err = nmcli_process.communicate()
+ 
+-        if err == None:
++        if err == None and out != "":
+             for l in out.splitlines():
+                 #TODO: If the device is managed and user has nmcli installed,
+                 # we can probably do a "nmcli dev set wlan0 managed no"
+                 if interface_name in l:
+-                    if interface_name in l and "unmanaged" not in l:
++                    if "unmanaged" not in l:
+                         is_managed = True
+                 else:
+-                    logger.error('Error obtaining base process output')
+-                    logger.error('Ignored checking for managed devices by NM')
++                    logger.error("Failed to make NetworkManager ignore interface %s", interface_name)
+         else:
+-            logger.error('Error opening the base process')
+-            logger.error('Ignored checking for managed devices by NM')
++            logger.error("Failed to check if interface %s is managed by NetworkManager", interface_name)
+ 
+         nmcli_process.stdout.close();
+ 

@@ -1,0 +1,191 @@
+diff --git a/setup.py b/setup.py
+index bf90681a..8aae7411 100644
+--- a/setup.py
++++ b/setup.py
+@@ -7,7 +7,6 @@
+ import sys
+ import os
+ from setuptools import setup, find_packages, Command
+-import wifiphisher.common.constants as constants
+ 
+ 
+ class CleanCommand(Command):
+@@ -20,42 +19,6 @@ def finalize_options(self):
+     def run(self):
+         os.system('rm -vrf ./build ./dist ./*.pyc ./*.tgz ./*.egg-info')
+ 
+-def get_dnsmasq():
+-    """
+-    Try to install dnsmasq on host machine if not present
+-
+-    :return: None
+-    :rtype: None
+-    """
+-
+-    if not os.path.isfile("/usr/sbin/dnsmasq"):
+-        install = raw_input(("[" + constants.T + "*" + constants.W + "] dnsmasq not found " +
+-                             "in /usr/sbin/dnsmasq, " + "install now? [y/n] "))
+-
+-        if install == "y":
+-            if os.path.isfile("/usr/bin/pacman"):
+-                os.system("pacman -S dnsmasq")
+-            elif os.path.isfile("/usr/bin/yum"):
+-                os.system("yum install dnsmasq")
+-            else:
+-                os.system("apt-get -y install dnsmasq")
+-        else:
+-            sys.exit(("[" + constants.R + "-" + constants.W + "] dnsmasq " +
+-                      "not found in /usr/sbin/dnsmasq"))
+-
+-    if not os.path.isfile("/usr/sbin/dnsmasq"):
+-        dnsmasq_message = ("\n[" + constants.R + "-" + constants.W +
+-                           "] Unable to install the \'dnsmasq\' package!\n" + "[" + constants.T +
+-                           "*" + constants.W + "] This process requires a persistent internet " +
+-                           "connection!\nPlease follow the link below to configure your " +
+-                           "sources.list\n" + constants.B + "http://docs.kali.org/general-use/" +
+-                           "kali-linux-sources-list-repositories\n" + constants.W + "[" +
+-                           constants.G + "+" + constants.W + "] Run apt-get update for changes " +
+-                           "to take effect.\n" + "[" + constants.G + "+" + constants.W + "] " +
+-                           "Rerun the script to install dnsmasq.\n[" + constants.R + "!" +
+-                           constants.W + "] Closing")
+-
+-        sys.exit(dnsmasq_message)
+ 
+ # setup settings
+ NAME = "wifiphisher"
+@@ -88,8 +51,6 @@ def get_dnsmasq():
+       include_package_data=INCLUDE_PACKAGE_DATA, version=VERSION, entry_points=ENTRY_POINTS,
+       install_requires=INSTALL_REQUIRES, classifiers=CLASSIFIERS, url=URL, cmdclass=CMDCLASS)
+ 
+-get_dnsmasq()
+-
+ print()
+ print("                     _  __ _       _     _     _               ")
+ print("                    (_)/ _(_)     | |   (_)   | |              ")
+diff --git a/tests/test_dependencies.py b/tests/test_dependencies.py
+new file mode 100644
+index 00000000..0b5fde60
+--- /dev/null
++++ b/tests/test_dependencies.py
+@@ -0,0 +1,36 @@
++import mock
++from subprocess import CalledProcessError
++from wifiphisher.common.dependencies import (is_installed,
++                                             find_missing_dependencies)
++
++
++@mock.patch(
++    "wifiphisher.common.dependencies.check_call", spec=True, return_value=True)
++def test_is_installed_installed_true(_):
++    """Test function when an application is installed."""
++    assert is_installed("myApplication")
++
++
++@mock.patch(
++    "wifiphisher.common.dependencies.check_call",
++    spec=True,
++    side_effect=CalledProcessError(1, "cmd", None))
++def test_is_installed_installed_false(_):
++    """Test function when an application is not installed."""
++    assert not is_installed("noApplication")
++
++
++@mock.patch(
++    "wifiphisher.common.dependencies.check_call", spec=True, return_value=True)
++def test_find_missing_dependencies_all_installed(_):
++    """Test function when all dependecies are installed."""
++    assert find_missing_dependencies() == []
++
++
++@mock.patch(
++    "wifiphisher.common.dependencies.check_call",
++    spec=True,
++    side_effect=CalledProcessError(1, "cmd", None))
++def test_find_missing_dependencies_all_not_installed(_):
++    """Test function when all not dependecies are installed."""
++    assert find_missing_dependencies()[:2] == ["dnsmasq", "iptables"]
+diff --git a/wifiphisher/common/dependencies.py b/wifiphisher/common/dependencies.py
+new file mode 100644
+index 00000000..5e42d039
+--- /dev/null
++++ b/wifiphisher/common/dependencies.py
+@@ -0,0 +1,38 @@
++"""Handle dependency check.
++
++This module checks for all the required dependency needed for full
++function.
++"""
++from __future__ import unicode_literals
++from __future__ import print_function
++from __future__ import division
++from __future__ import absolute_import
++from itertools import ifilterfalse
++from subprocess import (check_call, CalledProcessError)
++from wifiphisher.common.constants import DN
++
++
++def is_installed(application):
++    # type: (str) -> bool
++    """Check if application is installed.
++
++    Return True if application is installed and False otherwise.
++    """
++    try:
++        check_call(["which", application], stdout=DN, stderr=DN)
++    except CalledProcessError:
++        return False
++
++    return True
++
++
++def find_missing_dependencies():
++    # type: () -> List[str]
++    """Check all required dependencies are installed.
++
++    Check to see if all the required depedencies are installed. It will
++    return a list of all missing dependencies.
++    """
++    dependencies = ["dnsmasq", "iptables"]
++
++    return list(ifilterfalse(is_installed, dependencies))
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 11f085c3..16a23512 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -27,6 +27,7 @@
+ import wifiphisher.common.accesspoint as accesspoint
+ import wifiphisher.common.tui as tui
+ import wifiphisher.common.opmode as opmode
++from wifiphisher.common.dependencies import find_missing_dependencies
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -43,7 +44,7 @@ def parse_args():
+     parser.add_argument(
+         "-i",
+         "--interface",
+-        help=("Manually choose an interface that supports both AP and monitor " + 
++        help=("Manually choose an interface that supports both AP and monitor " +
+               "modes for spawning the rogue AP as well as mounting additional " +
+               "Wi-Fi attacks from Extensions (i.e. deauth). " +
+               "Example: -i wlan1"))
+@@ -297,6 +298,19 @@ def try_change_mac(self, iface_name, mac_address=None):
+             print("[{0}!{1}] {2}").format(R, W, err)
+ 
+     def start(self):
++        missing_dependencies = find_missing_dependencies()
++        if missing_dependencies:
++            message = "The following dependencies are missing:"
++            logger.error(message)
++            print(message)
++            for dependency in missing_dependencies:
++                logger.error(dependency)
++                print(dependency)
++
++            message = "Please install and try again."
++            logger.error(message)
++            print(message)
++            sys.exit()
+ 
+         # First of - are you root?
+         if os.geteuid():

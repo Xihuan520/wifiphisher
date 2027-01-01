@@ -1,0 +1,838 @@
+diff --git a/docs/Makefile b/docs/Makefile
+new file mode 100644
+index 00000000..a463e9cb
+--- /dev/null
++++ b/docs/Makefile
+@@ -0,0 +1,230 @@
++# Makefile for Sphinx documentation
++#
++
++# You can set these variables from the command line.
++SPHINXOPTS    =
++SPHINXBUILD   = sphinx-build
++PAPER         =
++BUILDDIR      = _build
++
++# User-friendly check for sphinx-build
++ifeq ($(shell which $(SPHINXBUILD) >/dev/null 2>&1; echo $$?), 1)
++	$(error The '$(SPHINXBUILD)' command was not found. Make sure you have Sphinx installed, then set the SPHINXBUILD environment variable to point to the full path of the '$(SPHINXBUILD)' executable. Alternatively you can add the directory with the executable to your PATH. If you don\'t have Sphinx installed, grab it from http://sphinx-doc.org/)
++endif
++
++# Internal variables.
++PAPEROPT_a4     = -D latex_paper_size=a4
++PAPEROPT_letter = -D latex_paper_size=letter
++ALLSPHINXOPTS   = -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) .
++# the i18n builder cannot share the environment and doctrees with the others
++I18NSPHINXOPTS  = $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) .
++
++.PHONY: help
++help:
++	@echo "Please use \`make <target>' where <target> is one of"
++	@echo "  html       to make standalone HTML files"
++	@echo "  dirhtml    to make HTML files named index.html in directories"
++	@echo "  singlehtml to make a single large HTML file"
++	@echo "  pickle     to make pickle files"
++	@echo "  json       to make JSON files"
++	@echo "  htmlhelp   to make HTML files and a HTML help project"
++	@echo "  qthelp     to make HTML files and a qthelp project"
++	@echo "  applehelp  to make an Apple Help Book"
++	@echo "  devhelp    to make HTML files and a Devhelp project"
++	@echo "  epub       to make an epub"
++	@echo "  epub3      to make an epub3"
++	@echo "  latex      to make LaTeX files, you can set PAPER=a4 or PAPER=letter"
++	@echo "  latexpdf   to make LaTeX files and run them through pdflatex"
++	@echo "  latexpdfja to make LaTeX files and run them through platex/dvipdfmx"
++	@echo "  text       to make text files"
++	@echo "  man        to make manual pages"
++	@echo "  texinfo    to make Texinfo files"
++	@echo "  info       to make Texinfo files and run them through makeinfo"
++	@echo "  gettext    to make PO message catalogs"
++	@echo "  changes    to make an overview of all changed/added/deprecated items"
++	@echo "  xml        to make Docutils-native XML files"
++	@echo "  pseudoxml  to make pseudoxml-XML files for display purposes"
++	@echo "  linkcheck  to check all external links for integrity"
++	@echo "  doctest    to run all doctests embedded in the documentation (if enabled)"
++	@echo "  coverage   to run coverage check of the documentation (if enabled)"
++	@echo "  dummy      to check syntax errors of document sources"
++
++.PHONY: clean
++clean:
++	rm -rf $(BUILDDIR)/*
++
++.PHONY: html
++html:
++	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(BUILDDIR)/html
++	@echo
++	@echo "Build finished. The HTML pages are in $(BUILDDIR)/html."
++
++.PHONY: dirhtml
++dirhtml:
++	$(SPHINXBUILD) -b dirhtml $(ALLSPHINXOPTS) $(BUILDDIR)/dirhtml
++	@echo
++	@echo "Build finished. The HTML pages are in $(BUILDDIR)/dirhtml."
++
++.PHONY: singlehtml
++singlehtml:
++	$(SPHINXBUILD) -b singlehtml $(ALLSPHINXOPTS) $(BUILDDIR)/singlehtml
++	@echo
++	@echo "Build finished. The HTML page is in $(BUILDDIR)/singlehtml."
++
++.PHONY: pickle
++pickle:
++	$(SPHINXBUILD) -b pickle $(ALLSPHINXOPTS) $(BUILDDIR)/pickle
++	@echo
++	@echo "Build finished; now you can process the pickle files."
++
++.PHONY: json
++json:
++	$(SPHINXBUILD) -b json $(ALLSPHINXOPTS) $(BUILDDIR)/json
++	@echo
++	@echo "Build finished; now you can process the JSON files."
++
++.PHONY: htmlhelp
++htmlhelp:
++	$(SPHINXBUILD) -b htmlhelp $(ALLSPHINXOPTS) $(BUILDDIR)/htmlhelp
++	@echo
++	@echo "Build finished; now you can run HTML Help Workshop with the" \
++	      ".hhp project file in $(BUILDDIR)/htmlhelp."
++
++.PHONY: qthelp
++qthelp:
++	$(SPHINXBUILD) -b qthelp $(ALLSPHINXOPTS) $(BUILDDIR)/qthelp
++	@echo
++	@echo "Build finished; now you can run "qcollectiongenerator" with the" \
++	      ".qhcp project file in $(BUILDDIR)/qthelp, like this:"
++	@echo "# qcollectiongenerator $(BUILDDIR)/qthelp/Wifiphisher.qhcp"
++	@echo "To view the help file:"
++	@echo "# assistant -collectionFile $(BUILDDIR)/qthelp/Wifiphisher.qhc"
++
++.PHONY: applehelp
++applehelp:
++	$(SPHINXBUILD) -b applehelp $(ALLSPHINXOPTS) $(BUILDDIR)/applehelp
++	@echo
++	@echo "Build finished. The help book is in $(BUILDDIR)/applehelp."
++	@echo "N.B. You won't be able to view it unless you put it in" \
++	      "~/Library/Documentation/Help or install it in your application" \
++	      "bundle."
++
++.PHONY: devhelp
++devhelp:
++	$(SPHINXBUILD) -b devhelp $(ALLSPHINXOPTS) $(BUILDDIR)/devhelp
++	@echo
++	@echo "Build finished."
++	@echo "To view the help file:"
++	@echo "# mkdir -p $$HOME/.local/share/devhelp/Wifiphisher"
++	@echo "# ln -s $(BUILDDIR)/devhelp $$HOME/.local/share/devhelp/Wifiphisher"
++	@echo "# devhelp"
++
++.PHONY: epub
++epub:
++	$(SPHINXBUILD) -b epub $(ALLSPHINXOPTS) $(BUILDDIR)/epub
++	@echo
++	@echo "Build finished. The epub file is in $(BUILDDIR)/epub."
++
++.PHONY: epub3
++epub3:
++	$(SPHINXBUILD) -b epub3 $(ALLSPHINXOPTS) $(BUILDDIR)/epub3
++	@echo
++	@echo "Build finished. The epub3 file is in $(BUILDDIR)/epub3."
++
++.PHONY: latex
++latex:
++	$(SPHINXBUILD) -b latex $(ALLSPHINXOPTS) $(BUILDDIR)/latex
++	@echo
++	@echo "Build finished; the LaTeX files are in $(BUILDDIR)/latex."
++	@echo "Run \`make' in that directory to run these through (pdf)latex" \
++	      "(use \`make latexpdf' here to do that automatically)."
++
++.PHONY: latexpdf
++latexpdf:
++	$(SPHINXBUILD) -b latex $(ALLSPHINXOPTS) $(BUILDDIR)/latex
++	@echo "Running LaTeX files through pdflatex..."
++	$(MAKE) -C $(BUILDDIR)/latex all-pdf
++	@echo "pdflatex finished; the PDF files are in $(BUILDDIR)/latex."
++
++.PHONY: latexpdfja
++latexpdfja:
++	$(SPHINXBUILD) -b latex $(ALLSPHINXOPTS) $(BUILDDIR)/latex
++	@echo "Running LaTeX files through platex and dvipdfmx..."
++	$(MAKE) -C $(BUILDDIR)/latex all-pdf-ja
++	@echo "pdflatex finished; the PDF files are in $(BUILDDIR)/latex."
++
++.PHONY: text
++text:
++	$(SPHINXBUILD) -b text $(ALLSPHINXOPTS) $(BUILDDIR)/text
++	@echo
++	@echo "Build finished. The text files are in $(BUILDDIR)/text."
++
++.PHONY: man
++man:
++	$(SPHINXBUILD) -b man $(ALLSPHINXOPTS) $(BUILDDIR)/man
++	@echo
++	@echo "Build finished. The manual pages are in $(BUILDDIR)/man."
++
++.PHONY: texinfo
++texinfo:
++	$(SPHINXBUILD) -b texinfo $(ALLSPHINXOPTS) $(BUILDDIR)/texinfo
++	@echo
++	@echo "Build finished. The Texinfo files are in $(BUILDDIR)/texinfo."
++	@echo "Run \`make' in that directory to run these through makeinfo" \
++	      "(use \`make info' here to do that automatically)."
++
++.PHONY: info
++info:
++	$(SPHINXBUILD) -b texinfo $(ALLSPHINXOPTS) $(BUILDDIR)/texinfo
++	@echo "Running Texinfo files through makeinfo..."
++	make -C $(BUILDDIR)/texinfo info
++	@echo "makeinfo finished; the Info files are in $(BUILDDIR)/texinfo."
++
++.PHONY: gettext
++gettext:
++	$(SPHINXBUILD) -b gettext $(I18NSPHINXOPTS) $(BUILDDIR)/locale
++	@echo
++	@echo "Build finished. The message catalogs are in $(BUILDDIR)/locale."
++
++.PHONY: changes
++changes:
++	$(SPHINXBUILD) -b changes $(ALLSPHINXOPTS) $(BUILDDIR)/changes
++	@echo
++	@echo "The overview file is in $(BUILDDIR)/changes."
++
++.PHONY: linkcheck
++linkcheck:
++	$(SPHINXBUILD) -b linkcheck $(ALLSPHINXOPTS) $(BUILDDIR)/linkcheck
++	@echo
++	@echo "Link check complete; look for any errors in the above output " \
++	      "or in $(BUILDDIR)/linkcheck/output.txt."
++
++.PHONY: doctest
++doctest:
++	$(SPHINXBUILD) -b doctest $(ALLSPHINXOPTS) $(BUILDDIR)/doctest
++	@echo "Testing of doctests in the sources finished, look at the " \
++	      "results in $(BUILDDIR)/doctest/output.txt."
++
++.PHONY: coverage
++coverage:
++	$(SPHINXBUILD) -b coverage $(ALLSPHINXOPTS) $(BUILDDIR)/coverage
++	@echo "Testing of coverage in the sources finished, look at the " \
++	      "results in $(BUILDDIR)/coverage/python.txt."
++
++.PHONY: xml
++xml:
++	$(SPHINXBUILD) -b xml $(ALLSPHINXOPTS) $(BUILDDIR)/xml
++	@echo
++	@echo "Build finished. The XML files are in $(BUILDDIR)/xml."
++
++.PHONY: pseudoxml
++pseudoxml:
++	$(SPHINXBUILD) -b pseudoxml $(ALLSPHINXOPTS) $(BUILDDIR)/pseudoxml
++	@echo
++	@echo "Build finished. The pseudo-XML files are in $(BUILDDIR)/pseudoxml."
++
++.PHONY: dummy
++dummy:
++	$(SPHINXBUILD) -b dummy $(ALLSPHINXOPTS) $(BUILDDIR)/dummy
++	@echo
++	@echo "Build finished. Dummy builder generates no files."
+diff --git a/docs/_static/getting_started/install_browser_download.gif b/docs/_static/getting_started/install_browser_download.gif
+new file mode 100644
+index 00000000..0f6d94b7
+Binary files /dev/null and b/docs/_static/getting_started/install_browser_download.gif differ
+diff --git a/docs/_static/getting_started/install_browser_open.gif b/docs/_static/getting_started/install_browser_open.gif
+new file mode 100644
+index 00000000..ff815bf9
+Binary files /dev/null and b/docs/_static/getting_started/install_browser_open.gif differ
+diff --git a/docs/_static/getting_started/install_browser_page.gif b/docs/_static/getting_started/install_browser_page.gif
+new file mode 100644
+index 00000000..9b0268fb
+Binary files /dev/null and b/docs/_static/getting_started/install_browser_page.gif differ
+diff --git a/docs/_static/getting_started/install_browser_zip.gif b/docs/_static/getting_started/install_browser_zip.gif
+new file mode 100644
+index 00000000..bba72756
+Binary files /dev/null and b/docs/_static/getting_started/install_browser_zip.gif differ
+diff --git a/docs/_static/getting_started/install_git.gif b/docs/_static/getting_started/install_git.gif
+new file mode 100644
+index 00000000..8f4961d2
+Binary files /dev/null and b/docs/_static/getting_started/install_git.gif differ
+diff --git a/docs/_static/getting_started/install_pip.gif b/docs/_static/getting_started/install_pip.gif
+new file mode 100644
+index 00000000..0f1fec7d
+Binary files /dev/null and b/docs/_static/getting_started/install_pip.gif differ
+diff --git a/docs/_static/wifiphisher_logo.png b/docs/_static/wifiphisher_logo.png
+new file mode 100644
+index 00000000..f850e9b8
+Binary files /dev/null and b/docs/_static/wifiphisher_logo.png differ
+diff --git a/docs/api.rst b/docs/api.rst
+new file mode 100644
+index 00000000..5b900283
+--- /dev/null
++++ b/docs/api.rst
+@@ -0,0 +1,130 @@
++==============
++API Refrence
++==============
++
++-----------------------
++Command Line Arguments
++-----------------------
++
++.. _help:
++.. function:: -h
++              --help
++
++    Show this help message and exit
++
++    .. hint::
++      .. code-block:: bash
++
++        [sudo] wifiphisher -h
++
++      .. code-block:: bash
++
++        [sudo] wifiphisher --help
++
++.. _jamming interface:
++.. function:: -jI
++              --jamminginterface
++
++    Manually choose an interface that supports monitor mode for deauthenticating the victims.
++
++    .. hint::
++      .. code-block:: bash
++
++        [sudo] wifiphisher -jI wlan1
++
++      .. code-block:: bash
++
++        [sudo] wifiphisher --jamminginterface wlan1
++
++    .. warning::
++      The same interface can **not** be used for both `jamming interface`_ and `ap interface`_ .
++
++.. _ap interface:
++.. function:: -aI
++              --apinterface
++
++    Manually choose an interface that supports AP mode for spawning an AP.
++
++    .. hint::
++      .. code-block:: bash
++
++        [sudo] wifiphisher -aI wlan1
++
++      .. code-block:: bash
++
++        [sudo] wifiphisher --apinterface wlan1
++
++    .. warning::
++      The same interface can **not** be used for both `jamming interface`_ and `ap interface`_ .
++
++.. _no jamming:
++.. function:: -nJ
++              --nojamming
++
++    Skip the deauthentication phase. When this option is used, only one wireless interface is
++    required.
++
++    .. hint::
++      .. code-block:: bash
++
++        [sudo] wifiphisher -nJ
++
++      .. code-block:: bash
++
++        [sudo] wifiphisher -nojamming
++
++.. _essid:
++.. function:: -e
++              --essid
++
++    Enter the ESSID of the rogue access point you would like to create.
++
++    .. hint::
++      .. code-block:: bash
++
++        [sudo] wifiphisher -e "FREE WIFI"
++
++      .. code-block:: bash
++
++        [sudo] wifiphisher --essid "FREE WIFI"
++
++    .. warning::
++      This option will skip access point selection phase.
++
++.. _phishing scenario:
++.. function:: -p
++              --phishingscenario
++
++    Choose the phishing scenario to run.This option will skip the scenario selection phase.
++
++    .. hint::
++      .. code-block:: bash
++
++        [sudo] wifiphisher -p firmware_upgrade
++
++      .. code-block:: bash
++
++        [sudo] wifiphisher --phishingscenario firmware_upgrade
++
++    .. note::
++      The name of the phishing scenario you specify here must match the folder name of the
++      phishing scenario not it's actual name.
++
++    .. warning::
++      This option will skip phishing scenario selection phase. This option will also raise an error
++      if the specified phishing scenario is not found.
++
++.. _pre shared key:
++.. function:: -pk
++              --presharedkey
++
++    Add WPA/WPA2 protection on the rogue access point.
++
++    .. hint::
++      .. code-block:: bash
++
++        [sudo] wifiphisher -pk s3cr3tp4ssw0rd
++
++      .. code-block:: bash
++
++        [sudo] wifiphisher --presharedkey s3cr3tp4ssw0rd
+diff --git a/docs/conf.py b/docs/conf.py
+new file mode 100644
+index 00000000..74030df2
+--- /dev/null
++++ b/docs/conf.py
+@@ -0,0 +1,293 @@
++# -*- coding: utf-8 -*-
++#
++# Wifiphisher documentation build configuration file, created by
++# sphinx-quickstart on Wed Mar 15 18:38:21 2017.
++#
++# This file is execfile()d with the current directory set to its
++# containing dir.
++#
++# Note that not all possible configuration values are present in this
++# autogenerated file.
++#
++# All configuration values have a default; values that are commented out
++# serve to show the default.
++
++import sys
++import os
++
++# If extensions (or modules to document with autodoc) are in another directory,
++# add these directories to sys.path here. If the directory is relative to the
++# documentation root, use os.path.abspath to make it absolute, like shown here.
++sys.path.insert(0, os.path.abspath('..'))
++sys.path.insert(0, os.path.abspath('../wifiphisher'))
++sys.path.insert(0, os.path.abspath('../wifiphisher/common'))
++
++# -- General configuration ------------------------------------------------
++
++# If your documentation needs a minimal Sphinx version, state it here.
++#needs_sphinx = '1.0'
++
++# Add any Sphinx extension module names here, as strings. They can be
++# extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
++# ones.
++extensions = [
++    'sphinx.ext.autodoc',
++    'sphinx.ext.todo',
++    'sphinx.ext.coverage',
++    'sphinx.ext.viewcode',
++]
++
++# Add any paths that contain templates here, relative to this directory.
++templates_path = ['_templates']
++
++# The suffix(es) of source filenames.
++# You can specify multiple suffix as a list of string:
++# source_suffix = ['.rst', '.md']
++source_suffix = '.rst'
++
++# The encoding of source files.
++#source_encoding = 'utf-8-sig'
++
++# The master toctree document.
++master_doc = 'index'
++
++# General information about the project.
++project = u'Wifiphisher'
++copyright = u'2017, George Chatzisofroniou'
++author = u'George Chatzisofroniou'
++
++# The version info for the project you're documenting, acts as replacement for
++# |version| and |release|, also used in various other places throughout the
++# built documents.
++#
++# The short X.Y version.
++version = u'1.2'
++# The full version, including alpha/beta/rc tags.
++release = u'1.2'
++
++# The language for content autogenerated by Sphinx. Refer to documentation
++# for a list of supported languages.
++#
++# This is also used if you do content translation via gettext catalogs.
++# Usually you set "language" from the command line for these cases.
++#language = None
++
++# There are two options for replacing |today|: either, you set today to some
++# non-false value, then it is used:
++#today = ''
++# Else, today_fmt is used as the format for a strftime call.
++#today_fmt = '%B %d, %Y'
++
++# List of patterns, relative to source directory, that match files and
++# directories to ignore when looking for source files.
++# This patterns also effect to html_static_path and html_extra_path
++exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
++
++# The reST default role (used for this markup: `text`) to use for all
++# documents.
++#default_role = None
++
++# If true, '()' will be appended to :func: etc. cross-reference text.
++#add_function_parentheses = True
++
++# If true, the current module name will be prepended to all description
++# unit titles (such as .. function::).
++#add_module_names = True
++
++# If true, sectionauthor and moduleauthor directives will be shown in the
++# output. They are ignored by default.
++#show_authors = False
++
++# The name of the Pygments (syntax highlighting) style to use.
++pygments_style = 'sphinx'
++
++# A list of ignored prefixes for module index sorting.
++#modindex_common_prefix = []
++
++# If true, keep warnings as "system message" paragraphs in the built documents.
++#keep_warnings = False
++
++# If true, `todo` and `todoList` produce output, else they produce nothing.
++todo_include_todos = True
++
++
++# -- Options for HTML output ----------------------------------------------
++
++# The theme to use for HTML and HTML Help pages.  See the documentation for
++# a list of builtin themes.
++html_theme = 'sphinx_rtd_theme'
++
++# Theme options are theme-specific and customize the look and feel of a theme
++# further.  For a list of options available for each theme, see the
++# documentation.
++#html_theme_options = {}
++
++# Add any paths that contain custom themes here, relative to this directory.
++#html_theme_path = []
++
++# The name for this set of Sphinx documents.
++# "<project> v<release> documentation" by default.
++html_title = u'Wifiphisher Documentation'
++
++# A shorter title for the navigation bar.  Default is the same as html_title.
++#html_short_title = None
++
++# The name of an image file (relative to this directory) to place at the top
++# of the sidebar.
++html_logo = "_static/wifiphisher_logo.png"
++
++# The name of an image file (relative to this directory) to use as a favicon of
++# the docs.  This file should be a Windows icon file (.ico) being 16x16 or 32x32
++# pixels large.
++#html_favicon = None
++
++# Add any paths that contain custom static files (such as style sheets) here,
++# relative to this directory. They are copied after the builtin static files,
++# so a file named "default.css" will overwrite the builtin "default.css".
++html_static_path = ['_static']
++
++# Add any extra paths that contain custom files (such as robots.txt or
++# .htaccess) here, relative to this directory. These files are copied
++# directly to the root of the documentation.
++#html_extra_path = []
++
++# If not None, a 'Last updated on:' timestamp is inserted at every page
++# bottom, using the given strftime format.
++# The empty string is equivalent to '%b %d, %Y'.
++#html_last_updated_fmt = None
++
++# If true, SmartyPants will be used to convert quotes and dashes to
++# typographically correct entities.
++#html_use_smartypants = True
++
++# Custom sidebar templates, maps document names to template names.
++#html_sidebars = {}
++
++# Additional templates that should be rendered to pages, maps page names to
++# template names.
++#html_additional_pages = {}
++
++# If false, no module index is generated.
++#html_domain_indices = True
++
++# If false, no index is generated.
++#html_use_index = True
++
++# If true, the index is split into individual pages for each letter.
++#html_split_index = False
++
++# If true, links to the reST sources are added to the pages.
++#html_show_sourcelink = True
++
++# If true, "Created using Sphinx" is shown in the HTML footer. Default is True.
++#html_show_sphinx = True
++
++# If true, "(C) Copyright ..." is shown in the HTML footer. Default is True.
++#html_show_copyright = True
++
++# If true, an OpenSearch description file will be output, and all pages will
++# contain a <link> tag referring to it.  The value of this option must be the
++# base URL from which the finished HTML is served.
++#html_use_opensearch = ''
++
++# This is the file name suffix for HTML files (e.g. ".xhtml").
++#html_file_suffix = None
++
++# Language to be used for generating the HTML full-text search index.
++# Sphinx supports the following languages:
++#   'da', 'de', 'en', 'es', 'fi', 'fr', 'hu', 'it', 'ja'
++#   'nl', 'no', 'pt', 'ro', 'ru', 'sv', 'tr', 'zh'
++#html_search_language = 'en'
++
++# A dictionary with options for the search language support, empty by default.
++# 'ja' uses this config value.
++# 'zh' user can custom change `jieba` dictionary path.
++#html_search_options = {'type': 'default'}
++
++# The name of a javascript file (relative to the configuration directory) that
++# implements a search results scorer. If empty, the default will be used.
++#html_search_scorer = 'scorer.js'
++
++# Output file base name for HTML help builder.
++htmlhelp_basename = 'Wifiphisherdoc'
++
++# -- Options for LaTeX output ---------------------------------------------
++
++latex_elements = {
++# The paper size ('letterpaper' or 'a4paper').
++#'papersize': 'letterpaper',
++
++# The font size ('10pt', '11pt' or '12pt').
++#'pointsize': '10pt',
++
++# Additional stuff for the LaTeX preamble.
++#'preamble': '',
++
++# Latex figure (float) alignment
++#'figure_align': 'htbp',
++}
++
++# Grouping the document tree into LaTeX files. List of tuples
++# (source start file, target name, title,
++#  author, documentclass [howto, manual, or own class]).
++latex_documents = [
++    (master_doc, 'Wifiphisher.tex', u'Wifiphisher Documentation',
++     u'George Chatzisofroniou', 'manual'),
++]
++
++# The name of an image file (relative to this directory) to place at the top of
++# the title page.
++#latex_logo = None
++
++# For "manual" documents, if this is true, then toplevel headings are parts,
++# not chapters.
++#latex_use_parts = False
++
++# If true, show page references after internal links.
++#latex_show_pagerefs = False
++
++# If true, show URL addresses after external links.
++#latex_show_urls = False
++
++# Documents to append as an appendix to all manuals.
++#latex_appendices = []
++
++# If false, no module index is generated.
++#latex_domain_indices = True
++
++
++# -- Options for manual page output ---------------------------------------
++
++# One entry per manual page. List of tuples
++# (source start file, name, description, authors, manual section).
++man_pages = [
++    (master_doc, 'wifiphisher', u'Wifiphisher Documentation',
++     [author], 1)
++]
++
++# If true, show URL addresses after external links.
++#man_show_urls = False
++
++
++# -- Options for Texinfo output -------------------------------------------
++
++# Grouping the document tree into Texinfo files. List of tuples
++# (source start file, target name, title, author,
++#  dir menu entry, description, category)
++texinfo_documents = [
++    (master_doc, 'Wifiphisher', u'Wifiphisher Documentation',
++     author, 'Wifiphisher', 'One line description of project.',
++     'Miscellaneous'),
++]
++
++# Documents to append as an appendix to all manuals.
++#texinfo_appendices = []
++
++# If false, no module index is generated.
++#texinfo_domain_indices = True
++
++# How to display URL addresses: 'footnote', 'no', or 'inline'.
++#texinfo_show_urls = 'footnote'
++
++# If true, do not generate a @detailmenu in the "Top" node's menu.
++#texinfo_no_detailmenu = False
+diff --git a/docs/getting_started.rst b/docs/getting_started.rst
+new file mode 100644
+index 00000000..4ad9acb2
+--- /dev/null
++++ b/docs/getting_started.rst
+@@ -0,0 +1,78 @@
++===============
++Getting Started
++===============
++-------------------
++What is Wifiphisher
++-------------------
++Wifiphisher  is a security tool that mounts automated victim-customized phishing attacks against
++WiFi clients in order to obtain credentials or infect the victims with malwares. It is primarily
++a social engineering attack that unlike other methods it does not include any brute forcing. It
++is an easy way for obtaining credentials from captive portals and third party login pages
++(e.g. in social networks) or WPA/WPA2 passwords.
++
++----------------------
++How to get Wifiphisher
++----------------------
++There are three ways to obtain Wifiphisher
++
++^^^^^^^^^^^^
++Using Pip
++^^^^^^^^^^^^
++
++This method is the simplest and easiest way to obtain Wifiphisher. All you have to do is Simply
++run the following command in the terminal
++
++.. code:: bash
++
++ [sudo] pip install --upgrade wifiphisher
++
++.. image:: _static/getting_started/install_pip.gif
++
++.. note::
++  Using this method is recommended
++
++.. warning::
++  ``pip`` must be installed on your system.
++
++.. seealso::
++  pip_ and ``pip --help`` for more information.
++
++.. _pip: https://pypi.python.org/pypi/pip/
++
++^^^^^^^^^^^^
++Using git
++^^^^^^^^^^^^
++This method involves using the ``git clone`` command. Simply run the following command from the
++terminal
++
++.. code:: bash
++
++  git clone https://github.com/wifiphisher/wifiphisher.git
++
++.. image:: _static/getting_started/install_git.gif
++
++.. warning::
++  ``git`` must be installed on your system.
++
++.. seealso::
++  Git_ and ``git clone --help`` for more information.
++
++.. _Git: https://git-scm.com/
++
++^^^^^^^^^^^^^^^^^^^^^^^
++Using browser
++^^^^^^^^^^^^^^^^^^^^^^^
++This method involves downloading all the files using a browser.
++
++  #. Visit the projects page on Github_ |page|
++  #. Press the ``clone or download`` button |download|
++  #. Click the ``Download ZIP`` button |zip|
++
++  .. |page| image:: _static/getting_started/install_browser_page.gif
++    :scale: 60 %
++  .. |download| image:: _static/getting_started/install_browser_download.gif
++    :scale: 60 %
++  .. |zip| image:: _static/getting_started/install_browser_zip.gif
++    :scale: 50 %
++
++.. _Github: https://github.com/wifiphisher/wifiphisher
+diff --git a/docs/index.rst b/docs/index.rst
+new file mode 100644
+index 00000000..e85df1f1
+--- /dev/null
++++ b/docs/index.rst
+@@ -0,0 +1,25 @@
++.. Wifiphisher documentation master file, created by
++   sphinx-quickstart on Wed Mar 15 18:38:21 2017.
++   You can adapt this file completely to your liking, but it should at least
++   contain the root `toctree` directive.
++
++Welcome to Wifiphisher's documentation!
++=======================================
++
++Table Of Contents
++-------------------
++
++.. toctree::
++   :maxdepth: 2
++
++   getting_started.rst
++   modules.rst
++
++
++Indices and tables
++==================
++
++* :ref:`genindex`
++* :ref:`modindex`
++* :ref:`search`
++
+diff --git a/docs/modules.rst b/docs/modules.rst
+new file mode 100644
+index 00000000..2f6fb119
+--- /dev/null
++++ b/docs/modules.rst
+@@ -0,0 +1,17 @@
++Module Documentaion
++===================
++
++Deauth Module
++-------------
++.. automodule:: deauth
++   :members:
++
++Interfaces Module
++-------------
++.. automodule:: interfaces
++   :members:
++
++Firewall Module
++-------------
++.. automodule:: firewall
++   :members:
+\ No newline at end of file

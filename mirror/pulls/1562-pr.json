@@ -94,7 +94,144 @@
     "state_reason": null
   },
   "comments": [],
-  "timeline": [],
+  "timeline": [
+    {
+      "sha": "e65b9b7dedc346047304009bb6100b7b68d8f4b7",
+      "node_id": "C_kwDOAXXT5toAKGU2NWI5YjdkZWRjMzQ2MDQ3MzA0MDA5YmI2MTAwYjdiNjhkOGY0Yjc",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/e65b9b7dedc346047304009bb6100b7b68d8f4b7",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/e65b9b7dedc346047304009bb6100b7b68d8f4b7",
+      "author": {
+        "name": "Emmanouil Fokas",
+        "email": "emmanouil.fokas@cern.ch",
+        "date": "2022-11-24T16:17:15Z"
+      },
+      "committer": {
+        "name": "Emmanouil Fokas",
+        "email": "emmanouil.fokas@cern.ch",
+        "date": "2022-11-24T16:17:15Z"
+      },
+      "tree": {
+        "sha": "af929b13778c48ed6027cb5b53a600887f709c72",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/af929b13778c48ed6027cb5b53a600887f709c72"
+      },
+      "message": "Add sniffer module",
+      "parents": [
+        {
+          "sha": "b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b20bc7461e3f53a74a38edcd03d71438b5ff5369"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "b3d97b143833f2d434ea03436125446a73fa5528",
+      "node_id": "C_kwDOAXXT5toAKGIzZDk3YjE0MzgzM2YyZDQzNGVhMDM0MzYxMjU0NDZhNzNmYTU1Mjg",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b3d97b143833f2d434ea03436125446a73fa5528",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b3d97b143833f2d434ea03436125446a73fa5528",
+      "author": {
+        "name": "Emmanouil Fokas",
+        "email": "emmanouil.fokas@cern.ch",
+        "date": "2022-12-31T17:34:25Z"
+      },
+      "committer": {
+        "name": "Emmanouil Fokas",
+        "email": "emmanouil.fokas@cern.ch",
+        "date": "2022-12-31T17:34:25Z"
+      },
+      "tree": {
+        "sha": "c0bbc08ba03167a4867f5b0c45633c0ef8b7893c",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/c0bbc08ba03167a4867f5b0c45633c0ef8b7893c"
+      },
+      "message": "Add MITM initiation button & switch to async sniffing",
+      "parents": [
+        {
+          "sha": "e65b9b7dedc346047304009bb6100b7b68d8f4b7",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/e65b9b7dedc346047304009bb6100b7b68d8f4b7",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/e65b9b7dedc346047304009bb6100b7b68d8f4b7"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "id": 25862712009,
+      "node_id": "ME_lADOAXXT5s5aT81tzwAAAAYFiarJ",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/25862712009",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "merged",
+      "commit_id": "051f32c5103290441a1a9f886130efe4a2c92cf0",
+      "commit_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/051f32c5103290441a1a9f886130efe4a2c92cf0",
+      "created_at": "2026-05-22T17:37:27Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 25862712056,
+      "node_id": "CE_lADOAXXT5s5aT81tzwAAAAYFiar4",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/25862712056",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-05-22T17:37:27Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ],
   "pull": {
     "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1562",
     "id": 1181509666,
@@ -492,5 +629,90 @@
   "reviews": [],
   "review_comments": [],
   "files": [],
-  "commits": []
+  "commits": [
+    {
+      "sha": "e65b9b7dedc346047304009bb6100b7b68d8f4b7",
+      "node_id": "C_kwDODxXL7NoAKGU2NWI5YjdkZWRjMzQ2MDQ3MzA0MDA5YmI2MTAwYjdiNjhkOGY0Yjc",
+      "commit": {
+        "author": {
+          "name": "Emmanouil Fokas",
+          "email": "emmanouil.fokas@cern.ch",
+          "date": "2022-11-24T16:17:15Z"
+        },
+        "committer": {
+          "name": "Emmanouil Fokas",
+          "email": "emmanouil.fokas@cern.ch",
+          "date": "2022-11-24T16:17:15Z"
+        },
+        "message": "Add sniffer module",
+        "tree": {
+          "sha": "af929b13778c48ed6027cb5b53a600887f709c72",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/af929b13778c48ed6027cb5b53a600887f709c72"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/e65b9b7dedc346047304009bb6100b7b68d8f4b7",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/e65b9b7dedc346047304009bb6100b7b68d8f4b7",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/e65b9b7dedc346047304009bb6100b7b68d8f4b7",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/e65b9b7dedc346047304009bb6100b7b68d8f4b7/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b20bc7461e3f53a74a38edcd03d71438b5ff5369"
+        }
+      ]
+    },
+    {
+      "sha": "b3d97b143833f2d434ea03436125446a73fa5528",
+      "node_id": "C_kwDODxXL7NoAKGIzZDk3YjE0MzgzM2YyZDQzNGVhMDM0MzYxMjU0NDZhNzNmYTU1Mjg",
+      "commit": {
+        "author": {
+          "name": "Emmanouil Fokas",
+          "email": "emmanouil.fokas@cern.ch",
+          "date": "2022-12-31T17:34:25Z"
+        },
+        "committer": {
+          "name": "Emmanouil Fokas",
+          "email": "emmanouil.fokas@cern.ch",
+          "date": "2022-12-31T17:34:25Z"
+        },
+        "message": "Add MITM initiation button & switch to async sniffing",
+        "tree": {
+          "sha": "c0bbc08ba03167a4867f5b0c45633c0ef8b7893c",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/c0bbc08ba03167a4867f5b0c45633c0ef8b7893c"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b3d97b143833f2d434ea03436125446a73fa5528",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b3d97b143833f2d434ea03436125446a73fa5528",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b3d97b143833f2d434ea03436125446a73fa5528",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b3d97b143833f2d434ea03436125446a73fa5528/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "e65b9b7dedc346047304009bb6100b7b68d8f4b7",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/e65b9b7dedc346047304009bb6100b7b68d8f4b7",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/e65b9b7dedc346047304009bb6100b7b68d8f4b7"
+        }
+      ]
+    }
+  ]
 }

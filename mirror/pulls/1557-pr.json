@@ -94,7 +94,77 @@
     "state_reason": null
   },
   "comments": [],
-  "timeline": [],
+  "timeline": [
+    {
+      "sha": "2e85e7b5eeebbbe4882fd8cc40a49dccd696482c",
+      "node_id": "C_kwDOAXXT5toAKDJlODVlN2I1ZWVlYmJiZTQ4ODJmZDhjYzQwYTQ5ZGNjZDY5NjQ4MmM",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/2e85e7b5eeebbbe4882fd8cc40a49dccd696482c",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/2e85e7b5eeebbbe4882fd8cc40a49dccd696482c",
+      "author": {
+        "name": "smed79",
+        "email": "1873139+smed79@users.noreply.github.com",
+        "date": "2022-11-01T04:36:19Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2022-11-01T04:36:19Z"
+      },
+      "tree": {
+        "sha": "a1b931269bed3d3eae8a76de22ba8f945057490c",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/a1b931269bed3d3eae8a76de22ba8f945057490c"
+      },
+      "message": "Update README.md\n\nhttps://github.com/wifiphisher/wifiphisher/issues/1199",
+      "parents": [
+        {
+          "sha": "b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b20bc7461e3f53a74a38edcd03d71438b5ff5369"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJjYKJDCRBK7hj4Ov3rIwAAFiYIAAxp/XSB6SM2GSwUdXqc5vaf\ncsNM2s97qU7dXamdcDdi+2MXJCAa9EolvIQXV8yGSOwaMDD3nBaXx6dBY1pNYUwp\ncIAz3TX4EKFMS7yTrg274N/qsMpI/+Fvq1/zFruk3ZjNZTAHOBpsladg9KPiH6eG\ngdokxmo+OY0T9sswwIbVYhqmJsRDaMARjyRn0JjTwd3PaixJJ1wIoCQUtV75+rqL\n3Kn+M1XazGiU+nX8QA2G5aNpxmyeQXYY/NX53fx2yTwxXsKcbG+SzlIL3LLMmWsv\nAKbkUK7aZsse03KA6+SoQXsKkiD6P93dSKD73BNWBL3riDueHi3OqnNal/oG1aQ=\n=ntk3\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree a1b931269bed3d3eae8a76de22ba8f945057490c\nparent b20bc7461e3f53a74a38edcd03d71438b5ff5369\nauthor smed79 <1873139+smed79@users.noreply.github.com> 1667277379 +0100\ncommitter GitHub <noreply@github.com> 1667277379 +0100\n\nUpdate README.md\n\nhttps://github.com/wifiphisher/wifiphisher/issues/1199",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "id": 7710053778,
+      "node_id": "CE_lADOAXXT5s5VSSXmzwAAAAHLjhWS",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/7710053778",
+      "actor": {
+        "login": "smed79",
+        "id": 1873139,
+        "node_id": "MDQ6VXNlcjE4NzMxMzk=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/1873139?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/smed79",
+        "html_url": "https://github.com/smed79",
+        "followers_url": "https://api.github.com/users/smed79/followers",
+        "following_url": "https://api.github.com/users/smed79/following{/other_user}",
+        "gists_url": "https://api.github.com/users/smed79/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/smed79/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/smed79/subscriptions",
+        "organizations_url": "https://api.github.com/users/smed79/orgs",
+        "repos_url": "https://api.github.com/users/smed79/repos",
+        "events_url": "https://api.github.com/users/smed79/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/smed79/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2022-11-01T04:37:40Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ],
   "pull": {
     "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1557",
     "id": 1106241377,
@@ -364,5 +434,88 @@
   "reviews": [],
   "review_comments": [],
   "files": [],
-  "commits": []
+  "commits": [
+    {
+      "sha": "2e85e7b5eeebbbe4882fd8cc40a49dccd696482c",
+      "node_id": "C_kwDOAXXT5toAKDJlODVlN2I1ZWVlYmJiZTQ4ODJmZDhjYzQwYTQ5ZGNjZDY5NjQ4MmM",
+      "commit": {
+        "author": {
+          "name": "smed79",
+          "email": "1873139+smed79@users.noreply.github.com",
+          "date": "2022-11-01T04:36:19Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2022-11-01T04:36:19Z"
+        },
+        "message": "Update README.md\n\nhttps://github.com/wifiphisher/wifiphisher/issues/1199",
+        "tree": {
+          "sha": "a1b931269bed3d3eae8a76de22ba8f945057490c",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/a1b931269bed3d3eae8a76de22ba8f945057490c"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/2e85e7b5eeebbbe4882fd8cc40a49dccd696482c",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJjYKJDCRBK7hj4Ov3rIwAAFiYIAAxp/XSB6SM2GSwUdXqc5vaf\ncsNM2s97qU7dXamdcDdi+2MXJCAa9EolvIQXV8yGSOwaMDD3nBaXx6dBY1pNYUwp\ncIAz3TX4EKFMS7yTrg274N/qsMpI/+Fvq1/zFruk3ZjNZTAHOBpsladg9KPiH6eG\ngdokxmo+OY0T9sswwIbVYhqmJsRDaMARjyRn0JjTwd3PaixJJ1wIoCQUtV75+rqL\n3Kn+M1XazGiU+nX8QA2G5aNpxmyeQXYY/NX53fx2yTwxXsKcbG+SzlIL3LLMmWsv\nAKbkUK7aZsse03KA6+SoQXsKkiD6P93dSKD73BNWBL3riDueHi3OqnNal/oG1aQ=\n=ntk3\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree a1b931269bed3d3eae8a76de22ba8f945057490c\nparent b20bc7461e3f53a74a38edcd03d71438b5ff5369\nauthor smed79 <1873139+smed79@users.noreply.github.com> 1667277379 +0100\ncommitter GitHub <noreply@github.com> 1667277379 +0100\n\nUpdate README.md\n\nhttps://github.com/wifiphisher/wifiphisher/issues/1199",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/2e85e7b5eeebbbe4882fd8cc40a49dccd696482c",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/2e85e7b5eeebbbe4882fd8cc40a49dccd696482c",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/2e85e7b5eeebbbe4882fd8cc40a49dccd696482c/comments",
+      "author": {
+        "login": "smed79",
+        "id": 1873139,
+        "node_id": "MDQ6VXNlcjE4NzMxMzk=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/1873139?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/smed79",
+        "html_url": "https://github.com/smed79",
+        "followers_url": "https://api.github.com/users/smed79/followers",
+        "following_url": "https://api.github.com/users/smed79/following{/other_user}",
+        "gists_url": "https://api.github.com/users/smed79/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/smed79/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/smed79/subscriptions",
+        "organizations_url": "https://api.github.com/users/smed79/orgs",
+        "repos_url": "https://api.github.com/users/smed79/repos",
+        "events_url": "https://api.github.com/users/smed79/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/smed79/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b20bc7461e3f53a74a38edcd03d71438b5ff5369"
+        }
+      ]
+    }
+  ]
 }

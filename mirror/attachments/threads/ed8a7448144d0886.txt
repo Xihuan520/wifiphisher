@@ -1,0 +1,18 @@
+[*] Starting Wifiphisher 1.4GIT ( https://wifiphisher.org ) at 2019-08-02 00:23
+[+] Timezone detected. Setting channel range to 1-13
+[+] Selecting wfphshr-wlan0 interface for the deauthentication attack
+[+] Selecting wlo1 interface for creating the rogue Access Point
+[+] Changing wlo1 MAC addr (BSSID) to XX:XX:XX:XX:XX:XX
+[+] Changing wlo1 MAC addr (BSSID) to XX:XX:XX:XX:XX:XX
+[+] Sending SIGKILL to avahi-daemon
+[+] Sending SIGKILL to avahi-daemon
+[*] Cleared leases, started DHCP, set up iptables
+[+] Selecting Network Manager Connect template
+[*] Starting the fake access point...
+[*] Starting HTTP/HTTPS server at ports 8080, 443
+[+] Show your support!
+[+] Follow us: https://twitter.com/wifiphisher
+[+] Like us: https://www.facebook.com/Wifiphisher
+[+] Captured credentials:
+[!] Closing
+

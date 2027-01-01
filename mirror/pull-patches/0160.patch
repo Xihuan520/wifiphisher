@@ -1,0 +1,49 @@
+From 2534e2350616c45cbcd025b4402268ac8816c606 Mon Sep 17 00:00:00 2001
+From: Hassen ben tanfous <hbt.youtube@Yahoo.com>
+Date: Fri, 16 Oct 2015 20:31:59 +0100
+Subject: [PATCH 1/2] --help displays the same description for -aI & -Ij
+
+just noticed this while working on something
+---
+ wifiphisher.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 04c7ff8e..1b478e8a 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -77,9 +77,9 @@ def parse_args():
+     parser.add_argument(
+         "-aI",
+         "--apinterface",
+-        help=("Choose monitor mode interface. " +
++        help=("Choose access point interface. " +
+               "By default script will find the most powerful interface and " +
+-              "starts monitor mode on it. Example: -jI mon5"
++              "starts an access point interface on it. Example: -aI wlan0"
+               )
+     )
+     parser.add_argument(
+
+From 992a3075ea046d9e44033123f719269818a08c35 Mon Sep 17 00:00:00 2001
+From: Hassen ben tanfous <hbt.youtube@Yahoo.com>
+Date: Sat, 12 Dec 2015 11:14:00 +0100
+Subject: [PATCH 2/2] Update wifiphisher.py
+
+---
+ wifiphisher.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 1b478e8a..254761ce 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -79,7 +79,7 @@ def parse_args():
+         "--apinterface",
+         help=("Choose access point interface. " +
+               "By default script will find the most powerful interface and " +
+-              "starts an access point interface on it. Example: -aI wlan0"
++              "starts an access point on it. Example: -aI wlan0"
+               )
+     )
+     parser.add_argument(

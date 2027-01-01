@@ -1,0 +1,26 @@
+From 27c28d9c7ebd916ff370b16092cb46482726aafa Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Mon, 3 Sep 2018 09:04:24 -0400
+Subject: [PATCH] Fix an attribute error after #975
+
+Fix a bug where converted attribute in #975 was not changed in other files
+which caused #999.
+
+Fixes #999.
+---
+ wifiphisher/pywifiphisher.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 453aff33..24c09e5b 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -498,7 +498,7 @@ def start(self):
+         logger.info("Selecting {} template".format(
+             template.display_name))
+         print("[" + G + "+" + W + "] Selecting " +
+-              template.get_display_name() + " template")
++              template.display_name + " template")
+ 
+         # payload selection for browser plugin update
+         if template.has_payload():

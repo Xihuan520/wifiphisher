@@ -1,0 +1,548 @@
+From db4a3f126fbaef3434f9c369f1b708ee34693b58 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Thu, 14 Sep 2017 19:48:41 -0400
+Subject: [PATCH] feat(pywifiphisher): add logging
+
+Add logging for the whole project using a command line option. The user
+now can decide if they want to log or not.
+---
+ bin/wifiphisher                           |  5 ++
+ wifiphisher/common/constants.py           | 34 ++++++++++++-
+ wifiphisher/common/extensions.py          |  6 +++
+ wifiphisher/common/interfaces.py          |  3 ++
+ wifiphisher/common/phishinghttp.py        | 16 ++++--
+ wifiphisher/common/recon.py               |  5 ++
+ wifiphisher/extensions/deauth.py          | 10 ++++
+ wifiphisher/extensions/handshakeverify.py |  8 +++
+ wifiphisher/extensions/lure10.py          |  6 ++-
+ wifiphisher/pywifiphisher.py              | 60 ++++++++++++++++++-----
+ 10 files changed, 136 insertions(+), 17 deletions(-)
+
+diff --git a/bin/wifiphisher b/bin/wifiphisher
+index c035499a..ecb85a6f 100755
+--- a/bin/wifiphisher
++++ b/bin/wifiphisher
+@@ -3,6 +3,11 @@
+ 
+ import sys
+ import os
++import logging
++
++
++root_logger = logging.getLogger()
++root_logger.addHandler(logging.NullHandler())
+ 
+ dir_of_executable = os.path.dirname(__file__)
+ path_to_project_root = os.path.abspath(os.path.join(dir_of_executable, '..'))
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index 603b7dee..d6418fd2 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -35,7 +35,7 @@
+ WIFI_IPV6MCAST1 = "33:33:00:"
+ WIFI_IPV6MCAST2 = "33:33:ff:"
+ WIFI_SPANNINGTREE = "01:80:c2:00:00:00"
+-WIFI_MULTICAST =  "01:00:5e:"
++WIFI_MULTICAST = "01:00:5e:"
+ NON_CLIENT_ADDRESSES = set([WIFI_BROADCAST, WIFI_INVALID, WIFI_MULTICAST, WIFI_IPV6MCAST1,
+                         WIFI_IPV6MCAST2, WIFI_SPANNINGTREE, None])
+ DEFAULT_OUI = '00:00:00'
+@@ -85,6 +85,38 @@
+ GR = '\033[37m'  # gray
+ T = '\033[93m'   # tan
+ 
++# Logging configurations
++# possible values for debug levels are:
++# CRITICAL, ERROR, WARNING, INFO, DEBUG, NOTSET
++LOG_LEVEL = 'INFO'
++LOG_FILEPATH = 'wifiphisher.log'
++LOGGING_CONFIG = {
++    'version': 1,
++    # Defined the handlers
++    'handlers': {
++        'file': {
++            'class': 'logging.handlers.RotatingFileHandler',
++            'level': LOG_LEVEL,
++            'formatter': 'detailed',
++            'filename': LOG_FILEPATH,
++            'backupCount': 3,
++        },
++    },
++    # fomatters for the handlers
++    'formatters': {
++        'detailed': {
++            'format': '%(asctime)s - %(name) 32s - %(levelname)s - %(message)s'
++        },
++    },
++    'root': {
++        'level': 'DEBUG',
++        'handlers': ['file', ],
++    },
++    "loggers": {
++    },
++    'disable_existing_loggers': False
++}
++
+ # NM DBus Marcos
+ NM_APP_PATH = 'org.freedesktop.NetworkManager'
+ NM_MANAGER_OBJ_PATH = '/org/freedesktop/NetworkManager'
+diff --git a/wifiphisher/common/extensions.py b/wifiphisher/common/extensions.py
+index bcf31497..e9912aed 100644
+--- a/wifiphisher/common/extensions.py
++++ b/wifiphisher/common/extensions.py
+@@ -5,12 +5,16 @@
+ import time
+ import importlib
+ import threading
++import logging
+ import collections
+ import scapy.layers.dot11 as dot11
+ import scapy.arch.linux as linux
+ import wifiphisher.common.constants as constants
+ 
+ 
++logger = logging.getLogger(__name__)
++
++
+ def register_backend_funcs(func):
+     """
+     Register the specific function in extension as backend methods
+@@ -373,6 +377,8 @@ def _send(self):
+             for pkt in self._packets_to_send[self._current_channel] + \
+                     self._packets_to_send["*"]:
+                 try:
++                    logger.debug("Send pkt with addr1:%s addr3:%s subtype:%s in channel:%s",
++                                 pkt.addr1, pkt.addr2, pkt.subtype, self._current_channel)
+                     self._socket.send(pkt)
+                 except BaseException:
+                     continue
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 1fd850f5..c118a6d0 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -5,11 +5,14 @@
+ 
+ import random
+ from collections import defaultdict
++import logging
+ import pyric
+ import pyric.pyw as pyw
+ import dbus
+ import wifiphisher.common.constants as constants
+ 
++logger = logging.getLogger("wifiphisher.interfaces")
++
+ 
+ class InvalidInterfaceError(Exception):
+     """ Exception class to raise in case of a invalid interface """
+diff --git a/wifiphisher/common/phishinghttp.py b/wifiphisher/common/phishinghttp.py
+index 62927d5c..c60fbfeb 100644
+--- a/wifiphisher/common/phishinghttp.py
++++ b/wifiphisher/common/phishinghttp.py
+@@ -6,7 +6,8 @@
+ import os.path
+ import wifiphisher.common.uimethods as uimethods
+ import wifiphisher.common.extensions as extensions
+-from wifiphisher.common.constants import *
++import wifiphisher.common.constants as constants
++
+ 
+ hn = logging.NullHandler()
+ hn.setLevel(logging.DEBUG)
+@@ -16,6 +17,7 @@
+ template = False
+ terminate = False
+ creds = []
++logger = logging.getLogger(__name__)
+ 
+ 
+ class DowngradeToHTTP(tornado.web.RequestHandler):
+@@ -96,6 +98,9 @@ def get(self):
+         with open(log_file_path, "a+") as log_file:
+             log_file.write("GET request from {0} for {1}\n".format(
+                 self.request.remote_ip, self.request.full_url()))
++        # record the GET request in the logging file
++        logger.info("GET request from %s for %s",
++                self.request.remote_ip, self.request.full_url())
+ 
+     def post(self):
+         """
+@@ -118,13 +123,16 @@ def post(self):
+             return
+ 
+         # check if this is a valid phishing post request
+-        if content_type.startswith(VALID_POST_CONTENT_TYPE):
++        if content_type.startswith(constants.VALID_POST_CONTENT_TYPE):
+             post_data = tornado.escape.url_unescape(self.request.body)
+             # log the data
+             log_file_path = "/tmp/wifiphisher-webserver.tmp"
+             with open(log_file_path, "a+") as log_file:
+                 log_file.write("POST request from {0} with {1}\n".format(
+                     self.request.remote_ip, post_data))
++                # record the post requests in the logging file
++                logger.info("POST request from %s with %s",
++                            self.request.remote_ip, post_data)
+ 
+             creds.append(post_data)
+             terminate = True
+@@ -156,8 +164,8 @@ def runHTTPServer(ip, port, ssl_port, t, em):
+         ]
+     )
+     https_server = tornado.httpserver.HTTPServer(ssl_app, ssl_options={
+-        "certfile": PEM,
+-        "keyfile": PEM,
++        "certfile": constants.PEM,
++        "keyfile": constants.PEM,
+     })
+     https_server.listen(ssl_port, address=ip)
+ 
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 2462669c..12922410 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -6,10 +6,14 @@
+ from __future__ import division
+ import threading
+ import time
++import logging
+ import scapy.layers.dot11 as dot11
+ import wifiphisher.common.constants as constants
+ 
+ 
++logger = logging.getLogger(__name__)
++
++
+ class AccessPoint(object):
+     """ This class represents an access point """
+ 
+@@ -353,6 +357,7 @@ def _sniff_packets(self):
+     def capture_aps(self):
+         self._capture_file = constants.LOCS_DIR + "area_" +\
+             time.strftime("%Y%m%d_%H%M%S")
++        logger.info("Create lure10-capture file %s", self._capture_file)
+ 
+     def find_all_access_points(self):
+         """
+diff --git a/wifiphisher/extensions/deauth.py b/wifiphisher/extensions/deauth.py
+index 74caac4f..801fcdc5 100644
+--- a/wifiphisher/extensions/deauth.py
++++ b/wifiphisher/extensions/deauth.py
+@@ -5,10 +5,14 @@
+  1 to the broadcast address
+ """
+ 
++import logging
+ import scapy.layers.dot11 as dot11
+ import wifiphisher.common.constants as constants
+ 
+ 
++logger = logging.getLogger(__name__)
++
++
+ class Deauth(object):
+     """
+     Handles all the deauthentication process.
+@@ -98,6 +102,8 @@ def _is_target(self, packet):
+             try:
+                 essid = packet[dot11.Dot11Elt].info.decode("utf8")
+             except UnicodeDecodeError:
++                logger.warning("Unable to decode the essid with with bssid {}"
++                               .format(packet.addr3))
+                 return False
+ 
+             # only compare essid when -dE is given
+@@ -136,6 +142,7 @@ def get_packet(self, packet):
+             receiver = packet.addr1
+             sender = packet.addr2
+         except AttributeError:
++            logger.debug("Malformed frame doesn't contain address fields")
+             return ([], [])
+ 
+         # obtain the channel for this packet
+@@ -150,6 +157,7 @@ def get_packet(self, packet):
+             channels.append(str(channel))
+         except (TypeError, IndexError):
+             # just return empty channel and packet
++            logger.debug("Malformed frame doesn't contain channel field")
+             return ([], [])
+ 
+         bssid = self._extract_bssid(packet)
+@@ -161,6 +169,7 @@ def get_packet(self, packet):
+             packets_to_send += self._craft_packet(bssid,
+                                                   constants.WIFI_BROADCAST,
+                                                   bssid)
++            logger.info("Target deauth BSSID found: {0}".format(bssid))
+             self._deauth_bssids.add(bssid)
+ 
+         if bssid not in self._deauth_bssids:
+@@ -170,6 +179,7 @@ def get_packet(self, packet):
+         if clients:
+             self._observed_clients.add(clients[0])
+             packets_to_send += clients[1]
++            logger.info("Client with BSSID {} is now getting deauthenticated".format(clients[0]))
+ 
+         return (channels, packets_to_send)
+ 
+diff --git a/wifiphisher/extensions/handshakeverify.py b/wifiphisher/extensions/handshakeverify.py
+index 8c1b2a66..d6e553a9 100644
+--- a/wifiphisher/extensions/handshakeverify.py
++++ b/wifiphisher/extensions/handshakeverify.py
+@@ -7,6 +7,7 @@
+ import binascii
+ import hmac
+ import hashlib
++import logging
+ from collections import deque
+ from pbkdf2 import PBKDF2
+ import scapy.layers.dot11 as dot11
+@@ -14,9 +15,12 @@
+ import wifiphisher.common.extensions as extensions
+ 
+ 
++logger = logging.getLogger(__name__)
++
+ # define the verification state
+ DONE, FAIL, NOT_YET = range(3)
+ 
++
+ def is_valid_handshake_capture(handshake_path):
+     """
+     Check if valid handshake capture is found
+@@ -52,9 +56,11 @@ def is_valid_handshake_capture(handshake_path):
+                     msg3.addr2 == ap_bssid and\
+                     msg2.addr1 == ap_bssid and\
+                     msg4.addr1 == ap_bssid:
++                logger.info("Get valid handshake frames")
+                 return True
+         else:
+             break
++    logger.info("No valid handshake frames exists")
+     return False
+ 
+ 
+@@ -233,6 +239,7 @@ def psk_verify(self, *list_data):
+ 
+             # remove the head of the eapol
+             if self._is_done == DONE:
++                logger.info("PSK:%s is correct", list_data[0])
+                 return 'success'
+             else:
+                 pop_pkt = self._eapols.popleft()
+@@ -244,6 +251,7 @@ def psk_verify(self, *list_data):
+         self._store_eapols = []
+         # if captured the handshake but not done return fail
+         if self._is_captured:
++            logger.info("PSK:%s is incorrect", list_data[0])
+             return 'fail'
+         return 'not-captured'
+ 
+diff --git a/wifiphisher/extensions/lure10.py b/wifiphisher/extensions/lure10.py
+index ac1e7147..d381eb5d 100644
+--- a/wifiphisher/extensions/lure10.py
++++ b/wifiphisher/extensions/lure10.py
+@@ -6,10 +6,13 @@
+ Location Service
+ """
+ 
++import logging
+ import wifiphisher.common.constants as constants
+ import scapy.layers.dot11 as dot11
+ 
+ 
++logger = logging.getLogger(__name__)
++
+ class Lure10(object):
+     """
+     Sends a number of beacons to fool Windows Location Service
+@@ -71,7 +74,8 @@ def get_packet(self, pkt):
+                     # create a complete packet by combining the parts
+                     complete_frame = (frame_part_0 / frame_part_1 / frame_part_2 / frame_part_3 /
+                                       frame_part_4 / frame_part_5)
+-
++                    logger.debug("Add lure10-beacon frame with BSSID %s",
++                                 bssid)
+                     # add the frame to the list
+                     beacons.append(complete_frame)
+ 
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 17878b23..5c2961f1 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -3,6 +3,8 @@
+ # pylint: skip-file
+ import subprocess
+ import os
++import logging
++import logging.config
+ import time
+ import sys
+ import argparse
+@@ -27,15 +29,12 @@
+ import wifiphisher.extensions.handshakeverify as handshakeverify
+ 
+ 
++logger = logging.getLogger(__name__)
+ 
+ # Fixes UnicodeDecodeError for ESSIDs
+ reload(sys)
+ sys.setdefaultencoding('utf8')
+ 
+-VERSION = "1.3GIT"
+-args = 0
+-APs = {}  # for listing APs
+-
+ 
+ def parse_args():
+     # Create the arguments
+@@ -132,18 +131,43 @@ def parse_args():
+         "-iNM",
+         "--no-mac-randomization",
+         help=("Do not change any MAC address"), action='store_true')
++    parser.add_argument(
++        "--log-file",
++        help=("Log activity to file"),
++        action="store_true")
+ 
+     return parser.parse_args()
+ 
+ 
++VERSION = "1.3GIT"
++args = parse_args()
++APs = {}  # for listing APs
++
++
++def setup_logging(args):
++    """
++    Setup the logging configurations
++    """
++    root_logger = logging.getLogger()
++    # logging setup
++    if args.log_file:
++        logging.config.dictConfig(LOGGING_CONFIG)
++        should_roll_over = False
++        # use root logger to rotate the log file
++        if os.path.getsize(LOG_FILEPATH) > 0:
++            should_roll_over = os.path.isfile(LOG_FILEPATH)
++        should_roll_over and root_logger.handlers[0].doRollover()
++        logger.info("Starting Wifiphisher")
++
++
+ def check_args(args):
+     """
+     Checks the given arguments for logic errors.
+     """
+ 
+     if args.presharedkey and \
+-        (len(args.presharedkey) < 8
+-         or len(args.presharedkey) > 64):
++        (len(args.presharedkey) < 8 or
++            len(args.presharedkey) > 64):
+         sys.exit(
+             '[' +
+             R +
+@@ -365,7 +389,6 @@ def freq_hopping_enabled(self):
+ 
+         return self.op_mode in [OP_MODE1, OP_MODE2]
+ 
+-
+     def stop(self):
+         if DEV:
+             print "[" + G + "+" + W + "] Show your support!"
+@@ -373,6 +396,7 @@ def stop(self):
+             print "[" + G + "+" + W + "] Like us: https://www.facebook.com/Wifiphisher"
+         print "[" + G + "+" + W + "] Captured credentials:"
+         for cred in phishinghttp.creds:
++            logger.info("Creds: %s", cred)
+             print cred
+ 
+         # EM depends on Network Manager.
+@@ -397,6 +421,9 @@ def start(self):
+         global args, APs
+         args = parse_args()
+ 
++        # setup the logging configuration
++        setup_logging(args)
++
+         # Check args
+         check_args(args)
+ 
+@@ -405,9 +432,9 @@ def start(self):
+ 
+         # Are you root?
+         if os.geteuid():
++            logger.error("Non root user detected")
+             sys.exit('[' + R + '-' + W + '] Please run as root')
+ 
+-
+         self.network_manager.start()
+ 
+         # TODO: We should have more checks here:
+@@ -425,6 +452,8 @@ def start(self):
+                     if interfaces.is_wireless_interface(
+                             internet_interface):
+                         self.network_manager.unblock_interface(internet_interface)
++                logger.info("Selecting %s interface for accessing internet",
++                            args.internetinterface)
+             if self.advanced_enabled():
+                 if args.jamminginterface and args.apinterface:
+                     if self.network_manager.is_interface_valid(
+@@ -437,6 +466,8 @@ def start(self):
+                 else:
+                     mon_iface, ap_iface = self.network_manager.get_interface_automatically()
+                 # display selected interfaces to the user
++                logger.info("Selecting {} for deauthentication and {} for rouge access point"
++                            .format(mon_iface, ap_iface))
+                 print (
+                     "[{0}+{1}] Selecting {0}{2}{1} interface for the deauthentication "
+                     "attack\n[{0}+{1}] Selecting {0}{3}{1} interface for creating the "
+@@ -476,11 +507,14 @@ def start(self):
+                     "[{0}+{1}] Selecting {0}{2}{1} interface for creating the "
+                     "rogue Access Point").format(
+                     G, W, ap_iface)
++                logger.info("Selecting {} interface for rouge access point"
++                            .format(ap_iface))
+                 # randomize the mac addresses
+                 if not args.no_mac_randomization:
+                     self.network_manager.set_interface_mac_random(ap_iface)
+ 
+             # make sure interfaces are not blocked
++            logger.info("Unblocking interfaces")
+             self.network_manager.unblock_interface(ap_iface)
+             self.network_manager.unblock_interface(mon_iface)
+             # set monitor mode only when --essid is not given
+@@ -489,6 +523,7 @@ def start(self):
+         except (interfaces.InvalidInterfaceError,
+                 interfaces.InterfaceCantBeFoundError,
+                 interfaces.InterfaceManagedByNetworkManagerError) as err:
++            logger.exception("Setting {} to monitor mode".format(mon_iface))
+             print ("[{0}!{1}] {2}").format(R, W, err)
+ 
+             time.sleep(1)
+@@ -496,14 +531,16 @@ def start(self):
+ 
+         if not args.internetinterface:
+             kill_interfering_procs()
++            logger.info("Killing all interfering processes")
+ 
+         rogue_ap_mac = self.network_manager.get_interface_mac(ap_iface)
+         if not args.no_mac_randomization:
++            logger.info("Changing {} MAC address to {}".format(ap_iface, rogue_ap_mac))
+             print "[{0}+{1}] Changing {2} MAC addr (BSSID) to {3}".format(G, W, ap_iface, rogue_ap_mac)
+-
+-            if not self.advanced_enabled():
++            if self.advanced_enabled():
+                 mon_mac = self.network_manager.get_interface_mac(mon_iface)
+-                print ("[{0}+{1}] Changing {2} MAC addr (BSSID) to {3}".format(G, W, mon_iface, mon_mac))
++                logger.info("Changing {} MAC address to {}".format(mon_iface, mon_mac))
++                print ("[{0}+{1}] Changing {2} MAC addr to {3}".format(G, W, mon_iface, mon_mac))
+ 
+         if self.internet_sharing_enabled():
+             self.fw.nat(ap_iface, args.internetinterface)
+@@ -546,6 +583,7 @@ def start(self):
+         # get the correct template
+         tui_template_obj = tui.TuiTemplateSelection()
+         template = tui_template_obj.gather_info(args.phishingscenario, self.template_manager)
++        logger.info("Selecting {} template".format(template.get_display_name()))
+         print ("[" + G + "+" + W + "] Selecting " +
+                template.get_display_name() + " template")
+ 

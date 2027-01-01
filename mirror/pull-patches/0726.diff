@@ -1,0 +1,176 @@
+diff --git a/README.md b/README.md
+index 333d652e..bfabb31e 100644
+--- a/README.md
++++ b/README.md
+@@ -113,6 +113,7 @@ Following are all the options along with their descriptions (also available with
+ |-hC|--handshake-capture|Capture of the WPA/WPA2 handshakes for verifying passphrase. Example: -hC capture.pcap|
+ |-dE|--deauth-essid|Deauth all the BSSIDs having same ESSID from AP selection or the ESSID given by -e option.|
+ ||--logging| Enable logging. Output will be saved to wifiphisher.log file.|
++|-cM|--channel-monitor|Monitor if the target access point changes the channel.|
+ ||--payload-path| Enable the payload path. Intended for use with scenarios that serve payloads.|
+ 
+ 
+diff --git a/tests/test_deauth.py b/tests/test_deauth.py
+index c9c776f9..2e3e88bd 100644
+--- a/tests/test_deauth.py
++++ b/tests/test_deauth.py
+@@ -30,6 +30,7 @@ def setUp(self):
+         self.target_essid = "Evil"
+         self.args = mock.Mock()
+         self.args.deauth_essid = False
++        self.args.channel_monitor = False
+ 
+         data0 = custom_tuple(self.target_bssid, self.target_channel, self.rogue_mac,
+                              self.args, self.target_essid, True)
+@@ -40,8 +41,8 @@ def setUp(self):
+         self.deauth_obj1 = deauth.Deauth(data1)
+ 
+         # test for --deauth-essid
+-        self.deauth_obj0._deauth_bssids = set()
+-        self.deauth_obj1._deauth_bssids = set()
++        self.deauth_obj0._deauth_bssids = dict()
++        self.deauth_obj1._deauth_bssids = dict()
+ 
+     def test_craft_packet_normal_expected(self):
+         """
+@@ -212,7 +213,7 @@ def test_get_packet_multiple_clients_multiple_packets(self):
+         self.packet.addr3 = bssid0
+ 
+         # add target_bssid in the self._deauth_bssids
+-        self.deauth_obj0._deauth_bssids.add(self.target_bssid)
++        self.deauth_obj0._deauth_bssids[self.target_bssid] = self.target_channel
+ 
+         # run the method
+         pkts_to_send0 = self.deauth_obj0.get_packet(self.packet)
+@@ -301,7 +302,7 @@ def test_get_packet_essid_flag_client_client_packet(self):
+         self.packet.addr3 = bssid
+ 
+         # add the bssid to the deauth_bssid set
+-        self.deauth_obj1._deauth_bssids.add(bssid)
++        self.deauth_obj1._deauth_bssids[bssid] = self.target_channel
+ 
+         # run the method
+         pkts_to_send = self.deauth_obj1.get_packet(self.packet)
+@@ -650,7 +651,7 @@ def test_send_output_single_client_proper(self):
+         self.packet.addr3 = bssid
+ 
+         # run the method
+-        self.deauth_obj1._deauth_bssids.add(bssid)
++        self.deauth_obj1._deauth_bssids[bssid] = self.target_channel
+         self.deauth_obj1.get_packet(self.packet)
+         actual = self.deauth_obj1.send_output()
+         expected = "DEAUTH/DISAS - {}".format(sender)
+@@ -680,7 +681,7 @@ def test_send_output_multiple_client_proper(self):
+         self.packet.addr3 = bssid0
+ 
+         # run the method
+-        self.deauth_obj1._deauth_bssids.add(bssid0)
++        self.deauth_obj1._deauth_bssids[bssid0] = self.target_channel
+         self.deauth_obj1.get_packet(self.packet)
+ 
+         # change the packet details
+@@ -689,7 +690,7 @@ def test_send_output_multiple_client_proper(self):
+         self.packet.addr3 = bssid1
+ 
+         # run the method again
+-        self.deauth_obj1._deauth_bssids.add(bssid1)
++        self.deauth_obj1._deauth_bssids[bssid1] = self.target_channel
+         self.deauth_obj1.get_packet(self.packet)
+ 
+         actual = self.deauth_obj1.send_output()
+diff --git a/wifiphisher/extensions/deauth.py b/wifiphisher/extensions/deauth.py
+index 5c5ef876..bae0e8b5 100644
+--- a/wifiphisher/extensions/deauth.py
++++ b/wifiphisher/extensions/deauth.py
+@@ -35,7 +35,7 @@ def __init__(self, data):
+         self._should_continue = True
+         self._data = data
+         # the bssids having the same ESSID
+-        self._deauth_bssids = set()
++        self._deauth_bssids = dict()
+         # channel mapping to the frames list
+         self._packets_to_send = defaultdict(list)
+ 
+@@ -170,8 +170,15 @@ def get_packet(self, packet):
+                                                   constants.WIFI_BROADCAST,
+                                                   bssid)
+             logger.info("Target deauth BSSID found: {0}".format(bssid))
+-            self._deauth_bssids.add(bssid)
+-
++            # remember the channel of the given bssid
++            self._deauth_bssids[bssid] = str(channel)
++        elif bssid in self._deauth_bssids:
++            # the bssid is already in the deauth set and we need to check
++            # if the channel of the target AP has been changed
++            if str(channel) != self._deauth_bssids[bssid]:
++                logger.info("BSSID: {0} changes channel to {1}".format(bssid, channel))
++                self._update_target_ap_frames(str(channel),
++                                              str(self._deauth_bssids[bssid]), bssid)
+         if bssid not in self._deauth_bssids:
+             return self._packets_to_send
+ 
+@@ -185,6 +192,32 @@ def get_packet(self, packet):
+ 
+         return self._packets_to_send
+ 
++    def _update_target_ap_frames(self, new_channel, old_channel, bssid):
++        """
++        :param self: A Deauth object
++        :param new_channel: New channel for the target AP
++        :param old_channel: Old channel for the target AP
++        :type self: Deauth
++        :param bssid: Address of the bssid
++        :type new_channel: str
++        :type old_channel: str 
++        :type bssid: str
++        :return: None
++        :rtype: None
++        """
++        old_channel_list = []
++        new_channel_list = []
++        for pkt in self._packets_to_send[old_channel]:
++            if pkt.addr3 != bssid:
++                old_channel_list.append(pkt)
++            else:
++                new_channel_list.append(pkt)
++        self._packets_to_send[old_channel] = old_channel_list
++        # append the frames of target AP to the new channel
++        self._packets_to_send[new_channel].extend(new_channel_list)
++        # update the channel of bssid
++        self._deauth_bssids[bssid] = new_channel
++
+     def _add_clients(self, sender, receiver, bssid):
+         """
+         Return a tuple containing client followed by packets if the given
+@@ -242,6 +275,7 @@ def send_channels(self):
+         if not self._data.is_freq_hop_allowed:
+             return [self._data.target_ap_channel]
+ 
+-        if self._data.target_ap_bssid and not self._data.args.deauth_essid:
++        if self._data.target_ap_bssid and not self._data.args.deauth_essid\
++                and not self._data.args.channel_monitor:
+             return [self._data.target_ap_channel]
+         return map(str, constants.ALL_2G_CHANNELS)
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 34e2ba2e..684dd105 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -137,6 +137,10 @@ def parse_args():
+     parser.add_argument(
+         "--payload-path",
+         help=("Payload path for scenarios serving a payload"))
++    parser.add_argument("-cM",
++                        "--channel-monitor",
++                        help="Monitor if target access point changes the channel.",
++                        action='store_true')
+ 
+     return parser.parse_args()
+ 
+@@ -161,6 +165,7 @@ def setup_logging(args):
+         should_roll_over and root_logger.handlers[0].doRollover()
+         logger.info("Starting Wifiphisher")
+ 
++
+ def set_ip_fwd():
+     """
+     Set kernel variables.

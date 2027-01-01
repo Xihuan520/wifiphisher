@@ -1,0 +1,25 @@
+From 2931944bc6720cc110e6a096fb0d836631e84f0d Mon Sep 17 00:00:00 2001
+From: Christian Clauss <cclauss@me.com>
+Date: Sat, 2 Nov 2019 08:59:42 +0100
+Subject: [PATCH] Travis CI has completely deprecated the sudo: tag
+
+On the Tornado notes, what versions of Python does wifiphisher support?
+Python 2.7 <= 2.7.9 have well known security flaws so wifiphisher should not encourage their use.
+Python 3 < 3.5 are end of life so wifiphisher is not obliged to support them.
+https://devguide.python.org/#branchstatus
+https://devguide.python.org/devcycle/#end-of-life-branches
+---
+ .travis.yml | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/.travis.yml b/.travis.yml
+index e021b99e..17da580e 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -1,6 +1,3 @@
+-# There's no sudo: required because it slows down Travis CI job startup
+-# and we don't really need it with addons: apt.
+-
+ language: python
+ 
+ python:

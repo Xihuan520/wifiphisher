@@ -1,0 +1,29 @@
+From 0c09152bca541a8a4b116a58878193dafe8f0856 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Fri, 14 Jul 2017 09:09:17 -0400
+Subject: [PATCH] fix(lure10): logic error in the class
+
+Fix a logic error where the addition of the packets would not
+stop and would keep sending packets.
+---
+ wifiphisher/extensions/lure10.py | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/extensions/lure10.py b/wifiphisher/extensions/lure10.py
+index 0bd7cbd4..2fa35b30 100644
+--- a/wifiphisher/extensions/lure10.py
++++ b/wifiphisher/extensions/lure10.py
+@@ -86,10 +86,12 @@ def send_output(self):
+         """
+ 
+         if self.data.args.lure10_exploit and self.first_output:
++
++            self.first_output = False
++
+             return ["Lure10 - Sending " +
+                     str(self.beacons_num) +
+                     " beacons to spoof location service"]
+-            self.first_output = False
+ 
+     def send_channels(self):
+         """

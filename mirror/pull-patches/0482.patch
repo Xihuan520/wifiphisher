@@ -1,0 +1,24 @@
+From eca5e9d2169eaf77505135281893e881f21997a7 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Thu, 2 Mar 2017 17:33:52 -0500
+Subject: [PATCH] fix(macmatcher): fix a bug where vendor name was incorrect
+
+This patch fixes a bug where instead of the vendor name it would display a list which vendor was in.
+---
+ wifiphisher/macmatcher.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/macmatcher.py b/wifiphisher/macmatcher.py
+index 9853c010..91102fab 100644
+--- a/wifiphisher/macmatcher.py
++++ b/wifiphisher/macmatcher.py
+@@ -77,7 +77,8 @@ def get_vendor_name(self, mac_address):
+ 
+         # try to find the vendor and if not found return unknown
+         try:
+-            return self._mac_to_vendor[mac_identifier]
++            vendor = self._mac_to_vendor[mac_identifier][0]
++            return vendor
+         except KeyError:
+             return "Unknown"
+ 

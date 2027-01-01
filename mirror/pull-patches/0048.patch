@@ -1,0 +1,117 @@
+From cc6b8521d776318518209a7e24b4f24328d8c3dd Mon Sep 17 00:00:00 2001
+From: Sam Shelton <shelton@dr.com>
+Date: Mon, 12 Jan 2015 11:29:18 -0600
+Subject: [PATCH 1/3] Add "--theme" option
+
+Rename --timeinterval, add error checking
+---
+ wifiphisher.py | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 53de2316..639874f1 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -26,7 +26,6 @@
+ PORT = 8080
+ SSL_PORT = 443
+ PEM = 'cert/server.pem'
+-PHISING_PAGE = "access-point-pages/minimal"
+ DN = open(os.devnull, 'w')
+ 
+ # Console colors
+@@ -54,10 +53,11 @@ def parse_args():
+     parser.add_argument("-aI", "--apinterface", help="Choose monitor mode interface. By default script will find the second most powerful interface and starts monitor mode on it. Example: -aI mon5")
+     parser.add_argument("-m", "--maximum", help="Choose the maximum number of clients to deauth. List of clients will be emptied and repopulated after hitting the limit. Example: -m 5")
+     parser.add_argument("-n", "--noupdate", help="Do not clear the deauth list when the maximum (-m) number of client/AP combos is reached. Must be used in conjunction with -m. Example: -m 10 -n", action='store_true')
+-    parser.add_argument("-t", "--timeinterval", help="Choose the time interval between packets being sent. Default is as fast as possible. If you see scapy errors like 'no buffer space' try: -t .00001")
++    parser.add_argument("-tI", "--timeinterval", help="Choose the time interval between packets being sent. Default is as fast as possible. If you see scapy errors like 'no buffer space' try: -t .00001")
+     parser.add_argument("-p", "--packets", help="Choose the number of packets to send in each deauth burst. Default value is 1; 1 packet to the client and 1 packet to the AP. Send 2 deauth packets to the client and 2 deauth packets to the AP: -p 2")
+     parser.add_argument("-d", "--directedonly", help="Skip the deauthentication packets to the broadcast address of the access points and only send them to client/AP pairs", action='store_true')
+     parser.add_argument("-a", "--accesspoint", help="Enter the MAC address of a specific access point to target")
++    parser.add_argument("-t", "--theme", help="Specify a fake page to show the target. Options are: minimal, connection-reset", default="minimal")
+ 
+     return parser.parse_args()
+ 
+@@ -154,8 +154,7 @@ def do_GET(self):
+                                self.client_address[0] + W + "\n"
+                                )
+                 log_file.close()
+-            self.path = "index.html"
+-        self.path = "%s/%s" % (PHISING_PAGE, self.path)
++            self.path = page_path
+ 
+         if self.path.endswith(".html"):
+             if not os.path.isfile(self.path):
+@@ -681,6 +680,11 @@ def get_hostapd():
+     get_hostapd()
+     # Parse args
+     args = parse_args()
++    
++    # Verify the specified theme exists
++    page_path = 'access-point-pages/' + str(args.theme) + '/index.html'
++    if not os.path.isfile(page_path):
++        sys.exit('['+R+'-'+W+'] html file not found in /access-point-pages/' + str(args.theme) + '/')
+ 
+     # Start HTTP server in a background thread
+     Handler = HTTPRequestHandler
+
+From 7e5f1a00e7a6e2db74308cbeb5588db3c89c933c Mon Sep 17 00:00:00 2001
+From: Sam Shelton <shelton@dr.com>
+Date: Mon, 12 Jan 2015 11:29:34 -0600
+Subject: [PATCH 2/3] Update README.md with "--theme" option
+
+---
+ README.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index c5b2879a..b99c4460 100644
+--- a/README.md
++++ b/README.md
+@@ -18,12 +18,13 @@ From the victim's perspective, the attack makes use in three phases:
+ | :----------: | :---------: | :-----------: |
+ | -m | maximum | Choose the maximum number of clients to deauth. List of clients will be emptied and repopulated after hitting the limit. Example: -m 5 |
+ | -n | noupdate | Do not clear the deauth list when the maximum (-m) number of client/AP combos is reached. Must be used in conjunction with -m. Example: -m 10 -n |
+-| -t | timeinterval | Choose the time interval between packets being sent. Default is as fast as possible. If you see scapy errors like 'no buffer space' try: -t .00001 |
++| -tI | timeinterval | Choose the time interval between packets being sent. Default is as fast as possible. If you see scapy errors like 'no buffer space' try: -t .00001 |
+ | -p | packets | Choose the number of packets to send in each deauth burst. Default value is 1; 1 packet to the client and 1 packet to the AP. Send 2 deauth packets to the client and 2 deauth packets to the AP: -p 2 |
+ | -d | directedonly | Skip the deauthentication packets to the broadcast address of the access points and only send them to client/AP pairs |
+ | -a | accesspoint | Enter the MAC address of a specific access point to target |
+ | -jI | jamminginterface | Choose the interface for jamming. By default script will find the most powerful interface and starts monitor mode on it. |
+ | -aI | apinterface | Choose the interface for the fake AP.  By default script will find the second most powerful interface and starts monitor mode on it. |
++| -t | theme | Specify the fake page that is shown to the target. Current options are: minimal, connection-reset. |
+ 
+ ## Screenshots
+ 
+
+From e744ca00830572a81bc757c897ca43ef17a4c2e9 Mon Sep 17 00:00:00 2001
+From: Sam Shelton <shelton@dr.com>
+Date: Tue, 13 Jan 2015 09:56:49 -0600
+Subject: [PATCH 3/3] Use existing constant PHISING_PAGES
+
+---
+ wifiphisher.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 639874f1..f0cbdead 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -26,6 +26,7 @@
+ PORT = 8080
+ SSL_PORT = 443
+ PEM = 'cert/server.pem'
++PHISING_PAGES_DIR = 'access-point-pages/'
+ DN = open(os.devnull, 'w')
+ 
+ # Console colors
+@@ -682,7 +683,7 @@ def get_hostapd():
+     args = parse_args()
+     
+     # Verify the specified theme exists
+-    page_path = 'access-point-pages/' + str(args.theme) + '/index.html'
++    page_path = PHISING_PAGES_DIR + str(args.theme) + '/index.html'
+     if not os.path.isfile(page_path):
+         sys.exit('['+R+'-'+W+'] html file not found in /access-point-pages/' + str(args.theme) + '/')
+ 

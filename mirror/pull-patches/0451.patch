@@ -1,0 +1,24 @@
+From 40b45bfd70c4df62322b6b28c66cbc34fdd96149 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 15 Feb 2017 11:13:26 -0500
+Subject: [PATCH] Fix travis fails This should fix the problem where travis ci
+ build would fail due to it being unable to find a blessing installation
+ candidate.
+
+---
+ setup.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/setup.py b/setup.py
+index d72d794c..14959492 100644
+--- a/setup.py
++++ b/setup.py
+@@ -22,7 +22,7 @@
+ install_requires = [
+ 'PyRIC',
+ 'tornado',
+-'blessings']
++'blessings>=1.6']
+ )
+ 
+ def get_dnsmasq():

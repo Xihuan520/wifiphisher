@@ -1,0 +1,7 @@
+root@kali:~/Desktop/wifiphisher-master# pip uninstall roguehostapd
+Uninstalling roguehostapd-1.1.9:
+  /usr/local/lib/python2.7/dist-packages/roguehostapd-1.1.9-py2.7-linux-x86_64.egg
+Proceed (y/n)? y
+  Successfully uninstalled roguehostapd-1.1.9
+root@kali:~/Desktop/wifiphisher-master# 
+

@@ -1,0 +1,7 @@
+2019-08-02 01:00:28,018 -        wifiphisher.pywifiphisher - INFO - Starting Wifiphisher
+2019-08-02 01:00:28,022 -        wifiphisher.common.opmode - INFO - Starting OP_MODE1 (0x1)
+2019-08-02 01:00:28,071 -        wifiphisher.pywifiphisher - INFO - Selecting wlx000f007547b0 for deauthentication and wlo1 for the rogue Access Point
+2019-08-02 01:00:28,072 -        wifiphisher.pywifiphisher - INFO - Changing wlo1 MAC address to XX:XX:XX:XX:XX:XX   
+2019-08-02 01:00:28,073 -        wifiphisher.pywifiphisher - INFO - Changing wlx000f007547b0 MAC address to XX:XX:XX:XX:XX:XX   
+2019-08-02 01:00:28,073 -        wifiphisher.pywifiphisher - INFO - Unblocking interfaces
+2019-08-02 01:00:28,130 -        wifiphisher.pywifiphisher - INFO - Killing all interfering processes

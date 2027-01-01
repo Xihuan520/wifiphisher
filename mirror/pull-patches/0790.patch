@@ -1,0 +1,32 @@
+From fd658f47cc79f3d4401db1d57ac5c20c900cb3b0 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Mon, 23 Oct 2017 13:53:47 -0400
+Subject: [PATCH] docs(macmatcher): fix the example
+
+Fix the example provided in docstring which would not show properly in
+sphinx.
+---
+ wifiphisher/common/macmatcher.py | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/wifiphisher/common/macmatcher.py b/wifiphisher/common/macmatcher.py
+index 507031b6..e3c4f415 100644
+--- a/wifiphisher/common/macmatcher.py
++++ b/wifiphisher/common/macmatcher.py
+@@ -148,12 +148,10 @@ def parse_oui_file(oui_file):
+     :rtype: dict
+     :Example:
+ 
+-    # assuming somefile.txt contains:
+-    # 45a23b|Fake Inc.
+-    >>> oui_file = "somefile.txt"
+-    >>> my_dict = parse_oui_file(oui_file)
+-    >>> my_dict
+-    {"45a23b": "Fake Inc."}
++        >>> oui_file = "somefile.txt"
++        >>> my_dict = parse_oui_file(oui_file)
++        >>> my_dict
++        {"45a23b": "Fake Inc."}
+     """
+ 
+     file_handler = open(oui_file, "r")

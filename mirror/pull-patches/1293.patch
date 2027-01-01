@@ -1,0 +1,89 @@
+From 28f5669f9bfba4c6042d64950643691ca0021b47 Mon Sep 17 00:00:00 2001
+From: manosf <manosf@protonmail.com>
+Date: Wed, 15 Apr 2020 00:57:58 +0300
+Subject: [PATCH] Implement protectInterface
+
+---
+ README.md                        |  1 +
+ wifiphisher/common/interfaces.py | 20 +++++++++++++++++++-
+ wifiphisher/pywifiphisher.py     | 10 ++++++++++
+ 3 files changed, 30 insertions(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index 7446fb45..d22f3b49 100644
+--- a/README.md
++++ b/README.md
+@@ -119,6 +119,7 @@ Following are all the options along with their descriptions (also available with
+ |-i INTERFACE| --interface INTERFACE| Manually choose an interface that supports both AP and monitor modes for spawning the rogue AP as well as mounting additional Wi-Fi attacks from Extensions (i.e. deauth). Example: -i wlan1 |
+ |-eI EXTENSIONSINTERFACE| --extensionsinterface EXTENSIONSINTERFACE|	Manually choose an interface that supports monitor mode for running the extensions. Example: -eI wlan1|
+ |-aI APINTERFACE| --apinterface APINTERFACE|	Manually choose an interface that supports AP mode for spawning an AP. Example: -aI wlan0|
++|-pI INTERFACE| --protectinterface INTERFACE| Specify one or more interfaces that will have their connection protected from being managed by NetworkManager.|
+ |-kN| --keepnetworkmanager| Do not kill NetworkManager.|
+ |-nE| --noextensions|	Do not load any extensions.|
+ |-e ESSID| --essid ESSID|	Enter the ESSID of the rogue Access Point. This option will skip Access Point selection phase. Example: --essid 'Free WiFi'|
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 5cd129ce..fa1c4f9f 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -389,6 +389,24 @@ def internet_access_enable(self, value):
+             self._internet_access_enable = value
+         else:
+             raise InvalidValueError(value, bool)
++    
++    def nm_unmanage(self, interface):
++        """
++        Set an interface to unmanaged.
++        :param interface: Name of the interface
++        :type interface: str
++        :return: True upon success
++        :rtype: bool
++        """
++        try:
++            proc = Popen(['nmcli', 'dev', 'set', interface, 'manage', 'no'], stderr=PIPE)
++            err = proc.communicate()[1]
++        except:
++            logger.error("Failed to make NetworkManager unmanage interface {0}: {1}".format(interface_name, err))
++            raise InterfaceManagedByNetworkManagerError(interface)
++        # Ensure that the interface is unmanaged
++        if is_managed_by_network_manager(interface):
++            raise InterfaceManagedByNetworkManagerError(interface)
+ 
+     def is_interface_valid(self, interface_name, mode=None):
+         """
+@@ -426,7 +444,7 @@ def is_interface_valid(self, interface_name, mode=None):
+         # raise an error if interface doesn't support the mode
+         if mode != "internet" and interface_adapter.is_managed_by_nm\
+                 and self.internet_access_enable:
+-            raise InterfaceManagedByNetworkManagerError(interface_name)
++                self.nm_unmanage(interface_name)
+         if mode == "monitor" and not interface_adapter.has_monitor_mode:
+             raise InvalidInterfaceError(interface_name, mode)
+         elif mode == "AP" and not interface_adapter.has_ap_mode:
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 59019252..d53dafe7 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -75,6 +75,13 @@ def parse_args():
+         "--internetinterface",
+         help=("Choose an interface that is connected on the Internet" +
+               "Example: -iI ppp0"))
++    parser.add_argument(
++        "-pI",
++        "--protectinterface",
++        nargs='+',
++        help=("Specify the interface(s) that will have their connection protected (i.e. NetworkManager will be prevented from controlling them). " +
++              "Example: -pI wlan1 wlan2"))
++
+     # MAC address randomization
+     parser.add_argument(
+         "-iAM",
+@@ -495,6 +502,9 @@ def start(self):
+             print(("[{0}!{1}] {2}").format(R, W, err))
+             time.sleep(1)
+             self.stop()
++        if args.protectinterface:
++            for interface in args.protectinterface:
++                self.network_manager.nm_unmanage(interface)
+ 
+         if not args.internetinterface and not args.keepnetworkmanager:
+             kill_interfering_procs()

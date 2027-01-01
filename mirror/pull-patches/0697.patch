@@ -1,0 +1,67 @@
+From b5739d6d1643b26eb45b365802fa8af4c86cd1c1 Mon Sep 17 00:00:00 2001
+From: Anakin <anakin1028@gmail.com>
+Date: Sat, 5 Aug 2017 22:43:22 +0800
+Subject: [PATCH] fix(deauth): Fix getting invalid channel number in sniffed
+ frame
+
+---
+ wifiphisher/common/constants.py  | 1 +
+ wifiphisher/common/recon.py      | 2 +-
+ wifiphisher/extensions/deauth.py | 7 +++++--
+ 3 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index 847904be..9bd2d06d 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -17,6 +17,7 @@
+ PORT = 8080
+ SSL_PORT = 443
+ CHANNEL = 6
++ALL_2G_CHANNELS = range(1, 14)
+ WEBSITE = "https://wifiphisher.org"
+ PUBLIC_DNS = "8.8.8.8"
+ PEM = dir_of_data + 'cert/server.pem'
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 1bf922ca..84970e3a 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -400,7 +400,7 @@ def _channel_hop(self):
+ 
+         # if the stop flag not set, change the channel
+         while self._should_continue:
+-            for channel in range(1, 14):
++            for channel in constants.ALL_2G_CHANNELS:
+                 # added this check to reduce shutdown time
+                 if self._should_continue:
+                     self._network_manager.set_interface_channel(self._interface, channel)
+diff --git a/wifiphisher/extensions/deauth.py b/wifiphisher/extensions/deauth.py
+index a2837745..0915568b 100644
+--- a/wifiphisher/extensions/deauth.py
++++ b/wifiphisher/extensions/deauth.py
+@@ -112,6 +112,9 @@ def get_packet(self, packet):
+                 try:
+                     # channel is in the third IE of Dot11Elt
+                     channel = ord(packet[dot11.Dot11Elt][2].info)
++                    # check if this is valid channel
++                    if channel not in constants.ALL_2G_CHANNELS:
++                        return (channels, self.packets_to_send)
+                     channels.append(str(channel))
+                 except (TypeError, IndexError):
+                     # just return empty channel and packet
+@@ -126,7 +129,7 @@ def get_packet(self, packet):
+ 
+             # create a list of addresses that are not acceptable
+             non_valid_list = self._non_client_addresses +\
+-            self._observed_clients
++                self._observed_clients
+ 
+             # if sender or receirver is valid and not already a
+             # discovered client check to see if either one is a client
+@@ -181,5 +184,5 @@ def send_channels(self):
+         :rtype: list
+         """
+         if self._is_frenzy:
+-            return [str(k) for k in range(1, 14)]
++            return [str(k) for k in constants.ALL_2G_CHANNELS]
+         return [self._data.target_ap_channel]

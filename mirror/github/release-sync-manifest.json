@@ -1,0 +1,34 @@
+[
+  {
+    "name": "wifiphisher-source-v1.4.tar.gz",
+    "action": "uploaded",
+    "size": 2025918,
+    "sha256": "15e69e073394a7e834ffcd68b0c5443299d970af58b8c2fdbbfb966f7bfbfc8d",
+    "tag": "v1.4",
+    "source": "git-tag-archive"
+  },
+  {
+    "name": "wifiphisher-source-v1.3.tar.gz",
+    "action": "uploaded",
+    "size": 1057712,
+    "sha256": "5eea9ec61f95d53b068cc76f7b90546b65915e67f889aa74838e0edff4ce02b1",
+    "tag": "v1.3",
+    "source": "git-tag-archive"
+  },
+  {
+    "name": "wifiphisher-source-v1.2.tar.gz",
+    "action": "uploaded",
+    "size": 693281,
+    "sha256": "c83400be49a22c46a8e8aeadc7aab773f483904353a78c449cca1d6c79fa17b7",
+    "tag": "v1.2",
+    "source": "git-tag-archive"
+  },
+  {
+    "name": "wifiphisher-source-v1.1.tar.gz",
+    "action": "uploaded",
+    "size": 132278,
+    "sha256": "2627a7e8e2ad6c6e1015e9a227755a40cd010941c51144843a04385aa422e016",
+    "tag": "v1.1",
+    "source": "git-tag-archive"
+  }
+]

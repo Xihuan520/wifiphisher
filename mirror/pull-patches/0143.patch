@@ -1,0 +1,18 @@
+From 724180ed1c218e1a232c8ef605e71a8c0118c77d Mon Sep 17 00:00:00 2001
+From: kokyloky <ola_krm@yahoocom>
+Date: Wed, 26 Aug 2015 20:15:51 +0800
+Subject: [PATCH] Create E:\SHDownload
+
+jkh
+---
+ "E:\\SHDownload" | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 "E:\\SHDownload"
+
+diff --git "a/E:\\SHDownload" "b/E:\\SHDownload"
+new file mode 100644
+index 00000000..8b137891
+--- /dev/null
++++ "b/E:\\SHDownload"
+@@ -0,0 +1 @@
++

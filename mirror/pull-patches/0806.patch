@@ -1,0 +1,1156 @@
+From dee6f90a6b603072fb88fe2a43ef33a1da7315c5 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Tue, 7 Nov 2017 15:13:13 -0500
+Subject: [PATCH 01/22] Add function to ease calling commands
+
+Add a function(run_command) that makes it easier to run system commands
+as it does error checking.
+---
+ wifiphisher/common/firewall.py | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index c1bdea2e..2eacb127 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -44,3 +44,30 @@ def redirect_requests_localhost(self):
+ 
+     def on_exit(self):
+         self.clear_rules()
++
++
++def run_command(command):
++    """
++    Run the given command and return status of completion and any
++    possible errors
++
++    :param command: The command that should be run
++    :type command: list
++    :return: A tuple containing completion status followed by an error
++        or None
++    :rtype: (bool, None or str)
++    :Example:
++
++        >>> command = ["ls", "-l"]
++        >>> run_command(command)
++        (True, None)
++
++        >>> command = ["ls", "---"]
++        >>> run_command(command)
++        (False, "ls: cannot access ' ---': No such file or directory")
++
++    :raises OSError: In case the command does not exist
++    """
++    _, error = subprocess.Popen(command, stderr=subprocess.PIPE).communicate()
++
++    return (error and (False, error)) or (True, None)
+
+From 257b38070490b97907cfd4b378a307a5f29b9750 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Tue, 7 Nov 2017 15:51:32 -0500
+Subject: [PATCH 02/22] Refactor clear_rules function
+
+Refactor the clear_rules function to take advantage of error checking.
+---
+ wifiphisher/common/firewall.py | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index 2eacb127..11e309d7 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -71,3 +71,29 @@ def run_command(command):
+     _, error = subprocess.Popen(command, stderr=subprocess.PIPE).communicate()
+ 
+     return (error and (False, error)) or (True, None)
++
++
++def clear_rules():
++    """
++    Clear(reset) all the firewall rules back to default state and
++    return a tuple containing completion status followed by the first
++    error that occurred or None
++
++    :return: A tuple containing completion status followed by an error
++        or None
++    :rtype: (bool, None or str)
++    :Example:
++
++        >>> clear_rules()
++        (True, None)
++
++        >>> clear_rules()
++        (False, "SOME ERROR HAPPENED")
++    """
++    iptables = "iptables"
++    commands = [[iptables, "-F"], [iptables, "-X"], [iptables, "-t", "nat", "-F"],
++                [iptables, "-t", "nat", "-X"]]
++
++    error = filter(lambda result: result[1], map(run_command, commands))[0]
++
++    return (error[1] and (False, error[1])) or (True, None)
+
+From e2ddc524ad188490bf781590c91ef5cfdec8c0a8 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 8 Nov 2017 10:10:43 -0500
+Subject: [PATCH 03/22] Refactor redirect_to_localhost function
+
+Refactor redirect_to_localhost function to take advantage of error
+checking.
+---
+ wifiphisher/common/firewall.py | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index 11e309d7..3ca9a604 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -1,6 +1,7 @@
+ #pylint: skip-file
+ import subprocess
+ from wifiphisher.common.constants import *
++import wifiphisher.common.constants as constants
+ 
+ class Fw():
+ 
+@@ -97,3 +98,30 @@ def clear_rules():
+     error = filter(lambda result: result[1], map(run_command, commands))[0]
+ 
+     return (error[1] and (False, error[1])) or (True, None)
++
++
++def redirect_to_localhost():
++    """
++    Configure firewall such that all request are redirected to local
++    host
++
++    :return: A tuple containing completion status followed by an error
++        or None
++    :rtype: (bool, None or str)
++    :Example:
++
++        >>> redirect_to_localhost()
++        (True, None)
++
++        >>> redirect_to_localhost()
++        (False, "SOME ERROR HAPPNED")
++    """
++    base = "iptables -t nat -A PREROUTING -p {} --dport {} -j DNAT --to-destination {}:{}"
++    commands = [base.format("tcp", 80, constants.NETWORK_GW_IP, constants.PORT).split(),
++                base.format("tcp", 53, constants.NETWORK_GW_IP, 53).split(),
++                base.format("tcp", constants.SSL_PORT, constants.NETWORK_GW_IP, constants.SSL_PORT).split(),
++                base.format("udp", 53, constants.NETWORK_GW_IP, 53).split()]
++
++    error = filter(lambda result: result[1], map(run_command, commands))[0]
++
++    return (error[1] and (False, error[1])) or (True, None)
+
+From 7d0504e50e26956505a2491f0c7b0a2a487555d7 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 8 Nov 2017 10:48:10 -0500
+Subject: [PATCH 04/22] Add enable_internet function
+
+Add enable internet function to enable internet in some cases.
+---
+ wifiphisher/common/firewall.py | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index 3ca9a604..cb33ef68 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -125,3 +125,31 @@ def redirect_to_localhost():
+     error = filter(lambda result: result[1], map(run_command, commands))[0]
+ 
+     return (error[1] and (False, error[1])) or (True, None)
++
++
++def enable_internet(in_interface, out_interface):
++    """
++    Enable internet by forwarding connection to out_interface
++
++    :param in_interface: Name of an interface for input
++    :param out_interface: Name of an interface for output
++    :type in_interface: str
++    :type out_interface: str
++    :return: A tuple containing completion status followed by an error
++        or None
++    :rtype: (bool, None or str)
++    :Example:
++
++        >>> enable_internet("wlan0", "eth0")
++        (True, None)
++
++        >>> enable_internet("wlan1", "wlan2")
++        (False, "SOME ERROR HAPPENED")
++    """
++    commands = ["iptables -t nat -A POSTROUTING -o {} -j MASQUERADE".format(out_interface).split(),
++                "iptables -A FORWARD -i {} -o {} -j ACCEPT".format(in_interface, out_interface).split()]
++
++
++    error = filter(lambda result: result[1], map(run_command, commands))[0]
++
++    return (error[1] and (False, error[1])) or (True, None)
+
+From 7b10e677db71b930a85fb15774ff48128f2fb000 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 8 Nov 2017 12:46:55 -0500
+Subject: [PATCH 05/22] Remove old code
+
+Remove all the old code from the module as it was no longer necessary.
+---
+ wifiphisher/common/firewall.py | 70 ++++++++--------------------------
+ 1 file changed, 16 insertions(+), 54 deletions(-)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index cb33ef68..04c91ae5 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -1,51 +1,6 @@
+-#pylint: skip-file
+ import subprocess
+-from wifiphisher.common.constants import *
+ import wifiphisher.common.constants as constants
+ 
+-class Fw():
+-
+-    def __init__(self):
+-        pass
+-
+-    def nat(self, internal_interface, external_interface):
+-        subprocess.call(
+-            ('iptables -t nat -A POSTROUTING -o %s -j MASQUERADE'
+-            % (external_interface,)),
+-            shell=True)
+-
+-        subprocess.call(
+-            ('iptables -A FORWARD -i %s -o %s -j ACCEPT'
+-            % (internal_interface, external_interface)),
+-            shell=True)
+-
+-    def clear_rules(self):
+-        subprocess.call('iptables -F', shell=True)
+-        subprocess.call('iptables -X', shell=True)
+-        subprocess.call('iptables -t nat -F', shell=True)
+-        subprocess.call('iptables -t nat -X', shell=True)
+-
+-    def redirect_requests_localhost(self):
+-        subprocess.call(
+-            ('iptables -t nat -A PREROUTING -p tcp --dport 80 -j DNAT --to-destination %s:%s'
+-             % (NETWORK_GW_IP, PORT)),
+-            shell=True)
+-        subprocess.call(
+-            ('iptables -t nat -A PREROUTING -p udp --dport 53 -j DNAT --to-destination %s:%s'
+-             % (NETWORK_GW_IP, 53)),
+-            shell=True)
+-        subprocess.call(
+-            ('iptables -t nat -A PREROUTING -p tcp --dport 53 -j DNAT --to-destination %s:%s'
+-             % (NETWORK_GW_IP, 53)),
+-            shell=True)
+-        subprocess.call(
+-            ('iptables -t nat -A PREROUTING -p tcp --dport 443 -j DNAT --to-destination %s:%s'
+-             % (NETWORK_GW_IP, SSL_PORT)),
+-            shell=True)
+-
+-    def on_exit(self):
+-        self.clear_rules()
+-
+ 
+ def run_command(command):
+     """
+@@ -92,8 +47,8 @@ def clear_rules():
+         (False, "SOME ERROR HAPPENED")
+     """
+     iptables = "iptables"
+-    commands = [[iptables, "-F"], [iptables, "-X"], [iptables, "-t", "nat", "-F"],
+-                [iptables, "-t", "nat", "-X"]]
++    commands = [[iptables, "-F"], [iptables, "-X"],
++                [iptables, "-t", "nat", "-F"], [iptables, "-t", "nat", "-X"]]
+ 
+     error = filter(lambda result: result[1], map(run_command, commands))[0]
+ 
+@@ -117,10 +72,14 @@ def redirect_to_localhost():
+         (False, "SOME ERROR HAPPNED")
+     """
+     base = "iptables -t nat -A PREROUTING -p {} --dport {} -j DNAT --to-destination {}:{}"
+-    commands = [base.format("tcp", 80, constants.NETWORK_GW_IP, constants.PORT).split(),
+-                base.format("tcp", 53, constants.NETWORK_GW_IP, 53).split(),
+-                base.format("tcp", constants.SSL_PORT, constants.NETWORK_GW_IP, constants.SSL_PORT).split(),
+-                base.format("udp", 53, constants.NETWORK_GW_IP, 53).split()]
++    commands = [
++        base.format("tcp", 80, constants.NETWORK_GW_IP,
++                    constants.PORT).split(),
++        base.format("tcp", 53, constants.NETWORK_GW_IP, 53).split(),
++        base.format("tcp", constants.SSL_PORT, constants.NETWORK_GW_IP,
++                    constants.SSL_PORT).split(),
++        base.format("udp", 53, constants.NETWORK_GW_IP, 53).split()
++    ]
+ 
+     error = filter(lambda result: result[1], map(run_command, commands))[0]
+ 
+@@ -146,9 +105,12 @@ def enable_internet(in_interface, out_interface):
+         >>> enable_internet("wlan1", "wlan2")
+         (False, "SOME ERROR HAPPENED")
+     """
+-    commands = ["iptables -t nat -A POSTROUTING -o {} -j MASQUERADE".format(out_interface).split(),
+-                "iptables -A FORWARD -i {} -o {} -j ACCEPT".format(in_interface, out_interface).split()]
+-
++    commands = [
++        "iptables -t nat -A POSTROUTING -o {} -j MASQUERADE".format(
++            out_interface).split(),
++        "iptables -A FORWARD -i {} -o {} -j ACCEPT".format(
++            in_interface, out_interface).split()
++    ]
+ 
+     error = filter(lambda result: result[1], map(run_command, commands))[0]
+ 
+
+From ac779bbde48f6685a657c5643e8e3c3a3bde49a3 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 8 Nov 2017 12:53:19 -0500
+Subject: [PATCH 06/22] Refactor clear_rules
+
+Refactor clear_rules and modified the commands for easier read.
+---
+ wifiphisher/common/firewall.py | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index 04c91ae5..239b62b5 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -46,9 +46,14 @@ def clear_rules():
+         >>> clear_rules()
+         (False, "SOME ERROR HAPPENED")
+     """
+-    iptables = "iptables"
+-    commands = [[iptables, "-F"], [iptables, "-X"],
+-                [iptables, "-t", "nat", "-F"], [iptables, "-t", "nat", "-X"]]
++    base0 = "iptables -{}"
++    base1 = "iptables -t nat -{}"
++    commands = [
++        base0.format("F").split(),
++        base0.format("X").split(),
++        base1.format("F").split(),
++        base1.format("X").split()
++    ]
+ 
+     error = filter(lambda result: result[1], map(run_command, commands))[0]
+ 
+
+From 75b322f45e64ce6df09022ae1f0a1ad80e3fe3b2 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 8 Nov 2017 13:25:07 -0500
+Subject: [PATCH 07/22] Combine enable_internet with set_ip_fwd
+
+Combine the enable_internet function with set_ip_fwd function as they
+are related to each other.
+---
+ wifiphisher/common/firewall.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index 239b62b5..b7d24377 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -114,7 +114,8 @@ def enable_internet(in_interface, out_interface):
+         "iptables -t nat -A POSTROUTING -o {} -j MASQUERADE".format(
+             out_interface).split(),
+         "iptables -A FORWARD -i {} -o {} -j ACCEPT".format(
+-            in_interface, out_interface).split()
++            in_interface,
++            out_interface).split(), "sysctl -w net.ipv4.ip_forward=1".split()
+     ]
+ 
+     error = filter(lambda result: result[1], map(run_command, commands))[0]
+
+From 7748c17d4a953ff570ff8a3d143071ea9f4c4f6d Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 8 Nov 2017 13:28:19 -0500
+Subject: [PATCH 08/22] Combine redirect_to_localhost with set_route_localnet
+
+Combine redirect_to_localhost function with set_route_localnet function
+as they are related.
+---
+ wifiphisher/common/firewall.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index b7d24377..a5318335 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -83,7 +83,8 @@ def redirect_to_localhost():
+         base.format("tcp", 53, constants.NETWORK_GW_IP, 53).split(),
+         base.format("tcp", constants.SSL_PORT, constants.NETWORK_GW_IP,
+                     constants.SSL_PORT).split(),
+-        base.format("udp", 53, constants.NETWORK_GW_IP, 53).split()
++        base.format("udp", 53, constants.NETWORK_GW_IP, 53).split(),
++        "sysctl -w net.ipv4.conf.all.route_localnet=1".split()
+     ]
+ 
+     error = filter(lambda result: result[1], map(run_command, commands))[0]
+
+From 72636f50fe0b6760838094332d39a313a399a345 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 8 Nov 2017 13:35:30 -0500
+Subject: [PATCH 09/22] Implement new functionality in pywifiphisher
+
+Fully implement the new functionality in the pywifiphisher. Also old
+code is removed.
+---
+ wifiphisher/pywifiphisher.py | 30 +++---------------------------
+ 1 file changed, 3 insertions(+), 27 deletions(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 34e2ba2e..6852e30a 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -161,27 +161,6 @@ def setup_logging(args):
+         should_roll_over and root_logger.handlers[0].doRollover()
+         logger.info("Starting Wifiphisher")
+ 
+-def set_ip_fwd():
+-    """
+-    Set kernel variables.
+-    """
+-    Popen(
+-        ['sysctl', '-w', 'net.ipv4.ip_forward=1'],
+-        stdout=DN,
+-        stderr=PIPE
+-    )
+-
+-
+-def set_route_localnet():
+-    """
+-    Set kernel variables.
+-    """
+-    Popen(
+-        ['sysctl', '-w', 'net.ipv4.conf.all.route_localnet=1'],
+-        stdout=DN,
+-        stderr=PIPE
+-    )
+-
+ 
+ def kill_interfering_procs():
+     """
+@@ -229,7 +208,6 @@ def __init__(self):
+         self.network_manager = interfaces.NetworkManager()
+         self.template_manager = phishingpage.TemplateManager()
+         self.access_point = accesspoint.AccessPoint()
+-        self.fw = firewall.Fw()
+         self.em = extensions.ExtensionManager(self.network_manager)
+         self.opmode = opmode.OpMode()
+ 
+@@ -251,7 +229,7 @@ def stop(self):
+         self.access_point.on_exit()
+         self.network_manager.on_exit()
+         self.template_manager.on_exit()
+-        self.fw.on_exit()
++        firewall.clear_rules()
+ 
+         if os.path.isfile('/tmp/wifiphisher-webserver.tmp'):
+             os.remove('/tmp/wifiphisher-webserver.tmp')
+@@ -387,11 +365,9 @@ def start(self):
+                 print ("[{0}+{1}] Changing {2} MAC addr to {3}".format(G, W, mon_iface, mon_mac))
+ 
+         if self.opmode.internet_sharing_enabled():
+-            self.fw.nat(ap_iface, args.internetinterface)
+-            set_ip_fwd()
++            firewall.enable_internet(ap_iface, args.internetinterface)
+         else:
+-            self.fw.redirect_requests_localhost()
+-        set_route_localnet()
++            firewall.redirect_to_localhost()
+ 
+         print '[' + T + '*' + W + '] Cleared leases, started DHCP, set up iptables'
+         time.sleep(1)
+
+From f4d0c43b4d474a5e4d02108bcd89b33a8e0dd519 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 8 Nov 2017 15:10:04 -0500
+Subject: [PATCH 10/22] Add test cases and fix bugs
+
+Add test cases for all the new functions added to firewall. Also a bug
+that got discovered during testing is fixed now. The bug happened in
+case an error never happened which caused an IndexError.
+---
+ tests/test_firewall.py         | 90 ++++++++++++++++++++++++++++++++++
+ wifiphisher/common/firewall.py | 12 ++---
+ 2 files changed, 96 insertions(+), 6 deletions(-)
+ create mode 100644 tests/test_firewall.py
+
+diff --git a/tests/test_firewall.py b/tests/test_firewall.py
+new file mode 100644
+index 00000000..0bbdea7b
+--- /dev/null
++++ b/tests/test_firewall.py
+@@ -0,0 +1,90 @@
++import mock
++import wifiphisher.common.firewall as firewall
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_run_command_no_error(popen):
++    """
++    Test run_command which results in no errors
++    """
++    popen.return_value.communicate.return_value = (None, "")
++
++    command = "ls -l".split()
++
++    assert firewall.run_command(command) == (True, None)
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_run_command_error(popen):
++    """
++    Test run_command which results in an errors
++    """
++    error_message = "SOME ERROR"
++    popen.return_value.communicate.return_value = (None, error_message)
++
++    command = "ls -l".split()
++
++    assert firewall.run_command(command) == (False, error_message)
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_clear_rules_no_error(popen):
++    """
++    Test clear_rules which results in no errors
++    """
++    popen.return_value.communicate.return_value = (None, "")
++
++    assert firewall.clear_rules() == (True, None)
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_clear_rules_error(popen):
++    """
++    Test clear_rules which results in an error
++    """
++    error_message = "ERROR"
++    popen.return_value.communicate.return_value = (None, error_message)
++
++    assert firewall.clear_rules() == (False, error_message)
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_redirect_to_localhost_no_error(popen):
++    """
++    Test redirect_to_localhost which results in no error
++    """
++    popen.return_value.communicate.return_value = (None, "")
++
++    assert firewall.redirect_to_localhost() == (True, None)
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_redirect_to_localhost_error(popen):
++    """
++    Test redirect_to_localhost which results in an error
++    """
++    error_message = "ERROR"
++    popen.return_value.communicate.return_value = (None, error_message)
++
++    assert firewall.redirect_to_localhost() == (False, error_message)
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_enable_internet_no_error(popen):
++    """
++    Test enable_internet which results in no error
++    """
++    popen.return_value.communicate.return_value = (None, "")
++
++    assert firewall.enable_internet("wlan0", "eth0") == (True, None)
++
++
++@mock.patch("wifiphisher.common.firewall.subprocess.Popen")
++def test_enable_internet_error(popen):
++    """
++    Test enable_internet which results in an error
++    """
++    error_message = "ERROR"
++    popen.return_value.communicate.return_value = (None, error_message)
++
++    assert firewall.enable_internet("wlan0", "eth0") == (False, error_message)
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index a5318335..36ea9362 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -55,9 +55,9 @@ def clear_rules():
+         base1.format("X").split()
+     ]
+ 
+-    error = filter(lambda result: result[1], map(run_command, commands))[0]
++    error = filter(lambda result: result[1], map(run_command, commands))
+ 
+-    return (error[1] and (False, error[1])) or (True, None)
++    return (len(error) > 1 and (False, error[0][1])) or (True, None)
+ 
+ 
+ def redirect_to_localhost():
+@@ -87,9 +87,9 @@ def redirect_to_localhost():
+         "sysctl -w net.ipv4.conf.all.route_localnet=1".split()
+     ]
+ 
+-    error = filter(lambda result: result[1], map(run_command, commands))[0]
++    error = filter(lambda result: result[1], map(run_command, commands))
+ 
+-    return (error[1] and (False, error[1])) or (True, None)
++    return (len(error) > 1 and (False, error[0][1])) or (True, None)
+ 
+ 
+ def enable_internet(in_interface, out_interface):
+@@ -119,6 +119,6 @@ def enable_internet(in_interface, out_interface):
+             out_interface).split(), "sysctl -w net.ipv4.ip_forward=1".split()
+     ]
+ 
+-    error = filter(lambda result: result[1], map(run_command, commands))[0]
++    error = filter(lambda result: result[1], map(run_command, commands))
+ 
+-    return (error[1] and (False, error[1])) or (True, None)
++    return (len(error) > 1 and (False, error[0][1])) or (True, None)
+
+From 561732d20a1e17fdfb093ebd1ea9f40d592237eb Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sat, 11 Nov 2017 09:32:00 -0500
+Subject: [PATCH 11/22] Add error checking to functions in pywifiphisher
+
+Add error checking for firewall functions to make sure they exit on any
+errors.
+---
+ wifiphisher/pywifiphisher.py | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 6852e30a..34a84e2b 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -364,10 +364,23 @@ def start(self):
+                 logger.info("Changing {} MAC address to {}".format(mon_iface, mon_mac))
+                 print ("[{0}+{1}] Changing {2} MAC addr to {3}".format(G, W, mon_iface, mon_mac))
+ 
+-        if self.opmode.internet_sharing_enabled():
+-            firewall.enable_internet(ap_iface, args.internetinterface)
++        enable_internet_result = firewall.enable_internet(ap_iface, args.internetinterface)
++        if (self.opmode.internet_sharing_enabled() and
++                not enable_internet_result[0]):
++            message = ("Failed to enable internet with the following error:\n{}"
++                       .format(enable_internet_result[1])
++            print(message)
++            logger.error(message)
++            self.stop()
+         else:
+-            firewall.redirect_to_localhost()
++            redirect_to_localhost_result = firewall.redirect_to_localhost()
++
++            if not redirect_to_localhost_result[0]:
++                message = ("Failed to redirect all request to local host:\n{}"
++                           .format(redirect_to_localhost_result[1]))
++                print(message)
++                logger.error(message)
++                self.stop()
+ 
+         print '[' + T + '*' + W + '] Cleared leases, started DHCP, set up iptables'
+         time.sleep(1)
+
+From 5e7547b34765dfc62c174cd9d214c7f20ffe7e33 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sat, 11 Nov 2017 13:19:00 -0500
+Subject: [PATCH 12/22] Fix an ouput error
+
+Fix an output error where the call to sysctl would print to screen.
+Therefore the output is now redirected and discarded.
+---
+ wifiphisher/common/firewall.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index 36ea9362..7dc3488c 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -24,7 +24,8 @@ def run_command(command):
+ 
+     :raises OSError: In case the command does not exist
+     """
+-    _, error = subprocess.Popen(command, stderr=subprocess.PIPE).communicate()
++    _, error = subprocess.Popen(
++        command, stdout=subprocess.PIPE, stderr=subprocess.PIPE).communicate()
+ 
+     return (error and (False, error)) or (True, None)
+ 
+
+From 9d6cbfe22c8be7d9fdfa8f3dfa7e4c0b955355a6 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sat, 11 Nov 2017 14:13:47 -0500
+Subject: [PATCH 13/22] Fix syntax error
+
+Fix syntax error caused by a missing parenthesis.
+---
+ wifiphisher/pywifiphisher.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 34a84e2b..f25777fb 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -368,7 +368,7 @@ def start(self):
+         if (self.opmode.internet_sharing_enabled() and
+                 not enable_internet_result[0]):
+             message = ("Failed to enable internet with the following error:\n{}"
+-                       .format(enable_internet_result[1])
++                       .format(enable_internet_result[1]))
+             print(message)
+             logger.error(message)
+             self.stop()
+
+From 9be86b19e20e76f4e575fb49fbe8d903352cb0d0 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sat, 11 Nov 2017 18:24:29 -0500
+Subject: [PATCH 14/22] Refactor run_command to use namedtuple
+
+Refactor run_command to use namedtuples instead of regular tuples for
+easier access and readiblity.
+---
+ wifiphisher/common/firewall.py | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index 7dc3488c..db5fa96c 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -1,4 +1,5 @@
+ import subprocess
++import collections
+ import wifiphisher.common.constants as constants
+ 
+ 
+@@ -9,25 +10,27 @@ def run_command(command):
+ 
+     :param command: The command that should be run
+     :type command: list
+-    :return: A tuple containing completion status followed by an error
++    :return: A namedtuple containing completion status followed by an error
+         or None
+-    :rtype: (bool, None or str)
++    :rtype: namedtuple(status=bool, error_message=None or str)
+     :Example:
+ 
+         >>> command = ["ls", "-l"]
+         >>> run_command(command)
+-        (True, None)
++        Result(True, None)
+ 
+         >>> command = ["ls", "---"]
+         >>> run_command(command)
+-        (False, "ls: cannot access ' ---': No such file or directory")
++        Result(False, "ls: cannot access ' ---': No such file or directory")
+ 
+     :raises OSError: In case the command does not exist
+     """
++    result = collections.namedtuple("Result", "status, error_message")
++
+     _, error = subprocess.Popen(
+         command, stdout=subprocess.PIPE, stderr=subprocess.PIPE).communicate()
+ 
+-    return (error and (False, error)) or (True, None)
++    return (error and result(False, error)) or result(True, None)
+ 
+ 
+ def clear_rules():
+
+From 4b88d89a8633a86c53a9e5ddbaf14e812cfde23c Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sat, 11 Nov 2017 18:36:32 -0500
+Subject: [PATCH 15/22] Add the namedtuple result in the constants
+
+Add the namedtupled result to the constants so all function can access
+it.
+---
+ wifiphisher/common/constants.py | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index d6418fd2..f9fe59c3 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -2,6 +2,7 @@
+ # -*- coding: utf-8 -*-
+ #pylint: skip-file
+ import os
++import collections
+ 
+ dir_of_executable = os.path.dirname(__file__)
+ path_to_project_root = os.path.abspath(
+@@ -132,3 +133,5 @@
+ 
+ # Fourway handshake extension
+ CONST_A = "Pairwise key expansion"
++
++RESULT = collections.namedtuple("Result", "status, error_message")
+
+From ce5f55e0d28d463a3c9910b35bf5b576d0270079 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sat, 11 Nov 2017 18:41:15 -0500
+Subject: [PATCH 16/22] Refactor run_command function
+
+Refactor run_command function to use the result namedtuple instead of
+the local one.
+---
+ wifiphisher/common/constants.py | 1 +
+ wifiphisher/common/firewall.py  | 5 ++---
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index f9fe59c3..a9891b5c 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -135,3 +135,4 @@
+ CONST_A = "Pairwise key expansion"
+ 
+ RESULT = collections.namedtuple("Result", "status, error_message")
++RESULT_NO_ERROR = RESULT(True, None)
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index db5fa96c..2b0e9ef7 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -25,12 +25,11 @@ def run_command(command):
+ 
+     :raises OSError: In case the command does not exist
+     """
+-    result = collections.namedtuple("Result", "status, error_message")
+-
+     _, error = subprocess.Popen(
+         command, stdout=subprocess.PIPE, stderr=subprocess.PIPE).communicate()
+ 
+-    return (error and result(False, error)) or result(True, None)
++    return ((error and constants.RESULT(False, error))
++            or constants.RESULT(True, None))
+ 
+ 
+ def clear_rules():
+
+From c79968586bb2294b903c7ba2f1587d88ddf7f672 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 12 Nov 2017 12:36:28 -0500
+Subject: [PATCH 17/22] Refactor clear_rules function
+
+Refactor clear_rules function to take advantage of result namedtuple
+instead of using a normal tuple.
+---
+ wifiphisher/common/firewall.py | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index 2b0e9ef7..7b4b8534 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -1,5 +1,4 @@
+ import subprocess
+-import collections
+ import wifiphisher.common.constants as constants
+ 
+ 
+@@ -29,7 +28,7 @@ def run_command(command):
+         command, stdout=subprocess.PIPE, stderr=subprocess.PIPE).communicate()
+ 
+     return ((error and constants.RESULT(False, error))
+-            or constants.RESULT(True, None))
++            or constants.RESULT_NO_ERROR)
+ 
+ 
+ def clear_rules():
+@@ -40,14 +39,14 @@ def clear_rules():
+ 
+     :return: A tuple containing completion status followed by an error
+         or None
+-    :rtype: (bool, None or str)
++    :rtype: namedtuple(status=bool, error_message=None or str)
+     :Example:
+ 
+         >>> clear_rules()
+-        (True, None)
++        Result(True, None)
+ 
+         >>> clear_rules()
+-        (False, "SOME ERROR HAPPENED")
++        Result(False, "SOME ERROR HAPPENED")
+     """
+     base0 = "iptables -{}"
+     base1 = "iptables -t nat -{}"
+@@ -60,7 +59,7 @@ def clear_rules():
+ 
+     error = filter(lambda result: result[1], map(run_command, commands))
+ 
+-    return (len(error) > 1 and (False, error[0][1])) or (True, None)
++    return (len(error) > 1 and error[0]) or constants.RESULT_NO_ERROR
+ 
+ 
+ def redirect_to_localhost():
+
+From 460fde5a6ad006d4fab4cd6d7d011f41bcce1c4f Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 12 Nov 2017 12:43:53 -0500
+Subject: [PATCH 18/22] Refactor functions to add namedtuple
+
+Refactor functions to add the result namedtuple instead of the normal
+tuple.
+---
+ wifiphisher/common/firewall.py | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index 7b4b8534..6552b2df 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -67,16 +67,16 @@ def redirect_to_localhost():
+     Configure firewall such that all request are redirected to local
+     host
+ 
+-    :return: A tuple containing completion status followed by an error
++    :return: A namedtuple containing completion status followed by an error
+         or None
+-    :rtype: (bool, None or str)
++    :rtype: Result(status=bool, error_message=None or str)
+     :Example:
+ 
+         >>> redirect_to_localhost()
+-        (True, None)
++        Result(True, None)
+ 
+         >>> redirect_to_localhost()
+-        (False, "SOME ERROR HAPPNED")
++        Result(False, "SOME ERROR HAPPNED")
+     """
+     base = "iptables -t nat -A PREROUTING -p {} --dport {} -j DNAT --to-destination {}:{}"
+     commands = [
+@@ -91,7 +91,7 @@ def redirect_to_localhost():
+ 
+     error = filter(lambda result: result[1], map(run_command, commands))
+ 
+-    return (len(error) > 1 and (False, error[0][1])) or (True, None)
++    return (len(error) > 1 and error[0]) or constants.RESULT_NO_ERROR
+ 
+ 
+ def enable_internet(in_interface, out_interface):
+@@ -102,16 +102,16 @@ def enable_internet(in_interface, out_interface):
+     :param out_interface: Name of an interface for output
+     :type in_interface: str
+     :type out_interface: str
+-    :return: A tuple containing completion status followed by an error
++    :return: A namedtuple containing completion status followed by an error
+         or None
+-    :rtype: (bool, None or str)
++    :rtype: Result(status=bool, error_message=None or str)
+     :Example:
+ 
+         >>> enable_internet("wlan0", "eth0")
+-        (True, None)
++        Result(True, None)
+ 
+         >>> enable_internet("wlan1", "wlan2")
+-        (False, "SOME ERROR HAPPENED")
++        Result(False, "SOME ERROR HAPPENED")
+     """
+     commands = [
+         "iptables -t nat -A POSTROUTING -o {} -j MASQUERADE".format(
+@@ -123,4 +123,4 @@ def enable_internet(in_interface, out_interface):
+ 
+     error = filter(lambda result: result[1], map(run_command, commands))
+ 
+-    return (len(error) > 1 and (False, error[0][1])) or (True, None)
++    return (len(error) > 1 and error[0]) or constants.RESULT_NO_ERROR
+
+From 60ba883e4a727d2521b60848b43ee373c98c6571 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 12 Nov 2017 12:54:53 -0500
+Subject: [PATCH 19/22] Fix the documentation examples in the functions
+
+Fix the examples in the documentation to match the actual output.
+---
+ wifiphisher/common/firewall.py | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index 6552b2df..3013f880 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -12,17 +12,16 @@ def run_command(command):
+     :return: A namedtuple containing completion status followed by an error
+         or None
+     :rtype: namedtuple(status=bool, error_message=None or str)
++    :raises OSError: In case the command does not exist
+     :Example:
+ 
+         >>> command = ["ls", "-l"]
+         >>> run_command(command)
+-        Result(True, None)
++        Result(status=True, error_message=None)
+ 
+         >>> command = ["ls", "---"]
+         >>> run_command(command)
+-        Result(False, "ls: cannot access ' ---': No such file or directory")
+-
+-    :raises OSError: In case the command does not exist
++        Result(status=False, error_message="ls: cannot access ' ---'")
+     """
+     _, error = subprocess.Popen(
+         command, stdout=subprocess.PIPE, stderr=subprocess.PIPE).communicate()
+@@ -43,10 +42,10 @@ def clear_rules():
+     :Example:
+ 
+         >>> clear_rules()
+-        Result(True, None)
++        Result(status=True, error_message=None)
+ 
+         >>> clear_rules()
+-        Result(False, "SOME ERROR HAPPENED")
++        Result(status=False, error_message="SOME ERROR HAPPENED")
+     """
+     base0 = "iptables -{}"
+     base1 = "iptables -t nat -{}"
+@@ -73,10 +72,10 @@ def redirect_to_localhost():
+     :Example:
+ 
+         >>> redirect_to_localhost()
+-        Result(True, None)
++        Result(status=True, error_message=None)
+ 
+         >>> redirect_to_localhost()
+-        Result(False, "SOME ERROR HAPPNED")
++        Result(status=False, error_message="SOME ERROR HAPPNED")
+     """
+     base = "iptables -t nat -A PREROUTING -p {} --dport {} -j DNAT --to-destination {}:{}"
+     commands = [
+
+From a6e9d25fe2edb00136866aec240918a2c81db4ac Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 12 Nov 2017 13:05:35 -0500
+Subject: [PATCH 20/22] Refactor all functions return values
+
+Refactor all the functions return values so it is now easier to read
+and cleaner.
+---
+ wifiphisher/common/firewall.py | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index 3013f880..44732050 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -26,8 +26,8 @@ def run_command(command):
+     _, error = subprocess.Popen(
+         command, stdout=subprocess.PIPE, stderr=subprocess.PIPE).communicate()
+ 
+-    return ((error and constants.RESULT(False, error))
+-            or constants.RESULT_NO_ERROR)
++    return (constants.RESULT(False, error)
++            if error else constants.RESULT_NO_ERROR)
+ 
+ 
+ def clear_rules():
+@@ -56,9 +56,9 @@ def clear_rules():
+         base1.format("X").split()
+     ]
+ 
+-    error = filter(lambda result: result[1], map(run_command, commands))
++    error = list(filter(lambda result: result[1], map(run_command, commands)))
+ 
+-    return (len(error) > 1 and error[0]) or constants.RESULT_NO_ERROR
++    return error[0] if error else constants.RESULT_NO_ERROR
+ 
+ 
+ def redirect_to_localhost():
+@@ -88,9 +88,9 @@ def redirect_to_localhost():
+         "sysctl -w net.ipv4.conf.all.route_localnet=1".split()
+     ]
+ 
+-    error = filter(lambda result: result[1], map(run_command, commands))
++    error = list(filter(lambda result: result[1], map(run_command, commands)))
+ 
+-    return (len(error) > 1 and error[0]) or constants.RESULT_NO_ERROR
++    return error[0] if error else constants.RESULT_NO_ERROR
+ 
+ 
+ def enable_internet(in_interface, out_interface):
+@@ -120,6 +120,6 @@ def enable_internet(in_interface, out_interface):
+             out_interface).split(), "sysctl -w net.ipv4.ip_forward=1".split()
+     ]
+ 
+-    error = filter(lambda result: result[1], map(run_command, commands))
++    error = list(filter(lambda result: result[1], map(run_command, commands)))
+ 
+-    return (len(error) > 1 and error[0]) or constants.RESULT_NO_ERROR
++    return error[0] if error else constants.RESULT_NO_ERROR
+
+From aa06077e2e0adbc6c1d49359fc8c5a4a8da602f4 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 12 Nov 2017 13:14:14 -0500
+Subject: [PATCH 21/22] Implemented the namedtuple in pywifiphisher
+
+Since the functions now return a namedtuple instead of a regular tuple
+the access by index was changed to a more readable access by name.
+---
+ wifiphisher/pywifiphisher.py | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index f25777fb..2f91e79d 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -366,18 +366,18 @@ def start(self):
+ 
+         enable_internet_result = firewall.enable_internet(ap_iface, args.internetinterface)
+         if (self.opmode.internet_sharing_enabled() and
+-                not enable_internet_result[0]):
++                not enable_internet_result.status):
+             message = ("Failed to enable internet with the following error:\n{}"
+-                       .format(enable_internet_result[1]))
++                       .format(enable_internet_result.error_message))
+             print(message)
+             logger.error(message)
+             self.stop()
+         else:
+             redirect_to_localhost_result = firewall.redirect_to_localhost()
+ 
+-            if not redirect_to_localhost_result[0]:
++            if not redirect_to_localhost_result.status:
+                 message = ("Failed to redirect all request to local host:\n{}"
+-                           .format(redirect_to_localhost_result[1]))
++                           .format(redirect_to_localhost_result.error_message))
+                 print(message)
+                 logger.error(message)
+                 self.stop()
+
+From 4d2598e52f5cc6b309ba820f75f2f46db50e079e Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 12 Nov 2017 13:21:34 -0500
+Subject: [PATCH 22/22] Add the error checking when clearing rules
+
+Add the error checking when we are clearing the rules in the stop
+method.
+---
+ wifiphisher/pywifiphisher.py | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 2f91e79d..10115e37 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -229,7 +229,13 @@ def stop(self):
+         self.access_point.on_exit()
+         self.network_manager.on_exit()
+         self.template_manager.on_exit()
+-        firewall.clear_rules()
++
++        clear_rules_result = firewall.clear_rules()
++        if not clear_rules_result.status:
++            message = ("Failed to reset the routing rules:\n{}"
++                       .format(clear_rules_result.error_message))
++            print(message)
++            logger.error(message)
+ 
+         if os.path.isfile('/tmp/wifiphisher-webserver.tmp'):
+             os.remove('/tmp/wifiphisher-webserver.tmp')

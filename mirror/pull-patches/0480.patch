@@ -1,0 +1,23 @@
+From e25ce58fd2264b1e9835143fc9c5053e137cd9e0 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Thu, 2 Mar 2017 13:50:11 -0500
+Subject: [PATCH] fix(recon): fix a bug where access point power reported as 0%
+
+This patch fixes a bug where all the access points reported their power(signal strength) as 0%.
+---
+ wifiphisher/recon.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/recon.py b/wifiphisher/recon.py
+index 47ad4fde..1ef41efa 100644
+--- a/wifiphisher/recon.py
++++ b/wifiphisher/recon.py
+@@ -212,7 +212,7 @@ def _create_ap_with_info(self, packet):
+         non_decodable_name = "<contains non-printable chars>"
+ 
+         # find the signal strength
+-        rssi = -(256 - ord(packet.notdecoded[-2:-1]))
++        rssi = -(256 - ord(packet.notdecoded[-4:-3]))
+         new_signal_strength = self._calculate_signal_strength(rssi)
+ 
+         # get the name of the access point

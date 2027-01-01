@@ -79,5 +79,75 @@
     "pinned_comment": null
   },
   "comments": [],
-  "timeline": []
+  "timeline": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1575616069",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/issues/1587#issuecomment-1575616069",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1587",
+      "id": 1575616069,
+      "node_id": "IC_kwDOAXXT5s5d6f5F",
+      "user": {
+        "login": "mrayushmehrotra",
+        "id": 110099419,
+        "node_id": "U_kgDOBo_72w",
+        "avatar_url": "https://avatars.githubusercontent.com/u/110099419?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/mrayushmehrotra",
+        "html_url": "https://github.com/mrayushmehrotra",
+        "followers_url": "https://api.github.com/users/mrayushmehrotra/followers",
+        "following_url": "https://api.github.com/users/mrayushmehrotra/following{/other_user}",
+        "gists_url": "https://api.github.com/users/mrayushmehrotra/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/mrayushmehrotra/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/mrayushmehrotra/subscriptions",
+        "organizations_url": "https://api.github.com/users/mrayushmehrotra/orgs",
+        "repos_url": "https://api.github.com/users/mrayushmehrotra/repos",
+        "events_url": "https://api.github.com/users/mrayushmehrotra/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/mrayushmehrotra/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2023-06-04T15:43:56Z",
+      "updated_at": "2023-06-04T15:44:24Z",
+      "body": "To do wifi attacks you need to have a physical wlan in monitor mode to access all the wifi network Near You in the console , you can go on monitor mode by airmon-ng & then start wifiphisher",
+      "author_association": "NONE",
+      "pin": null,
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1575616069/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "mrayushmehrotra",
+        "id": 110099419,
+        "node_id": "U_kgDOBo_72w",
+        "avatar_url": "https://avatars.githubusercontent.com/u/110099419?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/mrayushmehrotra",
+        "html_url": "https://github.com/mrayushmehrotra",
+        "followers_url": "https://api.github.com/users/mrayushmehrotra/followers",
+        "following_url": "https://api.github.com/users/mrayushmehrotra/following{/other_user}",
+        "gists_url": "https://api.github.com/users/mrayushmehrotra/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/mrayushmehrotra/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/mrayushmehrotra/subscriptions",
+        "organizations_url": "https://api.github.com/users/mrayushmehrotra/orgs",
+        "repos_url": "https://api.github.com/users/mrayushmehrotra/repos",
+        "events_url": "https://api.github.com/users/mrayushmehrotra/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/mrayushmehrotra/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    }
+  ]
 }

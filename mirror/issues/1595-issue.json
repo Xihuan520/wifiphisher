@@ -79,5 +79,75 @@
     "pinned_comment": null
   },
   "comments": [],
-  "timeline": []
+  "timeline": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1627580418",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/issues/1595#issuecomment-1627580418",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1595",
+      "id": 1627580418,
+      "node_id": "IC_kwDOAXXT5s5hAugC",
+      "user": {
+        "login": "Gubriel",
+        "id": 45697708,
+        "node_id": "MDQ6VXNlcjQ1Njk3NzA4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/45697708?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Gubriel",
+        "html_url": "https://github.com/Gubriel",
+        "followers_url": "https://api.github.com/users/Gubriel/followers",
+        "following_url": "https://api.github.com/users/Gubriel/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Gubriel/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Gubriel/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Gubriel/subscriptions",
+        "organizations_url": "https://api.github.com/users/Gubriel/orgs",
+        "repos_url": "https://api.github.com/users/Gubriel/repos",
+        "events_url": "https://api.github.com/users/Gubriel/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Gubriel/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2023-07-09T02:42:47Z",
+      "updated_at": "2023-07-09T02:42:47Z",
+      "body": "This worked fine for me. #1429",
+      "author_association": "NONE",
+      "pin": null,
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1627580418/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "Gubriel",
+        "id": 45697708,
+        "node_id": "MDQ6VXNlcjQ1Njk3NzA4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/45697708?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Gubriel",
+        "html_url": "https://github.com/Gubriel",
+        "followers_url": "https://api.github.com/users/Gubriel/followers",
+        "following_url": "https://api.github.com/users/Gubriel/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Gubriel/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Gubriel/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Gubriel/subscriptions",
+        "organizations_url": "https://api.github.com/users/Gubriel/orgs",
+        "repos_url": "https://api.github.com/users/Gubriel/repos",
+        "events_url": "https://api.github.com/users/Gubriel/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Gubriel/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    }
+  ]
 }

@@ -1,0 +1,24 @@
+diff --git a/tests/test_deauth.py b/tests/test_deauth.py
+index b75ab2f3..e2e8ba40 100644
+--- a/tests/test_deauth.py
++++ b/tests/test_deauth.py
+@@ -691,7 +691,7 @@ def test_send_channels_non_frenzy_target_channel(self):
+ 
+         message = "Failed to send target AP's channel"
+ 
+-        expected = self.target_channel
++        expected = [self.target_channel]
+ 
+         self.assertEqual(expected, actual, message)
+ 
+diff --git a/wifiphisher/extensions/deauth.py b/wifiphisher/extensions/deauth.py
+index 73bf7cfe..70d73256 100644
+--- a/wifiphisher/extensions/deauth.py
++++ b/wifiphisher/extensions/deauth.py
+@@ -204,5 +204,5 @@ def send_channels(self):
+         """
+ 
+         # return target's channel if available otherwise all channels
+-        return (self._data.target_ap_channel if self._data.target_ap_bssid else
++        return ([self._data.target_ap_channel] if self._data.target_ap_bssid else
+                 map(str, constants.ALL_2G_CHANNELS))

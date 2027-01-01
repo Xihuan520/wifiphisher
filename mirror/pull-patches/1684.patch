@@ -1,0 +1,20 @@
+From 08d03794aa560962fdd4cfd10b8be09cbf00f444 Mon Sep 17 00:00:00 2001
+From: Robo <62818085+Rob801130@users.noreply.github.com>
+Date: Wed, 14 May 2025 06:26:21 +0200
+Subject: [PATCH] Create devcontainer.json
+
+---
+ .devcontainer/devcontainer.json | 4 ++++
+ 1 file changed, 4 insertions(+)
+ create mode 100644 .devcontainer/devcontainer.json
+
+diff --git a/.devcontainer/devcontainer.json b/.devcontainer/devcontainer.json
+new file mode 100644
+index 00000000..39bbd268
+--- /dev/null
++++ b/.devcontainer/devcontainer.json
+@@ -0,0 +1,4 @@
++{
++  "image": "mcr.microsoft.com/devcontainers/universal:2",
++  "features": {}
++}

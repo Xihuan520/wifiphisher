@@ -1,0 +1,887 @@
+From b05d324f592ae10601af626e21f17dca63634436 Mon Sep 17 00:00:00 2001
+From: Anakin <anakin1028@gmail.com>
+Date: Fri, 30 Jun 2017 00:49:50 +0800
+Subject: [PATCH 1/2] Support single interface to do deauth and ap in the same
+ time
+
+---
+ tests/test_deauth.py              |   7 +-
+ tests/test_extensions.py          |   4 +-
+ tests/test_interfaces.py          | 202 +++++++++++++++++++++++++++++-
+ wifiphisher/common/accesspoint.py |   3 +
+ wifiphisher/common/extensions.py  |  13 +-
+ wifiphisher/common/interfaces.py  | 150 ++++++++++++++++++++--
+ wifiphisher/extensions/deauth.py  |   3 +
+ wifiphisher/pywifiphisher.py      |  49 ++++++--
+ 8 files changed, 404 insertions(+), 27 deletions(-)
+
+diff --git a/tests/test_deauth.py b/tests/test_deauth.py
+index bdf185fc..1b3ba079 100644
+--- a/tests/test_deauth.py
++++ b/tests/test_deauth.py
+@@ -20,7 +20,8 @@ def setUp(self):
+         self.packet = dot11.RadioTap() / dot11.Dot11() / essid / rates / dsset
+ 
+         custom_tuple = collections.namedtuple("test",
+-                                              "target_ap_bssid target_ap_channel rogue_ap_mac args target_ap_essid")
++                                              ("target_ap_bssid target_ap_channel rogue_ap_mac args "
++                                               "target_ap_essid is_freq_hop_allowed"))
+ 
+         self.target_channel = "6"
+         self.target_bssid = "BB:BB:BB:BB:BB:BB"
+@@ -30,9 +31,9 @@ def setUp(self):
+         self.args.deauth_essid = False
+ 
+         data0 = custom_tuple(self.target_bssid, self.target_channel, self.rogue_mac,
+-                             self.args, self.target_essid)
++                             self.args, self.target_essid, True)
+         data1 = custom_tuple(None, self.target_channel, self.rogue_mac,
+-                             self.args, self.target_essid)
++                             self.args, self.target_essid, True)
+ 
+         self.deauth_obj0 = deauth.Deauth(data0)
+         self.deauth_obj1 = deauth.Deauth(data1)
+diff --git a/tests/test_extensions.py b/tests/test_extensions.py
+index c13afb18..5b70a90d 100644
+--- a/tests/test_extensions.py
++++ b/tests/test_extensions.py
+@@ -76,7 +76,7 @@ def test_single_extension(self):
+         # Init an EM and pass some shared data
+         em = extensions.ExtensionManager(nm)
+         em.set_extensions(constants.DEFAULT_EXTENSIONS)
+-        shared_data = {"one": 1, "two": 2}
++        shared_data = {"one": 1, "two": 2, "is_freq_hop_allowed": True}
+         em.init_extensions(shared_data)
+         # A deauth packet appears in the air
+         packet = (
+@@ -107,7 +107,7 @@ def test_multiple_extensions(self):
+         # Init an EM and pass some shared data
+         em = extensions.ExtensionManager(nm)
+         em.set_extensions(constants.DEFAULT_EXTENSIONS)
+-        shared_data = {"one": 1, "two": 2}
++        shared_data = {"one": 1, "two": 2, "is_freq_hop_allowed": True}
+         em.init_extensions(shared_data)
+         # A deauth packet appears in the air
+         packet = (
+diff --git a/tests/test_interfaces.py b/tests/test_interfaces.py
+index 8c4dbeef..80578013 100644
+--- a/tests/test_interfaces.py
++++ b/tests/test_interfaces.py
+@@ -583,9 +583,7 @@ def test_set_interface_mode_interface_none(self, pyric):
+ 
+         self.network_manager.set_interface_mode(interface_name, mode)
+ 
+-        pyric.down.assert_called_once_with(interface_object)
+         pyric.modeset.assert_called_once_with(interface_object, mode)
+-        pyric.up.assert_called_once_with(interface_object)
+ 
+     def test_get_interface_no_interface_error(self):
+         """
+@@ -1093,6 +1091,206 @@ def test_get_interface_mac_address(self):
+ 
+         self.assertEqual(self.network_manager.get_interface_mac(interface_name), self.mac_address)
+ 
++    @mock.patch("wifiphisher.common.interfaces.pyw")
++    def test_up_interface(self, pyric):
++        """
++        Test interface up
++        """
++        interface_name = "wlan0"
++        interface_object = "Card Object"
++        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
++        self.network_manager._name_to_object[interface_name] = adapter
++        self.network_manager.up_interface(interface_name)
++        pyric.up.assert_called_once_with(adapter.card)
++
++    @mock.patch("wifiphisher.common.interfaces.pyw")
++    def test_down_interface(self, pyric):
++        """
++        Test interface down
++        """
++        interface_name = "wlan0"
++        interface_object = "Card Object"
++        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
++        self.network_manager._name_to_object[interface_name] = adapter
++        self.network_manager.down_interface(interface_name)
++        pyric.down.assert_called_once_with(adapter.card)
++
++    @mock.patch("wifiphisher.common.interfaces.pyw")
++    def test_add_virtual_interface_success(self, pyric):
++        """
++        Test add_virtual_interface correctly add vif
++        """
++
++        card = mock.Mock()
++        pyric.down.return_value = None
++        pyric.devadd.return_value = None
++        actual = interfaces.add_virtual_interface(card)
++        expected = 'wlan1'
++        self.assertEqual(actual, expected)
++
++    @mock.patch("wifiphisher.common.interfaces.pyw")
++    def test_add_virtual_interface_first_run_error_second_run_success(self, mock_pyric):
++        """
++        Test add_virtual_interface when the interface name already exist
++        This case should return pyric.error for the first time
++        """
++
++        card = mock.Mock()
++        exceptions = iter([pyric.error(22, "interface name exists")])
++
++        def side_effect(*args):
++            try:
++                raise next(exceptions)
++            except StopIteration:
++                return
++        mock_pyric.down.return_value = None
++        mock_pyric.devadd.side_effect = side_effect
++        expected = 'wlan2'
++        actual = interfaces.add_virtual_interface(card)
++        self.assertEqual(actual, expected)
++
++    @mock.patch("wifiphisher.common.interfaces.pyw")
++    def test_is_add_vif_required_one_phy_one_vif_tuple_card_true(self, pyric):
++        """
++        Test only has one card support both monitor and ap
++        This case should return tuple of card and this the single phy case
++        """
++        args = mock.Mock()
++        args.internetinterface = None
++        card = mock.Mock()
++        card.phy = "phy0"
++        pyric.interfaces.return_value = ["wlan0"]
++        pyric.iswireless.return_value = True
++        pyric.getcard.return_value = card
++        pyric.devmodes.return_value = ["monitor", "AP"]
++        actual_card, is_single_perfect_card = interfaces.is_add_vif_required(args)
++        self.assertEqual(actual_card, card)
++        self.assertEqual(is_single_perfect_card, True)
++
++    @mock.patch("wifiphisher.common.interfaces.pyw")
++    def test_is_add_vif_required_one_phy_two_vifs_tuple_none_true(self, pyric):
++        """
++        Test only has one card support both monitor and ap but the number of
++        virtual interfaces are already greater than 2
++        """
++
++        args = mock.Mock()
++        args.internetinterface = None
++        card = mock.Mock()
++        card.phy = "phy0"
++        pyric.interfaces.return_value = ["wlan0", "wlan1"]
++        pyric.iswireless.return_value = True
++        pyric.getcard.return_value = card
++        pyric.devmodes.return_value = ["monitor", "AP"]
++        actual_card, is_single_perfect_card = interfaces.is_add_vif_required(args)
++        self.assertEqual(actual_card, None)
++        self.assertEqual(is_single_perfect_card, True)
++
++    @mock.patch("wifiphisher.common.interfaces.pyw")
++    def test_is_add_vif_required_two_phy_two_vifs_tuple_card_true(self, pyric):
++        """
++        Test the system has two cards but only one phy supports both AP and
++        monitor
++        """
++
++        card0 = mock.Mock()
++        card0.phy = "phy0"
++        card1 = mock.Mock()
++        card1.phy = "phy1"
++        args = mock.Mock()
++        args.internetinterface = None
++
++        pyric.interfaces.return_value = ["wlan0", "wlan1"]
++        pyric.iswireless.return_value = True
++
++        def get_card_side_effect(value):
++            if value == "wlan0":
++                return card0
++            else:
++                return card1
++
++        def devmodes_side_effect(card):
++            if card.phy == "phy0":
++                return ["managed"]
++            else:
++                return ["monitor", "AP"]
++
++        pyric.getcard.side_effect = get_card_side_effect
++        pyric.devmodes.side_effect = devmodes_side_effect
++        actual_card, is_single_perfect_card = interfaces.is_add_vif_required(args)
++        self.assertEqual(actual_card, card1)
++        self.assertEqual(is_single_perfect_card, True)
++
++    @mock.patch("wifiphisher.common.interfaces.pyw")
++    def test_is_add_vif_required_two_phy_two_vifs_tuple_none_false(self, pyric):
++        """
++        Test the system has two cards and one card support AP and the other
++        support monitor mode
++        """
++
++        card0 = mock.Mock()
++        card0.phy = "phy0"
++        card1 = mock.Mock()
++        card1.phy = "phy1"
++        args = mock.Mock()
++        args.internetinterface = None
++
++        pyric.interfaces.return_value = ["wlan0", "wlan1"]
++        pyric.iswireless.return_value = True
++
++        def get_card_side_effect(value):
++            if value == "wlan0":
++                return card0
++            else:
++                return card1
++
++        def devmodes_side_effect(card):
++            if card.phy == "phy0":
++                return ["AP"]
++            else:
++                return ["monitor"]
++
++        pyric.getcard.side_effect = get_card_side_effect
++        pyric.devmodes.side_effect = devmodes_side_effect
++        actual_card, is_single_perfect_card = interfaces.is_add_vif_required(args)
++        self.assertEqual(actual_card, None)
++        self.assertEqual(is_single_perfect_card, False)
++
++    @mock.patch("wifiphisher.common.interfaces.pyw")
++    def test_is_add_vif_required_one_ap_one_internet_none_false(self, pyric):
++        """
++        Test the system has two cards and one card support AP the other card
++        support monitor but that card is used as internet access
++        """
++
++        card0 = mock.Mock()
++        card0.phy = "phy0"
++        card1 = mock.Mock()
++        card1.phy = "phy1"
++        args = mock.Mock()
++        args.internetinterface = "wlan1"
++
++        pyric.interfaces.return_value = ["wlan0", "wlan1"]
++        pyric.iswireless.return_value = True
++
++        def get_card_side_effect(value):
++            if value == "wlan0":
++                return card0
++            else:
++                return card1
++
++        def devmodes_side_effect(card):
++            if card.phy == "phy0":
++                return ["AP"]
++            else:
++                return ["monitor"]
++
++        pyric.getcard.side_effect = get_card_side_effect
++        pyric.devmodes.side_effect = devmodes_side_effect
++        actual_card, is_single_perfect_card = interfaces.is_add_vif_required(args)
++        self.assertEqual(actual_card, None)
++        self.assertEqual(is_single_perfect_card, False)
++
+ 
+ class TestGenerateRandomAddress(unittest.TestCase):
+     """ Test generate_random_address function """
+diff --git a/wifiphisher/common/accesspoint.py b/wifiphisher/common/accesspoint.py
+index c32adbbf..fa1f8623 100644
+--- a/wifiphisher/common/accesspoint.py
++++ b/wifiphisher/common/accesspoint.py
+@@ -210,3 +210,6 @@ def on_exit(self):
+             os.remove('/var/lib/misc/dnsmasq.leases')
+         if os.path.isfile('/tmp/dhcpd.conf'):
+             os.remove('/tmp/dhcpd.conf')
++        # sleep 2 seconds to wait all the hostapd process is
++        # killed
++        time.sleep(2)
+diff --git a/wifiphisher/common/extensions.py b/wifiphisher/common/extensions.py
+index ad90ec2d..bcf31497 100644
+--- a/wifiphisher/common/extensions.py
++++ b/wifiphisher/common/extensions.py
+@@ -81,6 +81,7 @@ def __init__(self, network_manager):
+         self._listen_thread = threading.Thread(target=self._listen)
+         self._send_thread = threading.Thread(target=self._send)
+         self._channelhop_thread = threading.Thread(target=self._channel_hop)
++        self._shared_data = None
+ 
+     def get_ui_funcs(self):
+         """
+@@ -204,6 +205,7 @@ def init_extensions(self, shared_data):
+         # Convert shared_data from dict to named tuple
+         shared_data = collections.namedtuple('GenericDict',
+                                              shared_data.keys())(**shared_data)
++        self._shared_data = shared_data
+         # Initialize all extensions with the shared data
+         for extension in self._extensions_str:
+             mod = importlib.import_module(
+@@ -233,7 +235,10 @@ def start_extensions(self):
+         self._send_thread.start()
+         # daemon for channel hopping
+         self.get_channels()
+-        self._channelhop_thread.start()
++        if self._shared_data.is_freq_hop_allowed:
++            self._channelhop_thread.start()
++        else:
++            self._current_channel = self._shared_data.target_ap_channel
+ 
+     def on_exit(self):
+         """
+@@ -250,8 +255,10 @@ def on_exit(self):
+             self._listen_thread.join(3)
+         if self._send_thread.is_alive():
+             self._send_thread.join(3)
+-        if self._channelhop_thread.is_alive():
+-            self._send_thread.join(3)
++        if (self._shared_data is not None and
++                self._shared_data.is_freq_hop_allowed and
++                self._channelhop_thread.is_alive()):
++            self._channelhop_thread.join(3)
+         # Close socket if it's open
+         try:
+             self._socket.close()
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index d6875434..c2eb0642 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -4,6 +4,7 @@
+ """
+ 
+ import random
++from collections import defaultdict
+ import pyric
+ import pyric.pyw as pyw
+ import dbus
+@@ -425,10 +426,42 @@ def is_interface_valid(self, interface_name, mode=None):
+         if interface_name in self._active:
+             raise InvalidInterfaceError(interface_name)
+ 
+-        # add the valid card to _active set
+         self._active.add(interface_name)
+         return True
+ 
++    def up_interface(self, interface_name):
++        """
++        Equivalent to ifconfig interface_name up
++
++        :param self: A NetworkManager object
++        :param interface_name: Name of an interface
++        :type self: NetworkManager
++        :type interface_name: str
++        :return: None
++        :rtype: None
++        ..note: Let the pywifiphisher decide when to up the
++        interface since some cards cannot up two virtual interface
++        with managed mode in the same time.
++        """
++
++        card = self._name_to_object[interface_name].card
++        pyw.up(card)
++
++    def down_interface(self, interface_name):
++        """
++        Equivalent to ifconfig interface_name down
++
++        :param self: A NetworkManager object
++        :param interface_name: Name of an interface
++        :type self: NetworkManager
++        :type interface_name: str
++        :return: None
++        :rtype: None
++        """
++
++        card = self._name_to_object[interface_name].card
++        pyw.down(card)
++
+     def set_interface_mac(self, interface_name, mac_address):
+         """
+         Set the specified MAC address for the interface
+@@ -443,15 +476,13 @@ def set_interface_mac(self, interface_name, mac_address):
+         :rtype: None
+         .. note: This method will set the interface to managed mode
+         """
+-
+         card = self._name_to_object[interface_name].card
+         self.set_interface_mode(interface_name, "managed")
+ 
++        self.down_interface(interface_name)
+         # card must be turned off(down) before setting mac address
+         try:
+-            pyw.down(card)
+             pyw.macset(card, mac_address)
+-            pyw.up(card)
+         # make sure to catch an invalid mac address
+         except pyric.error as error:
+             if error[0] == 22:
+@@ -485,6 +516,7 @@ def set_interface_mac_random(self, interface_name):
+         :rtype: None
+         .. note: This method will set the interface to managed mode.
+             Also the first 3 octets are always 00:00:00 by default
++            Only set the mac address when card is in down state
+         """
+ 
+         # generate a new mac address and set it to adapter's new address
+@@ -508,14 +540,13 @@ def set_interface_mode(self, interface_name, mode):
+         :rtype: None
+         .. note: Available modes are unspecified, ibss, managed, AP
+             AP VLAN, wds, monitor, mesh, p2p
++            Only set the mode when card is in the down state
+         """
+ 
+         card = self._name_to_object[interface_name].card
+-
++        self.down_interface(interface_name)
+         # set interface mode between brining it down and up
+-        pyw.down(card)
+         pyw.modeset(card, mode)
+-        pyw.up(card)
+ 
+     def get_interface(self, has_ap_mode=False, has_monitor_mode=False):
+         """
+@@ -659,6 +690,111 @@ def on_exit(self):
+                 self.set_interface_mac(interface, mac_address)
+ 
+ 
++def add_virtual_interface(card):
++    """
++    Add the virtual interface to the host system
++    :param card: A pyw.Card object
++    :type card: pyw.Card
++    :return name of the interface
++    :rtype str
++    :..note: when add the interface it is possible raising the
++    pyric.error causing by adding the duplicated wlan interface
++    name.
++    """
++
++    done_flag = True
++    number = 0
++    while done_flag:
++        try:
++            number += 1
++            name = 'wlan' + str(number)
++            pyw.down(card)
++            pyw.devadd(card, name, 'monitor')
++            done_flag = False
++        # catch if wlan1 is already exist
++        except pyric.error:
++            pass
++    return name
++
++def is_add_vif_required(args):
++    """
++    Return the card if only that card support both monitor and ap
++    :param args: Arguemnt from pywifiphisher
++    :type args: parse.args
++    :return: tuple of card and is_frequency_hop_allowed
++    :rtype: tuple
++    """
++
++    def get_perfect_card(phy_map_vifs, vif_score_tups):
++        """
++        Get the perfect card that both supports ap and monitor when we
++        have only one phy interface can do that
++        :param phy_map_vifs: phy number maps to the virtual interfaces
++        :param vif_score_tups: list of tuple containing card and score
++        :type phy_map_vifs: dict
++        :type vif_score_tups: list
++        :return tuple of card and single_perfect_phy_case
++        :rtype: tuple
++        """
++        # case 1 : one phy maps to one virtual interface
++        if len(phy_map_vifs) == 1 and len(phy_map_vifs.values()[0]) == 1:
++            # only take the first tuple
++            vif_score_tuple = vif_score_tups[0]
++            card = vif_score_tuple[0]
++            score = vif_score_tuple[1]
++            # if this card support both monitor and AP mode
++            if score == 2:
++                return card, True
++        # case 2 : one phy maps to multiple virtual interfaces
++        # we don't need to create one more virtual interface in this case
++        elif len(phy_map_vifs) == 1 and len(phy_map_vifs.values()[0]) > 1:
++            return None, True
++        # case 3 : we have multiple phy interfaces but only
++        # one card support both monitor and AP and the other
++        # ones just support the managed mode only
++        elif len(phy_map_vifs) > 1:
++            if vif_score_tups[0][1] == 2 and vif_score_tups[1][1] == 0:
++                return vif_score_tups[0][0], True
++        return None, False
++
++    # map the phy interface to virtual interfaces
++    # i.e. phy0 to wlan0
++    phy_to_vifs = defaultdict(list)
++    # use to store the phy number for the internet access
++    invalid_phy_number = None
++    if args.internetinterface:
++        card = pyw.getcard(args.internetinterface)
++        invalid_phy_number = card.phy
++
++    # map the phy# to the virtual interface tuples
++    for vif in [vif for vif in pyw.interfaces() if pyw.iswireless(vif)]:
++        # excluding the card that used for internet accessing
++        # setup basic card information
++        score = 0
++        card = pyw.getcard(vif)
++        phy_number = card.phy
++        if phy_number == invalid_phy_number:
++            continue
++
++        supported_modes = pyw.devmodes(card)
++
++        if "monitor" in supported_modes:
++            score += 1
++        if "AP" in supported_modes:
++            score += 1
++
++        phy_to_vifs[phy_number].append((card, score))
++
++    # each phy number map to a sublist containing (card, score)
++    vif_score_tuples = [sublist[0] for sublist in phy_to_vifs.values()]
++    # sort with score
++    vif_score_tuples = sorted(vif_score_tuples, key=lambda tup: -tup[1])
++
++    perfect_card, is_single_perfect_phy = get_perfect_card(phy_to_vifs,
++                                                           vif_score_tuples)
++
++    return perfect_card, is_single_perfect_phy
++
+ def get_network_manager_objects(system_bus):
+     """
+     Get the required objects that implement the given interface_paths
+diff --git a/wifiphisher/extensions/deauth.py b/wifiphisher/extensions/deauth.py
+index bb4531ca..74caac4f 100644
+--- a/wifiphisher/extensions/deauth.py
++++ b/wifiphisher/extensions/deauth.py
+@@ -226,6 +226,9 @@ def send_channels(self):
+         :return: A list with all interested channels
+         :rtype: list
+         """
++        # we cannot do frequency hopping if users have only one card
++        if not self._data.is_freq_hop_allowed:
++            return [self._data.target_ap_channel]
+ 
+         if self._data.target_ap_bssid and not self._data.args.deauth_essid:
+             return [self._data.target_ap_channel]
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 33bef790..8f8d6ffe 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -27,6 +27,7 @@
+ import wifiphisher.extensions.handshakeverify as handshakeverify
+ 
+ 
++
+ # Fixes UnicodeDecodeError for ESSIDs
+ reload(sys)
+ sys.setdefaultencoding('utf8')
+@@ -82,7 +83,7 @@ def parse_args():
+         "-dE",
+         "--deauth-essid",
+         help=("Deauth all the BSSIDs having same ESSID from AP selection or " +
+-              "the ESSID given by -e option" 
++              "the ESSID given by -e option"
+               ),
+         action='store_true')
+     parser.add_argument(
+@@ -511,18 +512,29 @@ def set_op_mode(self, args):
+         4) AP-only 0x4
+           1 card, 1 interface
+           i) AP
+-        5) Advanced w/ 1 vif 0x5
++        5) Advanced w/ 1 vif support AP/Monitor 0x5
+           1 card, 2 interfaces
+           i) AP, ii) Extensions
+-        6) Advanced and Internet w/ 1 vif 0x6
++        6) Advanced and Internet w/ 1 vif support AP/Monitor 0x6
+           2 cards, 3 interfaces
+           i) AP, ii) Extensions, iii) Internet
+         """
+ 
++        card, is_single_perfect_card = interfaces.is_add_vif_required(args)
+         if not args.internetinterface and not args.nojamming:
+-            self.op_mode = OP_MODE1
++            if not is_single_perfect_card:
++                self.op_mode = OP_MODE1
++            else:
++                if card is not None:
++                    interfaces.add_virtual_interface(card)
++                self.op_mode = OP_MODE5
+         if args.internetinterface and not args.nojamming:
+-            self.op_mode = OP_MODE2
++            if not is_single_perfect_card:
++                self.op_mode = OP_MODE2
++            else:
++                if card is not None:
++                    interfaces.add_virtual_interface(card)
++                self.op_mode = OP_MODE6
+         if args.internetinterface and args.nojamming:
+             self.op_mode = OP_MODE3
+         if args.nojamming and not args.internetinterface:
+@@ -542,7 +554,7 @@ def advanced_enabled(self):
+         mode (a mode that leverages two network cards)
+         """
+ 
+-        return self.op_mode in [OP_MODE1, OP_MODE2]
++        return self.op_mode in [OP_MODE1, OP_MODE2, OP_MODE5, OP_MODE6]
+ 
+     def deauth_enabled(self):
+         """
+@@ -550,6 +562,16 @@ def deauth_enabled(self):
+         that deauth is enabled.
+         """
+ 
++        return self.op_mode in [OP_MODE1, OP_MODE2, OP_MODE5, OP_MODE6]
++
++    def freq_hopping_enabled(self):
++        """
++        Returns True if we are separating the wireless cards
++        for jamming and lunching AP.
++        ..note: MODE5 and MODE6 only use one card to do deauth and
++        lunch ap so it is not allowed to do frequency hopping.
++        """
++
+         return self.op_mode in [OP_MODE1, OP_MODE2]
+ 
+ 
+@@ -565,9 +587,11 @@ def stop(self):
+         # EM depends on Network Manager.
+         # It has to shutdown first.
+         self.em.on_exit()
++        # move the access_points.on_exit before the exit for
++        # network manager
++        self.access_point.on_exit()
+         self.network_manager.on_exit()
+         self.template_manager.on_exit()
+-        self.access_point.on_exit()
+         self.fw.on_exit()
+ 
+         if os.path.isfile('/tmp/wifiphisher-webserver.tmp'):
+@@ -592,6 +616,7 @@ def start(self):
+         if os.geteuid():
+             sys.exit('[' + R + '-' + W + '] Please run as root')
+ 
++
+         self.network_manager.start()
+ 
+         # TODO: We should have more checks here:
+@@ -706,6 +731,8 @@ def start(self):
+             enctype = None
+         else:
+             # let user choose access point
++            # start the monitor adapter
++            self.network_manager.up_interface(mon_iface)
+             ap_info_object = tui.ApSelInfo(mon_iface, self.mac_matcher,
+                                            self.network_manager, args)
+             ap_sel_object = tui.TuiApSel()
+@@ -724,7 +751,7 @@ def start(self):
+         # create a template manager object
+         self.template_manager = phishingpage.TemplateManager()
+         # get the correct template
+-        tui_template_obj = tui.TuiTemplateSelection() 
++        tui_template_obj = tui.TuiTemplateSelection()
+         template = tui_template_obj.gather_info(args.phishingscenario, self.template_manager)
+         print ("[" + G + "+" + W + "] Selecting " +
+                template.get_display_name() + " template")
+@@ -782,6 +809,7 @@ def start(self):
+         # mode for network discovery before (e.g. when --nojamming is enabled).
+         self.network_manager.set_interface_mode(ap_iface, "managed")
+         # Start AP
++        self.network_manager.up_interface(ap_iface)
+         self.access_point.set_interface(ap_iface)
+         self.access_point.set_channel(channel)
+         self.access_point.set_essid(essid)
+@@ -795,11 +823,11 @@ def start(self):
+             self.access_point.start_dhcp_dns()
+         except BaseException:
+             self.stop()
+-
+         # If are on Advanced mode, start Extension Manager (EM)
+         # We need to start EM before we boot the web server
+         if self.advanced_enabled():
+             shared_data = {
++                'is_freq_hop_allowed': self.freq_hopping_enabled(),
+                 'target_ap_channel': channel or "",
+                 'target_ap_essid': essid or "",
+                 'target_ap_bssid': target_ap_mac or "",
+@@ -809,6 +837,8 @@ def start(self):
+                 'APs': APs_context,
+                 'args': args
+             }
++
++            self.network_manager.up_interface(mon_iface)
+             self.em.set_interface(mon_iface)
+             extensions = DEFAULT_EXTENSIONS
+             if args.lure10_exploit:
+@@ -818,7 +848,6 @@ def start(self):
+             self.em.set_extensions(extensions)
+             self.em.init_extensions(shared_data)
+             self.em.start_extensions()
+-
+         # With configured DHCP, we may now start the web server
+         if not self.internet_sharing_enabled():
+             # Start HTTP server in a background thread
+
+From 2b1bae7566f113438b78e7972e2249bf61357353 Mon Sep 17 00:00:00 2001
+From: Anakin <anakin1028@gmail.com>
+Date: Sat, 2 Sep 2017 21:34:27 +0800
+Subject: [PATCH 2/2] Add function for removing the added virtual interfaces
+
+---
+ tests/test_interfaces.py         | 13 +++++-
+ wifiphisher/common/interfaces.py | 71 ++++++++++++++++++++------------
+ wifiphisher/pywifiphisher.py     |  4 +-
+ 3 files changed, 57 insertions(+), 31 deletions(-)
+
+diff --git a/tests/test_interfaces.py b/tests/test_interfaces.py
+index 80578013..62e9087b 100644
+--- a/tests/test_interfaces.py
++++ b/tests/test_interfaces.py
+@@ -1124,10 +1124,19 @@ def test_add_virtual_interface_success(self, pyric):
+         card = mock.Mock()
+         pyric.down.return_value = None
+         pyric.devadd.return_value = None
+-        actual = interfaces.add_virtual_interface(card)
++        actual = self.network_manager.add_virtual_interface(card)
+         expected = 'wlan1'
+         self.assertEqual(actual, expected)
+ 
++    @mock.patch("wifiphisher.common.interfaces.pyw")
++    def test_remove_vifs_added(self, pyric):
++        card = mock.Mock()
++        self.network_manager._vifs_add = set()
++        self.network_manager._vifs_add.add(card)
++        pyric.devdel.return_value = None
++        self.network_manager.remove_vifs_added()
++        pyric.devdel.assert_called_once()
++
+     @mock.patch("wifiphisher.common.interfaces.pyw")
+     def test_add_virtual_interface_first_run_error_second_run_success(self, mock_pyric):
+         """
+@@ -1146,7 +1155,7 @@ def side_effect(*args):
+         mock_pyric.down.return_value = None
+         mock_pyric.devadd.side_effect = side_effect
+         expected = 'wlan2'
+-        actual = interfaces.add_virtual_interface(card)
++        actual = self.network_manager.add_virtual_interface(card)
+         self.assertEqual(actual, expected)
+ 
+     @mock.patch("wifiphisher.common.interfaces.pyw")
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index c2eb0642..6f434025 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -351,6 +351,7 @@ def __init__(self):
+         self._active = set()
+         self._exclude_shutdown = set()
+         self._internet_access_enable = False
++        self._vifs_add = set()
+ 
+     @property
+     def internet_access_enable(self):
+@@ -646,6 +647,47 @@ def set_interface_channel(self, interface_name, channel):
+ 
+         pyw.chset(card, channel)
+ 
++    def add_virtual_interface(self, card):
++        """
++        Add the virtual interface to the host system
++        :param self: A NetworkManager object
++        :param card: A pyw.Card object
++        :type self: NetworkManager
++        :type card: pyw.Card
++        :return name of the interface
++        :rtype str
++        :..note: when add the interface it is possible raising the
++        pyric.error causing by adding the duplicated wlan interface
++        name.
++        """
++
++        done_flag = True
++        number = 0
++        while done_flag:
++            try:
++                number += 1
++                name = 'wlan' + str(number)
++                pyw.down(card)
++                monitor_card = pyw.devadd(card, name, 'monitor')
++                done_flag = False
++            # catch if wlan1 is already exist
++            except pyric.error:
++                pass
++        self._vifs_add.add(monitor_card)
++        return name
++
++    def remove_vifs_added(self):
++        """
++        Remove all the added virtual interfaces
++        :param self: A NetworkManager object
++        :type self: NetworkManager
++        :return: None
++        :rtype: None
++        """
++
++        for card in self._vifs_add:
++            pyw.devdel(card)
++
+     def start(self):
+         """
+         Start the network manager
+@@ -688,33 +730,8 @@ def on_exit(self):
+                 adapter = self._name_to_object[interface]
+                 mac_address = adapter.original_mac_address
+                 self.set_interface_mac(interface, mac_address)
+-
+-
+-def add_virtual_interface(card):
+-    """
+-    Add the virtual interface to the host system
+-    :param card: A pyw.Card object
+-    :type card: pyw.Card
+-    :return name of the interface
+-    :rtype str
+-    :..note: when add the interface it is possible raising the
+-    pyric.error causing by adding the duplicated wlan interface
+-    name.
+-    """
+-
+-    done_flag = True
+-    number = 0
+-    while done_flag:
+-        try:
+-            number += 1
+-            name = 'wlan' + str(number)
+-            pyw.down(card)
+-            pyw.devadd(card, name, 'monitor')
+-            done_flag = False
+-        # catch if wlan1 is already exist
+-        except pyric.error:
+-            pass
+-    return name
++        # remove all the virtual added virtual interfaces
++        self.remove_vifs_added()
+ 
+ def is_add_vif_required(args):
+     """
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 8f8d6ffe..f34fdc27 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -526,14 +526,14 @@ def set_op_mode(self, args):
+                 self.op_mode = OP_MODE1
+             else:
+                 if card is not None:
+-                    interfaces.add_virtual_interface(card)
++                    self.network_manager.add_virtual_interface(card)
+                 self.op_mode = OP_MODE5
+         if args.internetinterface and not args.nojamming:
+             if not is_single_perfect_card:
+                 self.op_mode = OP_MODE2
+             else:
+                 if card is not None:
+-                    interfaces.add_virtual_interface(card)
++                    self.network_manager.add_virtual_interface(card)
+                 self.op_mode = OP_MODE6
+         if args.internetinterface and args.nojamming:
+             self.op_mode = OP_MODE3

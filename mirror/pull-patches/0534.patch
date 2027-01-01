@@ -1,0 +1,50 @@
+From eb94a1730a56891fdbd7710f8427a4e05f099cd7 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Mon, 24 Apr 2017 13:48:28 -0400
+Subject: [PATCH] chore(setup): add metadata for pypi
+
+Add more metadata for the PyPI to recognize.
+It adds the follwoing:
+- multiple classifiers
+- project url
+- exclude some directories from find package
+---
+ setup.py | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/setup.py b/setup.py
+index 7a3e1b70..16b44630 100644
+--- a/setup.py
++++ b/setup.py
+@@ -127,12 +127,21 @@ def get_ifconfig():
+ NAME = "wifiphisher"
+ AUTHOR = "sophron"
+ AUTHOR_EMAIL = "sophron@latthi.com"
++URL = "https://github.com/wifiphisher/wifiphisher"
+ DESCRIPTION = "Automated phishing attacks against Wi-Fi networks"
+ LICENSE = "GPL"
+ KEYWORDS = ["wifiphisher", "evil", "twin", "phishing"]
+-PACKAGES = find_packages()
++PACKAGES = find_packages(exclude=["docs", "tests"])
+ INCLUDE_PACKAGE_DATA = True
+ VERSION = "1.3"
++CLASSIFIERS = ["Development Status :: 5 - Production/Stable",
++               "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)",
++               "Natural Language :: English", "Operating System :: Unix",
++               "Programming Language :: Python :: 2", "Programming Language :: Python :: 2.7",
++               "Programming Language :: Python :: 2 :: Only", "Topic :: Security",
++               "Topic :: System :: Networking", "Intended Audience :: End Users/Desktop",
++               "Intended Audience :: System Administrators",
++               "Intended Audience :: Information Technology"]
+ ENTRY_POINTS = {"console_scripts": ["wifiphisher = wifiphisher.pywifiphisher:run"]}
+ INSTALL_REQUIRES = ["PyRIC", "tornado", "blessings>=1.6"]
+ 
+@@ -141,7 +150,7 @@ def get_ifconfig():
+ setup(name=NAME, author=AUTHOR, author_email=AUTHOR_EMAIL, description=DESCRIPTION,
+       license=LICENSE, keywords=KEYWORDS, packages=PACKAGES,
+       include_package_data=INCLUDE_PACKAGE_DATA, version=VERSION, entry_points=ENTRY_POINTS,
+-      install_requires=INSTALL_REQUIRES)
++      install_requires=INSTALL_REQUIRES, classifiers=CLASSIFIERS, url=URL)
+ 
+ # Get hostapd, dnsmasq or ifconfig if needed
+ get_hostapd()

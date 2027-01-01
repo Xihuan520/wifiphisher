@@ -1,0 +1,26 @@
+From f3edc14c84815378a7c5846a82cc119a68e7a8b4 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Fri, 29 Sep 2017 09:06:14 -0400
+Subject: [PATCH] fix(pywifiphisher): UnboundLocalError in logs
+
+Fix an UnboundLocalError that would happen when logging an exception
+in case only a single adapter with monitor mode was supplied.
+
+See also #764
+---
+ wifiphisher/pywifiphisher.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 5c2961f1..2133ff6c 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -523,7 +523,7 @@ def start(self):
+         except (interfaces.InvalidInterfaceError,
+                 interfaces.InterfaceCantBeFoundError,
+                 interfaces.InterfaceManagedByNetworkManagerError) as err:
+-            logger.exception("Setting {} to monitor mode".format(mon_iface))
++            logger.exception("The following error has occurred:")
+             print ("[{0}!{1}] {2}").format(R, W, err)
+ 
+             time.sleep(1)

@@ -1,0 +1,401 @@
+From 123ac0924bb20718516c6f8a82633b194ed1a327 Mon Sep 17 00:00:00 2001
+From: Anakin_Tung <Anakin_Tung@novatek.com.tw>
+Date: Tue, 18 Apr 2017 19:56:28 +0800
+Subject: [PATCH 1/2] Fixed the bug for getting the channel# for a malformed
+ beacon. When the beacon is malformed, one cannot index the Dot11Elt and also
+ cannot get the correct channel#.
+
+---
+ wifiphisher/common/recon.py | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 25b250c6..39b3309e 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -212,7 +212,11 @@ def _create_ap_with_info(self, packet):
+         """
+ 
+         elt_section = packet[dot11.Dot11Elt]
+-        channel = str(ord(packet[dot11.Dot11Elt:3].info))
++        try:
++            channel = str(ord(packet[dot11.Dot11Elt:3].info))
++        except (TypeError, IndexError):
++            return
++
+         mac_address = packet.addr3
+         name = None
+         encryption_type = None
+
+From cc52f0d7b979746002b91839fcd530e87e933d53 Mon Sep 17 00:00:00 2001
+From: Anakin_Tung <Anakin_Tung@novatek.com.tw>
+Date: Wed, 26 Apr 2017 13:54:10 +0800
+Subject: [PATCH 2/2] Support the interface mac address randomization This
+ feature is corresponding to the #432
+
+  -- Add argument support to let user specify the ap_iface and deauth_iface's mac address
+     and also handles the exception if the user set the invalid oui.
+  -- Default randomize the mac address
+  -- Define the constant OUI to be 00:00:00 if user choose default randomized mac address.
+  -- print the changing mac addresses.
+  -- add functions of mac address randomization in README.md
+
+add example for setting the mac address of AP and Deauth interfaces
+
+modify the readme.md
+---
+ README.md                        |   3 +
+ wifiphisher/common/constants.py  |   1 +
+ wifiphisher/common/interfaces.py | 154 ++++++++++++++++++++++++++++++-
+ wifiphisher/common/macmatcher.py |   1 -
+ wifiphisher/pywifiphisher.py     |  52 ++++++++++-
+ 5 files changed, 205 insertions(+), 6 deletions(-)
+
+diff --git a/README.md b/README.md
+index 64f7ec56..b08df2ca 100644
+--- a/README.md
++++ b/README.md
+@@ -107,6 +107,9 @@ Following are all the options along with their descriptions (also available with
+ |-qS| --quitonsuccess|	Stop the script after successfully retrieving one pair of credentials.|
+ |-lC| --lure10-capture| Capture the BSSIDs of the APs that are discovered during AP selection phase. This option is part of Lure10 attack.
+ |-lE LURE10_EXPLOIT |--lure10-exploit LURE10_EXPLOIT| Fool the Windows Location Service of nearby Windows users to believe it is within an area that was previously captured with --lure10-capture. Part of the Lure10 attack.|
++|-iAM| --mac-ap-interface| Specify the MAC address of the AP interface. Example: -iAM 38:EC:11:00:00:00|
++|-iDM| --mac-deauth-interface| Specify the MAC address of the jamming interface. Example: -iDM E8:2A:EA:00:00:00|
++|-iNM| --no-mac-randomization| Do not change any MAC address.|
+ 
+ 
+ ## Screenshots
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index 29d595e2..9db23c52 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -31,6 +31,7 @@
+ WIFI_MULTICAST =  "01:00:5e:"
+ NON_CLIENT_ADDRESSES = [WIFI_BROADCAST, WIFI_INVALID, WIFI_MULTICAST, WIFI_IPV6MCAST1,
+                         WIFI_IPV6MCAST2, WIFI_SPANNINGTREE, None]
++DEFAULT_OUI = '00:00:00'
+ LINES_OUTPUT = 3
+ DN = open(os.devnull, 'w')
+ 
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index d4fffc02..314e3f49 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -6,7 +6,8 @@
+ 
+ import pyric
+ import pyric.pyw as pyw
+-
++import random
++from constants import *
+ 
+ class NotEnoughInterfacesFoundError(Exception):
+     """
+@@ -121,6 +122,53 @@ def __init__(self):
+         Exception.__init__(self, message)
+ 
+ 
++class  DeauthInterfaceMacAddrInvalidError(Exception):
++    """
++    Exception class to raise in case of specifying invalid mac address for
++    jamming interface
++    :param self: A DeauthInterfaceMacAddrInvalidError object
++    :type self: DeauthInterfaceMacAddrInvalidError
++    :return: None
++    :rtype: None
++    """
++
++    def __init__(self):
++        """
++        Construct the class.
++
++        :param self: A DeauthInterfaceMacAddrInvalidError object
++        :type self: DeauthInterfaceMacAddrInvalidError
++        :return: None
++        :rtype: None
++        """
++        message = ("We have failed to set the mac address for jamming interface (-iDM)! "
++               "This is due to the specified mac address may be invalid")
++        Exception.__init__(self, message)
++
++class  ApInterfaceMacAddrInvalidError(Exception):
++    """
++    Exception class to raise in case of specifying invalid mac address for
++    ap interface
++    :param self: An ApInterfaceMacAddrInvalidError object
++    :type self: ApInterfaceMacAddrInvalidError
++    :return: None
++    :rtype: None
++    """
++
++    def __init__(self):
++        """
++        Construct the class.
++
++        :param self: An ApInterfaceMacAddrInvalidError object
++        :type self: ApInterfaceMacAddrInvalidError
++        :return: None
++        :rtype: None
++        """
++
++        message = ("We have failed to set the mac address for ap interface (-iAM)! "
++               "This is due to the specified mac address may be invalid")
++        Exception.__init__(self, message)
++
+ class NetworkAdapter(object):
+     """
+     This class represents a newtrok interface (network adapter).
+@@ -145,15 +193,53 @@ def __init__(self, name):
+         self._support_ap_mode = False
+         self._support_monitor_mode = False
+         self.being_used = False
++        self._prev_mac = None
++        self._current_mac = None
+ 
+         # Set monitor and AP mode if card supports it
+         card = pyw.getcard(name)
+         modes = pyw.devmodes(card)
++        mac = pyw.macget(card)
+ 
+         if "monitor" in modes:
+             self._support_monitor_mode = True
+         if "AP" in modes:
+             self._support_ap_mode = True
++        #set the current and prev mac to the origianl mac
++        self._prev_mac = mac
++        self._current_mac = mac
++
++    def _generate_random_address(self):
++        """
++        Make and return the randomized MAC address
++
++        :param self: A NetworkAdapter object
++        :type self: NetworkAdapter
++        :return: A MAC address
++        :rtype str
++        """
++
++        mac_addr = DEFAULT_OUI + ":{:02x}:{:02x}:{:02x}".format(random.randint(0, 255),\
++                random.randint(0, 255), random.randint(0, 255))
++        return mac_addr
++
++    def randomize_interface_mac(self, mac=None):
++        """
++        Randomize the MACs for the network adapters
++
++        :param self: A NetworkAdapter object
++        :param mac: A MAC address 
++        :type self: NetworkAdapter
++        :type mac: string
++        :return: None
++        :rtype: None
++        """
++        mac_addr = self._generate_random_address() if mac is None else mac
++        card = pyw.getcard(self.get_name())
++        pyw.down(card)
++        pyw.macset(card, mac_addr)
++        self._current_mac = mac_addr
++   
+ 
+     def get_name(self):
+         """
+@@ -167,6 +253,17 @@ def get_name(self):
+ 
+         return self._name
+ 
++    def get_current_mac(self):
++        """
++        Return the MAC address of the interface.
++
++        :param self: A NetworkAdapter object
++        :type self: NetworkAdapter
++        :return: The mac address of the interface
++        :rtype: str
++        """
++        return self._current_mac
++
+     def has_ap_mode(self):
+         """
+         Return whether the interface supports AP mode.
+@@ -243,6 +340,7 @@ def up_ifaces(self, ifaces):
+         for i in ifaces:
+             card = pyw.getcard(i.get_name())
+             pyw.up(card)
++    
+ 
+     def set_interface_mode(self, interface, mode):
+         """
+@@ -383,6 +481,58 @@ def reset_ifaces_to_managed(self):
+         for k, i in self._interfaces.iteritems():
+             if i.being_used:
+                 self.set_interface_mode(i, "managed")
++    
++    def randomize_ap_interface_mac_addr(self, mac=None):
++        """
++        randomzie the mac address of ap interface
++
++        :param self: A NetworkManager object
++        :param mac: A mac address
++        :type self: NetworkManager
++        :type mac: str
++        :return: None
++        :raises ApInterfaceMacAddrInvalidError if specified mac addr is
++                invalid
++        :rtype: None 
++        """
++        try:
++            self._interfaces[self.ap_iface].randomize_interface_mac(mac)
++        except pyric.error:
++            raise ApInterfaceMacAddrInvalidError()
++
++    def randomize_deauth_interface_mac_addr(self, mac=None):
++        """
++        randomzie the mac address of deauth interface
++
++        :param self: A NetworkManager object
++        :param mac: A mac address
++        :type self: NetworkManager
++        :type mac: str
++        :return: None
++        :raises DeauthInterfaceMacAddrInvalidError if specified mac addr is
++                invalid
++        :rtype: None 
++        """
++        try:
++            self._interfaces[self.jam_iface].randomize_interface_mac(mac)
++        except pyric.error:
++            raise DeauthInterfaceMacAddrInvalidError()
++
++    def recover_mac_address_to_original(self):
++        """
++        Recover the mac addresses to original one on exit
++
++        :param self: A NetworkManager object
++        :type self: NetworkManager
++        :return: None
++        :rtype: None 
++        """
++        for k, i in self._interfaces.iteritems():
++            if i._prev_mac != i._current_mac:
++                card = pyw.getcard(i.get_name())
++                pyw.down(card)
++                pyw.macset(card, i._prev_mac) 
++                pyw.up(card)
+ 
+     def on_exit(self):
+         """
+@@ -392,5 +542,5 @@ def on_exit(self):
+         :return: None
+         :rtype: None 
+         """
+-
+         self.reset_ifaces_to_managed()
++        self.recover_mac_address_to_original()
+diff --git a/wifiphisher/common/macmatcher.py b/wifiphisher/common/macmatcher.py
+index f8ac83ba..68e02d62 100644
+--- a/wifiphisher/common/macmatcher.py
++++ b/wifiphisher/common/macmatcher.py
+@@ -4,7 +4,6 @@
+ 
+ import wifiphisher.common.constants as constants
+ 
+-
+ class MACMatcher(object):
+     """
+     This class handles Organizationally Unique Identifiers (OUIs).
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 195f387a..3c59af6d 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -105,6 +105,18 @@ def parse_args():
+         help=("Fool the Windows Location Service of nearby Windows users "
+               "to believe it is within an area that was previously captured "
+               "with --lure10-capture. Part of the Lure10 attack."))
++    parser.add_argument(
++        "-iAM",
++        "--mac-ap-interface",
++        help=("Specify the MAC address of the AP interface"))
++    parser.add_argument(
++        "-iDM",
++        "--mac-deauth-interface",
++        help=("Specify the MAC addrress of the jamming interface"))
++    parser.add_argument(
++        "-iNM",
++        "--no-mac-randomization",
++        help=("Do not change any MAC address"), action='store_true')
+ 
+     return parser.parse_args()
+ 
+@@ -137,6 +149,12 @@ def check_args(args):
+         sys.exit(
+             '[' + R + '-' + W + '] Lure10 capture does not exist. Listing directory of captures: ' + str(os.listdir(LOCS_DIR)))
+ 
++    if (args.mac_ap_interface and args.no_mac_randomization) or \
++            (args.mac_deauth_interface and args.no_mac_randomization):
++        sys.exit(
++            '[' + R + '-' + W + '] --no-mac-randomization (-iNM) cannot work together with --mac-ap-interface or '
++            '--mac-deauth-interface (-iDM)')
++
+ 
+ def set_ip_fwd():
+     """
+@@ -583,28 +601,56 @@ def start(self):
+                 print ("[{0}+{1}] Selecting {0}{2}{1} interface for the deauthentication "
+                        "attack\n[{0}+{1}] Selecting {0}{3}{1} interface for creating the "
+                        "rogue Access Point").format(G, W, mon_iface.get_name(), ap_iface.get_name())
++                # randomize the mac addresses
++                if not args.no_mac_randomization:
++                    if not args.mac_ap_interface:
++                        self.network_manager.randomize_ap_interface_mac_addr()
++                    else:
++                        self.network_manager.randomize_ap_interface_mac_addr(args.mac_ap_interface)
++                    if not args.mac_deauth_interface:
++                        self.network_manager.randomize_deauth_interface_mac_addr()
++                    else:
++                        self.network_manager.randomize_deauth_interface_mac_addr(args.mac_deauth_interface)
+             else:
+                 if args.apinterface:
+                     ap_iface = self.network_manager.get_ap_iface(
+                         interface_name=args.apinterface)
+                 else:
+                     ap_iface = self.network_manager.get_ap_iface()
+-                mon_iface = ap_iface
+                 self.network_manager.set_ap_iface(ap_iface.get_name())
++                mon_iface = ap_iface
++
++                if not args.no_mac_randomization:
++                    if not args.mac_ap_interface:
++                        self.network_manager.randomize_ap_interface_mac_addr()
++                    else:
++                        self.network_manager.randomize_ap_interface_mac_addr(args.mac_ap_interface)
++
+                 print ("[{0}+{1}] Selecting {0}{2}{1} interface for creating the "
+                        "rogue Access Point").format(G, W, ap_iface.get_name())
+-
++                # randomize the mac addresses
++                if not args.no_mac_randomization:
++                    ap_iface.randomize_interface_mac(args.mac_ap_interface)
+             kill_interfering_procs()
+             self.network_manager.set_interface_mode(mon_iface, "monitor")
+         except (interfaces.NotEnoughInterfacesFoundError,
+                 interfaces.JammingInterfaceInvalidError,
+                 interfaces.ApInterfaceInvalidError,
+                 interfaces.NoApInterfaceFoundError,
+-                interfaces.NoMonitorInterfaceFoundError) as err:
++                interfaces.NoMonitorInterfaceFoundError,
++                interfaces.DeauthInterfaceMacAddrInvalidError,
++                interfaces.ApInterfaceMacAddrInvalidError) as err:
+             print ("[{0}!{1}] " + str(err)).format(R, W)
+             time.sleep(1)
+             self.stop()
+ 
++        if not args.no_mac_randomization:
++            print ("[{0}+{1}] " + ap_iface.get_name() + ' mac address becomes '
++                     + ap_iface.get_current_mac()).format(G, W)
++            if not args.nojamming:
++                print ("[{0}+{1}] " + mon_iface.get_name() + ' mac address becomes '
++                     + mon_iface.get_current_mac()).format(G, W)
++
+         if args.internetinterface:
+             self.fw.nat(ap_iface.get_name(), args.internetinterface)
+             set_ip_fwd()

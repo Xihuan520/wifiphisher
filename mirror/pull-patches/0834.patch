@@ -1,0 +1,193 @@
+From 957266fa9210829bed03c982afd4a73e5c871e1f Mon Sep 17 00:00:00 2001
+From: Jacek Wielemborek <d33tah@gmail.com>
+Date: Wed, 27 Dec 2017 19:10:25 +0100
+Subject: [PATCH] This is a combination of 29 commits.
+
+ - Don't run sudo: required, which makes Travis longer to boot.
+ - Try to escape the virtualenv.
+ - Get rid of "pip install" commands.
+ - Disable silencing of import-star-module-level.
+   It doesn't exist in Ubuntu's version of pylint.
+ - Remove all "disable" flags in pylintrc to see if the build moves on.
+ - Experiment: add python-tornado package.
+ - Surpress maybe_no_member messages.
+ - Hack: download roguehostapd into current directory.
+ - Try virtualenv: system_site_packages: true.
+ - Fix "Tornado requires an up-to-date SSL module".
+ - Restore disable= line in pylintrc.
+ - Add python-dbus.
+ - Revert "Disable silencing of import-star-module-level."
+   This reverts commit bcfa792023a3ae66baeda9e0065ad9fdfab13b94.
+ - Include two more packages in pip install command.
+ - Assure pylint that dot11.Dot11Elt is an int.
+ - Introduce requirements.txt.
+ - Add "pip install -r requirements-dev.txt".
+   Travis doesn't do that by default.
+ - Also install requirements.txt.
+ - Experiment: remove libdbus-1-dev and libdbus-glib-1-dev.
+   I have a hunch that they're not really needed.
+ - Add a couple comments.
+ - Don't duplicate listing dependencies.
+ - Remove get_libdbus() function and reference python-dbus Ubuntu package.
+ - s/python-dbus/dbus-python
+ - Run setup.py install in .travis.yml to try to unearth bugs...
+   ...that users could see then.
+ - Experiment: don't mention dbus-python at all.
+ - Revert my changes to tox.ini.
+ - Include libdbus so that tox can rebuild the virtualenv.
+ - Restore dbus-python in setup.py.
+---
+ .travis.yml                 | 35 ++++++++++++++++++++++++++------
+ requirements-dev.txt        |  5 +++++
+ requirements.txt            |  4 ++++
+ setup.py                    | 40 -------------------------------------
+ wifiphisher/common/recon.py |  2 +-
+ 5 files changed, 39 insertions(+), 47 deletions(-)
+ create mode 100644 requirements-dev.txt
+ create mode 100644 requirements.txt
+
+diff --git a/.travis.yml b/.travis.yml
+index a94581b5..f350d6c4 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -1,4 +1,5 @@
+-sudo: required
++# There's no sudo: required because it slows down Travis CI job startup
++# and we don't really need it with addons: apt.
+ 
+ language: python
+ 
+@@ -7,17 +8,19 @@ dist: trusty
+ python:
+   - "2.7"
+ 
+-before_install:
+-  - sudo apt-get -qq update
+-  - sudo apt-get install -y hostapd dnsmasq libdbus-1-dev libdbus-glib-1-dev
+-
+ install:
+-  - pip install pylint tox
+   - python setup.py install
+ 
++# We need system's site_packages for python-dbus.
++virtualenv:
++    system_site_packages: true
++
+ script:
++  - pip install -r requirements.txt
++  - pip install -r requirements-dev.txt
+   - pylint --errors-only wifiphisher
+   - tox -e ALL
++  - python setup.py install
+ 
+ branches:
+   only:
+@@ -32,3 +35,23 @@ notifications:
+     channels:
+       - "chat.freenode.net#wifiphisher"
+     use_notice: true
++
++# FIXME: python-tornado is here because of this error:
++#
++# > Tornado requires an up-to-date SSL module. This means Python 2.7.9+ or 3.4+
++# > (although some distributions have backported the necessary changes to older
++# > versions)
++#
++# Ubuntu does the backporting. The proper solution would be to upgrade Python
++# or somehow bypass this Tornado check (or use an older Tornado version
++# perhaps?)
++
++addons:
++    apt:
++        packages:
++          - hostapd
++          - dnsmasq
++          - python-tornado
++          - python-dbus
++          - libdbus-1-dev
++          - libdbus-glib-1-dev
+diff --git a/requirements-dev.txt b/requirements-dev.txt
+new file mode 100644
+index 00000000..ecbfd184
+--- /dev/null
++++ b/requirements-dev.txt
+@@ -0,0 +1,5 @@
++tox
++pylint
++pytest
++mock
++sphinx
+diff --git a/requirements.txt b/requirements.txt
+new file mode 100644
+index 00000000..d1afd315
+--- /dev/null
++++ b/requirements.txt
+@@ -0,0 +1,4 @@
++roguehostapd
++scapy
++pyric
++pbkdf2
+diff --git a/setup.py b/setup.py
+index 9ba24127..897fe115 100644
+--- a/setup.py
++++ b/setup.py
+@@ -96,46 +96,6 @@ def get_hostapd():
+         sys.exit(hostapd_message)
+ 
+ 
+-def get_libdbus():
+-    """
+-    Try to install the libdbus
+-    return: None
+-    retype: None
+-    """
+-
+-    # install the libdbus-1
+-    if not find_library("dbus-1"):
+-        install = raw_input(("[" + constants.T + "*" + constants.W + "] libdbus-1 not found " +
+-                             "install now? [y/n] "))
+-
+-        if install == "y":
+-            if os.path.isfile("/usr/bin/apt-get"):
+-                os.system("apt-get -y install libdbus-1-dev")
+-            else:
+-                sys.exit(("[" + constants.R + "-" + constants.W + "] libdbus-1 not found. "
+-                          "Please install libdbus-1 (i.e. using your package manager)"))
+-        else:
+-            sys.exit(("[" + constants.R + "-" + constants.W + "] libdbus-1 not found. "
+-                      "Please install libdbus-1 (i.e. using your package manager)"))
+-
+-    # install the dbus-glib-1
+-    if not find_library("dbus-glib-1"):
+-        install = raw_input(("[" + constants.T + "*" + constants.W + "] dbus-glib-1 "
+-                             "not found install now? [y/n] "))
+-
+-        if install == "y":
+-            if os.path.isfile("/usr/bin/apt-get"):
+-                os.system("apt-get -y install libdbus-glib-1-dev")
+-            else:
+-                sys.exit(("[" + constants.R + "-" + constants.W + "] libdbus-glib-1 not found. "
+-                          "Please install libdbus-glib-1 (i.e. using your package manager)"))
+-        else:
+-            sys.exit(("[" + constants.R + "-" + constants.W + "] libdbus-glib-1 not found. "
+-                      "Please install libdbus-glib-1 (i.e. using your package manager)"))
+-
+-# check the dbus related libraries first
+-get_libdbus()
+-
+ # setup settings
+ NAME = "wifiphisher"
+ AUTHOR = "sophron"
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 2006222e..3af1bebd 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -243,7 +243,7 @@ def _create_ap_with_info(self, packet):
+ 
+         elt_section = packet[dot11.Dot11Elt]
+         try:
+-            channel = str(ord(packet[dot11.Dot11Elt:3].info))
++            channel = str(ord(packet[int(dot11.Dot11Elt):3].info))
+             if int(channel) not in constants.ALL_2G_CHANNELS:
+                 return
+         except (TypeError, IndexError):

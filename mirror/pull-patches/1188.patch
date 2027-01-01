@@ -1,0 +1,67 @@
+From e38b6c58ef6f83a3831fe64f45ead6b9f412c159 Mon Sep 17 00:00:00 2001
+From: Sameer Shrivastava <56542430+UltralegendSam-Fs@users.noreply.github.com>
+Date: Sun, 20 Oct 2019 09:43:02 +0530
+Subject: [PATCH 1/2] Update setup.py
+
+---
+ setup.py | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/setup.py b/setup.py
+index bf90681a..b7ed9873 100644
+--- a/setup.py
++++ b/setup.py
+@@ -59,7 +59,7 @@ def get_dnsmasq():
+ 
+ # setup settings
+ NAME = "wifiphisher"
+-AUTHOR = "sophron"
++AUTHOR = "Mr.Sophron"
+ AUTHOR_EMAIL = "sophron@latthi.com"
+ URL = "https://github.com/wifiphisher/wifiphisher"
+ DESCRIPTION = "Automated phishing attacks against Wi-Fi networks"
+@@ -91,12 +91,14 @@ def get_dnsmasq():
+ get_dnsmasq()
+ 
+ print()
+-print("                     _  __ _       _     _     _               ")
+-print("                    (_)/ _(_)     | |   (_)   | |              ")
+-print("  ((.))    __      ___| |_ _ _ __ | |__  _ ___| |__   ___ _ __ ")
++print("                     _  __ _       _     _     _                ")
++print("                    (_)/ _(_)     | |   (_)   | |               ")
++print("   ((.))    __      ___| |_ _ _ __ | |__  _ ___| |__   ___ _ __ ")
+ print(r"    |      \ \ /\ / / |  _| | '_ \| '_ \| / __| '_ \ / _ \ '__|")
+ print(r"   /_\      \ V  V /| | | | | |_) | | | | \__ \ | | |  __/ |   ")
+ print(r"  /___\      \_/\_/ |_|_| |_| .__/|_| |_|_|___/_| |_|\___|_|   ")
+ print(r" /     \                    | |                                ")
+-print("                            |_|                                ")
+-print("                                                               ")
++print("                             |_|                                ")
++print("                                                                ")
++print("................................................................")
++
+
+From f2d2bad3f3a8dbbc4634cddb5078e4bb7d3178a2 Mon Sep 17 00:00:00 2001
+From: Sameer Shrivastava <56542430+UltralegendSam-Fs@users.noreply.github.com>
+Date: Sun, 20 Oct 2019 18:24:52 +0530
+Subject: [PATCH 2/2] Update setup.py
+
+---
+ setup.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/setup.py b/setup.py
+index b7ed9873..63ede73e 100644
+--- a/setup.py
++++ b/setup.py
+@@ -91,8 +91,8 @@ def get_dnsmasq():
+ get_dnsmasq()
+ 
+ print()
+-print("                     _  __ _       _     _     _                ")
+-print("                    (_)/ _(_)     | |   (_)   | |               ")
++print("                      _  __ _       _     _     _                ")
++print("                     (_)/ _(_)     | |   (_)   | |               ")
+ print("   ((.))    __      ___| |_ _ _ __ | |__  _ ___| |__   ___ _ __ ")
+ print(r"    |      \ \ /\ / / |  _| | '_ \| '_ \| / __| '_ \ / _ \ '__|")
+ print(r"   /_\      \ V  V /| | | | | |_) | | | | \__ \ | | |  __/ |   ")

@@ -1,0 +1,23 @@
+From 01336fee453df411413e129402ef058b9e4903d2 Mon Sep 17 00:00:00 2001
+From: Laozi <laozi999@stromox.com>
+Date: Sat, 7 Jan 2017 14:35:02 +1100
+Subject: [PATCH] Update pywifiphisher.py
+
+Clears DHCP leases on startup.
+---
+ wifiphisher/pywifiphisher.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 2124bfc0..a71823f3 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -172,6 +172,8 @@ def shutdown(template=None, network_manager=None):
+         os.remove('/tmp/wifiphisher-jammer.tmp')
+     if os.path.isfile('/tmp/hostapd.conf'):
+         os.remove('/tmp/hostapd.conf')
++    if os.path.isfile('/var/lib/misc/dnsmasq.leases'):
++        os.remove('/var/lib/misc/dnsmasq.leases')
+ 
+     # Set all the used interfaces to managed (normal) mode and show any errors
+     if network_manager:

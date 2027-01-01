@@ -1,0 +1,95 @@
+diff --git a/.travis.yml b/.travis.yml
+index f350d6c4..3a9b7a7f 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -9,6 +9,7 @@ python:
+   - "2.7"
+ 
+ install:
++  - pip install pylint tox
+   - python setup.py install
+ 
+ # We need system's site_packages for python-dbus.
+@@ -16,11 +17,8 @@ virtualenv:
+     system_site_packages: true
+ 
+ script:
+-  - pip install -r requirements.txt
+-  - pip install -r requirements-dev.txt
+   - pylint --errors-only wifiphisher
+   - tox -e ALL
+-  - python setup.py install
+ 
+ branches:
+   only:
+diff --git a/requirements-dev.txt b/requirements-dev.txt
+deleted file mode 100644
+index ecbfd184..00000000
+--- a/requirements-dev.txt
++++ /dev/null
+@@ -1,5 +0,0 @@
+-tox
+-pylint
+-pytest
+-mock
+-sphinx
+diff --git a/requirements.txt b/requirements.txt
+deleted file mode 100644
+index d1afd315..00000000
+--- a/requirements.txt
++++ /dev/null
+@@ -1,4 +0,0 @@
+-roguehostapd
+-scapy
+-pyric
+-pbkdf2
+diff --git a/setup.py b/setup.py
+index 897fe115..55931812 100644
+--- a/setup.py
++++ b/setup.py
+@@ -117,7 +117,7 @@ def get_hostapd():
+                "Intended Audience :: Information Technology"]
+ ENTRY_POINTS = {"console_scripts": ["wifiphisher = wifiphisher.pywifiphisher:run"]}
+ INSTALL_REQUIRES = ["PyRIC", "tornado", "dbus-python",
+-                    "pbkdf2", "roguehostapd"]
++                    "pbkdf2", "roguehostapd", "scapy"]
+ CMDCLASS = {"clean": CleanCommand,}
+ 
+ # run setup
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index e862fc85..603a69a4 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -83,7 +83,7 @@ def _check_args(self, args):
+                 not (args.noextensions and args.apinterface):
+             sys.exit('[' + constants.R + '-' + constants.W +
+                      '] --apinterface (-aI) and --extensionsinterface (-eI)'
+-                     '(or --noextensions (-nJ)) are used in conjuction.')
++                     '(or --noextensions (-nE)) are used in conjuction.')
+ 
+         if args.noextensions and args.extensionsinterface:
+             sys.exit('[' + constants.R + '-' + constants.W +
+@@ -278,8 +278,8 @@ def validate_ap_interface(interface):
+         pyric.pyw.isinterface(interface) and \
+         interfaces.does_have_mode(interface, "AP")):
+ 
+-        raise argparse.ArgumentTypeError("Provided interface ({}) \
+-                                        either does not exist or "
++        raise argparse.ArgumentTypeError("Provided interface ({})"
++                                         " either does not exist or"
+                                          " does not support AP mode" \
+                                         .format(interface))
+     return interface
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 3af1bebd..9ae934b9 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -243,7 +243,7 @@ def _create_ap_with_info(self, packet):
+ 
+         elt_section = packet[dot11.Dot11Elt]
+         try:
+-            channel = str(ord(packet[int(dot11.Dot11Elt):3].info))
++            channel = str(ord(packet[dot11.Dot11Elt][2].info))
+             if int(channel) not in constants.ALL_2G_CHANNELS:
+                 return
+         except (TypeError, IndexError):

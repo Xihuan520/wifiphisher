@@ -1,0 +1,7 @@
+
+PHY	Interface	Driver		Chipset
+
+phy0	wlp2s0		rtl8723be	Realtek Semiconductor Co., Ltd. RTL8723BE PCIe Wireless Network Adapter
+phy1	wlx0013ef3f006e	rt2800usb	Ralink Technology, Corp. RT2870/RT3070
+phy2	wlx6cfdb9882614	rt2800usb	Ralink Technology, Corp. RT2870/RT3070
+

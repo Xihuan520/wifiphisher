@@ -99,5 +99,39 @@
     "pinned_comment": null
   },
   "comments": [],
-  "timeline": []
+  "timeline": [
+    {
+      "id": 21547507552,
+      "node_id": "CE_lADOAXXT5s7eFVwhzwAAAAUEVN9g",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/21547507552",
+      "actor": {
+        "login": "Rootman55",
+        "id": 96934227,
+        "node_id": "U_kgDOBccZUw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/96934227?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Rootman55",
+        "html_url": "https://github.com/Rootman55",
+        "followers_url": "https://api.github.com/users/Rootman55/followers",
+        "following_url": "https://api.github.com/users/Rootman55/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Rootman55/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Rootman55/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Rootman55/subscriptions",
+        "organizations_url": "https://api.github.com/users/Rootman55/orgs",
+        "repos_url": "https://api.github.com/users/Rootman55/repos",
+        "events_url": "https://api.github.com/users/Rootman55/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Rootman55/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2025-12-14T09:45:28Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ]
 }

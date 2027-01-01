@@ -1,0 +1,22 @@
+From 0e527fbfeb99eeedd391c4444f12a7f373258a47 Mon Sep 17 00:00:00 2001
+From: ParisPantoulas <47350548+ParisPantoulas@users.noreply.github.com>
+Date: Fri, 23 Aug 2019 19:37:57 +0300
+Subject: [PATCH] Update index.html
+
+---
+ wifiphisher/data/phishing-pages/plugin_update/html/index.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/data/phishing-pages/plugin_update/html/index.html b/wifiphisher/data/phishing-pages/plugin_update/html/index.html
+index fc613829..1628dace 100644
+--- a/wifiphisher/data/phishing-pages/plugin_update/html/index.html
++++ b/wifiphisher/data/phishing-pages/plugin_update/html/index.html
+@@ -25,7 +25,7 @@
+       <div class="container theme-showcase" role="main">
+ 
+       <div class="alert alert-warning" role="alert">
+-        <h4><strong>WARNING:</strong> Your browser plugins are severely out of date. Update your browser plugins to continue browsing securely.</h4>
++        <h4><strong>WARNING:</strong> Your browser plugins are out of date. Please update your browser plugins now to continue browsing the Internet.</h4>
+       </div>
+ 
+       <div class="page-header">

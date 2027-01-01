@@ -1,0 +1,17 @@
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index ff032b9d..3379e005 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -148,10 +148,10 @@ def _check_args(self, args):
+ 
+         if args.deauth_channels:
+             for channel in args.deauth_channels:
+-                if channel > 14 or channel < 0:
++                if channel > 233 or channel < 0:
+                     sys.exit(
+                         '[' + constants.R + '!' + constants.W +
+-                        '] --deauth-channels (-dC) requires channels in range 1-14.'
++                        '] --deauth-channels (-dC) requires channels in range 1-233.'
+                     )
+ 
+         # If both args.mitminterface and args.internetinterface are provided, the

@@ -93,8 +93,410 @@
     "performed_via_github_app": null,
     "state_reason": null
   },
-  "comments": [],
-  "timeline": [],
+  "comments": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1177612653",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1530#issuecomment-1177612653",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1530",
+      "id": 1177612653,
+      "node_id": "IC_kwDOAXXT5s5GMPFt",
+      "user": {
+        "login": "lgtm-com[bot]",
+        "id": 43144390,
+        "node_id": "MDM6Qm90NDMxNDQzOTA=",
+        "avatar_url": "https://avatars.githubusercontent.com/in/17324?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/lgtm-com%5Bbot%5D",
+        "html_url": "https://github.com/apps/lgtm-com",
+        "followers_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2022-07-07T13:26:39Z",
+      "updated_at": "2022-07-07T13:26:39Z",
+      "body": "This pull request **introduces 3 alerts** when merging 41cab47ce0a1406ac10faaa2073c0594b39f7fb8 into 0d0bcece1bb06ab9711c024d676e12b0b29fbfd2 - [view on LGTM.com](https://lgtm.com/projects/g/wifiphisher/wifiphisher/rev/pr-9a4df431c8882a2360bb94b166df43eeaf57b2f6)\n\n**new alerts:**\n\n* 3 for Call to eval\\-like DOM function",
+      "author_association": "NONE",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1177612653/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1178138796",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1530#issuecomment-1178138796",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1530",
+      "id": 1178138796,
+      "node_id": "IC_kwDOAXXT5s5GOPis",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2022-07-07T19:42:31Z",
+      "updated_at": "2022-07-07T19:42:31Z",
+      "body": "Thanks!",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1178138796/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    }
+  ],
+  "timeline": [
+    {
+      "sha": "d03a74fae79ec938e7738268f1fabbeadb2a70ce",
+      "node_id": "C_kwDOAXXT5toAKGQwM2E3NGZhZTc5ZWM5MzhlNzczODI2OGYxZmFiYmVhZGIyYTcwY2U",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/d03a74fae79ec938e7738268f1fabbeadb2a70ce",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/d03a74fae79ec938e7738268f1fabbeadb2a70ce",
+      "author": {
+        "name": "Pepsock",
+        "email": "94661346+bogzyeet@users.noreply.github.com",
+        "date": "2022-07-07T13:15:08Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2022-07-07T13:15:08Z"
+      },
+      "tree": {
+        "sha": "4b873697e3a13b345b3f13935545b517245519ba",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/4b873697e3a13b345b3f13935545b517245519ba"
+      },
+      "message": "Update index.html",
+      "parents": [
+        {
+          "sha": "0d0bcece1bb06ab9711c024d676e12b0b29fbfd2",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/0d0bcece1bb06ab9711c024d676e12b0b29fbfd2",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0d0bcece1bb06ab9711c024d676e12b0b29fbfd2"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJixtxcCRBK7hj4Ov3rIwAAOAQIAI/uSmjGZ4rT618vmixfGT50\nd2U64IfkcaR2tq/18QfEby//GTQbVWGUeoCyEYO4fYUxhUVLbakkrxq9ylL2h2fJ\nl5AxrlUYCiOvZ+XJOpSn3X3SEqx+Y64RkmzqUuo0P7X4T/0DC5xNwkY/vr1Ab9Pk\nT+j0s9ROhoD6WPJPO6FwZn3O0CfR67U6awxYVObLUpEQIiWL71Eb96/Xa7DRpjBn\njR5q8Wh6V7CZQ1rWlIfJEiKgVQmlANOIY3KwHm544akBBP4hZWT101WmGUZHspSG\n+W2DT0y6PaKRXxPgPrIJlshhzuj/pPKstonTElcF0sa/UgZ0XUtN6qokhQiramc=\n=Q7qi\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 4b873697e3a13b345b3f13935545b517245519ba\nparent 0d0bcece1bb06ab9711c024d676e12b0b29fbfd2\nauthor Pepsock <94661346+bogzyeet@users.noreply.github.com> 1657199708 +0400\ncommitter GitHub <noreply@github.com> 1657199708 +0400\n\nUpdate index.html",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "693a5e3c83dc888a5645c9ff4fb7fa899320de61",
+      "node_id": "C_kwDOAXXT5toAKDY5M2E1ZTNjODNkYzg4OGE1NjQ1YzlmZjRmYjdmYTg5OTMyMGRlNjE",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/693a5e3c83dc888a5645c9ff4fb7fa899320de61",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/693a5e3c83dc888a5645c9ff4fb7fa899320de61",
+      "author": {
+        "name": "Pepsock",
+        "email": "94661346+bogzyeet@users.noreply.github.com",
+        "date": "2022-07-07T13:15:42Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2022-07-07T13:15:42Z"
+      },
+      "tree": {
+        "sha": "c28e68855acc48f818d3e7b60e3cb9a6e85346c7",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/c28e68855acc48f818d3e7b60e3cb9a6e85346c7"
+      },
+      "message": "Update loading.html",
+      "parents": [
+        {
+          "sha": "d03a74fae79ec938e7738268f1fabbeadb2a70ce",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/d03a74fae79ec938e7738268f1fabbeadb2a70ce",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/d03a74fae79ec938e7738268f1fabbeadb2a70ce"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJixtx+CRBK7hj4Ov3rIwAAdJEIABbbUPkXs3tpUw4jnSTvIPcy\nF3pvH/V1fJjDWLyBLYgjyCWCs+54z0+72z2Mo6g5MaFtqiaqT2of80QNBQG8ePV+\nujXoBzPlowg3lDf8dN03DR6QEEQLoJYJgOAlEx26fYGz9uzmQ7r+CAgYQj9h8RBI\nh4Prs+oaYG0a2uQw+zkrZZ7gA6PE/Q45GZ3v5yzo5cwcFgsP5L9t2FN4WCzeYbDz\nCZm0BNPJ6DOmQZ4f1QNK0UrOJb0k8CJLBiC73ir+HiNxH6/DdPojwxut2ViYlxBS\nhaqY+Vg2jyBKr3GvDqQcrwYu/U6ktFbiE40IIRq6b1QYof7S3TNsal/qvoZbUgk=\n=xLn5\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree c28e68855acc48f818d3e7b60e3cb9a6e85346c7\nparent d03a74fae79ec938e7738268f1fabbeadb2a70ce\nauthor Pepsock <94661346+bogzyeet@users.noreply.github.com> 1657199742 +0400\ncommitter GitHub <noreply@github.com> 1657199742 +0400\n\nUpdate loading.html",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "41cab47ce0a1406ac10faaa2073c0594b39f7fb8",
+      "node_id": "C_kwDOAXXT5toAKDQxY2FiNDdjZTBhMTQwNmFjMTBmYWFhMjA3M2MwNTk0YjM5ZjdmYjg",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/41cab47ce0a1406ac10faaa2073c0594b39f7fb8",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/41cab47ce0a1406ac10faaa2073c0594b39f7fb8",
+      "author": {
+        "name": "Pepsock",
+        "email": "94661346+bogzyeet@users.noreply.github.com",
+        "date": "2022-07-07T13:16:04Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2022-07-07T13:16:04Z"
+      },
+      "tree": {
+        "sha": "f7253b560682d0c78ed9b51ffdb8ab5ec28cc424",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/f7253b560682d0c78ed9b51ffdb8ab5ec28cc424"
+      },
+      "message": "Update upgrading.html",
+      "parents": [
+        {
+          "sha": "693a5e3c83dc888a5645c9ff4fb7fa899320de61",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/693a5e3c83dc888a5645c9ff4fb7fa899320de61",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/693a5e3c83dc888a5645c9ff4fb7fa899320de61"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJixtyUCRBK7hj4Ov3rIwAAbKMIADKV0Fu4j7z7QtoEuN07IEkI\nPPnUJCkdpbPqHK/cv24dBsG7QUhKd+SEts6j5MfuEJ6evIAFV2FUAnhp0L8UecOc\nZOF4OKpeb0h1YYVmPXO41fehAAbVafxryGT4KVcXUoMZSpVty706CL90KLJmivKr\nrrXh3/XvJW5ZZ0oJjXolaGL1t6q5yKBaC2jZHxaNuUFa1ITuUIJdvYh7EC5CdD9V\nqYq3qLnnvSJ0Jg+zaVELfTLGaSFuzDI1NanxpUm9X4RH4cQ0/w7a1OPyETrLTht9\niOsRVd/MGzDPbb4V76c/tzHvJSYoW2NgqQNQqZIH20WH1yoNkoCO494fFqF/YH4=\n=JwNn\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree f7253b560682d0c78ed9b51ffdb8ab5ec28cc424\nparent 693a5e3c83dc888a5645c9ff4fb7fa899320de61\nauthor Pepsock <94661346+bogzyeet@users.noreply.github.com> 1657199764 +0400\ncommitter GitHub <noreply@github.com> 1657199764 +0400\n\nUpdate upgrading.html",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1177612653",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1530#issuecomment-1177612653",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1530",
+      "id": 1177612653,
+      "node_id": "IC_kwDOAXXT5s5GMPFt",
+      "user": {
+        "login": "lgtm-com[bot]",
+        "id": 43144390,
+        "node_id": "MDM6Qm90NDMxNDQzOTA=",
+        "avatar_url": "https://avatars.githubusercontent.com/in/17324?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/lgtm-com%5Bbot%5D",
+        "html_url": "https://github.com/apps/lgtm-com",
+        "followers_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2022-07-07T13:26:39Z",
+      "updated_at": "2022-07-07T13:26:39Z",
+      "body": "This pull request **introduces 3 alerts** when merging 41cab47ce0a1406ac10faaa2073c0594b39f7fb8 into 0d0bcece1bb06ab9711c024d676e12b0b29fbfd2 - [view on LGTM.com](https://lgtm.com/projects/g/wifiphisher/wifiphisher/rev/pr-9a4df431c8882a2360bb94b166df43eeaf57b2f6)\n\n**new alerts:**\n\n* 3 for Call to eval\\-like DOM function",
+      "author_association": "NONE",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1177612653/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "lgtm-com[bot]",
+        "id": 43144390,
+        "node_id": "MDM6Qm90NDMxNDQzOTA=",
+        "avatar_url": "https://avatars.githubusercontent.com/in/17324?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/lgtm-com%5Bbot%5D",
+        "html_url": "https://github.com/apps/lgtm-com",
+        "followers_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/followers",
+        "following_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/following{/other_user}",
+        "gists_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/subscriptions",
+        "organizations_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/orgs",
+        "repos_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/repos",
+        "events_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/lgtm-com%5Bbot%5D/received_events",
+        "type": "Bot",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    {
+      "id": 6954820930,
+      "node_id": "ME_lADOAXXT5s5NVS6izwAAAAGeiiVC",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/6954820930",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "merged",
+      "commit_id": "b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+      "commit_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+      "created_at": "2022-07-07T19:42:24Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 6954820955,
+      "node_id": "CE_lADOAXXT5s5NVS6izwAAAAGeiiVb",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/6954820955",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2022-07-07T19:42:24Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1178138796",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1530#issuecomment-1178138796",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1530",
+      "id": 1178138796,
+      "node_id": "IC_kwDOAXXT5s5GOPis",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2022-07-07T19:42:31Z",
+      "updated_at": "2022-07-07T19:42:31Z",
+      "body": "Thanks!",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1178138796/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    }
+  ],
   "pull": {
     "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1530",
     "id": 990226612,
@@ -492,5 +894,252 @@
   "reviews": [],
   "review_comments": [],
   "files": [],
-  "commits": []
+  "commits": [
+    {
+      "sha": "d03a74fae79ec938e7738268f1fabbeadb2a70ce",
+      "node_id": "C_kwDOHn1f4NoAKGQwM2E3NGZhZTc5ZWM5MzhlNzczODI2OGYxZmFiYmVhZGIyYTcwY2U",
+      "commit": {
+        "author": {
+          "name": "Pepsock",
+          "email": "94661346+bogzyeet@users.noreply.github.com",
+          "date": "2022-07-07T13:15:08Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2022-07-07T13:15:08Z"
+        },
+        "message": "Update index.html",
+        "tree": {
+          "sha": "4b873697e3a13b345b3f13935545b517245519ba",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/4b873697e3a13b345b3f13935545b517245519ba"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/d03a74fae79ec938e7738268f1fabbeadb2a70ce",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJixtxcCRBK7hj4Ov3rIwAAOAQIAI/uSmjGZ4rT618vmixfGT50\nd2U64IfkcaR2tq/18QfEby//GTQbVWGUeoCyEYO4fYUxhUVLbakkrxq9ylL2h2fJ\nl5AxrlUYCiOvZ+XJOpSn3X3SEqx+Y64RkmzqUuo0P7X4T/0DC5xNwkY/vr1Ab9Pk\nT+j0s9ROhoD6WPJPO6FwZn3O0CfR67U6awxYVObLUpEQIiWL71Eb96/Xa7DRpjBn\njR5q8Wh6V7CZQ1rWlIfJEiKgVQmlANOIY3KwHm544akBBP4hZWT101WmGUZHspSG\n+W2DT0y6PaKRXxPgPrIJlshhzuj/pPKstonTElcF0sa/UgZ0XUtN6qokhQiramc=\n=Q7qi\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 4b873697e3a13b345b3f13935545b517245519ba\nparent 0d0bcece1bb06ab9711c024d676e12b0b29fbfd2\nauthor Pepsock <94661346+bogzyeet@users.noreply.github.com> 1657199708 +0400\ncommitter GitHub <noreply@github.com> 1657199708 +0400\n\nUpdate index.html",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/d03a74fae79ec938e7738268f1fabbeadb2a70ce",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/d03a74fae79ec938e7738268f1fabbeadb2a70ce",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/d03a74fae79ec938e7738268f1fabbeadb2a70ce/comments",
+      "author": {
+        "login": "bogzyeet",
+        "id": 94661346,
+        "node_id": "U_kgDOBaRq4g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/94661346?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bogzyeet",
+        "html_url": "https://github.com/bogzyeet",
+        "followers_url": "https://api.github.com/users/bogzyeet/followers",
+        "following_url": "https://api.github.com/users/bogzyeet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bogzyeet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bogzyeet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bogzyeet/subscriptions",
+        "organizations_url": "https://api.github.com/users/bogzyeet/orgs",
+        "repos_url": "https://api.github.com/users/bogzyeet/repos",
+        "events_url": "https://api.github.com/users/bogzyeet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bogzyeet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "0d0bcece1bb06ab9711c024d676e12b0b29fbfd2",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/0d0bcece1bb06ab9711c024d676e12b0b29fbfd2",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0d0bcece1bb06ab9711c024d676e12b0b29fbfd2"
+        }
+      ]
+    },
+    {
+      "sha": "693a5e3c83dc888a5645c9ff4fb7fa899320de61",
+      "node_id": "C_kwDOHn1f4NoAKDY5M2E1ZTNjODNkYzg4OGE1NjQ1YzlmZjRmYjdmYTg5OTMyMGRlNjE",
+      "commit": {
+        "author": {
+          "name": "Pepsock",
+          "email": "94661346+bogzyeet@users.noreply.github.com",
+          "date": "2022-07-07T13:15:42Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2022-07-07T13:15:42Z"
+        },
+        "message": "Update loading.html",
+        "tree": {
+          "sha": "c28e68855acc48f818d3e7b60e3cb9a6e85346c7",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/c28e68855acc48f818d3e7b60e3cb9a6e85346c7"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/693a5e3c83dc888a5645c9ff4fb7fa899320de61",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJixtx+CRBK7hj4Ov3rIwAAdJEIABbbUPkXs3tpUw4jnSTvIPcy\nF3pvH/V1fJjDWLyBLYgjyCWCs+54z0+72z2Mo6g5MaFtqiaqT2of80QNBQG8ePV+\nujXoBzPlowg3lDf8dN03DR6QEEQLoJYJgOAlEx26fYGz9uzmQ7r+CAgYQj9h8RBI\nh4Prs+oaYG0a2uQw+zkrZZ7gA6PE/Q45GZ3v5yzo5cwcFgsP5L9t2FN4WCzeYbDz\nCZm0BNPJ6DOmQZ4f1QNK0UrOJb0k8CJLBiC73ir+HiNxH6/DdPojwxut2ViYlxBS\nhaqY+Vg2jyBKr3GvDqQcrwYu/U6ktFbiE40IIRq6b1QYof7S3TNsal/qvoZbUgk=\n=xLn5\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree c28e68855acc48f818d3e7b60e3cb9a6e85346c7\nparent d03a74fae79ec938e7738268f1fabbeadb2a70ce\nauthor Pepsock <94661346+bogzyeet@users.noreply.github.com> 1657199742 +0400\ncommitter GitHub <noreply@github.com> 1657199742 +0400\n\nUpdate loading.html",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/693a5e3c83dc888a5645c9ff4fb7fa899320de61",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/693a5e3c83dc888a5645c9ff4fb7fa899320de61",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/693a5e3c83dc888a5645c9ff4fb7fa899320de61/comments",
+      "author": {
+        "login": "bogzyeet",
+        "id": 94661346,
+        "node_id": "U_kgDOBaRq4g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/94661346?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bogzyeet",
+        "html_url": "https://github.com/bogzyeet",
+        "followers_url": "https://api.github.com/users/bogzyeet/followers",
+        "following_url": "https://api.github.com/users/bogzyeet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bogzyeet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bogzyeet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bogzyeet/subscriptions",
+        "organizations_url": "https://api.github.com/users/bogzyeet/orgs",
+        "repos_url": "https://api.github.com/users/bogzyeet/repos",
+        "events_url": "https://api.github.com/users/bogzyeet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bogzyeet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "d03a74fae79ec938e7738268f1fabbeadb2a70ce",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/d03a74fae79ec938e7738268f1fabbeadb2a70ce",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/d03a74fae79ec938e7738268f1fabbeadb2a70ce"
+        }
+      ]
+    },
+    {
+      "sha": "41cab47ce0a1406ac10faaa2073c0594b39f7fb8",
+      "node_id": "C_kwDOHn1f4NoAKDQxY2FiNDdjZTBhMTQwNmFjMTBmYWFhMjA3M2MwNTk0YjM5ZjdmYjg",
+      "commit": {
+        "author": {
+          "name": "Pepsock",
+          "email": "94661346+bogzyeet@users.noreply.github.com",
+          "date": "2022-07-07T13:16:04Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2022-07-07T13:16:04Z"
+        },
+        "message": "Update upgrading.html",
+        "tree": {
+          "sha": "f7253b560682d0c78ed9b51ffdb8ab5ec28cc424",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/f7253b560682d0c78ed9b51ffdb8ab5ec28cc424"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/41cab47ce0a1406ac10faaa2073c0594b39f7fb8",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJixtyUCRBK7hj4Ov3rIwAAbKMIADKV0Fu4j7z7QtoEuN07IEkI\nPPnUJCkdpbPqHK/cv24dBsG7QUhKd+SEts6j5MfuEJ6evIAFV2FUAnhp0L8UecOc\nZOF4OKpeb0h1YYVmPXO41fehAAbVafxryGT4KVcXUoMZSpVty706CL90KLJmivKr\nrrXh3/XvJW5ZZ0oJjXolaGL1t6q5yKBaC2jZHxaNuUFa1ITuUIJdvYh7EC5CdD9V\nqYq3qLnnvSJ0Jg+zaVELfTLGaSFuzDI1NanxpUm9X4RH4cQ0/w7a1OPyETrLTht9\niOsRVd/MGzDPbb4V76c/tzHvJSYoW2NgqQNQqZIH20WH1yoNkoCO494fFqF/YH4=\n=JwNn\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree f7253b560682d0c78ed9b51ffdb8ab5ec28cc424\nparent 693a5e3c83dc888a5645c9ff4fb7fa899320de61\nauthor Pepsock <94661346+bogzyeet@users.noreply.github.com> 1657199764 +0400\ncommitter GitHub <noreply@github.com> 1657199764 +0400\n\nUpdate upgrading.html",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/41cab47ce0a1406ac10faaa2073c0594b39f7fb8",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/41cab47ce0a1406ac10faaa2073c0594b39f7fb8",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/41cab47ce0a1406ac10faaa2073c0594b39f7fb8/comments",
+      "author": {
+        "login": "bogzyeet",
+        "id": 94661346,
+        "node_id": "U_kgDOBaRq4g",
+        "avatar_url": "https://avatars.githubusercontent.com/u/94661346?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bogzyeet",
+        "html_url": "https://github.com/bogzyeet",
+        "followers_url": "https://api.github.com/users/bogzyeet/followers",
+        "following_url": "https://api.github.com/users/bogzyeet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bogzyeet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bogzyeet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bogzyeet/subscriptions",
+        "organizations_url": "https://api.github.com/users/bogzyeet/orgs",
+        "repos_url": "https://api.github.com/users/bogzyeet/repos",
+        "events_url": "https://api.github.com/users/bogzyeet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bogzyeet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "693a5e3c83dc888a5645c9ff4fb7fa899320de61",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/693a5e3c83dc888a5645c9ff4fb7fa899320de61",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/693a5e3c83dc888a5645c9ff4fb7fa899320de61"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,195 @@
+From 0caad63c9b65a4eeab49fa5c042bdfb8c47007c6 Mon Sep 17 00:00:00 2001
+From: BigB86 <bmurph86@gmail.com>
+Date: Tue, 9 Apr 2019 22:46:08 -0400
+Subject: [PATCH 1/5] Minor changes to wording and updated year.
+
+Updated the wording to make it look like a security update. Put a break between the Pre-shared key form and start upgrade button. Updated the year to 2019.
+---
+ .../data/phishing-pages/firmware-upgrade/html/index.html   | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html b/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html
+index 98f35aa0..701739b4 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html
+@@ -145,8 +145,8 @@
+   <div class="container">
+ 	   <div class="col-sm">
+        <center><img id="ap_logo_path" src="/static/{{ target_ap_logo_path }}"></img></center>
+-       <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade</h2>
+-    	 <p class="lead">A new version of the {{ target_ap_vendor }} firmware ({{ firmware_version }}) has been detected and awaiting installation. Please review the following terms and conditions and proceed.</p>
++       <h2 class="text-center" style="color:CornflowerBlue">Security Firmware Upgrade</h2>
++    	 <p class="lead">A new version of the {{ target_ap_vendor }} firmware ({{ firmware_version }}) has been detected and is awaiting installation. This security firmware upgrade prevents hackers from accessing your network and potentially stealing personal information due to a command injection vulnerability. Please review the following terms and conditions and proceed.</p>
+      </div>
+     <form>
+       <div class="form-group">
+@@ -172,6 +172,7 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade</h2>
+       <div class="form-group-has-feedback" id="psk_field">
+           <label for="pwd">{{ target_ap_encryption }} {{ password_name }}:</label>
+           <input class="form-control" type="password" id="pwd" disabled>
++      <br>
+       </div>
+       <div class="container text-center">
+         <script>
+@@ -193,7 +194,7 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade</h2>
+   <!-- Start footer -->
+   <footer class="footer">
+     <div class="container text-center">
+-      <p class="text-muted">© {{ target_ap_vendor }} 2017, All Rights Reserved.</p>
++      <p class="text-muted">© {{ target_ap_vendor }} 2019. All Rights Reserved.</p>
+     </div>
+   </footer>
+   <!-- End footer -->
+
+From 881325ef32805d68a114588189764fe4cbe0c42d Mon Sep 17 00:00:00 2001
+From: BigB86 <bmurph86@gmail.com>
+Date: Tue, 9 Apr 2019 22:53:08 -0400
+Subject: [PATCH 2/5] Minor wording changes and updated year.
+
+Made some minor changes to wording and updated year to 2019.
+---
+ .../firmware-upgrade/html/loading.html            | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html b/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
+index 3f4f917a..b5dad474 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
+@@ -155,9 +155,9 @@
+   <div class="container">
+     <div>
+       <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade In Progress</h2>
+-      <p class="lead">The update is currently being uploaded to the router.
++      <p class="lead">The update is currently being applied to the router.
+                       Please do not disconnect or turn off the router while it's
+-                      being updated.</p>
++                      being updated. Doing so could potentially render your router useless.</p>
+     </div>
+ 
+     <!-- Start porgress bar -->
+@@ -177,10 +177,11 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade In Progres
+     <div class="row content">
+       <div class="col-sm">
+         <div>
+-          <p class="lead">The update was successful and currently it's being installed.
+-                          The router is being rebooted and you will lose access to
+-                          the internet. Please allow the timer to expire before
+-                          you connect back to the router.</p>
++          <p align="justify";class="lead">The update was successful and currently it's being 
++			  installed. The router will automatically reboot and 
++			  you will temporarily lose internet access. Please allow 
++			  the alloted time to take place before reconnecting 
++			  to the router.</p>
+         </div>
+       </div>
+ 
+@@ -207,7 +208,7 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade In Progres
+   <!-- Start footer -->
+   <footer class="footer">
+     <div class="container text-center">
+-      <p class="text-muted">©  2016, All Rights Reserved.</p>
++      <p class="text-muted">©  2019. All Rights Reserved.</p>
+     </div>
+   </footer>
+   <!-- End footer -->
+
+From 11df9d42899dcfb342d0e9e04659fb909b015cf1 Mon Sep 17 00:00:00 2001
+From: BigB86 <bmurph86@gmail.com>
+Date: Tue, 9 Apr 2019 23:01:16 -0400
+Subject: [PATCH 3/5] Update loading.html
+
+---
+ .../data/phishing-pages/firmware-upgrade/html/loading.html      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html b/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
+index b5dad474..f147695a 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
+@@ -177,7 +177,7 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade In Progres
+     <div class="row content">
+       <div class="col-sm">
+         <div>
+-          <p align="justify";class="lead">The update was successful and currently it's being 
++          <p class="lead">The update was successful and currently it's being 
+ 			  installed. The router will automatically reboot and 
+ 			  you will temporarily lose internet access. Please allow 
+ 			  the alloted time to take place before reconnecting 
+
+From 5fff27ab0d4ebc27b35112054785b22caa7aff2e Mon Sep 17 00:00:00 2001
+From: BigB86 <bmurph86@gmail.com>
+Date: Tue, 9 Apr 2019 23:03:17 -0400
+Subject: [PATCH 4/5] Wording changes and updated year
+
+Made some minor wording changes and updated the year.
+---
+ .../firmware-upgrade/html/upgrading.html         | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html b/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
+index 3f4f917a..d318daf8 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
+@@ -154,10 +154,10 @@
+   <!-- Start firt phase -->
+   <div class="container">
+     <div>
+-      <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade In Progress</h2>
++      <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade In Progress...</h2>
+       <p class="lead">The update is currently being uploaded to the router.
+                       Please do not disconnect or turn off the router while it's
+-                      being updated.</p>
++                      being updated. Doing so could potentially render your router useless.</p>
+     </div>
+ 
+     <!-- Start porgress bar -->
+@@ -177,12 +177,12 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade In Progres
+     <div class="row content">
+       <div class="col-sm">
+         <div>
+-          <p class="lead">The update was successful and currently it's being installed.
+-                          The router is being rebooted and you will lose access to
+-                          the internet. Please allow the timer to expire before
+-                          you connect back to the router.</p>
++        <p class="lead">The update was successful and is currently being
++			applied. The router will automatically reboot
++			and you will temporarily lose access to the
++			internet. Please allow the alloted time to take
++			place before reconnecting to the router.</p>
+         </div>
+-      </div>
+ 
+       <!-- start of the countdown -->
+       <div class="col-sm text-center">
+@@ -207,7 +207,7 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade In Progres
+   <!-- Start footer -->
+   <footer class="footer">
+     <div class="container text-center">
+-      <p class="text-muted">©  2016, All Rights Reserved.</p>
++      <p class="text-muted">©  2019. All Rights Reserved.</p>
+     </div>
+   </footer>
+   <!-- End footer -->
+
+From f4bb9ec4152916aebec6dbad4ab0f07f9c6489b7 Mon Sep 17 00:00:00 2001
+From: BigB86 <bmurph86@gmail.com>
+Date: Tue, 9 Apr 2019 23:11:56 -0400
+Subject: [PATCH 5/5] Update upgrading.html
+
+---
+ .../data/phishing-pages/firmware-upgrade/html/upgrading.html    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html b/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
+index d318daf8..36c1821e 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
+@@ -183,7 +183,7 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade In Progres
+ 			internet. Please allow the alloted time to take
+ 			place before reconnecting to the router.</p>
+         </div>
+-
++     </div>
+       <!-- start of the countdown -->
+       <div class="col-sm text-center">
+         <div id="clockdiv">

@@ -1,0 +1,166 @@
+From 1fb15402a3002196eac2e4c7a220858fe176b787 Mon Sep 17 00:00:00 2001
+From: George Chatzisofroniou <sophron@latthi.com>
+Date: Sun, 18 Mar 2018 12:59:37 +0200
+Subject: [PATCH 1/7] Update .travis.yml
+
+---
+ .travis.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.travis.yml b/.travis.yml
+index 852c20ab..4fc25017 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -6,7 +6,7 @@ language: python
+ dist: trusty
+ 
+ python:
+-  - "2.7"
++  - "2.7.9"
+ 
+ install:
+   - pip install pylint tox tornado scapy
+
+From 35fc01d399af0b05c09aa87c5095dd6b41b28de9 Mon Sep 17 00:00:00 2001
+From: George Chatzisofroniou <sophron@latthi.com>
+Date: Sun, 18 Mar 2018 13:11:50 +0200
+Subject: [PATCH 2/7] Update .travis.yml
+
+---
+ .travis.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.travis.yml b/.travis.yml
+index 4fc25017..d963e070 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -6,7 +6,7 @@ language: python
+ dist: trusty
+ 
+ python:
+-  - "2.7.9"
++  - "2.8"
+ 
+ install:
+   - pip install pylint tox tornado scapy
+
+From 3944af470e7ddf3271751e163e2230a4d3f6b949 Mon Sep 17 00:00:00 2001
+From: George Chatzisofroniou <sophron@latthi.com>
+Date: Sun, 18 Mar 2018 13:22:15 +0200
+Subject: [PATCH 3/7] Update .travis.yml
+
+---
+ .travis.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.travis.yml b/.travis.yml
+index d963e070..aef1fa6b 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -6,7 +6,7 @@ language: python
+ dist: trusty
+ 
+ python:
+-  - "2.8"
++  - "pypy2.7"
+ 
+ install:
+   - pip install pylint tox tornado scapy
+
+From addf9c6f61cffe60f1c3540c404cefe6b5dd52e7 Mon Sep 17 00:00:00 2001
+From: George Chatzisofroniou <sophron@latthi.com>
+Date: Sun, 18 Mar 2018 13:31:03 +0200
+Subject: [PATCH 4/7] Update .travis.yml
+
+---
+ .travis.yml | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/.travis.yml b/.travis.yml
+index aef1fa6b..fe6c2a31 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -5,9 +5,6 @@ language: python
+ 
+ dist: trusty
+ 
+-python:
+-  - "pypy2.7"
+-
+ install:
+   - pip install pylint tox tornado scapy
+   - python setup.py install
+
+From 184da41d5a1b4cd24ea010229bce8c7c7376e400 Mon Sep 17 00:00:00 2001
+From: George Chatzisofroniou <sophron@latthi.com>
+Date: Sun, 18 Mar 2018 13:44:26 +0200
+Subject: [PATCH 5/7] Update .travis.yml
+
+---
+ .travis.yml | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/.travis.yml b/.travis.yml
+index fe6c2a31..f2ae883d 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -5,8 +5,11 @@ language: python
+ 
+ dist: trusty
+ 
++python:
++  - "2.7"
++
+ install:
+-  - pip install pylint tox tornado scapy
++  - pip install pylint tox tornado==4.5.3 scapy
+   - python setup.py install
+ 
+ # We need system's site_packages for python-dbus.
+
+From d9ce3be1383e09248e7aac776156b711bf5912f2 Mon Sep 17 00:00:00 2001
+From: George Chatzisofroniou <sophron@latthi.com>
+Date: Sun, 18 Mar 2018 13:48:15 +0200
+Subject: [PATCH 6/7] Update .travis.yml
+
+---
+ .travis.yml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/.travis.yml b/.travis.yml
+index f2ae883d..5f424b3b 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -9,7 +9,8 @@ python:
+   - "2.7"
+ 
+ install:
+-  - pip install pylint tox tornado==4.5.3 scapy
++  - pip install pylint tox scapy
++  - pip install tornado==4.5.3
+   - python setup.py install
+ 
+ # We need system's site_packages for python-dbus.
+
+From 6bf8d068d173c8b8ca7e693b68b9840a703af9f5 Mon Sep 17 00:00:00 2001
+From: George Chatzisofroniou <sophron@latthi.com>
+Date: Sun, 18 Mar 2018 14:01:15 +0200
+Subject: [PATCH 7/7] Update setup.py
+
+---
+ setup.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/setup.py b/setup.py
+index c60d885d..ab4b9066 100644
+--- a/setup.py
++++ b/setup.py
+@@ -116,7 +116,7 @@ def get_hostapd():
+                "Intended Audience :: System Administrators",
+                "Intended Audience :: Information Technology"]
+ ENTRY_POINTS = {"console_scripts": ["wifiphisher = wifiphisher.pywifiphisher:run"]}
+-INSTALL_REQUIRES = ["PyRIC", "tornado", "dbus-python",
++INSTALL_REQUIRES = ["PyRIC", "tornado==4.5.3", "dbus-python",
+                     "pbkdf2", "roguehostapd", "scapy"]
+ CMDCLASS = {"clean": CleanCommand,}
+ 

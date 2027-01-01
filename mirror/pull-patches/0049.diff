@@ -1,0 +1,128 @@
+diff --git a/access-point-pages/minimal/index.html b/access-point-pages/minimal/index.html
+index 1fbefc38..b91ce145 100644
+--- a/access-point-pages/minimal/index.html
++++ b/access-point-pages/minimal/index.html
+@@ -6,17 +6,20 @@
+     </head>
+     <body>
+         <div id="top-header">
+-        <span class="top-left">&nbsp;Product: DSL-2640R </span>
+-        <span class="top-right">Firmware Version: EU_1.06 &nbsp; Hardware Version: B1&nbsp;</span>
++            <span class="top-left">&nbsp;Product: DSL-2640R </span>
++            <span class="top-right">Firmware Version: EU_1.06 &nbsp; Hardware Version: B1&nbsp;</span>
+         </div>
++        
+         <div id="header">
+-        <div id="header-left">
+-            <img id="logo" src="./logo.jpg" width="100px">
+-        </div>
+-        <div id="header-right">
+-            Web Administration
+-        </div>
++            <img id="img" src="./masthead.jpg" width="800px">
++            <div id="header-left">
++                <img id="logo" src="./logo.png" width="100px">
++            </div>
++            <div id="header-right">
++                Web Administration
++            </div>
+         </div>
++        
+         <div id="content">
+             <table id="warning">
+             <th>FIRMWARE UPGRADE:</th>
+@@ -39,5 +42,6 @@
+         </div>
+ 
+         <div id="bottom"></div>
++		<div id="copyright">Copyright © 2004-2015</div>
+     </body>
+ </html>
+diff --git a/access-point-pages/minimal/logo.jpg b/access-point-pages/minimal/logo.jpg
+deleted file mode 100644
+index e838c948..00000000
+Binary files a/access-point-pages/minimal/logo.jpg and /dev/null differ
+diff --git a/access-point-pages/minimal/logo.png b/access-point-pages/minimal/logo.png
+new file mode 100644
+index 00000000..eddddb64
+Binary files /dev/null and b/access-point-pages/minimal/logo.png differ
+diff --git a/access-point-pages/minimal/masthead.jpg b/access-point-pages/minimal/masthead.jpg
+new file mode 100644
+index 00000000..83546d7e
+Binary files /dev/null and b/access-point-pages/minimal/masthead.jpg differ
+diff --git a/access-point-pages/minimal/style.css b/access-point-pages/minimal/style.css
+index 06d03e86..5cfada6a 100644
+--- a/access-point-pages/minimal/style.css
++++ b/access-point-pages/minimal/style.css
+@@ -7,6 +7,7 @@ body {
+     background-position: center top;
+     margin: 0px;
+     background-attachment: fixed;
++
+ }
+ 
+ strong {
+@@ -15,21 +16,30 @@ strong {
+ }
+ 
+ #header {
++    position:relative;
+     width: 800px;
+     margin-left: auto;
+     margin-right: auto;
+ }
+ 
+ #header-left {
+-    background-color: white;
++    position: absolute;
++    top:0px;
++    left:5px;
+     float: left;
+ }
+ 
+ #header-right {
++    position: absolute;
++    top: 0px;
++    right:0px;
+     float: right;
+-    font-size: 30px;
+-    padding-right: 400px;
+-    padding-top: 30px; 
++    font-size: 32px;
++    padding-right: 370px;
++    padding-top: 33px; 
++    color: #f1eff0;
++    font-weight: bold;
++    
+ }
+ 
+ #bottom {
+@@ -40,6 +50,13 @@ strong {
+     margin-right: auto;
+ }
+ 
++#copyright {
++    font-size: 11px;
++    color: #FFFFFF;
++    text-align: center;
++    margin: 0 auto;
++    padding: 10px 0 10px 0;
++}
+ 
+ #top-header {
+     padding-top: 5px;
+@@ -82,11 +99,11 @@ img {
+ 
+ #content table {
+     border: 1px black solid;
+-    width: 700px;
++    width: 750px;
+     margin-top: 10px;
+     margin-bottom: 20px;
+-    margin-left: 15px;
+-    margin-right: 15px;
++    margin-left: auto;
++    margin-right: auto;
+ }
+ 
+ #warning th {

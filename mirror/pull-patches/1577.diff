@@ -1,0 +1,23 @@
+diff --git a/wifiphisher/common/phishinghttp.py b/wifiphisher/common/phishinghttp.py
+index a42843e5..5319f00d 100644
+--- a/wifiphisher/common/phishinghttp.py
++++ b/wifiphisher/common/phishinghttp.py
+@@ -31,7 +31,8 @@
+ 
+ class DowngradeToHTTP(tornado.web.RequestHandler):
+     def get(self):
+-        self.redirect("http://10.0.0.1:8080/")
++        port = self.application.settings.get('port')
++        self.redirect("http://10.0.0.1:{}/".format(port))
+ 
+ 
+ class BackendHandler(tornado.web.RequestHandler):
+@@ -202,7 +203,7 @@ def runHTTPServer(ip, port, ssl_port, t, em):
+         ui_methods=uimethods)
+     app.listen(port, address=ip)
+ 
+-    ssl_app = tornado.web.Application([(r"/.*", DowngradeToHTTP)])
++    ssl_app = tornado.web.Application([(r"/.*", DowngradeToHTTP)], port=port)
+ 
+     https_server = tornado.httpserver.HTTPServer(
+         ssl_app,

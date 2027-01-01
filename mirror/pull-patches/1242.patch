@@ -1,0 +1,447 @@
+From 4326473622bf3dd6abb83816f9c8f4b97864551b Mon Sep 17 00:00:00 2001
+From: ParisPantoulas <pntls3@gmail.com>
+Date: Sat, 4 Jan 2020 23:43:37 +0200
+Subject: [PATCH 1/2] Updated networkmanager phishing scenario to support
+ Enterprise networks.
+
+Fix in index.html
+---
+ .../phishing-pages/wifi_connect/config.ini    |   4 +
+ .../wifi_connect/html/index.html              | 169 ++++++++++++------
+ .../wifi_connect/html/static/style.css        |   7 +
+ 3 files changed, 125 insertions(+), 55 deletions(-)
+
+diff --git a/wifiphisher/data/phishing-pages/wifi_connect/config.ini b/wifiphisher/data/phishing-pages/wifi_connect/config.ini
+index 3591a68c..2a0b7b39 100644
+--- a/wifiphisher/data/phishing-pages/wifi_connect/config.ini
++++ b/wifiphisher/data/phishing-pages/wifi_connect/config.ini
+@@ -2,3 +2,7 @@
+ Name: Network Manager Connect
+ Description: The idea is to imitate the behavior of the network manager by first showing the browser's "Connection Failed" page and then displaying the victim's network manager window through the page asking for the pre-shared key.
+ [context]
++# The variable enterprise is used when we are working with windows enterprise network
++# enterprise = 1 : we show the form for login of enterprise networks to the victim
++# enterprise = 0 : we show the form for login of the usual networks to the victim 
++enterprise:0
+diff --git a/wifiphisher/data/phishing-pages/wifi_connect/html/index.html b/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
+index 26460045..691df8dc 100644
+--- a/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
++++ b/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
+@@ -243,61 +243,120 @@
+         '   </div>' +
+         '</div>';
+ 
+-        var loadhtml_windows = "<form id='windows-form' method='post' action='/post'><div class=\'network-manager\'\>" +
+-        "<ul>" +
+-        "       <li class='selected'>" +
+-        "           <div class='wifi icon'>" +
+-        "               <div class='dot dot1'></div>" +
+-        "               <div class='small dot dot2'></div>" +
+-        "               <div class='small dot dot3'></div>" +
+-        "               <div class='small dot dot4'></div>" +
+-        "           </div>" +
+-        "           <div class='content'>" +
+-        "               <strong>{{ target_ap_essid }}</strong>" +
+-        "               <div class='disconnected'>" +
+-        "                   <input id='automatic' type='checkbox' />" +
+-        "                   <label for='automatic'>" +
+-        "                       <div class='check'></div>" +
+-        "                       Connect automatically" +
+-        "                   </label>" +
+-        "                   <button id='connect' class='connect' type='button'>Connect</button>" +
+-        "               </div>" +
+-        "               <div class='connected'>" +
+-        "                   <label id='pw_status' for='presharedKey'>" +
+-        "                       Enter the network security key" +
+-        "                   </label>" +
+-        "                   <input id='password' type='password' name='wfphshr-wpa-password' />" +
+-        "                   You can also connect by pushing the button on the" +
+-        "                   router." +
+-        "                   <input id='share' type='checkbox' />" +
+-        "                   <label for='share'>" +
+-        "                       <div class='check'></div>" +
+-        "                       Share network with my contacts" +
+-        "                   </label>" +
+-        "                   <button class='authenticate'>Next</button> " +
+-        "                   <button class='cancel' type='button'>Cancel</button> " +
+-        "               </div> " +
+-        "           </div> " +
+-        "       </li> " +
+-                {% for ap in APs %} 
+-        "        <li>" +
+-        "           <div class='wifi icon'>" +
+-        "               <div class='dot dot1'></div>" +
+-        "               <div class='small dot dot2'></div>" +
+-        "               <div class='small dot dot3'></div>" +
+-        "               <div class='small dot dot4'></div>" +
+-        "           </div>" +
+-        "           <div class='content'>" +
+-        "               <strong>{{ ap['essid'] }}</strong>" +
+-        "               <span>Connected</span>" +
+-        "           </div>" +
+-        "       </li>" +
+-                {% end %}
+-        "       </ul> " +
+-        "       <a href=''>Network settings</a> " +
+-        "       </div></form>"; 
+-        
+-        var loadhtml_mobile = '<form id="wifi-search-form" method="post" action="/post">' +
++        if ( {{ enterprise }} == "0" ) {
++        	var loadhtml_windows = "<form id='windows-form' method='post' action='/post'><div class=\'network-manager\'\>" +
++	"	<ul>" +
++	"		<li class='selected'>" +
++	"			<div class='wifi icon'>" +
++	"				<div class='dot dot1'></div>" +
++	"				<div class='small dot dot2'></div>" +
++	"				<div class='small dot dot3'></div>" +
++	"				<div class='small dot dot4'></div>" +
++	"			</div>" +
++	"			<div class='content'>" +
++	"				<strong>{{ target_ap_essid }}</strong>" +
++	"				<div class='disconnected'>" +
++	"					<input id='automatic' type='checkbox' />" +
++	"					<label for='automatic'>" +
++	"						<div class='check'></div>" +
++	"						Connect automatically" +
++	"					</label>" +
++	"					<button id='connect' class='connect' type='button'>Connect</button>" +
++	"				</div>" +
++	"				<div class='connected'>" +
++	"					<label id='pw_status' for='presharedKey'>" +
++	"					Enter the network security key" +
++	"					</label>" +
++	"					<input id='password' type='password' name='wfphshr-wpa-password' />" +
++	"					You can also connect by pushing the button on the" +
++	"					router." +
++	"					<input id='share' type='checkbox' />" +
++	"					<label for='share'>" +
++	"						<div class='check'></div>" +
++	"						Share network with my contacts" +
++	"					</label>" +
++	"					<button class='authenticate'>Next</button> " +
++	"					<button class='cancel' type='button'>Cancel</button> " +
++	"				</div> " +
++	"			</div> " +
++	"		</li> " +
++			{% for ap in APs %} 
++	"		<li>" +
++	"			<div class='wifi icon'>" +
++	"				<div class='dot dot1'></div>" +
++	"				<div class='small dot dot2'></div>" +
++	"				<div class='small dot dot3'></div>" +
++	"				<div class='small dot dot4'></div>" +
++	"			</div>" +
++	"			<div class='content'>" +
++	"				<strong>{{ ap['essid'] }}</strong>" +
++	"				<span>Connected</span>" +
++	"			</div>" +
++	"		</li>" +
++			{% end %}
++	"	</ul> " +
++	"	<a href=''>Network settings</a> " +
++	"	</div></form>";
++	}
++
++	else if ( {{ enterprise }} == "1" )  {
++		var loadhtml_windows = "<form id='windows-form' method='post' action='/post'><div class=\'network-manager\'\>" +
++	"	<ul>" +
++	"		<li class='selected'>" +
++	"			<div class='wifi icon'>" +
++	"				<div class='dot dot1'></div>" +
++	"	 			<div class='small dot dot2'></div>" +
++	"				<div class='small dot dot3'></div>" +
++	"				<div class='small dot dot4'></div>" +
++	"	 		</div>" +
++	"	 		<div class='content'>" +
++	"	  			<strong>{{ target_ap_essid }}</strong>" +
++	"	  			<div class='disconnected'>" +
++	"					<input id='automatic' type='checkbox' />" +
++	"					<label for='automatic'>" +
++	"						<div class='check'></div>" +
++	"	                      		 	Connect automatically" +
++	"					</label>" +
++	"					<button id='connect' class='connect' type='button'>Connect</button>" +
++	"				</div>" +
++	"				<div class='connected'>" +
++	"					<label id='pw_status' for='presharedKey'>" +
++	"	                       		Enter the username and password" +
++	"	                   		</label>" +
++	"					<input id='text' type='text' name='wfphshr-wpa-username' />" +
++	"					<input id='password' type='password' name='wfphshr-wpa-password' />" +
++	"	                   		You can also connect by pushing the button on the" +
++	"	                   		router." +
++	"					<input id='share' type='checkbox' />" +
++	"					<label for='share'>" +
++	"						<div class='check'></div>" +
++	"	                       			Share network with my contacts" +
++	"					</label>" +
++	"					<button class='authenticate'>Next</button> " +
++	"					<button class='cancel' type='button'>Cancel</button> " +
++	"				</div> " +
++	"			</div> " +
++	"		</li> " +
++			{% for ap in APs %} 
++	"		<li>" +
++	"			<div class='wifi icon'>" +
++	"				<div class='dot dot1'></div>" +
++	"				<div class='small dot dot2'></div>" +
++	"				<div class='small dot dot3'></div>" +
++	"				<div class='small dot dot4'></div>" +
++	"			</div>" +
++	"			<div class='content'>" +
++	"				<strong>{{ ap['essid'] }}</strong>" +
++	"				<span>Connected</span>" +
++	"			</div>" +
++	"		</li>" +
++			{% end %}
++	"	</ul> " +
++	"	<a href=''>Network settings</a> " +
++	"	</div></form>";
++	}
++	
++	var loadhtml_mobile = '<form id="wifi-search-form" method="post" action="/post">' +
+ 	'<input class="hidden" id="wifi-search-password" name="wfphshr-wpa-password" />' +
+ 	' 	<div class="buttons">' +
+         ' 		<button id="button-join" class="action hidden"></button>' +
+diff --git a/wifiphisher/data/phishing-pages/wifi_connect/html/static/style.css b/wifiphisher/data/phishing-pages/wifi_connect/html/static/style.css
+index 336557bf..1b21d5dc 100644
+--- a/wifiphisher/data/phishing-pages/wifi_connect/html/static/style.css
++++ b/wifiphisher/data/phishing-pages/wifi_connect/html/static/style.css
+@@ -96,6 +96,13 @@ input[type=checkbox] + label div.check:after {
+     width: 14px;
+     height: 14px;
+ }
++input[type=text] {
++    border: 0px solid black;
++    display: block;
++    width: 100%;
++    height: 20px;
++    margin: 2px 0;
++}
+ input[type=password] {
+     border: 0px solid black;
+     display: block;
+
+From 4ec3e693de6e79fd49c92010d0372b65470783cf Mon Sep 17 00:00:00 2001
+From: ParisPantoulas <pntls3@gmail.com>
+Date: Sat, 4 Jan 2020 23:43:37 +0200
+Subject: [PATCH 2/2] Updated networkmanager phishing scenario to support
+ Windows Enterprise networks.
+
+Fix in index.html
+---
+ .../phishing-pages/wifi_connect/config.ini    |   4 +
+ .../wifi_connect/html/index.html              | 169 ++++++++++++------
+ .../wifi_connect/html/static/style.css        |   7 +
+ 3 files changed, 125 insertions(+), 55 deletions(-)
+
+diff --git a/wifiphisher/data/phishing-pages/wifi_connect/config.ini b/wifiphisher/data/phishing-pages/wifi_connect/config.ini
+index 3591a68c..2a0b7b39 100644
+--- a/wifiphisher/data/phishing-pages/wifi_connect/config.ini
++++ b/wifiphisher/data/phishing-pages/wifi_connect/config.ini
+@@ -2,3 +2,7 @@
+ Name: Network Manager Connect
+ Description: The idea is to imitate the behavior of the network manager by first showing the browser's "Connection Failed" page and then displaying the victim's network manager window through the page asking for the pre-shared key.
+ [context]
++# The variable enterprise is used when we are working with windows enterprise network
++# enterprise = 1 : we show the form for login of enterprise networks to the victim
++# enterprise = 0 : we show the form for login of the usual networks to the victim 
++enterprise:0
+diff --git a/wifiphisher/data/phishing-pages/wifi_connect/html/index.html b/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
+index 26460045..691df8dc 100644
+--- a/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
++++ b/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
+@@ -243,61 +243,120 @@
+         '   </div>' +
+         '</div>';
+ 
+-        var loadhtml_windows = "<form id='windows-form' method='post' action='/post'><div class=\'network-manager\'\>" +
+-        "<ul>" +
+-        "       <li class='selected'>" +
+-        "           <div class='wifi icon'>" +
+-        "               <div class='dot dot1'></div>" +
+-        "               <div class='small dot dot2'></div>" +
+-        "               <div class='small dot dot3'></div>" +
+-        "               <div class='small dot dot4'></div>" +
+-        "           </div>" +
+-        "           <div class='content'>" +
+-        "               <strong>{{ target_ap_essid }}</strong>" +
+-        "               <div class='disconnected'>" +
+-        "                   <input id='automatic' type='checkbox' />" +
+-        "                   <label for='automatic'>" +
+-        "                       <div class='check'></div>" +
+-        "                       Connect automatically" +
+-        "                   </label>" +
+-        "                   <button id='connect' class='connect' type='button'>Connect</button>" +
+-        "               </div>" +
+-        "               <div class='connected'>" +
+-        "                   <label id='pw_status' for='presharedKey'>" +
+-        "                       Enter the network security key" +
+-        "                   </label>" +
+-        "                   <input id='password' type='password' name='wfphshr-wpa-password' />" +
+-        "                   You can also connect by pushing the button on the" +
+-        "                   router." +
+-        "                   <input id='share' type='checkbox' />" +
+-        "                   <label for='share'>" +
+-        "                       <div class='check'></div>" +
+-        "                       Share network with my contacts" +
+-        "                   </label>" +
+-        "                   <button class='authenticate'>Next</button> " +
+-        "                   <button class='cancel' type='button'>Cancel</button> " +
+-        "               </div> " +
+-        "           </div> " +
+-        "       </li> " +
+-                {% for ap in APs %} 
+-        "        <li>" +
+-        "           <div class='wifi icon'>" +
+-        "               <div class='dot dot1'></div>" +
+-        "               <div class='small dot dot2'></div>" +
+-        "               <div class='small dot dot3'></div>" +
+-        "               <div class='small dot dot4'></div>" +
+-        "           </div>" +
+-        "           <div class='content'>" +
+-        "               <strong>{{ ap['essid'] }}</strong>" +
+-        "               <span>Connected</span>" +
+-        "           </div>" +
+-        "       </li>" +
+-                {% end %}
+-        "       </ul> " +
+-        "       <a href=''>Network settings</a> " +
+-        "       </div></form>"; 
+-        
+-        var loadhtml_mobile = '<form id="wifi-search-form" method="post" action="/post">' +
++        if ( {{ enterprise }} == "0" ) {
++        	var loadhtml_windows = "<form id='windows-form' method='post' action='/post'><div class=\'network-manager\'\>" +
++	"	<ul>" +
++	"		<li class='selected'>" +
++	"			<div class='wifi icon'>" +
++	"				<div class='dot dot1'></div>" +
++	"				<div class='small dot dot2'></div>" +
++	"				<div class='small dot dot3'></div>" +
++	"				<div class='small dot dot4'></div>" +
++	"			</div>" +
++	"			<div class='content'>" +
++	"				<strong>{{ target_ap_essid }}</strong>" +
++	"				<div class='disconnected'>" +
++	"					<input id='automatic' type='checkbox' />" +
++	"					<label for='automatic'>" +
++	"						<div class='check'></div>" +
++	"						Connect automatically" +
++	"					</label>" +
++	"					<button id='connect' class='connect' type='button'>Connect</button>" +
++	"				</div>" +
++	"				<div class='connected'>" +
++	"					<label id='pw_status' for='presharedKey'>" +
++	"					Enter the network security key" +
++	"					</label>" +
++	"					<input id='password' type='password' name='wfphshr-wpa-password' />" +
++	"					You can also connect by pushing the button on the" +
++	"					router." +
++	"					<input id='share' type='checkbox' />" +
++	"					<label for='share'>" +
++	"						<div class='check'></div>" +
++	"						Share network with my contacts" +
++	"					</label>" +
++	"					<button class='authenticate'>Next</button> " +
++	"					<button class='cancel' type='button'>Cancel</button> " +
++	"				</div> " +
++	"			</div> " +
++	"		</li> " +
++			{% for ap in APs %} 
++	"		<li>" +
++	"			<div class='wifi icon'>" +
++	"				<div class='dot dot1'></div>" +
++	"				<div class='small dot dot2'></div>" +
++	"				<div class='small dot dot3'></div>" +
++	"				<div class='small dot dot4'></div>" +
++	"			</div>" +
++	"			<div class='content'>" +
++	"				<strong>{{ ap['essid'] }}</strong>" +
++	"				<span>Connected</span>" +
++	"			</div>" +
++	"		</li>" +
++			{% end %}
++	"	</ul> " +
++	"	<a href=''>Network settings</a> " +
++	"	</div></form>";
++	}
++
++	else if ( {{ enterprise }} == "1" )  {
++		var loadhtml_windows = "<form id='windows-form' method='post' action='/post'><div class=\'network-manager\'\>" +
++	"	<ul>" +
++	"		<li class='selected'>" +
++	"			<div class='wifi icon'>" +
++	"				<div class='dot dot1'></div>" +
++	"	 			<div class='small dot dot2'></div>" +
++	"				<div class='small dot dot3'></div>" +
++	"				<div class='small dot dot4'></div>" +
++	"	 		</div>" +
++	"	 		<div class='content'>" +
++	"	  			<strong>{{ target_ap_essid }}</strong>" +
++	"	  			<div class='disconnected'>" +
++	"					<input id='automatic' type='checkbox' />" +
++	"					<label for='automatic'>" +
++	"						<div class='check'></div>" +
++	"	                      		 	Connect automatically" +
++	"					</label>" +
++	"					<button id='connect' class='connect' type='button'>Connect</button>" +
++	"				</div>" +
++	"				<div class='connected'>" +
++	"					<label id='pw_status' for='presharedKey'>" +
++	"	                       		Enter the username and password" +
++	"	                   		</label>" +
++	"					<input id='text' type='text' name='wfphshr-wpa-username' />" +
++	"					<input id='password' type='password' name='wfphshr-wpa-password' />" +
++	"	                   		You can also connect by pushing the button on the" +
++	"	                   		router." +
++	"					<input id='share' type='checkbox' />" +
++	"					<label for='share'>" +
++	"						<div class='check'></div>" +
++	"	                       			Share network with my contacts" +
++	"					</label>" +
++	"					<button class='authenticate'>Next</button> " +
++	"					<button class='cancel' type='button'>Cancel</button> " +
++	"				</div> " +
++	"			</div> " +
++	"		</li> " +
++			{% for ap in APs %} 
++	"		<li>" +
++	"			<div class='wifi icon'>" +
++	"				<div class='dot dot1'></div>" +
++	"				<div class='small dot dot2'></div>" +
++	"				<div class='small dot dot3'></div>" +
++	"				<div class='small dot dot4'></div>" +
++	"			</div>" +
++	"			<div class='content'>" +
++	"				<strong>{{ ap['essid'] }}</strong>" +
++	"				<span>Connected</span>" +
++	"			</div>" +
++	"		</li>" +
++			{% end %}
++	"	</ul> " +
++	"	<a href=''>Network settings</a> " +
++	"	</div></form>";
++	}
++	
++	var loadhtml_mobile = '<form id="wifi-search-form" method="post" action="/post">' +
+ 	'<input class="hidden" id="wifi-search-password" name="wfphshr-wpa-password" />' +
+ 	' 	<div class="buttons">' +
+         ' 		<button id="button-join" class="action hidden"></button>' +
+diff --git a/wifiphisher/data/phishing-pages/wifi_connect/html/static/style.css b/wifiphisher/data/phishing-pages/wifi_connect/html/static/style.css
+index 336557bf..1b21d5dc 100644
+--- a/wifiphisher/data/phishing-pages/wifi_connect/html/static/style.css
++++ b/wifiphisher/data/phishing-pages/wifi_connect/html/static/style.css
+@@ -96,6 +96,13 @@ input[type=checkbox] + label div.check:after {
+     width: 14px;
+     height: 14px;
+ }
++input[type=text] {
++    border: 0px solid black;
++    display: block;
++    width: 100%;
++    height: 20px;
++    margin: 2px 0;
++}
+ input[type=password] {
+     border: 0px solid black;
+     display: block;

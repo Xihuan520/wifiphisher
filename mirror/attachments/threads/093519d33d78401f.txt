@@ -1,0 +1,20 @@
+
+Found 2 processes that could cause trouble.
+Kill them using 'airmon-ng check kill' before putting
+the card in monitor mode, they will interfere by changing channels
+and sometimes putting the interface back in managed mode
+
+    PID Name
+   2328 avahi-daemon
+   2329 avahi-daemon
+
+PHY	Interface	Driver		Chipset
+
+phy2	wlan0mon	rt2800usb	Ralink Technology, Corp. RT2870/RT3070
+phy0	wlp2s0		rtl8723be	Realtek Semiconductor Co., Ltd. RTL8723BE PCIe Wireless Network Adapter
+phy1	wlx0013ef3f006e	rt2800usb	Ralink Technology, Corp. RT2870/RT3070
+Interface wlx0013ef3f006emon is too long for linux so it will be renamed to the old style (wlan#) name.
+
+		(mac80211 monitor mode vif enabled on [phy1]wlan1mon
+		(mac80211 station mode vif disabled for [phy1]wlx0013ef3f006e)
+

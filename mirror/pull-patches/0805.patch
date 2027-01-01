@@ -1,0 +1,29 @@
+From 2235a41aa98dbc9036c194d33e6498c41447675f Mon Sep 17 00:00:00 2001
+From: Anakin <anakin1028@gmail.com>
+Date: Sat, 11 Nov 2017 23:47:25 +0800
+Subject: [PATCH] exclude 5g channels in recon module
+
+---
+ wifiphisher/common/recon.py | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 12922410..9c1af81a 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -238,11 +238,15 @@ def _create_ap_with_info(self, packet):
+         :type packet: scapy.layers.RadioTap
+         :return: None
+         :rtype: None
++        :note: return when the frame is malformed or the channel is not
++        in the 2G channel list
+         """
+ 
+         elt_section = packet[dot11.Dot11Elt]
+         try:
+             channel = str(ord(packet[dot11.Dot11Elt:3].info))
++            if int(channel) not in constants.ALL_2G_CHANNELS:
++                return
+         except (TypeError, IndexError):
+             return
+ 

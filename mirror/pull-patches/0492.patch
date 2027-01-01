@@ -1,0 +1,42 @@
+From 63b192c4b7deeda770f809c344fea1c297e11cd9 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sat, 4 Mar 2017 08:42:47 -0500
+Subject: [PATCH] fix(pywifiphisher): temporary fix #489
+
+This patch will temporary fix #489 by disabling template vendor and logo path. They will be enabled
+again after a proper fix.
+---
+ wifiphisher/pywifiphisher.py | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 3e31bfc0..b577efc3 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -750,8 +750,6 @@ def run():
+             channel = access_point.get_channel()
+             ap_mac = access_point.get_mac_address()
+             enctype = access_point.get_encryption()
+-            # TODO: must be removed after L1059 has been fixed
+-            args.channel = channel
+         else:
+             shutdown()
+     # get the correct template
+@@ -790,13 +788,14 @@ def run():
+     if ap_mac:
+         ap_logo_path = template.use_file(mac_matcher.get_vendor_logo_path(ap_mac))
+ 
++    # TODO: temporary remove the ap vendor get vendor and logo path to fix #489
+     template.merge_context({
+-        'target_ap_channel': args.channel or "",
++        'target_ap_channel': channel or "",
+         'target_ap_essid': essid or "",
+         'target_ap_bssid': ap_mac or "",
+         'target_ap_encryption': enctype or "",
+-        'target_ap_vendor': mac_matcher.get_vendor_name(ap_mac) or "",
+-        'target_ap_logo_path': ap_logo_path or ""
++        'target_ap_vendor': "",
++        'target_ap_logo_path': ""
+     })
+ 
+     # We want to set this now for hostapd. Maybe the interface was in "monitor"

@@ -1,0 +1,355 @@
+diff --git a/tests/test_interfaces.py b/tests/test_interfaces.py
+index f51073f2..bf778d09 100644
+--- a/tests/test_interfaces.py
++++ b/tests/test_interfaces.py
+@@ -230,20 +230,6 @@ def bus_side_effect(proxy_object, obj_path):
+ 
+         return bus_side_effect
+ 
+-    @mock.patch('dbus.Interface')
+-    @mock.patch('dbus.SystemBus')
+-    def test_toggle_networking_has_disable_nm_true(
+-            self, fake_bus, fake_interface):
+-        """
+-        Test enable_network_manager disabling the NetworkManager
+-        """
+-        fake_bus.return_value = self.bus
+-        fake_interface.side_effect = self.get_interface()
+-        # disable the network manager
+-        interfaces.toggle_networking(False)
+-        message = "function attr has_disable_nm should be true"
+-        self.assertTrue(interfaces.toggle_networking.has_disable_nm, message)
+-
+     @mock.patch('dbus.Interface')
+     @mock.patch('dbus.SystemBus')
+     def test_is_managed_by_networkmanager_is_managed_true(
+@@ -276,19 +262,6 @@ def test_is_managed_by_networkmanager_is_managed_false(
+         message = "the managed property should be true"
+         self.assertFalse(is_managed, message)
+ 
+-    @mock.patch("wifiphisher.common.interfaces.dbus.Interface")
+-    def test_is_managed_by_network_manager_no_manager_false(self, my_dbus):
+-        """
+-        Test is_managed_by_network_manager function when there
+-        is no network manager
+-        """
+-
+-        my_dbus.side_effect = my_dbus.exceptions.DBusException
+-        actual = interfaces.is_managed_by_network_manager("wlan0")
+-
+-        message = "NetworkManager is not running, the managed property should be false"
+-        self.assertFalse(actual, message)
+-
+     @mock.patch("wifiphisher.common.interfaces.dbus")
+     def test_is_managed_by_network_manager_unexpected_error_error(self, my_dbus):
+         """
+@@ -302,6 +275,23 @@ def test_is_managed_by_network_manager_unexpected_error_error(self, my_dbus):
+         with self.assertRaises(KeyError):
+             interfaces.is_managed_by_network_manager("wlan0")
+ 
++    @mock.patch('dbus.Interface')
++    @mock.patch('dbus.SystemBus')
++    def test_is_managed_by_networkmanager_is_managed_false(
++            self, fake_bus, fake_interface):
++        """
++        Test is_managed_by_network_manager when dbus service is
++        not running. It should raise dbus.exceptions.DbusException
++        and we should just return False under this case.
++        """
++
++        fake_bus.return_value = self.bus
++        fake_interface.side_effect = dbus.exceptions.DBusException
++        is_managed = interfaces.is_managed_by_network_manager(self.interface_1)
++
++        message = "the managed property should be false"
++        self.assertFalse(is_managed, message)
++
+ 
+ class TestInterfacePropertyDetector(unittest.TestCase):
+     """ Test interface_property_detector function"""
+@@ -382,6 +372,26 @@ def setUp(self):
+         self.network_manager = interfaces.NetworkManager()
+         self.mac_address = "00:00:00:00:00:00"
+ 
++    def test_internet_access_enable_error(self):
++        """
++        Test internet_access_enable by passing invalid arguement
++        """
++
++        network_manager = interfaces.NetworkManager()
++        with self.assertRaises(interfaces.InvalidValueError):
++            network_manager.internet_access_enable = 'invalid'
++
++    def test_is_interface_valid_mode_internet_true(self):
++        """
++        Test is_interface_valid when it is ethernet card thus
++        the card is not found in self._name_to_object
++        """
++        interface_name = 'eth0'
++        actual = self.network_manager.is_interface_valid(interface_name, mode="internet")
++        message = "Failed to validate a valid interface " + interface_name
++
++        self.assertTrue(actual, message)
++
+     def test_is_interface_valid_valid_true(self):
+         """ Tests is_interface_valid method when interface is valid """
+ 
+@@ -688,6 +698,7 @@ def test_get_interface_1_ap_monitor_is_managed_by_nm_error(self):
+         adapter.has_monitor_mode = True
+         adapter.is_managed_by_nm = True
+         self.network_manager._name_to_object[interface_name] = adapter
++        self.network_manager.internet_access_enable = True
+ 
+         self.assertRaises(
+             interfaces.InterfaceManagedByNetworkManagerError,
+@@ -707,6 +718,7 @@ def test_get_interface_2_ap_monitor_is_managed_by_nm_error(self):
+         adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+         self.network_manager._name_to_object[interface_name_0] = adapter_0
+         self.network_manager._name_to_object[interface_name_1] = adapter_1
++        self.network_manager.internet_access_enable = True
+         adapter_0.has_monitor_mode = True
+         adapter_1.has_monitor_mode = True
+         adapter_0.has_ap_mode = True
+@@ -731,6 +743,7 @@ def test_get_interface_2_ap_monitor_is_managed_by_nm_1_ap_mon_interface(self):
+         adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+         self.network_manager._name_to_object[interface_name_0] = adapter_0
+         self.network_manager._name_to_object[interface_name_1] = adapter_1
++        self.network_manager.internet_access_enable = True
+         adapter_0.has_monitor_mode = True
+         adapter_1.has_monitor_mode = True
+         adapter_0.has_ap_mode = True
+@@ -1106,3 +1119,14 @@ def test_is_wireless_interface_false(self, pyric):
+         message = interface +\
+             " Shows interface is wireless adapter when it is not"
+         self.assertFalse(is_wireless, message)
++
++    @mock.patch("wifiphisher.common.interfaces.pyw")
++    def test_is_wireless_interface_true(self, pyric):
++        """
++        Test is_wireless_interface and the adatper is wireless card
++        """
++        pyric.iswireless.return_value = True
++        interface_name = 'wlan0'
++        actual = interfaces.is_wireless_interface(interface_name)
++        message = 'Fail to return true when the card is wireless card'
++        self.assertTrue(actual, message)
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index aaa24ae6..603b7dee 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -41,6 +41,10 @@
+ DEFAULT_OUI = '00:00:00'
+ LINES_OUTPUT = 3
+ DN = open(os.devnull, 'w')
++INTERFERING_PROCS = ["wpa_action", "wpa_supplicant", "wpa_cli", "dhclient",
++                    "ifplugd", "dhcdbd", "dhcpcd", "udhcpc",
++                    "avahi-autoipd", "avahi-daemon", "wlassistant",
++                    "wifibox", "NetworkManager", "knetworkmanager"]
+ 
+ # Modes of operation
+ # Advanced
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index b79c9948..ab7afb19 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -349,6 +349,35 @@ def __init__(self):
+         self._name_to_object = dict()
+         self._active = set()
+         self._exclude_shutdown = set()
++        self._internet_access_enable = False
++
++    @property
++    def internet_access_enable(self):
++        """
++        Return whether the -iI option is used
++
++        :param self: A NetworkManager object
++        :type self: NetworkManager
++        :return: None
++        :rtype: None
++        """
++        return self._internet_access_enable
++
++    @internet_access_enable.setter
++    def internet_access_enable(self, value):
++        """
++        Set the internet access
++
++        :param self: A NetworkManager object
++        :type self: NetworkManager
++        :return: None
++        :rtype: None
++        """
++
++        if isinstance(value, bool):
++            self._internet_access_enable = value
++        else:
++            raise InvalidValueError(value, bool)
+ 
+     def is_interface_valid(self, interface_name, mode=None):
+         """
+@@ -524,7 +553,8 @@ def get_interface(self, has_ap_mode=False, has_monitor_mode=False):
+                     possible_adapters.append(adapter)
+ 
+         for adapter in possible_adapters:
+-            if not adapter.is_managed_by_nm:
++            if ((not adapter.is_managed_by_nm and self.internet_access_enable) or
++                    (not self.internet_access_enable)):
+                 chosen_interface = adapter.name
+                 self._active.add(chosen_interface)
+                 return chosen_interface
+@@ -627,11 +657,6 @@ def on_exit(self):
+                 mac_address = adapter.original_mac_address
+                 self.set_interface_mac(interface, mac_address)
+ 
+-        if (hasattr(toggle_networking, 'has_disable_nm') and
+-                toggle_networking.has_disable_nm):
+-            # recover the network manager if we have disabled it in the past
+-            toggle_networking(True)
+-
+ 
+ def get_network_manager_objects(system_bus):
+     """
+@@ -655,45 +680,6 @@ def get_network_manager_objects(system_bus):
+         network_manager_proxy, dbus_interface=dbus.PROPERTIES_IFACE)
+     return network_manager, prop_accesser
+ 
+-
+-def toggle_networking(nm_enable):
+-    """
+-    Enable or Disable the NetworkManager
+-
+-    :param enable: Enable the network manager if True and disable the
+-    network manager if False
+-    :type enable: bool
+-    :return None
+-    :rtype: None
+-    .. note: Disable the network manager when we don't want to access
+-    internet via it. If there is no network manager dbus-service alive
+-    accessing the dbus will cause exception. This exception can be safely
+-    pass since when network manager is not running, we don't need to disable
+-    and recover it back.
+-    """
+-
+-    bus = dbus.SystemBus()
+-    toggle_networking.has_disable_nm = False
+-    try:
+-        network_manager, prop_accesser = get_network_manager_objects(bus)
+-        # check if NetworkManager is enabled
+-        is_nm_enable = prop_accesser.Get(
+-            constants.NM_MANAGER_INTERFACE_PATH, 'NetworkingEnabled')
+-
+-        # if NetworkManager is not enable and we want to enable it
+-        if not is_nm_enable and nm_enable:
+-            network_manager.Enable(True)
+-        # if NetworkManager is enable and we want to disable it
+-        elif is_nm_enable and not nm_enable:
+-            # function attribute used to recover the NetworkManager back
+-            toggle_networking.has_disable_nm = True
+-            network_manager.Enable(False)
+-
+-    # NetworkManager service is not running so the devices must be unmanaged
+-    except dbus.exceptions.DBusException:
+-        pass
+-
+-
+ def is_managed_by_network_manager(interface_name):
+     """
+     Check if the interface is managed by NetworkManager
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index abc38449..33bef790 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -10,6 +10,7 @@
+ import curses
+ import socket
+ import struct
++import signal
+ from threading import Thread
+ from subprocess import Popen, PIPE, check_output
+ from shutil import copyfile
+@@ -456,25 +457,27 @@ def key_movement(information):
+ 
+ 
+ def kill_interfering_procs():
+-    # Kill any possible programs that may interfere with the wireless card
+-    # For systems with airmon-ng installed
+-    if os.path.isfile('/usr/sbin/airmon-ng'):
+-        proc = Popen(['airmon-ng', 'check', 'kill'], stdout=PIPE, stderr=DN)
+-    # For ubuntu distros with nmcli
+-    elif os.path.isfile('/usr/bin/nmcli') and \
+-            os.path.isfile('/usr/sbin/rfkill'):
+-        Popen(
+-            ['nmcli', 'radio', 'wifi', 'off'],
+-            stdout=PIPE,
+-            stderr=DN
+-        ).wait()
+-        Popen(
+-            ['rfkill', 'unblock', 'wlan'],
+-            stdout=PIPE,
+-            stderr=DN
+-        ).wait()
++    """
++    Kill the interfering processes that may interfere the wireless card
++    :return None
++    :rtype None
++    ..note: The interfering processes are referenced by airmon-zc.
++    """
+ 
+-        time.sleep(1)
++    # Kill any possible programs that may interfere with the wireless card
++    proc = Popen(['ps', '-A'], stdout=subprocess.PIPE)
++    output = proc.communicate()[0]
++    # total processes in the system
++    sys_procs = output.splitlines()
++    # loop each interfering processes and find if it is running
++    for interfering_proc in INTERFERING_PROCS:
++        for proc in sys_procs:
++            # kill all the processes name equal to interfering_proc
++            if interfering_proc in proc:
++                pid = int(proc.split(None, 1)[0])
++                print '[' + G + '+' + W + "] Sending SIGKILL to " +\
++                    interfering_proc
++                os.kill(pid, signal.SIGKILL)
+ 
+ 
+ class WifiphisherEngine:
+@@ -589,9 +592,6 @@ def start(self):
+         if os.geteuid():
+             sys.exit('[' + R + '-' + W + '] Please run as root')
+ 
+-        if not args.internetinterface:
+-            interfaces.toggle_networking(False)
+-
+         self.network_manager.start()
+ 
+         # TODO: We should have more checks here:
+@@ -602,6 +602,7 @@ def start(self):
+         # to monitor mode. shutdown on any errors
+         try:
+             if self.internet_sharing_enabled():
++                self.network_manager.internet_access_enable = True
+                 if self.network_manager.is_interface_valid(
+                         args.internetinterface, "internet"):
+                     internet_interface = args.internetinterface
+@@ -666,10 +667,6 @@ def start(self):
+             # make sure interfaces are not blocked
+             self.network_manager.unblock_interface(ap_iface)
+             self.network_manager.unblock_interface(mon_iface)
+-
+-            if not args.internetinterface:
+-                kill_interfering_procs()
+-
+             self.network_manager.set_interface_mode(mon_iface, "monitor")
+         except (interfaces.InvalidInterfaceError,
+                 interfaces.InterfaceCantBeFoundError,
+@@ -679,6 +676,9 @@ def start(self):
+             time.sleep(1)
+             self.stop()
+ 
++        if not args.internetinterface:
++            kill_interfering_procs()
++
+         rogue_ap_mac = self.network_manager.get_interface_mac(ap_iface)
+         if not args.no_mac_randomization:
+             print "[{0}+{1}] Changing {2} MAC addr (BSSID) to {3}".format(G, W, ap_iface, rogue_ap_mac)

@@ -1,0 +1,171 @@
+diff --git a/.gitignore b/.gitignore
+index 630b7d4a..d42d7281 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -51,3 +51,6 @@ docs/_build/
+ 
+ # PyBuilder
+ target/
++
++# vagrant
++.vagrant/*
+diff --git a/README.md b/README.md
+index c5b2879a..a9073efc 100644
+--- a/README.md
++++ b/README.md
+@@ -36,14 +36,30 @@ From the victim's perspective, the attack makes use in three phases:
+ * Kali Linux.
+ * Two wireless network interfaces, one capable of injection.
+ 
++## setup using vagrant
++* this will require at least vagrant 1.7, <a 
++href="https://www.vagrantup.com/downloads.html">download from  here</a> and virtualbox <a href="https://www.virtualbox.org/wiki/Downloads">download from here</a>.
++* also make sure you have enabled wireless support on virtualbox, the top answer on <a href="http://askubuntu.com/questions/282018/wifi-card-on-an-virtualboxs-ubuntu"> this thread</a> is very good on how to do that.
++* clone this repository and change into its directory     
++* then execute the following commands from your terminal          
++`vagrant up`            
++`vagrant ssh`          
++`cd /vagrant`           
++* fix some path issues, ie, from inside the virtual machine:        
++`echo 'export PATH=$PATH:/usr/local/sbin' >> ~/.bashrc`            
++`echo 'export PATH=$PATH:/usr/sbin' >> ~/.bashrc`            
++`echo 'export PATH=$PATH:/sbin' >> ~/.bashrc`                   
++`source ~/.bashrc`  
++* start wifiphiser:                         
++`sudo python wifiphisher.py`  # you should execute script as root
++
+ ## Help needed
+ If you are a Python developer or a web designer you can help us improve wifiphisher. Feel free to take a look at the bug tracker for some tasks to do.
+ 
+ ## Credits
+ The script is based on an idea from <a
+ href="https://github.com/DanMcInerney">Dan McInerney</a>. The parts for the
+-jamming and selecting an AP have also been taken from his scripts <a
+-href="https://github.com/DanMcInerney/wifijammer">wifijammer</a> and <a
++jamming and selecting an AP have also been taken from his scripts <ahref="https://github.com/DanMcInerney/wifijammer">wifijammer</a> and <a
+ href="https://github.com/DanMcInerney/fakeAP">fakeAP</a>.
+ 
+ ## License
+diff --git a/Vagrantfile b/Vagrantfile
+new file mode 100644
+index 00000000..59bd5aa0
+--- /dev/null
++++ b/Vagrantfile
+@@ -0,0 +1,37 @@
++#!/usr/bin/env ruby
++# -*- mode: ruby -*-
++# vi: set ft=ruby :
++
++# Vagrantfile API/syntax version. Don't touch unless you know what you're doing!
++VAGRANTFILE_API_VERSION = "2"
++
++Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
++
++  # Every Vagrant virtual environment requires a box to build off of.
++  config.vm.box = "svigneux/kali-linux-1.0.6-amd64-mini"
++  config.vm.box_check_update = false
++
++  # The url from where the box will be fetched
++  # config.vm.box_url = "http://URL"
++
++  # Create a forwarded port mapping which allows access to a specific port 
++  config.vm.network :forwarded_port, guest: 8080, host: 8080
++  config.vm.network :forwarded_port, guest: 443, host: 8443
++
++  config.ssh.forward_agent = true
++  
++  # Bootstrap provisioning with the shell.
++  config.vm.provision :shell, :path => "devops/boot.sh"
++
++  #disable ssl cert verification
++  config.vm.box_download_insecure = true
++
++  config.vm.synced_folder './devops', '/vagrant/devops', 
++      :mount_options => ['fmode=666']
++
++  # Cache apt-get package downloads to speed things up
++  if Vagrant.has_plugin?("vagrant-cachier")
++    config.cache.scope = :box
++  end
++
++end
+diff --git a/devops/boot.sh b/devops/boot.sh
+new file mode 100644
+index 00000000..27cde6b6
+--- /dev/null
++++ b/devops/boot.sh
+@@ -0,0 +1,39 @@
++#!/usr/bin/env bash
++#
++# Set-up/Provision a Vagrant Kali linux box
++
++echo ".."
++echo "setting up and provisioning a kali linux vm..."
++echo ".."
++
++# install some commaon packages
++sudo apt-get update && \
++sudo apt-get -y install python-software-properties \
++software-properties-common \
++git \
++gcc \
++lynx-cur \
++build-essential \
++python-dev \
++python-setuptools \
++python-pip \
++curl && \
++sudo pip install --upgrade pip && \
++sudo pip install virtualenv virtualenvwrapper && \
++
++# install packages crucial for wifiphiser. iwconfig is found in the wireless-tools package
++sudo apt-get -y install python-scapy \
++wireless-tools
++
++# TODO 
++# * enable the ansible provisioning
++
++# install ansible
++# sudo add-apt-repository -y ppa:rquillo/ansible && \
++# sudo apt-get update && \
++# sudo apt-get -y install ansible
++
++# ran ansible playbook
++# PYTHONUNBUFFERED=1 ansible-playbook /vagrant/devops/setup.yml \
++#     --inventory-file=/vagrant/devops/development \
++#     --connection=local
+diff --git a/devops/development b/devops/development
+new file mode 100644
+index 00000000..62243000
+--- /dev/null
++++ b/devops/development
+@@ -0,0 +1 @@
++localhost ansible_ssh_host=127.0.0.1 ansible_ssh_user=vagrant
+\ No newline at end of file
+diff --git a/devops/setup.yml b/devops/setup.yml
+new file mode 100644
+index 00000000..deefe3a4
+--- /dev/null
++++ b/devops/setup.yml
+@@ -0,0 +1,20 @@
++---
++- hosts: all
++  gather_facts: no
++  sudo: yes
++  #sudo_user: "{{ ANSIBLE_SSH_USER }}"
++
++  # vars_files:
++  #   - base.yml
++
++  tasks:
++
++    - name: fix PATH issues
++      shell: echo {{ item }} >> ~/.bashrc
++      with_items:
++        - 'export PATH=$PATH:/usr/local/sbin'
++        - 'export PATH=$PATH:/usr/sbin'
++        - 'export PATH=$PATH:/sbin'
++
++    - name: source bashrc
++      shell: . ~/.bashrc
+\ No newline at end of file

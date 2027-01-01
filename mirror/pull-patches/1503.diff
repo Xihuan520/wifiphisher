@@ -1,0 +1,13 @@
+diff --git a/wifiphisher/data/phishing-pages/wifi_connect/html/index.html b/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
+index 26460045..b2ec31db 100644
+--- a/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
++++ b/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
+@@ -201,7 +201,7 @@
+             document.write("<link rel='stylesheet' href='/static/style.css'>");
+             document.write("<link href='/static/opensans.css' rel='stylesheet' type='text/css'>");
+         }
+-        else if (resolvedOs = "iOS") {
++        else if (resolvedOs == "iOS") {
+             document.write("<link rel='stylesheet' href='/static/ios.css'>");
+         }
+         else {

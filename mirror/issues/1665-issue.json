@@ -79,5 +79,75 @@
     "pinned_comment": null
   },
   "comments": [],
-  "timeline": []
+  "timeline": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/2460655419",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/issues/1665#issuecomment-2460655419",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1665",
+      "id": 2460655419,
+      "node_id": "IC_kwDOAXXT5s6Sqp87",
+      "user": {
+        "login": "Snowmtl",
+        "id": 113320304,
+        "node_id": "U_kgDOBsEhcA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/113320304?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Snowmtl",
+        "html_url": "https://github.com/Snowmtl",
+        "followers_url": "https://api.github.com/users/Snowmtl/followers",
+        "following_url": "https://api.github.com/users/Snowmtl/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Snowmtl/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Snowmtl/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Snowmtl/subscriptions",
+        "organizations_url": "https://api.github.com/users/Snowmtl/orgs",
+        "repos_url": "https://api.github.com/users/Snowmtl/repos",
+        "events_url": "https://api.github.com/users/Snowmtl/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Snowmtl/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2024-11-06T19:57:12Z",
+      "updated_at": "2024-11-06T19:57:12Z",
+      "body": "I seem to have a issue along your lines aswell although I'm not using evilginx just redirecting devices to a proper address isn't working in the dhcpconf both 0 and 1 work but if I try and redirect to 3 at 192 I get errors weird we can't manually set an address for the device to hop to on connection ",
+      "author_association": "NONE",
+      "pin": null,
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/2460655419/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "Snowmtl",
+        "id": 113320304,
+        "node_id": "U_kgDOBsEhcA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/113320304?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Snowmtl",
+        "html_url": "https://github.com/Snowmtl",
+        "followers_url": "https://api.github.com/users/Snowmtl/followers",
+        "following_url": "https://api.github.com/users/Snowmtl/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Snowmtl/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Snowmtl/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Snowmtl/subscriptions",
+        "organizations_url": "https://api.github.com/users/Snowmtl/orgs",
+        "repos_url": "https://api.github.com/users/Snowmtl/repos",
+        "events_url": "https://api.github.com/users/Snowmtl/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Snowmtl/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    }
+  ]
 }

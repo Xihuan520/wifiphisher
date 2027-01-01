@@ -1,0 +1,42 @@
+From 157586f22c72493ac81ab1c89bb2268ad1de5a2c Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 15 Feb 2017 09:34:25 -0500
+Subject: [PATCH] Fix shutdown error in #447 This fixes the issue of shutdown
+ not being supplied deauthentication object.
+
+---
+ wifiphisher/pywifiphisher.py | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 73215dcc..e25c8dd0 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -155,12 +155,15 @@ def stopfilter(x):
+     return False
+ 
+ 
+-def shutdown(deauthentication, template=None, network_manager=None):
++def shutdown(deauthentication=None, template=None, network_manager=None):
+     """
+     Shutdowns program.
+     """
+-    # stop deauthentication
+-    deauthentication.stop_deauthentication()
++
++    # if deauthentication object supplied
++    if deauthentication:
++        # stop deauthentication
++        deauthentication.stop_deauthentication()
+ 
+     print "[" + G + "+" + W + "] Captured credentials:"
+     for c in phishinghttp.creds:
+@@ -825,7 +828,7 @@ def run():
+         print('[' + G + '+' + W +
+               '] Could not set IP address on %s!' % ap_iface.get_name()
+               )
+-        shutdown(template)
++        shutdown(template=template)
+     subprocess.call('clear', shell=True)
+     print ('[' + T + '*' + W + '] ' + T +
+            essid + W + ' set up on channel ' +

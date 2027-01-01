@@ -1,0 +1,8 @@
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 001 Device 007: ID 0bda:b728 Realtek Semiconductor Corp. 802.11 n WLAN
+Bus 001 Device 006: ID 0bda:0129 Realtek Semiconductor Corp. RTS5129 Card Reader Controller
+Bus 001 Device 005: ID 13d3:5727 IMC Networks 802.11 n WLAN
+Bus 001 Device 004: ID 05e3:0608 Genesys Logic, Inc. Hub
+Bus 001 Device 003: ID 148f:3070 Ralink Technology, Corp. RT2870/RT3070 Wireless Adapter
+Bus 001 Device 002: ID 148f:3070 Ralink Technology, Corp. RT2870/RT3070 Wireless Adapter
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub

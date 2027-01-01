@@ -1,0 +1,112 @@
+diff --git a/wifiphisher/common/deauth.py b/wifiphisher/common/deauth.py
+index 86c3dd64..6b0fb8dd 100644
+--- a/wifiphisher/common/deauth.py
++++ b/wifiphisher/common/deauth.py
+@@ -43,10 +43,8 @@ def __init__(self, ap_bssid, jamming_interface):
+         self._should_continue = True
+         self._jamming_interface = jamming_interface
+         self._non_client_addresses = constants.NON_CLIENT_ADDRESSES
+-        self._send_deauth_packets_thread = threading.Thread(\
+-                target = self._send_deauthentication_packets)
+-        self._find_client_thread = threading.Thread(\
+-                target=self._find_clients)
++        self._deauth_thread = None
++        self._find_client_thread = None
+ 
+         # create a socket for sending packets
+         self._socket = linux.L2Socket(iface=self._jamming_interface)
+@@ -214,11 +212,14 @@ def deauthenticate(self):
+         .. note: count has the default value of 20.
+         """
+ 
++        self._deauth_thread = threading.Thread(target=self._send_deauthentication_packets)
++        self._find_client_thread = threading.Thread(target=self._find_clients)
++
+         # start finding clients in a separate thread
+         self._find_client_thread.start()
+ 
+         # start deauthenticating in a separate thread
+-        self._send_deauth_packets_thread.start()
++        self._deauth_thread.start()
+ 
+     def on_exit(self):
+         """
+@@ -230,5 +231,5 @@ def on_exit(self):
+         """
+         if self._should_continue:
+             self.stop_deauthentication()
+-            self._send_deauth_packets_thread.join()
+-            self._find_client_thread.join()
++            self._deauth_thread.join(10)
++            self._find_client_thread.join(10)
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index a7f29aa1..c6d1cfa3 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -159,6 +159,8 @@ def __init__(self, ap_interface):
+         self._capture_file = False
+         self._should_continue = True
+         self._hidden_networks = list()
++        self._sniff_packets_thread = None
++        self._channel_hop_thread = None
+ 
+         # filter used to remove non-client addresses
+         self._non_client_addresses = (constants.WIFI_BROADCAST, constants.WIFI_INVALID,
+@@ -345,13 +347,12 @@ def find_all_access_points(self):
+         """
+ 
+         # start finding access points in a separate thread
+-        sniff_packets_thread = threading.Thread(target=self._sniff_packets)
+-        sniff_packets_thread.start()
++        self._sniff_packets_thread = threading.Thread(target=self._sniff_packets)
++        self._sniff_packets_thread.start()
+ 
+         # start channel hopping in a separate thread
+-        channel_hop_thread = threading.Thread(target=self._channel_hop)
+-        channel_hop_thread.start()
+-        return sniff_packets_thread, channel_hop_thread
++        self._channel_hop_thread = threading.Thread(target=self._channel_hop)
++        self._channel_hop_thread.start()
+ 
+     def stop_finding_access_points(self):
+         """
+@@ -364,6 +365,9 @@ def stop_finding_access_points(self):
+         """
+ 
+         self._should_continue = False
++        #wait for 10 second to join the threads
++        self._channel_hop_thread.join(10)
++        self._sniff_packets_thread.join(10)
+ 
+     def get_all_access_points(self):
+         """
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 5c0eba3c..6a9fcbdf 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -299,8 +299,7 @@ def select_access_point(screen, interface, mac_matcher):
+     access_point_finder = recon.AccessPointFinder(interface)
+     if args.lure10_capture:
+         access_point_finder.capture_aps()
+-    sniff_packet_thread, channel_hop_thread = access_point_finder.\
+-            find_all_access_points()
++    access_point_finder.find_all_access_points()
+ 
+     position = 1
+     page_number = 1
+@@ -366,15 +365,10 @@ def select_access_point(screen, interface, mac_matcher):
+ 
+             # turn off access point discovery and return the result
+             access_point_finder.stop_finding_access_points()
+-            sniff_packet_thread.join()
+-            channel_hop_thread.join()
+             return access_points[position-1]
+ 
+     # turn off access point discovery
+     access_point_finder.stop_finding_access_points()
+-    sniff_packet_thread.join()
+-    channel_hop_thread.join()
+-
+ 
+ def key_movement(information):
+     """

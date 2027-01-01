@@ -1,0 +1,503 @@
+[
+  {
+    "id": "D_kwDOAXXT5s4ASZV4",
+    "number": 1570,
+    "title": "SLOW STARTUP",
+    "url": "https://github.com/wifiphisher/wifiphisher/discussions/1570",
+    "createdAt": "2023-02-04T04:00:22Z",
+    "updatedAt": "2024-05-17T02:00:46Z",
+    "closed": false,
+    "closedAt": null,
+    "stateReason": null,
+    "answerChosenAt": null,
+    "locked": false,
+    "category": {
+      "name": "Q&A",
+      "emoji": ":pray:"
+    },
+    "author": {
+      "login": "gmsfox",
+      "url": "https://github.com/gmsfox"
+    },
+    "labels": {
+      "nodes": []
+    },
+    "state": "open",
+    "comments": {
+      "nodes": [
+        {
+          "id": "DC_kwDOAXXT5s4AXsHK",
+          "body": "Please check out @itz__sourav_edit",
+          "createdAt": "2023-06-18T14:15:02Z",
+          "updatedAt": "2023-06-18T14:15:03Z",
+          "url": "https://github.com/wifiphisher/wifiphisher/discussions/1570#discussioncomment-6209994",
+          "author": {
+            "login": "SOURAV-958",
+            "url": "https://github.com/SOURAV-958"
+          },
+          "replies": {
+            "nodes": [
+              {
+                "id": "DC_kwDOAXXT5s4AXsWT",
+                "body": "Instagram?",
+                "createdAt": "2023-06-18T16:35:57Z",
+                "updatedAt": "2023-06-18T16:35:58Z",
+                "url": "https://github.com/wifiphisher/wifiphisher/discussions/1570#discussioncomment-6210963",
+                "author": {
+                  "login": "gmsfox",
+                  "url": "https://github.com/gmsfox"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "DC_kwDOAXXT5s4AeL_x",
+          "body": "Did you manage to make it work? I managed to get past this timezone freeze with -nE, but then deauth doesn't work.",
+          "createdAt": "2023-12-21T01:07:29Z",
+          "updatedAt": "2023-12-21T01:07:30Z",
+          "url": "https://github.com/wifiphisher/wifiphisher/discussions/1570#discussioncomment-7913457",
+          "author": {
+            "login": "FredMagas",
+            "url": "https://github.com/FredMagas"
+          },
+          "replies": {
+            "nodes": [
+              {
+                "id": "DC_kwDOAXXT5s4AkGqi",
+                "body": "I'm going back now, due to the high workloads! I didn't study anymore. How are you there?",
+                "createdAt": "2024-05-17T02:00:46Z",
+                "updatedAt": "2024-05-17T02:00:47Z",
+                "url": "https://github.com/wifiphisher/wifiphisher/discussions/1570#discussioncomment-9464482",
+                "author": {
+                  "login": "gmsfox",
+                  "url": "https://github.com/gmsfox"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "D_kwDOAXXT5s4AS2_y",
+    "number": 1576,
+    "title": "wifiphisher error",
+    "url": "https://github.com/wifiphisher/wifiphisher/discussions/1576",
+    "createdAt": "2023-03-09T05:53:00Z",
+    "updatedAt": "2023-03-09T05:53:01Z",
+    "closed": false,
+    "closedAt": null,
+    "stateReason": null,
+    "answerChosenAt": null,
+    "locked": false,
+    "category": {
+      "name": "Q&A",
+      "emoji": ":pray:"
+    },
+    "author": {
+      "login": "view99ok",
+      "url": "https://github.com/view99ok"
+    },
+    "labels": {
+      "nodes": []
+    },
+    "state": "open",
+    "comments": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "D_kwDOAXXT5s4AS9KK",
+    "number": 1579,
+    "title": "Add support for dynamic web pages.",
+    "url": "https://github.com/wifiphisher/wifiphisher/discussions/1579",
+    "createdAt": "2023-03-16T05:26:18Z",
+    "updatedAt": "2025-08-19T05:39:04Z",
+    "closed": false,
+    "closedAt": null,
+    "stateReason": null,
+    "answerChosenAt": null,
+    "locked": false,
+    "category": {
+      "name": "Ideas",
+      "emoji": ":bulb:"
+    },
+    "author": {
+      "login": "tur11ng",
+      "url": "https://github.com/tur11ng"
+    },
+    "labels": {
+      "nodes": []
+    },
+    "state": "open",
+    "comments": {
+      "nodes": [
+        {
+          "id": "DC_kwDOAXXT5s4A1-ZR",
+          "body": "Please, think I see where your going. Seems your very capable, so if this is your diagnosis I would like to see the implementation to which your speaking. Thank u for taking a moment, and i have another query if you wouldn't mind.",
+          "createdAt": "2025-08-19T05:39:04Z",
+          "updatedAt": "2025-08-19T05:39:05Z",
+          "url": "https://github.com/wifiphisher/wifiphisher/discussions/1579#discussioncomment-14149201",
+          "author": {
+            "login": "Stryker8011",
+            "url": "https://github.com/Stryker8011"
+          },
+          "replies": {
+            "nodes": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "D_kwDOAXXT5s4AUFQy",
+    "number": 1594,
+    "title": "При запуске wifiphisher ошибка AttributeError: module 'pyric.pyw' has no attribute 'interfaces' подскажите , пожалуйста, как решить",
+    "url": "https://github.com/wifiphisher/wifiphisher/discussions/1594",
+    "createdAt": "2023-06-04T17:33:52Z",
+    "updatedAt": "2023-06-04T17:33:52Z",
+    "closed": false,
+    "closedAt": null,
+    "stateReason": null,
+    "answerChosenAt": null,
+    "locked": false,
+    "category": {
+      "name": "Q&A",
+      "emoji": ":pray:"
+    },
+    "author": {
+      "login": "ErlingHolann",
+      "url": "https://github.com/ErlingHolann"
+    },
+    "labels": {
+      "nodes": []
+    },
+    "state": "open",
+    "comments": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "D_kwDOAXXT5s4AVHCU",
+    "number": 1608,
+    "title": "Lure 10 exploit",
+    "url": "https://github.com/wifiphisher/wifiphisher/discussions/1608",
+    "createdAt": "2023-08-18T11:44:17Z",
+    "updatedAt": "2023-08-18T12:19:35Z",
+    "closed": true,
+    "closedAt": "2023-08-18T12:19:35Z",
+    "stateReason": "RESOLVED",
+    "answerChosenAt": null,
+    "locked": false,
+    "category": {
+      "name": "Q&A",
+      "emoji": ":pray:"
+    },
+    "author": {
+      "login": "kali-blu",
+      "url": "https://github.com/kali-blu"
+    },
+    "labels": {
+      "nodes": []
+    },
+    "state": "closed",
+    "comments": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "D_kwDOAXXT5s4AVvba",
+    "number": 1614,
+    "title": "Feed_Me_Deets_Fam",
+    "url": "https://github.com/wifiphisher/wifiphisher/discussions/1614",
+    "createdAt": "2023-10-04T05:01:48Z",
+    "updatedAt": "2023-10-04T05:01:49Z",
+    "closed": false,
+    "closedAt": null,
+    "stateReason": null,
+    "answerChosenAt": null,
+    "locked": false,
+    "category": {
+      "name": "General",
+      "emoji": ":speech_balloon:"
+    },
+    "author": null,
+    "labels": {
+      "nodes": []
+    },
+    "state": "open",
+    "comments": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "D_kwDOAXXT5s4AWun_",
+    "number": 1622,
+    "title": "Wifi",
+    "url": "https://github.com/wifiphisher/wifiphisher/discussions/1622",
+    "createdAt": "2023-12-13T20:30:16Z",
+    "updatedAt": "2023-12-13T21:44:01Z",
+    "closed": false,
+    "closedAt": null,
+    "stateReason": null,
+    "answerChosenAt": null,
+    "locked": false,
+    "category": {
+      "name": "Q&A",
+      "emoji": ":pray:"
+    },
+    "author": {
+      "login": "sousou667",
+      "url": "https://github.com/sousou667"
+    },
+    "labels": {
+      "nodes": []
+    },
+    "state": "open",
+    "comments": {
+      "nodes": [
+        {
+          "id": "DC_kwDOAXXT5s4Ad7yO",
+          "body": "For WPA/WPA2 you can use aircrack-ng suite or men in middle attack with wifiphisher",
+          "createdAt": "2023-12-13T20:45:18Z",
+          "updatedAt": "2023-12-13T20:45:44Z",
+          "url": "https://github.com/wifiphisher/wifiphisher/discussions/1622#discussioncomment-7847054",
+          "author": {
+            "login": "vido89",
+            "url": "https://github.com/vido89"
+          },
+          "replies": {
+            "nodes": [
+              {
+                "id": "DC_kwDOAXXT5s4Ad744",
+                "body": "I don't know how to use aircrack ng ",
+                "createdAt": "2023-12-13T21:44:01Z",
+                "updatedAt": "2023-12-13T21:44:01Z",
+                "url": "https://github.com/wifiphisher/wifiphisher/discussions/1622#discussioncomment-7847480",
+                "author": {
+                  "login": "sousou667",
+                  "url": "https://github.com/sousou667"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "D_kwDOAXXT5s4AW4Uj",
+    "number": 1627,
+    "title": "Wifiphisher not working with Alpha AWSU036ACH",
+    "url": "https://github.com/wifiphisher/wifiphisher/discussions/1627",
+    "createdAt": "2023-12-25T20:45:34Z",
+    "updatedAt": "2024-03-07T05:26:14Z",
+    "closed": false,
+    "closedAt": null,
+    "stateReason": null,
+    "answerChosenAt": null,
+    "locked": false,
+    "category": {
+      "name": "Q&A",
+      "emoji": ":pray:"
+    },
+    "author": {
+      "login": "AndreR10",
+      "url": "https://github.com/AndreR10"
+    },
+    "labels": {
+      "nodes": []
+    },
+    "state": "open",
+    "comments": {
+      "nodes": [
+        {
+          "id": "DC_kwDOAXXT5s4AhMn3",
+          "body": "i am also facing same issue ",
+          "createdAt": "2024-03-07T05:26:14Z",
+          "updatedAt": "2024-03-07T05:26:15Z",
+          "url": "https://github.com/wifiphisher/wifiphisher/discussions/1627#discussioncomment-8702455",
+          "author": {
+            "login": "reddyvijay9555",
+            "url": "https://github.com/reddyvijay9555"
+          },
+          "replies": {
+            "nodes": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "D_kwDOAXXT5s4Acr0c",
+    "number": 1672,
+    "title": "error",
+    "url": "https://github.com/wifiphisher/wifiphisher/discussions/1672",
+    "createdAt": "2024-11-20T10:26:12Z",
+    "updatedAt": "2026-04-23T08:01:24Z",
+    "closed": false,
+    "closedAt": null,
+    "stateReason": null,
+    "answerChosenAt": "2026-04-23T08:01:24Z",
+    "locked": false,
+    "category": {
+      "name": "Q&A",
+      "emoji": ":pray:"
+    },
+    "author": {
+      "login": "MAGNAT12",
+      "url": "https://github.com/MAGNAT12"
+    },
+    "labels": {
+      "nodes": []
+    },
+    "state": "answered",
+    "comments": {
+      "nodes": [
+        {
+          "id": "DC_kwDOAXXT5s4A5_Vf",
+          "body": "Solution described at https://github.com/wifiphisher/roguehostapd/issues/37",
+          "createdAt": "2025-12-08T19:44:50Z",
+          "updatedAt": "2025-12-08T19:44:50Z",
+          "url": "https://github.com/wifiphisher/wifiphisher/discussions/1672#discussioncomment-15201631",
+          "author": {
+            "login": "drval789",
+            "url": "https://github.com/drval789"
+          },
+          "replies": {
+            "nodes": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "D_kwDOAXXT5s4AeCu7",
+    "number": 1678,
+    "title": "phishing",
+    "url": "https://github.com/wifiphisher/wifiphisher/discussions/1678",
+    "createdAt": "2025-01-26T20:41:45Z",
+    "updatedAt": "2025-01-26T20:58:49Z",
+    "closed": true,
+    "closedAt": "2025-01-26T20:58:49Z",
+    "stateReason": "RESOLVED",
+    "answerChosenAt": null,
+    "locked": false,
+    "category": {
+      "name": "General",
+      "emoji": ":speech_balloon:"
+    },
+    "author": {
+      "login": "rgrg0011",
+      "url": "https://github.com/rgrg0011"
+    },
+    "labels": {
+      "nodes": []
+    },
+    "state": "closed",
+    "comments": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "D_kwDOAXXT5s4AfV9V",
+    "number": 1683,
+    "title": "working status",
+    "url": "https://github.com/wifiphisher/wifiphisher/discussions/1683",
+    "createdAt": "2025-04-18T00:22:07Z",
+    "updatedAt": "2025-04-18T00:28:41Z",
+    "closed": true,
+    "closedAt": "2025-04-18T00:25:40Z",
+    "stateReason": "RESOLVED",
+    "answerChosenAt": null,
+    "locked": false,
+    "category": {
+      "name": "Q&A",
+      "emoji": ":pray:"
+    },
+    "author": {
+      "login": "c0r9",
+      "url": "https://github.com/c0r9"
+    },
+    "labels": {
+      "nodes": []
+    },
+    "state": "closed",
+    "comments": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "D_kwDOAXXT5s4AhaeH",
+    "number": 1691,
+    "title": "Shouldn't have let it slide...",
+    "url": "https://github.com/wifiphisher/wifiphisher/discussions/1691",
+    "createdAt": "2025-08-19T01:59:05Z",
+    "updatedAt": "2025-08-19T05:29:03Z",
+    "closed": false,
+    "closedAt": null,
+    "stateReason": null,
+    "answerChosenAt": null,
+    "locked": false,
+    "category": {
+      "name": "Ideas",
+      "emoji": ":bulb:"
+    },
+    "author": {
+      "login": "Stryker8011",
+      "url": "https://github.com/Stryker8011"
+    },
+    "labels": {
+      "nodes": []
+    },
+    "state": "open",
+    "comments": {
+      "nodes": [
+        {
+          "id": "DC_kwDOAXXT5s4A1-B4",
+          "body": "> Malware attacks, brutforce then got the help of AI, its been interesting..\n>  Family treasure: motive.\n>  Route: coercion.\n>  Correction: reverse malware, w a twist.\n> \n> Anyone... help^^\n\nP/L/I/N\\I\\U\\S__<ei>emotion(intensity)</ei>",
+          "createdAt": "2025-08-19T02:01:06Z",
+          "updatedAt": "2025-08-19T02:01:06Z",
+          "url": "https://github.com/wifiphisher/wifiphisher/discussions/1691#discussioncomment-14147704",
+          "author": {
+            "login": "Stryker8011",
+            "url": "https://github.com/Stryker8011"
+          },
+          "replies": {
+            "nodes": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "D_kwDOAXXT5s4AoR99",
+    "number": 1726,
+    "title": "Does it work on windows (just curios)",
+    "url": "https://github.com/wifiphisher/wifiphisher/discussions/1726",
+    "createdAt": "2026-08-05T18:25:46Z",
+    "updatedAt": "2026-08-05T18:25:46Z",
+    "closed": false,
+    "closedAt": null,
+    "stateReason": null,
+    "answerChosenAt": null,
+    "locked": false,
+    "category": {
+      "name": "General",
+      "emoji": ":speech_balloon:"
+    },
+    "author": {
+      "login": "ATHARV069",
+      "url": "https://github.com/ATHARV069"
+    },
+    "labels": {
+      "nodes": []
+    },
+    "state": "open",
+    "comments": {
+      "nodes": []
+    }
+  }
+]

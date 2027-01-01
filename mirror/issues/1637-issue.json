@@ -79,5 +79,75 @@
     "pinned_comment": null
   },
   "comments": [],
-  "timeline": []
+  "timeline": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/2002452024",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/issues/1637#issuecomment-2002452024",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1637",
+      "id": 2002452024,
+      "node_id": "IC_kwDOAXXT5s53Wv44",
+      "user": {
+        "login": "dijey099",
+        "id": 76004146,
+        "node_id": "MDQ6VXNlcjc2MDA0MTQ2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/76004146?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/dijey099",
+        "html_url": "https://github.com/dijey099",
+        "followers_url": "https://api.github.com/users/dijey099/followers",
+        "following_url": "https://api.github.com/users/dijey099/following{/other_user}",
+        "gists_url": "https://api.github.com/users/dijey099/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/dijey099/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/dijey099/subscriptions",
+        "organizations_url": "https://api.github.com/users/dijey099/orgs",
+        "repos_url": "https://api.github.com/users/dijey099/repos",
+        "events_url": "https://api.github.com/users/dijey099/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/dijey099/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2024-03-17T12:49:43Z",
+      "updated_at": "2024-03-17T14:32:25Z",
+      "body": "Got the same error and get fixed.\r\n\r\nedit rfkill.py file like follow and replace `fout = open(dpath, 'w')` to `fout = open(dpath, 'wb')`\r\n`nano /usr/local/lib/python3.11/dist-packages/pyric/utils/rfkill.py`",
+      "author_association": "NONE",
+      "pin": null,
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/2002452024/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "dijey099",
+        "id": 76004146,
+        "node_id": "MDQ6VXNlcjc2MDA0MTQ2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/76004146?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/dijey099",
+        "html_url": "https://github.com/dijey099",
+        "followers_url": "https://api.github.com/users/dijey099/followers",
+        "following_url": "https://api.github.com/users/dijey099/following{/other_user}",
+        "gists_url": "https://api.github.com/users/dijey099/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/dijey099/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/dijey099/subscriptions",
+        "organizations_url": "https://api.github.com/users/dijey099/orgs",
+        "repos_url": "https://api.github.com/users/dijey099/repos",
+        "events_url": "https://api.github.com/users/dijey099/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/dijey099/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    }
+  ]
 }

@@ -1,0 +1,10 @@
+diff --git a/wifiphisher/common/tui.py b/wifiphisher/common/tui.py
+index 69df5126..8110c2ef 100644
+--- a/wifiphisher/common/tui.py
++++ b/wifiphisher/common/tui.py
+@@ -1003,4 +1003,4 @@ def line_splitter(num_of_words, line):
+     """
+     pieces = line.split()
+     return (" ".join(pieces[i:i + num_of_words])
+-            for i in xrange(0, len(pieces), num_of_words))
++            for i in range(0, len(pieces), num_of_words))

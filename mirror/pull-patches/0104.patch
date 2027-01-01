@@ -1,0 +1,22 @@
+From c9750c44a456f83d267835a8dc78f7f7ec19be2a Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=2EYasoob=20Ullah=20Khalid=20=E2=98=BA?=
+ <yasoob.khld@gmail.com>
+Date: Fri, 27 Mar 2015 00:38:24 +0500
+Subject: [PATCH] 2015 :+1:
+
+---
+ LICENSE | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/LICENSE b/LICENSE
+index 7ec5f0ac..696fc741 100644
+--- a/LICENSE
++++ b/LICENSE
+@@ -1,6 +1,6 @@
+ The MIT License (MIT)
+ 
+-Copyright (c) 2014 George Chatzisofroniou
++Copyright (c) 2015 George Chatzisofroniou
+ 
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal

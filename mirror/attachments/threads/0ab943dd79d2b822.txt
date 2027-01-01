@@ -1,0 +1,17 @@
+root@kali:~/Desktop/wifiphisher# apt-cache showpkg wifiphisher
+Package: wifiphisher
+Versions: 
+1.1+git20160725-0kali2 (/var/lib/apt/lists/http.kali.org_kali_dists_kali-dev_main_binary-amd64_Packages) (/var/lib/apt/lists/http.kali.org_kali_dists_kali-rolling_main_binary-amd64_Packages) (/var/lib/dpkg/status)
+ Description Language: 
+                 File: /var/lib/apt/lists/http.kali.org_kali_dists_kali-dev_main_binary-amd64_Packages
+                  MD5: 56f373011aaf9a655d85dbefa2332676
+
+
+Reverse Depends: 
+Dependencies: 
+1.1+git20160725-0kali2 - python-jinja2 (0 (null)) python:any (3 2.8) python:any (2 2.7.5-5~) dnsmasq-base (0 (null)) hostapd (0 (null)) net-tools (0 (null)) python-scapy (0 (null)) python-pyric (0 (null)) 
+Provides: 
+1.1+git20160725-0kali2 - 
+Reverse Provides: 
+root@kali:~/Desktop/wifiphisher# 
+

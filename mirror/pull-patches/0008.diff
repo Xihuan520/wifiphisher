@@ -1,0 +1,10 @@
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 7eeac196..9fda3581 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python
++#!/usr/bin/env python2
+ # -*- coding: utf-8 -*-
+ 
+ import os

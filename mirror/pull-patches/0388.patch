@@ -1,0 +1,1003 @@
+From 8394bdb368724e018d1cb6eb0171fa5c417d4835 Mon Sep 17 00:00:00 2001
+From: root <cristianoramon@yahoo.com.br>
+Date: Sat, 31 Dec 2016 15:28:35 -0300
+Subject: [PATCH 1/7] Was added to show the signal strength of the app
+
+---
+ wifiphisher/pywifiphisher.py | 51 +++++++++++++++++++++++++++---------
+ 1 file changed, 38 insertions(+), 13 deletions(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 45ecef60..32975444 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -104,9 +104,18 @@ def parse_args():
+     parser.add_argument(
+         "-pK",
+         "--presharedkey",
+-        help=("Add WPA/WPA2 protection on the rogue Access Point. " + 
++        help=("Add WPA/WPA2 protection on the rogue Access Point. " +
+               "Example: -pK s3cr3tp4ssw0rd"))
+ 
++    parser.add_argument(
++          "-nD",
++          "--noDmasq",
++          help=("To use dmasq itself for dhcp. " +
++                "Example : -nD"
++                ),
++          action='store_true')
++
++
+     return parser.parse_args()
+ 
+ def check_args(args):
+@@ -124,7 +133,7 @@ def check_args(args):
+     not (args.nojamming and args.apinterface):
+         sys.exit('[' + R + '-' + W + '] --apinterface (-aI) and --jamminginterface (-jI) (or --nojamming (-nJ)) are used in conjuction.')
+ 
+-    if args.nojamming and args.jamminginterface: 
++    if args.nojamming and args.jamminginterface:
+         sys.exit('[' + R + '-' + W + '] --nojamming (-nJ) and --jamminginterface (-jI) cannot work together.')
+ 
+ 
+@@ -161,7 +170,7 @@ def shutdown(template=None, network_manager=None):
+         try:
+             network_manager.reset_ifaces_to_managed()
+         except:
+-            print '[' + R + '!' + W + '] Failed to reset interface' 
++            print '[' + R + '!' + W + '] Failed to reset interface'
+ 
+     # Remove any template extra files
+     if template:
+@@ -237,6 +246,18 @@ def targeting_cb(pkt):
+     global APs, count
+ 
+     bssid = pkt[Dot11].addr3
++    rssi  = -100
++    # Show signal power
++    if pkt.type == 0 and pkt.subtype == 8:
++        if pkt.haslayer(Dot11Beacon) or pkt.haslayer(Dot11ProbeResp):
++            try:
++                extra = pkt.notdecoded
++                rssi = -(256 - ord(extra[-4:-3]))
++
++            except:
++                rssi = -500
++    #####
++
+     p = pkt[Dot11Elt]
+     cap = pkt.sprintf("{Dot11Beacon:%Dot11Beacon.cap%}"
+                       "{Dot11ProbeResp:%Dot11ProbeResp.cap%}").split('+')
+@@ -269,7 +290,7 @@ def targeting_cb(pkt):
+             if essid in APs[num][1]:
+                 return
+     count += 1
+-    APs[count] = [channel, essid, bssid, '/'.join(list(crypto))]
++    APs[count] = [channel, essid, bssid, '/'.join(list(crypto)), rssi]
+     target_APs()
+ 
+ 
+@@ -281,8 +302,8 @@ def target_APs():
+ 
+     max_name_size = max(map(lambda ap: len(ap[1]), APs.itervalues()))
+ 
+-    header = ('{0:3}  {1:3}  {2:{width}}   {3:19}  {4:14}  {5:}'
+-        .format('num', 'ch', 'ESSID', 'BSSID', 'encr', 'vendor', width=max_name_size + 1))
++    header = ('{0:3}  {1:3}  {2:4}  {3:{width}}   {4:19}  {5:14}  {6:}'
++        .format('num', 'ch','power','ESSID', 'BSSID', 'encr', 'vendor', width=max_name_size + 1))
+ 
+     print header
+     print '-' * len(header)
+@@ -294,11 +315,13 @@ def target_APs():
+         vendor = mac_matcher.get_vendor_name(mac)
+ 
+         print ((G + '{0:2}' + W + ' - {1:2}  - ' +
+-               T + '{2:{width}} ' + W + ' - ' +
+-               B + '{3:17}' + W + ' - {4:12} - ' + 
+-               R + ' {5:}' + W
++               B + '{2:3} ' + W + ' - ' +
++               T + '{3:{width}} ' + W + ' - ' +
++               B + '{4:17}' + W + ' - {5:12} - ' +
++               R + ' {6:}' + W
+             ).format(ap,
+                     APs[ap][0],
++                    APs[ap][4],
+                     APs[ap][1],
+                     mac,
+                     crypto,
+@@ -458,8 +481,10 @@ def dhcp_conf(interface):
+     return '/tmp/dhcpd.conf'
+ 
+ 
+-def dhcp(dhcpconf, mon_iface):
+-    dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)
++def dhcp(dhcpconf, mon_iface,args):
++
++    if not args.noDmasq:
++        dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)
+     Popen(['ifconfig', str(mon_iface), 'mtu', '1400'], stdout=DN, stderr=DN)
+     Popen(
+         ['ifconfig', str(mon_iface), 'up', NETWORK_GW_IP,
+@@ -889,7 +914,7 @@ def run():
+         'target_ap_bssid': ap_mac,
+         'target_ap_encryption': enctype,
+         'target_ap_vendor': mac_matcher.get_vendor_name(ap_mac),
+-        'target_ap_logo_path': ap_logo_path 
++        'target_ap_logo_path': ap_logo_path
+     })
+ 
+     phishinghttp.serve_template(template)
+@@ -900,7 +925,7 @@ def run():
+     # Start AP
+     start_ap(ap_iface.get_name(), channel, essid, args)
+     dhcpconf = dhcp_conf(ap_iface.get_name())
+-    if not dhcp(dhcpconf, ap_iface.get_name()):
++    if not dhcp(dhcpconf, ap_iface.get_name(),args):
+         print('[' + G + '+' + W +
+               '] Could not set IP address on %s!' % ap_iface.get_name()
+               )
+
+From 97a8145d7dadf03166ffb852f0f7ee848a62e3f4 Mon Sep 17 00:00:00 2001
+From: root <cristianoramon@yahoo.com.br>
+Date: Sat, 31 Dec 2016 15:31:12 -0300
+Subject: [PATCH 2/7] Was added to show the signal strength of the app2
+
+---
+ wifiphisher/pywifiphisher.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 32975444..447573c3 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -256,7 +256,7 @@ def targeting_cb(pkt):
+ 
+             except:
+                 rssi = -500
+-    #####
++    ######
+ 
+     p = pkt[Dot11Elt]
+     cap = pkt.sprintf("{Dot11Beacon:%Dot11Beacon.cap%}"
+
+From b0930080f65914620dfedd3a969e605f78cc2b5b Mon Sep 17 00:00:00 2001
+From: root <cristianoramon@yahoo.com.br>
+Date: Sat, 31 Dec 2016 15:28:35 -0300
+Subject: [PATCH 3/7]  Author:    root <cristianoramon@yahoo.com.br>  Date:    
+  Sat Dec 31 15:28:35 2016 -0300  Committer: Ramon Tavares
+ <ramontavares@smilesaude.local>     pick 1c6a2c5 Rebase     drop eb54e19
+ teste rebase 	modified:   wifiphisher/pywifiphisher.py
+
+---
+ wifiphisher/pywifiphisher.py | 51 +++++++++++++++++++++++++++---------
+ 1 file changed, 38 insertions(+), 13 deletions(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 45ecef60..447573c3 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -104,9 +104,18 @@ def parse_args():
+     parser.add_argument(
+         "-pK",
+         "--presharedkey",
+-        help=("Add WPA/WPA2 protection on the rogue Access Point. " + 
++        help=("Add WPA/WPA2 protection on the rogue Access Point. " +
+               "Example: -pK s3cr3tp4ssw0rd"))
+ 
++    parser.add_argument(
++          "-nD",
++          "--noDmasq",
++          help=("To use dmasq itself for dhcp. " +
++                "Example : -nD"
++                ),
++          action='store_true')
++
++
+     return parser.parse_args()
+ 
+ def check_args(args):
+@@ -124,7 +133,7 @@ def check_args(args):
+     not (args.nojamming and args.apinterface):
+         sys.exit('[' + R + '-' + W + '] --apinterface (-aI) and --jamminginterface (-jI) (or --nojamming (-nJ)) are used in conjuction.')
+ 
+-    if args.nojamming and args.jamminginterface: 
++    if args.nojamming and args.jamminginterface:
+         sys.exit('[' + R + '-' + W + '] --nojamming (-nJ) and --jamminginterface (-jI) cannot work together.')
+ 
+ 
+@@ -161,7 +170,7 @@ def shutdown(template=None, network_manager=None):
+         try:
+             network_manager.reset_ifaces_to_managed()
+         except:
+-            print '[' + R + '!' + W + '] Failed to reset interface' 
++            print '[' + R + '!' + W + '] Failed to reset interface'
+ 
+     # Remove any template extra files
+     if template:
+@@ -237,6 +246,18 @@ def targeting_cb(pkt):
+     global APs, count
+ 
+     bssid = pkt[Dot11].addr3
++    rssi  = -100
++    # Show signal power
++    if pkt.type == 0 and pkt.subtype == 8:
++        if pkt.haslayer(Dot11Beacon) or pkt.haslayer(Dot11ProbeResp):
++            try:
++                extra = pkt.notdecoded
++                rssi = -(256 - ord(extra[-4:-3]))
++
++            except:
++                rssi = -500
++    ######
++
+     p = pkt[Dot11Elt]
+     cap = pkt.sprintf("{Dot11Beacon:%Dot11Beacon.cap%}"
+                       "{Dot11ProbeResp:%Dot11ProbeResp.cap%}").split('+')
+@@ -269,7 +290,7 @@ def targeting_cb(pkt):
+             if essid in APs[num][1]:
+                 return
+     count += 1
+-    APs[count] = [channel, essid, bssid, '/'.join(list(crypto))]
++    APs[count] = [channel, essid, bssid, '/'.join(list(crypto)), rssi]
+     target_APs()
+ 
+ 
+@@ -281,8 +302,8 @@ def target_APs():
+ 
+     max_name_size = max(map(lambda ap: len(ap[1]), APs.itervalues()))
+ 
+-    header = ('{0:3}  {1:3}  {2:{width}}   {3:19}  {4:14}  {5:}'
+-        .format('num', 'ch', 'ESSID', 'BSSID', 'encr', 'vendor', width=max_name_size + 1))
++    header = ('{0:3}  {1:3}  {2:4}  {3:{width}}   {4:19}  {5:14}  {6:}'
++        .format('num', 'ch','power','ESSID', 'BSSID', 'encr', 'vendor', width=max_name_size + 1))
+ 
+     print header
+     print '-' * len(header)
+@@ -294,11 +315,13 @@ def target_APs():
+         vendor = mac_matcher.get_vendor_name(mac)
+ 
+         print ((G + '{0:2}' + W + ' - {1:2}  - ' +
+-               T + '{2:{width}} ' + W + ' - ' +
+-               B + '{3:17}' + W + ' - {4:12} - ' + 
+-               R + ' {5:}' + W
++               B + '{2:3} ' + W + ' - ' +
++               T + '{3:{width}} ' + W + ' - ' +
++               B + '{4:17}' + W + ' - {5:12} - ' +
++               R + ' {6:}' + W
+             ).format(ap,
+                     APs[ap][0],
++                    APs[ap][4],
+                     APs[ap][1],
+                     mac,
+                     crypto,
+@@ -458,8 +481,10 @@ def dhcp_conf(interface):
+     return '/tmp/dhcpd.conf'
+ 
+ 
+-def dhcp(dhcpconf, mon_iface):
+-    dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)
++def dhcp(dhcpconf, mon_iface,args):
++
++    if not args.noDmasq:
++        dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)
+     Popen(['ifconfig', str(mon_iface), 'mtu', '1400'], stdout=DN, stderr=DN)
+     Popen(
+         ['ifconfig', str(mon_iface), 'up', NETWORK_GW_IP,
+@@ -889,7 +914,7 @@ def run():
+         'target_ap_bssid': ap_mac,
+         'target_ap_encryption': enctype,
+         'target_ap_vendor': mac_matcher.get_vendor_name(ap_mac),
+-        'target_ap_logo_path': ap_logo_path 
++        'target_ap_logo_path': ap_logo_path
+     })
+ 
+     phishinghttp.serve_template(template)
+@@ -900,7 +925,7 @@ def run():
+     # Start AP
+     start_ap(ap_iface.get_name(), channel, essid, args)
+     dhcpconf = dhcp_conf(ap_iface.get_name())
+-    if not dhcp(dhcpconf, ap_iface.get_name()):
++    if not dhcp(dhcpconf, ap_iface.get_name(),args):
+         print('[' + G + '+' + W +
+               '] Could not set IP address on %s!' % ap_iface.get_name()
+               )
+
+From 46071f30a9c586506e5ed68a4b73f6178d961af9 Mon Sep 17 00:00:00 2001
+From: Ramon Tavares <ramontavares@smilesaude.local>
+Date: Wed, 4 Jan 2017 16:48:22 -0300
+Subject: [PATCH 4/7]  Rebase
+
+---
+ .idea/misc.xml               |   4 +
+ .idea/modules.xml            |   8 ++
+ .idea/vcs.xml                |   6 ++
+ .idea/wifiphisher.iml        |  11 +++
+ .idea/workspace.xml          | 154 +++++++++++++++++++++++++++++++++++
+ wifiphisher/pywifiphisher.py |  40 ++++-----
+ 6 files changed, 197 insertions(+), 26 deletions(-)
+ create mode 100644 .idea/misc.xml
+ create mode 100644 .idea/modules.xml
+ create mode 100644 .idea/vcs.xml
+ create mode 100644 .idea/wifiphisher.iml
+ create mode 100644 .idea/workspace.xml
+
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+new file mode 100644
+index 00000000..32b11402
+--- /dev/null
++++ b/.idea/misc.xml
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="ProjectRootManager" version="2" project-jdk-name="Python 2.7.13 (C:\Python27\python.exe)" project-jdk-type="Python SDK" />
++</project>
+\ No newline at end of file
+diff --git a/.idea/modules.xml b/.idea/modules.xml
+new file mode 100644
+index 00000000..0f061b5b
+--- /dev/null
++++ b/.idea/modules.xml
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="ProjectModuleManager">
++    <modules>
++      <module fileurl="file://$PROJECT_DIR$/.idea/wifiphisher.iml" filepath="$PROJECT_DIR$/.idea/wifiphisher.iml" />
++    </modules>
++  </component>
++</project>
+\ No newline at end of file
+diff --git a/.idea/vcs.xml b/.idea/vcs.xml
+new file mode 100644
+index 00000000..94a25f7f
+--- /dev/null
++++ b/.idea/vcs.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="VcsDirectoryMappings">
++    <mapping directory="$PROJECT_DIR$" vcs="Git" />
++  </component>
++</project>
+\ No newline at end of file
+diff --git a/.idea/wifiphisher.iml b/.idea/wifiphisher.iml
+new file mode 100644
+index 00000000..67116063
+--- /dev/null
++++ b/.idea/wifiphisher.iml
+@@ -0,0 +1,11 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<module type="PYTHON_MODULE" version="4">
++  <component name="NewModuleRootManager">
++    <content url="file://$MODULE_DIR$" />
++    <orderEntry type="inheritedJdk" />
++    <orderEntry type="sourceFolder" forTests="false" />
++  </component>
++  <component name="TestRunnerService">
++    <option name="PROJECT_TEST_RUNNER" value="Unittests" />
++  </component>
++</module>
+\ No newline at end of file
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+new file mode 100644
+index 00000000..099dd1a8
+--- /dev/null
++++ b/.idea/workspace.xml
+@@ -0,0 +1,154 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="BookmarkManager">
++    <bookmark url="file://$PROJECT_DIR$/wifiphisher/pywifiphisher.py" line="474" />
++  </component>
++  <component name="ChangeListManager">
++    <list default="true" id="2a1533e2-0248-4890-9330-182c71b03213" name="Default" comment="">
++      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/wifiphisher/pywifiphisher.py" afterPath="$PROJECT_DIR$/wifiphisher/pywifiphisher.py" />
++    </list>
++    <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
++    <option name="TRACKING_ENABLED" value="true" />
++    <option name="SHOW_DIALOG" value="false" />
++    <option name="HIGHLIGHT_CONFLICTS" value="true" />
++    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
++    <option name="LAST_RESOLUTION" value="IGNORE" />
++  </component>
++  <component name="CreatePatchCommitExecutor">
++    <option name="PATCH_PATH" value="" />
++  </component>
++  <component name="ExecutionTargetManager" SELECTED_TARGET="default_target" />
++  <component name="FileEditorManager">
++    <leaf>
++      <file leaf-file-name="pywifiphisher.py" pinned="false" current-in-tab="true">
++        <entry file="file://$PROJECT_DIR$/wifiphisher/pywifiphisher.py">
++          <provider selected="true" editor-type-id="text-editor">
++            <state relative-caret-position="-2658">
++              <caret line="318" column="0" lean-forward="true" selection-start-line="318" selection-start-column="0" selection-end-line="318" selection-end-column="0" />
++              <folding />
++            </state>
++          </provider>
++        </entry>
++      </file>
++    </leaf>
++  </component>
++  <component name="Git.Settings">
++    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
++  </component>
++  <component name="IdeDocumentHistory">
++    <option name="CHANGED_PATHS">
++      <list>
++        <option value="$PROJECT_DIR$/wifiphisher/pywifiphisher.py" />
++      </list>
++    </option>
++  </component>
++  <component name="ProjectFrameBounds">
++    <option name="x" value="-8" />
++    <option name="y" value="-8" />
++    <option name="width" value="1616" />
++    <option name="height" value="872" />
++  </component>
++  <component name="ProjectView">
++    <navigator currentView="ProjectPane" proportions="" version="1">
++      <flattenPackages />
++      <showMembers />
++      <showModules />
++      <showLibraryContents />
++      <hideEmptyPackages />
++      <abbreviatePackageNames />
++      <autoscrollToSource />
++      <autoscrollFromSource />
++      <sortByType />
++      <manualOrder />
++      <foldersAlwaysOnTop value="true" />
++    </navigator>
++    <panes>
++      <pane id="ProjectPane">
++        <subPane>
++          <PATH>
++            <PATH_ELEMENT>
++              <option name="myItemId" value="wifiphisher" />
++              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
++            </PATH_ELEMENT>
++            <PATH_ELEMENT>
++              <option name="myItemId" value="wifiphisher" />
++              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
++            </PATH_ELEMENT>
++          </PATH>
++          <PATH>
++            <PATH_ELEMENT>
++              <option name="myItemId" value="wifiphisher" />
++              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
++            </PATH_ELEMENT>
++            <PATH_ELEMENT>
++              <option name="myItemId" value="wifiphisher" />
++              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
++            </PATH_ELEMENT>
++            <PATH_ELEMENT>
++              <option name="myItemId" value="wifiphisher" />
++              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
++            </PATH_ELEMENT>
++          </PATH>
++        </subPane>
++      </pane>
++      <pane id="Scratches" />
++      <pane id="Scope" />
++    </panes>
++  </component>
++  <component name="PropertiesComponent">
++    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
++  </component>
++  <component name="ShelveChangesManager" show_recycled="false">
++    <option name="remove_strategy" value="false" />
++  </component>
++  <component name="TaskManager">
++    <task active="true" id="Default" summary="Default task">
++      <changelist id="2a1533e2-0248-4890-9330-182c71b03213" name="Default" comment="" />
++      <created>1483558319191</created>
++      <option name="number" value="Default" />
++      <option name="presentableId" value="Default" />
++      <updated>1483558319191</updated>
++    </task>
++    <servers />
++  </component>
++  <component name="ToolWindowManager">
++    <frame x="-8" y="-8" width="1616" height="872" extended-state="6" />
++    <editor active="true" />
++    <layout>
++      <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.1475" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
++      <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
++      <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="-1" side_tool="true" content_ui="tabs" />
++      <window_info id="Version Control" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="-1" side_tool="false" content_ui="tabs" />
++      <window_info id="Python Console" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="-1" side_tool="false" content_ui="tabs" />
++      <window_info id="Structure" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
++      <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="-1" side_tool="false" content_ui="tabs" />
++      <window_info id="Favorites" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="-1" side_tool="true" content_ui="tabs" />
++      <window_info id="Cvs" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="4" side_tool="false" content_ui="tabs" />
++      <window_info id="Hierarchy" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="2" side_tool="false" content_ui="combo" />
++      <window_info id="Message" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
++      <window_info id="Commander" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
++      <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
++      <window_info id="Inspection" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="5" side_tool="false" content_ui="tabs" />
++      <window_info id="Run" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
++      <window_info id="Ant Build" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
++      <window_info id="Debug" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
++    </layout>
++  </component>
++  <component name="VcsContentAnnotationSettings">
++    <option name="myLimit" value="2678400000" />
++  </component>
++  <component name="XDebuggerManager">
++    <breakpoint-manager />
++    <watches-manager />
++  </component>
++  <component name="editorHistoryManager">
++    <entry file="file://$PROJECT_DIR$/wifiphisher/pywifiphisher.py">
++      <provider selected="true" editor-type-id="text-editor">
++        <state relative-caret-position="-2658">
++          <caret line="318" column="0" lean-forward="true" selection-start-line="318" selection-start-column="0" selection-end-line="318" selection-end-column="0" />
++          <folding />
++        </state>
++      </provider>
++    </entry>
++  </component>
++</project>
+\ No newline at end of file
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 447573c3..54cc8d3e 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -106,16 +106,6 @@ def parse_args():
+         "--presharedkey",
+         help=("Add WPA/WPA2 protection on the rogue Access Point. " +
+               "Example: -pK s3cr3tp4ssw0rd"))
+-
+-    parser.add_argument(
+-          "-nD",
+-          "--noDmasq",
+-          help=("To use dmasq itself for dhcp. " +
+-                "Example : -nD"
+-                ),
+-          action='store_true')
+-
+-
+     return parser.parse_args()
+ 
+ def check_args(args):
+@@ -255,8 +245,7 @@ def targeting_cb(pkt):
+                 rssi = -(256 - ord(extra[-4:-3]))
+ 
+             except:
+-                rssi = -500
+-    ######
++                rssi = -100
+ 
+     p = pkt[Dot11Elt]
+     cap = pkt.sprintf("{Dot11Beacon:%Dot11Beacon.cap%}"
+@@ -315,18 +304,18 @@ def target_APs():
+         vendor = mac_matcher.get_vendor_name(mac)
+ 
+         print ((G + '{0:2}' + W + ' - {1:2}  - ' +
+-               B + '{2:3} ' + W + ' - ' +
+-               T + '{3:{width}} ' + W + ' - ' +
+-               B + '{4:17}' + W + ' - {5:12} - ' +
+-               R + ' {6:}' + W
+-            ).format(ap,
+-                    APs[ap][0],
+-                    APs[ap][4],
+-                    APs[ap][1],
+-                    mac,
+-                    crypto,
+-                    vendor,
+-                    width=max_name_size))
++                B + '{2:3} ' + W + ' - ' +
++                T + '{3:{width}} ' + W + ' - ' +
++                B + '{4:17}' + W + ' - {5:12} - ' +
++                R + ' {6:}' + W
++               ).format(ap,
++                        APs[ap][0],
++                        APs[ap][4],
++                        APs[ap][1],
++                        mac,
++                        crypto,
++                        vendor,
++                        width=max_name_size))
+ 
+ 
+ def copy_AP():
+@@ -483,8 +472,7 @@ def dhcp_conf(interface):
+ 
+ def dhcp(dhcpconf, mon_iface,args):
+ 
+-    if not args.noDmasq:
+-        dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)
++    dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)
+     Popen(['ifconfig', str(mon_iface), 'mtu', '1400'], stdout=DN, stderr=DN)
+     Popen(
+         ['ifconfig', str(mon_iface), 'up', NETWORK_GW_IP,
+
+From fe94b8ede9b7d0d319418d0ce2244d6913896e1a Mon Sep 17 00:00:00 2001
+From: cristianoramon <cristianoramon@yahoo.com.br>
+Date: Wed, 4 Jan 2017 20:45:12 -0300
+Subject: [PATCH 5/7] Update pywifiphisher.py
+
+---
+ wifiphisher/pywifiphisher.py | 50 ++++++++++++------------------------
+ 1 file changed, 16 insertions(+), 34 deletions(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index ab2e59c4..c478ad15 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -106,19 +106,7 @@ def parse_args():
+         "--presharedkey",
+         help=("Add WPA/WPA2 protection on the rogue Access Point. " +
+               "Example: -pK s3cr3tp4ssw0rd"))
+-<<<<<<< HEAD
+-=======
+ 
+-    parser.add_argument(
+-          "-nD",
+-          "--noDmasq",
+-          help=("To use dmasq itself for dhcp. " +
+-                "Example : -nD"
+-                ),
+-          action='store_true')
+-
+-
+->>>>>>> 97a8145d7dadf03166ffb852f0f7ee848a62e3f4
+     return parser.parse_args()
+ 
+ def check_args(args):
+@@ -256,14 +244,10 @@ def targeting_cb(pkt):
+             try:
+                 extra = pkt.notdecoded
+                 rssi = -(256 - ord(extra[-4:-3]))
+-
+             except:
+-<<<<<<< HEAD
+                 rssi = -100
+-=======
+-                rssi = -500
+-    ######
+->>>>>>> 97a8145d7dadf03166ffb852f0f7ee848a62e3f4
++
++
+ 
+     p = pkt[Dot11Elt]
+     cap = pkt.sprintf("{Dot11Beacon:%Dot11Beacon.cap%}"
+@@ -309,8 +293,8 @@ def target_APs():
+ 
+     max_name_size = max(map(lambda ap: len(ap[1]), APs.itervalues()))
+ 
+-    header = ('{0:3}  {1:3}  {2:4}  {3:{width}}   {4:19}  {5:14}  {6:}'
+-        .format('num', 'ch','power','ESSID', 'BSSID', 'encr', 'vendor', width=max_name_size + 1))
++    header = ('{0:3}  {1:3}  {2:{width}}   {3:19}  {4:14}  {5:20} {6:3}'
++        .format('num', 'ch','ESSID', 'BSSID', 'encr', 'vendor', 'power'width=max_name_size + 1))
+ 
+     print header
+     print '-' * len(header)
+@@ -321,20 +305,18 @@ def target_APs():
+         crypto = APs[ap][3]
+         vendor = mac_matcher.get_vendor_name(mac)
+ 
+-        print ((G + '{0:2}' + W + ' - {1:2}  - ' +
+-                B + '{2:3} ' + W + ' - ' +
+-                T + '{3:{width}} ' + W + ' - ' +
+-                B + '{4:17}' + W + ' - {5:12} - ' +
+-                R + ' {6:}' + W
+-               ).format(ap,
+-                        APs[ap][0],
+-                        APs[ap][4],
+-                        APs[ap][1],
+-                        mac,
+-                        crypto,
+-                        vendor,
+-                        width=max_name_size))
+-
++          print ((G + '{0:2}' + W + ' - {1:2}  - ' +
++                T + '{2:{width}} ' + W + ' - ' +
++                B + '{3:17}' +  W  + ' - {4:12} - ' +
++                R + ' {5:20}' + B +  ' - {6:3} -' +
++                ).format(ap,
++                         APs[ap][0],
++                         APs[ap][1],
++                         mac,
++                         crypto,
++                         vendor,
++                         APs[ap][4],
++                         width=max_name_size))
+ 
+ 
+ def copy_AP():
+
+From 701ed44fb1a848743981d11250d4af37ed8f802a Mon Sep 17 00:00:00 2001
+From: root <cristianoramon@yahoo.com.br>
+Date: Wed, 4 Jan 2017 21:23:30 -0300
+Subject: [PATCH 6/7] Show signal strength (power) - adjustment
+
+---
+ .idea/misc.xml               |   4 -
+ .idea/modules.xml            |   8 --
+ .idea/vcs.xml                |   6 --
+ .idea/wifiphisher.iml        |  11 ---
+ .idea/workspace.xml          | 162 -----------------------------------
+ wifiphisher/pywifiphisher.py |   6 +-
+ 6 files changed, 3 insertions(+), 194 deletions(-)
+ delete mode 100644 .idea/misc.xml
+ delete mode 100644 .idea/modules.xml
+ delete mode 100644 .idea/vcs.xml
+ delete mode 100644 .idea/wifiphisher.iml
+ delete mode 100644 .idea/workspace.xml
+
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+deleted file mode 100644
+index 32b11402..00000000
+--- a/.idea/misc.xml
++++ /dev/null
+@@ -1,4 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="ProjectRootManager" version="2" project-jdk-name="Python 2.7.13 (C:\Python27\python.exe)" project-jdk-type="Python SDK" />
+-</project>
+\ No newline at end of file
+diff --git a/.idea/modules.xml b/.idea/modules.xml
+deleted file mode 100644
+index 0f061b5b..00000000
+--- a/.idea/modules.xml
++++ /dev/null
+@@ -1,8 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="ProjectModuleManager">
+-    <modules>
+-      <module fileurl="file://$PROJECT_DIR$/.idea/wifiphisher.iml" filepath="$PROJECT_DIR$/.idea/wifiphisher.iml" />
+-    </modules>
+-  </component>
+-</project>
+\ No newline at end of file
+diff --git a/.idea/vcs.xml b/.idea/vcs.xml
+deleted file mode 100644
+index 94a25f7f..00000000
+--- a/.idea/vcs.xml
++++ /dev/null
+@@ -1,6 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="VcsDirectoryMappings">
+-    <mapping directory="$PROJECT_DIR$" vcs="Git" />
+-  </component>
+-</project>
+\ No newline at end of file
+diff --git a/.idea/wifiphisher.iml b/.idea/wifiphisher.iml
+deleted file mode 100644
+index 67116063..00000000
+--- a/.idea/wifiphisher.iml
++++ /dev/null
+@@ -1,11 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<module type="PYTHON_MODULE" version="4">
+-  <component name="NewModuleRootManager">
+-    <content url="file://$MODULE_DIR$" />
+-    <orderEntry type="inheritedJdk" />
+-    <orderEntry type="sourceFolder" forTests="false" />
+-  </component>
+-  <component name="TestRunnerService">
+-    <option name="PROJECT_TEST_RUNNER" value="Unittests" />
+-  </component>
+-</module>
+\ No newline at end of file
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+deleted file mode 100644
+index b1b5cadd..00000000
+--- a/.idea/workspace.xml
++++ /dev/null
+@@ -1,162 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="BookmarkManager">
+-    <bookmark url="file://$PROJECT_DIR$/wifiphisher/pywifiphisher.py" line="460" />
+-  </component>
+-  <component name="ChangeListManager">
+-    <list default="true" id="2a1533e2-0248-4890-9330-182c71b03213" name="Default" comment="">
+-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/wifiphisher/pywifiphisher.py" afterPath="$PROJECT_DIR$/wifiphisher/pywifiphisher.py" />
+-    </list>
+-    <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
+-    <option name="TRACKING_ENABLED" value="true" />
+-    <option name="SHOW_DIALOG" value="false" />
+-    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+-    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+-    <option name="LAST_RESOLUTION" value="IGNORE" />
+-  </component>
+-  <component name="CreatePatchCommitExecutor">
+-    <option name="PATCH_PATH" value="" />
+-  </component>
+-  <component name="ExecutionTargetManager" SELECTED_TARGET="default_target" />
+-  <component name="FileEditorManager">
+-    <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
+-      <file leaf-file-name="pywifiphisher.py" pinned="false" current-in-tab="true">
+-        <entry file="file://$PROJECT_DIR$/wifiphisher/pywifiphisher.py">
+-          <provider selected="true" editor-type-id="text-editor">
+-            <state relative-caret-position="-8251">
+-              <caret line="493" column="69" lean-forward="false" selection-start-line="493" selection-start-column="69" selection-end-line="493" selection-end-column="69" />
+-              <folding />
+-            </state>
+-          </provider>
+-        </entry>
+-      </file>
+-    </leaf>
+-  </component>
+-  <component name="Git.Settings">
+-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+-  </component>
+-  <component name="IdeDocumentHistory">
+-    <option name="CHANGED_PATHS">
+-      <list>
+-        <option value="$PROJECT_DIR$/wifiphisher/pywifiphisher.py" />
+-      </list>
+-    </option>
+-  </component>
+-  <component name="ProjectFrameBounds">
+-    <option name="x" value="-8" />
+-    <option name="y" value="-8" />
+-    <option name="width" value="1616" />
+-    <option name="height" value="872" />
+-  </component>
+-  <component name="ProjectView">
+-    <navigator currentView="ProjectPane" proportions="" version="1">
+-      <flattenPackages />
+-      <showMembers />
+-      <showModules />
+-      <showLibraryContents />
+-      <hideEmptyPackages />
+-      <abbreviatePackageNames />
+-      <autoscrollToSource />
+-      <autoscrollFromSource />
+-      <sortByType />
+-      <manualOrder />
+-      <foldersAlwaysOnTop value="true" />
+-    </navigator>
+-    <panes>
+-      <pane id="Scope" />
+-      <pane id="Scratches" />
+-      <pane id="ProjectPane">
+-        <subPane>
+-          <PATH>
+-            <PATH_ELEMENT>
+-              <option name="myItemId" value="wifiphisher" />
+-              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
+-            </PATH_ELEMENT>
+-            <PATH_ELEMENT>
+-              <option name="myItemId" value="wifiphisher" />
+-              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
+-            </PATH_ELEMENT>
+-          </PATH>
+-          <PATH>
+-            <PATH_ELEMENT>
+-              <option name="myItemId" value="wifiphisher" />
+-              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.ProjectViewProjectNode" />
+-            </PATH_ELEMENT>
+-            <PATH_ELEMENT>
+-              <option name="myItemId" value="wifiphisher" />
+-              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
+-            </PATH_ELEMENT>
+-            <PATH_ELEMENT>
+-              <option name="myItemId" value="wifiphisher" />
+-              <option name="myItemType" value="com.intellij.ide.projectView.impl.nodes.PsiDirectoryNode" />
+-            </PATH_ELEMENT>
+-          </PATH>
+-        </subPane>
+-      </pane>
+-    </panes>
+-  </component>
+-  <component name="PropertiesComponent">
+-    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
+-  </component>
+-  <component name="ShelveChangesManager" show_recycled="false">
+-    <option name="remove_strategy" value="false" />
+-  </component>
+-  <component name="TaskManager">
+-    <task active="true" id="Default" summary="Default task">
+-      <changelist id="2a1533e2-0248-4890-9330-182c71b03213" name="Default" comment="" />
+-      <created>1483558319191</created>
+-      <option name="number" value="Default" />
+-      <option name="presentableId" value="Default" />
+-      <updated>1483558319191</updated>
+-    </task>
+-    <servers />
+-  </component>
+-  <component name="ToolWindowManager">
+-    <frame x="-8" y="-8" width="1616" height="872" extended-state="6" />
+-    <editor active="true" />
+-    <layout>
+-      <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.146875" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
+-      <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
+-      <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="7" side_tool="true" content_ui="tabs" />
+-      <window_info id="Version Control" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
+-      <window_info id="Python Console" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
+-      <window_info id="Structure" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
+-      <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
+-      <window_info id="Favorites" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="2" side_tool="true" content_ui="tabs" />
+-      <window_info id="Cvs" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="4" side_tool="false" content_ui="tabs" />
+-      <window_info id="Message" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
+-      <window_info id="Commander" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
+-      <window_info id="Inspection" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="5" side_tool="false" content_ui="tabs" />
+-      <window_info id="Run" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
+-      <window_info id="Hierarchy" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="2" side_tool="false" content_ui="combo" />
+-      <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
+-      <window_info id="Ant Build" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
+-      <window_info id="Debug" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
+-    </layout>
+-  </component>
+-  <component name="VcsContentAnnotationSettings">
+-    <option name="myLimit" value="2678400000" />
+-  </component>
+-  <component name="XDebuggerManager">
+-    <breakpoint-manager />
+-    <watches-manager />
+-  </component>
+-  <component name="editorHistoryManager">
+-    <entry file="file://$PROJECT_DIR$/wifiphisher/pywifiphisher.py">
+-      <provider selected="true" editor-type-id="text-editor">
+-        <state relative-caret-position="0">
+-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+-          <folding />
+-        </state>
+-      </provider>
+-    </entry>
+-    <entry file="file://$PROJECT_DIR$/wifiphisher/pywifiphisher.py">
+-      <provider selected="true" editor-type-id="text-editor">
+-        <state relative-caret-position="-8251">
+-          <caret line="493" column="69" lean-forward="false" selection-start-line="493" selection-start-column="69" selection-end-line="493" selection-end-column="69" />
+-          <folding />
+-        </state>
+-      </provider>
+-    </entry>
+-  </component>
+-</project>
+\ No newline at end of file
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index c478ad15..d537e793 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -294,7 +294,7 @@ def target_APs():
+     max_name_size = max(map(lambda ap: len(ap[1]), APs.itervalues()))
+ 
+     header = ('{0:3}  {1:3}  {2:{width}}   {3:19}  {4:14}  {5:20} {6:3}'
+-        .format('num', 'ch','ESSID', 'BSSID', 'encr', 'vendor', 'power'width=max_name_size + 1))
++        .format('num', 'ch','ESSID', 'BSSID', 'encr', 'vendor1', 'power',width=max_name_size + 1))
+ 
+     print header
+     print '-' * len(header)
+@@ -305,10 +305,10 @@ def target_APs():
+         crypto = APs[ap][3]
+         vendor = mac_matcher.get_vendor_name(mac)
+ 
+-          print ((G + '{0:2}' + W + ' - {1:2}  - ' +
++        print ((G + '{0:2}' + W + ' - {1:2}  - ' +
+                 T + '{2:{width}} ' + W + ' - ' +
+                 B + '{3:17}' +  W  + ' - {4:12} - ' +
+-                R + ' {5:20}' + B +  ' - {6:3} -' +
++                R + ' {5:20}' + B +  ' - {6:3} '
+                 ).format(ap,
+                          APs[ap][0],
+                          APs[ap][1],
+
+From d22a86442ac7bd92cafee37ccb9b3f656d79e03d Mon Sep 17 00:00:00 2001
+From: cristianoramon <cristianoramon@yahoo.com.br>
+Date: Thu, 5 Jan 2017 08:16:21 -0300
+Subject: [PATCH 7/7] Adjustment
+
+---
+ wifiphisher/pywifiphisher.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 5d91b5a2..a401511e 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -316,7 +316,7 @@ def target_APs():
+ 
+ 
+     header = ('{0:3}  {1:3}  {2:{width}}   {3:19}  {4:14}  {5:20} {6:3}'
+-        .format('num', 'ch','ESSID', 'BSSID', 'encr', 'vendor1', 'power',width=max_name_size + 1))
++        .format('num', 'ch','ESSID', 'BSSID', 'encr', 'vendor', 'power',width=max_name_size + 1))
+ 
+ 
+     print header

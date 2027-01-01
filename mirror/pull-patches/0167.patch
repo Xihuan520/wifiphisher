@@ -1,0 +1,162 @@
+From c73515f005a2cf9750fd49537d3520cd837ba203 Mon Sep 17 00:00:00 2001
+From: Hassen <hassenbtn@gmail.com>
+Date: Sun, 25 Oct 2015 18:53:16 +0100
+Subject: [PATCH 1/4] unnecessary redirect == True comparison
+
+---
+ wifiphisher.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 04c7ff8e..75fcf212 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -271,7 +271,7 @@ def do_POST(self):
+                                    W + "\n"
+                                    )
+                     log_file.close()
+-        if redirect == True:
++        if redirect:
+             self.redirect("/upgrading.html")
+             terminate = True
+             return
+
+From 1ee5c05e205a1d3b24706c7c87731cdf4292250a Mon Sep 17 00:00:00 2001
+From: Hassen <hassenbtn@gmail.com>
+Date: Sun, 25 Oct 2015 18:58:59 +0100
+Subject: [PATCH 2/4] even more pep8
+
+---
+ wifiphisher.py | 30 +++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 75fcf212..cf542f6d 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -519,10 +519,10 @@ def dhcp(dhcpconf, mon_iface):
+     proc = check_output(['ifconfig', str(mon_iface)])
+     if NETWORK_GW_IP not in proc:
+         return False
+-    time.sleep(.5) # Give it some time to avoid "SIOCADDRT: Network is unreachable"
++    time.sleep(.5)  # Give it some time to avoid "SIOCADDRT: Network is unreachable"
+     os.system(
+-        ('route add -net %s netmask %s gw %s' % 
+-        (NETWORK_IP, NETWORK_MASK, NETWORK_GW_IP))
++        ('route add -net %s netmask %s gw %s' %
++         (NETWORK_IP, NETWORK_MASK, NETWORK_GW_IP))
+     )
+     return True
+ 
+@@ -908,26 +908,25 @@ def get_hostapd():
+ 
+     if inet_iface and inet_iface in [ap_iface, iface_to_monitor]:
+         sys.exit(
+-            ('[' + G + '+' + W + 
+-            '] Interface %s is connected to the Internet. ' % inet_iface +
+-            'Please disconnect and rerun the script.\n' +
+-            '[' + R + '!' + W + '] Closing'
+-            )
++            ('[' + G + '+' + W +
++             '] Interface %s is connected to the Internet. ' % inet_iface +
++             'Please disconnect and rerun the script.\n' +
++             '[' + R + '!' + W + '] Closing'
++             )
+         )
+ 
+-
+     '''
+     We got the interfaces correctly at this point. Monitor mon_iface & for
+     the AP ap_iface.
+     '''
+     # Set iptable rules and kernel variables.
+     os.system(
+-        ('iptables -t nat -A PREROUTING -p tcp --dport 80 -j DNAT --to-destination %s:%s' 
+-        % (NETWORK_GW_IP, PORT))
++        ('iptables -t nat -A PREROUTING -p tcp --dport 80 -j DNAT --to-destination %s:%s'
++         % (NETWORK_GW_IP, PORT))
+     )
+     os.system(
+-        ('iptables -t nat -A PREROUTING -p tcp --dport 443 -j DNAT --to-destination %s:%s' 
+-        % (NETWORK_GW_IP, SSL_PORT))
++        ('iptables -t nat -A PREROUTING -p tcp --dport 443 -j DNAT --to-destination %s:%s'
++         % (NETWORK_GW_IP, SSL_PORT))
+     )
+     Popen(
+         ['sysctl', '-w', 'net.ipv4.conf.all.route_localnet=1'],
+@@ -950,8 +949,9 @@ def get_hostapd():
+     start_ap(ap_iface, channel, essid, args)
+     dhcpconf = dhcp_conf(ap_iface)
+     if not dhcp(dhcpconf, ap_iface):
+-        print('[' + G + '+' + W + 
+-            '] Could not set IP address on %s!' % ap_iface)
++        print('[' + G + '+' + W +
++              '] Could not set IP address on %s!' % ap_iface
++              )
+         shutdown()
+     os.system('clear')
+     print ('[' + T + '*' + W + '] ' + T +
+
+From 24056a4ba8c459214d05a9d8be6f0d368726849e Mon Sep 17 00:00:00 2001
+From: Hassen <hassenbtn@gmail.com>
+Date: Sun, 25 Oct 2015 21:51:47 +0100
+Subject: [PATCH 3/4] script can now raise 'Channel hopping failed' errors
+
+---
+ wifiphisher.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index cf542f6d..5a9ca465 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -403,6 +403,7 @@ def channel_hop(mon_iface):
+                             'interface (e.g. wlan0)\n'
+                             'from the network if you have not already\n'
+                         )
++                        sys.exit(err)
+                     break
+             time.sleep(1)
+         except KeyboardInterrupt:
+@@ -596,6 +597,7 @@ def channel_hop2(mon_iface):
+                     # iw dev shouldnt display output unless there's an error
+                     err = ('[' + R + '-' + W + '] Channel hopping failed: '
+                            + R + line + W)
++                    sys.exit(err)
+ 
+         output(monchannel)
+         if args.channel:
+
+From 5bb80b99cab92888dcb796ed3998bd5978c5ac2d Mon Sep 17 00:00:00 2001
+From: Hassen <hassenbtn@gmail.com>
+Date: Sun, 25 Oct 2015 21:54:49 +0100
+Subject: [PATCH 4/4] remove unnecessary err variable from channel_hop and
+ channel_hop2
+
+---
+ wifiphisher.py | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 5a9ca465..7e7fb1e4 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -380,10 +380,8 @@ def get_internet_interface():
+ 
+ def channel_hop(mon_iface):
+     chan = 0
+-    err = None
+     while hop_daemon_running:
+         try:
+-            err = None
+             if chan > 11:
+                 chan = 0
+             chan = chan + 1
+@@ -571,7 +569,6 @@ def channel_hop2(mon_iface):
+     global monchannel, first_pass
+ 
+     channelNum = 0
+-    err = None
+ 
+     while 1:
+         if args.channel:

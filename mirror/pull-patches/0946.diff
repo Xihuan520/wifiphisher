@@ -1,0 +1,12 @@
+diff --git a/.travis.yml b/.travis.yml
+index af3be07b..4a967948 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -20,6 +20,7 @@ script:
+ branches:
+   only:
+   - master
++  - python3
+ 
+ notifications:
+   email:

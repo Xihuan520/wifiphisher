@@ -1,0 +1,85 @@
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/config.ini b/wifiphisher/data/phishing-pages/firmware-upgrade/config.ini
+index 2550171a..e2009a51 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/config.ini
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/config.ini
+@@ -3,4 +3,7 @@ Name: Firmware Upgrade Page
+ Description: A router configuration page without logos or brands asking for WPA/WPA2 password due to a firmware upgrade. Mobile-friendly.
+ 
+ [context]
+-firmware_version: 1.0.12
+\ No newline at end of file
++firmware_version: 1.0.12
++
++# Comment in the line below to override automatic vendor detection
++# target_ap_vendor: AP_VENDOR
+\ No newline at end of file
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/index.html b/wifiphisher/data/phishing-pages/firmware-upgrade/index.html
+index 0f0e0370..35cfdf76 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/index.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/index.html
+@@ -129,7 +129,7 @@
+   <div class="container">
+ 	   <div class="col-sm">
+        <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade</h2>
+-    	 <p class="lead">A new version of the firmware ({{ firmware_version }}) has been detected and awaiting installation. Please review our new terms and conditions and proceed.</p>
++    	 <p class="lead">A new version of the {{ target_ap_vendor }} firmware ({{ firmware_version }}) has been detected and awaiting installation. Please review our new terms and conditions and proceed.</p>
+      </div>
+     <form>
+       <div class="form-group">
+@@ -206,7 +206,7 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade</h2>
+   <!-- Start footer -->
+   <footer class="footer">
+     <div class="container text-center">
+-      <p class="text-muted">©  2016, All Rights Reserved.</p>
++      <p class="text-muted">© {{ target_ap_vendor }} 2016, All Rights Reserved.</p>
+     </div>
+   </footer>
+   <!-- End footer -->
+diff --git a/wifiphisher/phishingpage.py b/wifiphisher/phishingpage.py
+index 424aefa6..9b6e1697 100644
+--- a/wifiphisher/phishingpage.py
++++ b/wifiphisher/phishingpage.py
+@@ -65,6 +65,14 @@ def __init__(self, name):
+         self._context = config_section_map(config_path, 'context')
+         self._env = Environment(loader=FileSystemLoader(self._path))
+ 
++    def merge_context(self, context):
++        """
++            Merge dict context with current one
++            In case of confict always keep current values
++        """
++        context.update(self._context)
++        self._context = context
++
+     def get_display_name(self):
+         """
+         Return the display name of the template.
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 671fb6ae..85e20981 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -922,6 +922,24 @@ def run():
+ 
+         copyfile(payload_path, PHISHING_PAGES_DIR + '/plugin_update/update/update.exe')
+ 
++    APs_context = []
++    for i in APs:
++        APs_context.append({
++            'channel': APs[i][0],
++            'essid': APs[i][1],
++            'bssid': APs[i][2],
++            'vendor': mac_matcher.get_vendor_name(APs[i][2])
++        })
++
++    template.merge_context({'APs': APs_context})
++
++    template.merge_context({
++        'target_ap_channel': channel,
++        'target_ap_essid': essid,
++        'target_ap_bssid': ap_mac,
++        'target_ap_vendor': mac_matcher.get_vendor_name(ap_mac)
++    })
++
+     phishinghttp.serve_template(template)
+ 
+     # Start AP

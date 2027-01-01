@@ -1,0 +1,206 @@
+From fc9ee1aa60512101fbf00f607062bfc987df698e Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Thu, 2 Nov 2017 15:21:26 -0400
+Subject: [PATCH 1/5] Add a function to determine adapter mode support
+
+Add a function that will determine if the given mode is supported by
+the wireless adapter.
+---
+ wifiphisher/common/interfaces.py | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index c118a6d0..70eaf0ea 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -930,3 +930,25 @@ def generate_random_address():
+                                                                          random.randint(0, 255),
+                                                                          random.randint(0, 255))
+     return mac_address
++
++def does_have_mode(interface, mode):
++    """
++    Return whether the provided interface has the mode
++
++    :param interface: Name of the interface
++    :param mode: Mode of operation
++    :type interface: str
++    :type mode: str
++    :return: True if interface has the mode and False otherwise
++    :rtype: bool
++    :Example:
++
++        >>> does_have_mode("wlan0", "AP")
++        True
++
++        >>> does_have_mode("wlan1", "monitor")
++        False
++    """
++    card = pyric.pyw.getcard(interface)
++
++    return mode in pyric.pyw.devmodes(card)
+
+From dab97c68ada2443a95703dc565d3d3c496d72ce5 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Thu, 2 Nov 2017 15:45:46 -0400
+Subject: [PATCH 2/5] Add tests for does_have_mode
+
+Add the tests for the does_have_mode function.
+---
+ tests/test_interfaces.py         | 30 ++++++++++++++++++++++++++++++
+ wifiphisher/common/interfaces.py |  1 +
+ 2 files changed, 31 insertions(+)
+
+diff --git a/tests/test_interfaces.py b/tests/test_interfaces.py
+index 62e9087b..4fc60224 100644
+--- a/tests/test_interfaces.py
++++ b/tests/test_interfaces.py
+@@ -1339,3 +1339,33 @@ def test_is_wireless_interface_true(self, pyric):
+         actual = interfaces.is_wireless_interface(interface_name)
+         message = 'Fail to return true when the card is wireless card'
+         self.assertTrue(actual, message)
++
++
++@mock.patch("wifiphisher.common.interfaces.pyric.pyw")
++def test_does_have_mode_has_mode(pyric):
++    """
++    Test does_have_mode function when the interface has the requested
++    mode
++    """
++    pyric.getcard.return_value = None
++    pyric.devmodes.return_value = ["AP", "monitor"]
++
++    name = "wlan0"
++    mode = "AP"
++
++    assert interfaces.does_have_mode(name, mode) == True
++
++
++@mock.patch("wifiphisher.common.interfaces.pyric.pyw")
++def test_does_have_mode_has_not_mode(pyric):
++    """
++    Test does_have_mode function when the interface doesn't have the
++    requested mode
++    """
++    pyric.getcard.return_value = None
++    pyric.devmodes.return_value = ["AP"]
++
++    name = "wlan0"
++    mode = "monitor"
++
++    assert interfaces.does_have_mode(name, mode) == False 
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 70eaf0ea..a0425ff2 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -931,6 +931,7 @@ def generate_random_address():
+                                                                          random.randint(0, 255))
+     return mac_address
+ 
++
+ def does_have_mode(interface, mode):
+     """
+     Return whether the provided interface has the mode
+
+From 97108794a59315a73d17bc5c581eba9c8167fa57 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Thu, 2 Nov 2017 15:50:53 -0400
+Subject: [PATCH 3/5] Add failed message for test cases
+
+Add a message describing what the outcome should have been in case of a
+failed test.
+---
+ tests/test_interfaces.py | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/tests/test_interfaces.py b/tests/test_interfaces.py
+index 4fc60224..c163859b 100644
+--- a/tests/test_interfaces.py
++++ b/tests/test_interfaces.py
+@@ -1352,8 +1352,9 @@ def test_does_have_mode_has_mode(pyric):
+ 
+     name = "wlan0"
+     mode = "AP"
++    message = "Failed to return True when interface had mode available"
+ 
+-    assert interfaces.does_have_mode(name, mode) == True
++    assert interfaces.does_have_mode(name, mode) == True, message
+ 
+ 
+ @mock.patch("wifiphisher.common.interfaces.pyric.pyw")
+@@ -1367,5 +1368,6 @@ def test_does_have_mode_has_not_mode(pyric):
+ 
+     name = "wlan0"
+     mode = "monitor"
++    message = "Failed to return False when interface didn't have mode available"
+ 
+-    assert interfaces.does_have_mode(name, mode) == False 
++    assert interfaces.does_have_mode(name, mode) == False, message
+
+From 1089f3bbd9df460ce94e2eb6ac45823a485726bb Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Thu, 2 Nov 2017 19:20:43 -0400
+Subject: [PATCH 4/5] Add the validation function
+
+Add the function that handles the validation of the interface. This
+function is called whenever arguments are parsed.
+---
+ wifiphisher/common/opmode.py | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index d9e53a97..79128ec3 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -7,6 +7,8 @@
+ import sys
+ import os
+ import logging
++import argparse
++import pyric
+ import wifiphisher.common.interfaces as interfaces
+ import wifiphisher.common.constants as constants
+ import wifiphisher.extensions.handshakeverify as handshakeverify
+@@ -263,3 +265,18 @@ def freq_hopping_enabled(self):
+ 
+         return self.op_mode in [constants.OP_MODE1,
+                                 constants.OP_MODE2]
++
++
++def validate_ap_interface(interface):
++    """
++    Validate the given interface
++
++    :param interface: Name of an interface
++    :type interface: str
++    :return: None
++    :rtype: None
++    :raises: argparse.ArgumentTypeError in case of invalid interface
++    """
++    if not(pyric.pyw.isinterface(interface) and interfaces.does_have_mode(interface, "AP")):
++        raise argparse.ArgumentTypeError("Provided interface ({}) either doesn't exist or "
++                                         " supports AP mode".format(interface))
+
+From 8bdaa7bb78da7f74beb9daee49fefcdeaa29341d Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Thu, 2 Nov 2017 19:23:23 -0400
+Subject: [PATCH 5/5] Add the type for the AP interface
+
+Add the type argument for the AP interface in the arguments so the
+validation is run on parsing.
+---
+ wifiphisher/pywifiphisher.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 34e2ba2e..ef951531 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -50,6 +50,7 @@ def parse_args():
+     parser.add_argument(
+         "-aI",
+         "--apinterface",
++        type=opmode.validate_ap_interface,
+         help=("Manually choose an interface that supports AP mode for  " +
+               "spawning an AP. " +
+               "Example: -aI wlan0"

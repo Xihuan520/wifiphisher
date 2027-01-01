@@ -1,0 +1,28 @@
+From 7fff31c4193b8ca06b0903c99bc04fea36ac718b Mon Sep 17 00:00:00 2001
+From: Anakin <anakin1028@gmail.com>
+Date: Sun, 3 Sep 2017 12:41:04 +0800
+Subject: [PATCH] fix unnecessary enabling monitor mode when essid option is
+ used
+
+We only need to set the card to monitor mode when advanced mode is
+used or essid option is not given. This should fix the issue mentioned
+in #722.
+---
+ wifiphisher/pywifiphisher.py | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 33bef790..8383054d 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -667,7 +667,9 @@ def start(self):
+             # make sure interfaces are not blocked
+             self.network_manager.unblock_interface(ap_iface)
+             self.network_manager.unblock_interface(mon_iface)
+-            self.network_manager.set_interface_mode(mon_iface, "monitor")
++            # set monitor mode only when --essid is not given
++            if self.advanced_enabled() or args.essid is None:
++                self.network_manager.set_interface_mode(mon_iface, "monitor")
+         except (interfaces.InvalidInterfaceError,
+                 interfaces.InterfaceCantBeFoundError,
+                 interfaces.InterfaceManagedByNetworkManagerError) as err:

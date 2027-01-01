@@ -1,0 +1,56 @@
+From 7cc5bae7a4e6141e57b8ada62bf949e59ec54e69 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 3 Jun 2018 12:31:16 -0400
+Subject: [PATCH 1/2] Make constants file 2/3 compatilbe
+
+Constants file in now both python2 and python3 compatible.
+---
+ wifiphisher/common/constants.py | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index c4ca7215..e45332d4 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -1,6 +1,8 @@
+ #!/usr/bin/env python2
+ # -*- coding: utf-8 -*-
+ # pylint: skip-file
++from __future__ import unicode_literals
++from builtins import range
+ import os
+ 
+ dir_of_executable = os.path.dirname(__file__)
+@@ -21,7 +23,7 @@
+ PORT = 8080
+ SSL_PORT = 443
+ CHANNEL = 6
+-ALL_2G_CHANNELS = range(1, 14)
++ALL_2G_CHANNELS = list(range(1, 14))
+ WEBSITE = "https://wifiphisher.org"
+ PUBLIC_DNS = "8.8.8.8"
+ PEM = dir_of_data + 'cert/server.pem'
+
+From 795c5fd00ac0447a398c33a0011bbc9854221a54 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Mon, 4 Jun 2018 05:25:01 -0400
+Subject: [PATCH 2/2] Add future library
+
+Add the futuer library to the list of dependencies.
+---
+ setup.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/setup.py b/setup.py
+index bf90681a..c1f91862 100644
+--- a/setup.py
++++ b/setup.py
+@@ -79,7 +79,7 @@ def get_dnsmasq():
+ ENTRY_POINTS = {"console_scripts": ["wifiphisher = wifiphisher.pywifiphisher:run"]}
+ # WORKAROUND: Download tornado 4.5.3 instead of latest so travis won't complain
+ INSTALL_REQUIRES = ["PyRIC", "tornado==4.5.3",
+-                    "pbkdf2", "roguehostapd", "scapy"]
++                    "pbkdf2", "roguehostapd", "scapy", "future"]
+ CMDCLASS = {"clean": CleanCommand,}
+ 
+ # run setup

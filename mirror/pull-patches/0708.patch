@@ -1,0 +1,24 @@
+From c5d8cc2be200f6e3551c26fc2fdbdcbfae15a422 Mon Sep 17 00:00:00 2001
+From: Anakin <anakin1028@gmail.com>
+Date: Wed, 16 Aug 2017 23:39:43 +0800
+Subject: [PATCH] fix(em): channel number of deauth card is not correct
+
+---
+ wifiphisher/common/extensions.py | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/wifiphisher/common/extensions.py b/wifiphisher/common/extensions.py
+index 1b29a3b0..ad90ec2d 100644
+--- a/wifiphisher/common/extensions.py
++++ b/wifiphisher/common/extensions.py
+@@ -134,6 +134,10 @@ def _channel_hop(self):
+         .. note: The channel range is between 1 to 13
+         """
+ 
++        # set the current channel to the ap channel
++        self._nm.set_interface_channel(
++            self._interface, int(self._current_channel))
++
+         # if the stop flag not set, change the channel
+         while self._should_continue:
+             for channel in self._channels_to_hop:

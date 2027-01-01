@@ -1,0 +1,32 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 77431945889,
+      "run_id": 26302793786,
+      "workflow_name": "Graph Update: pip in /. #1380323835",
+      "head_branch": "master",
+      "run_url": "https://api.github.com/repos/wifiphisher/wifiphisher/actions/runs/26302793786",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOAXXT5s8AAAASB026oQ",
+      "head_sha": "051f32c5103290441a1a9f886130efe4a2c92cf0",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/actions/jobs/77431945889",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/actions/runs/26302793786/job/77431945889",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-05-22T17:37:37Z",
+      "started_at": "2026-05-22T17:37:41Z",
+      "completed_at": "2026-05-22T17:37:50Z",
+      "name": "update-pip-graph",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/wifiphisher/wifiphisher/check-runs/77431945889",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000000,
+      "runner_name": "GitHub Actions 1000000000",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

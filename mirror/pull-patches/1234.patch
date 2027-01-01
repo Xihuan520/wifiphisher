@@ -1,0 +1,33 @@
+From f3f5c970fa4d706307ccb177a9c8627ec243bdf6 Mon Sep 17 00:00:00 2001
+From: Frederik Lauber <frederik.lauber@icecube.wisc.edu>
+Date: Mon, 23 Dec 2019 00:10:28 +0100
+Subject: [PATCH] Added hotfix for 3.8 due to changed Thread Creation Policy
+
+---
+ wifiphisher/common/phishinghttp.py | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/wifiphisher/common/phishinghttp.py b/wifiphisher/common/phishinghttp.py
+index e1255293..a42843e5 100644
+--- a/wifiphisher/common/phishinghttp.py
++++ b/wifiphisher/common/phishinghttp.py
+@@ -4,15 +4,19 @@
+ import os.path
+ import re
+ import time
++import asyncio
+ 
+ import tornado.ioloop
+ import tornado.web
++import tornado.platform.asyncio
+ import wifiphisher.common.constants as constants
+ import wifiphisher.common.extensions as extensions
+ import wifiphisher.common.uimethods as uimethods
+ import wifiphisher.common.victim as victim
+ from tornado.escape import json_decode
+ 
++asyncio.set_event_loop_policy(tornado.platform.asyncio.AnyThreadEventLoopPolicy())
++
+ hn = logging.NullHandler()
+ hn.setLevel(logging.DEBUG)
+ logging.getLogger('tornado.access').disabled = True

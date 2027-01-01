@@ -99,5 +99,39 @@
     "pinned_comment": null
   },
   "comments": [],
-  "timeline": []
+  "timeline": [
+    {
+      "id": 5614602425,
+      "node_id": "CE_lADOAXXT5s4-wn93zwAAAAFOqAi5",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/5614602425",
+      "actor": {
+        "login": "LizardRoot",
+        "id": 35717598,
+        "node_id": "MDQ6VXNlcjM1NzE3NTk4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/35717598?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/LizardRoot",
+        "html_url": "https://github.com/LizardRoot",
+        "followers_url": "https://api.github.com/users/LizardRoot/followers",
+        "following_url": "https://api.github.com/users/LizardRoot/following{/other_user}",
+        "gists_url": "https://api.github.com/users/LizardRoot/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/LizardRoot/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/LizardRoot/subscriptions",
+        "organizations_url": "https://api.github.com/users/LizardRoot/orgs",
+        "repos_url": "https://api.github.com/users/LizardRoot/repos",
+        "events_url": "https://api.github.com/users/LizardRoot/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/LizardRoot/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2021-11-14T18:49:51Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ]
 }

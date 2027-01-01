@@ -1,0 +1,58 @@
+From a78a61b40ce028613c1560c89fa0d6b5b6bf00d5 Mon Sep 17 00:00:00 2001
+From: Yiannis Zacharioudakis <0xyg3n@users.noreply.github.com>
+Date: Thu, 19 Oct 2017 17:05:20 +0300
+Subject: [PATCH 1/2] Update pywifiphisher.py
+
+Added -cP and --captiveportal arguments for rogue access point with captive portal and internet shared option.
+---
+ wifiphisher/pywifiphisher.py | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 34e2ba2e..55e18a8b 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -55,6 +55,13 @@ def parse_args():
+               "Example: -aI wlan0"
+               )
+     )
++    parser.add_argument(
++		"-cP",
++		"--captiveportal",
++		help=("You can choose if you want to use captiveportal or not. " +
++			  "It also requires --internetinterface -iI "
++			  ),
++                action='store_true')
+     parser.add_argument(
+         "-iI",
+         "--internetinterface",
+
+From a2859c33465f4e3743d4d576d9d3992229d1543e Mon Sep 17 00:00:00 2001
+From: Yiannis Zacharioudakis <0xyg3n@users.noreply.github.com>
+Date: Thu, 19 Oct 2017 17:08:36 +0300
+Subject: [PATCH 2/2] Update opmode.py
+
+Checks if the --captiveportal (-cP) is typed in with --internetinterface (-iI).
+---
+ wifiphisher/common/opmode.py | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index d9e53a97..5abb42d7 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -107,6 +107,14 @@ def _check_args(self, args):
+                 '] --nojamming (-nJ) and --jamminginterface (-jI)'
+                 'cannot work together.')
+ 
++	if args.captiveportal and not args.internetinterface:
++            sys.exit(
++                 '[' +
++                 constants.R +
++                 '-' +
++                 constants.W +
++                '] --captiveportal (-cP) and --internetinterfaces (iI) must work together in order to work')
++        
+         if args.lure10_exploit and args.nojamming:
+             sys.exit(
+                 '[' +

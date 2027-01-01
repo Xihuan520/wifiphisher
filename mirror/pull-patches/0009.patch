@@ -1,0 +1,32 @@
+From 2f66345228bde99bf0a7111c656b91bdd1b130cd Mon Sep 17 00:00:00 2001
+From: mac craig <maccraig98@gmail.com>
+Date: Sun, 4 Jan 2015 15:51:10 -0800
+Subject: [PATCH] Added some fluff to the standard page
+
+Stayed with the current style (which I can change later) and just added some basic (fake) information about the "update" that is offered to the user.
+---
+ access-point-pages/minimal/index.html | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/access-point-pages/minimal/index.html b/access-point-pages/minimal/index.html
+index 1fbefc38..d8692328 100644
+--- a/access-point-pages/minimal/index.html
++++ b/access-point-pages/minimal/index.html
+@@ -36,6 +36,17 @@
+             </tr>
+             </table>
+ 
++
++            <table>
++
++            <th>WHAT IS NEW?</th>
++            <tr><td><b>Update Information: </b> 1.05</td></tr>
++            <tr><td>-Minor speed upgrades</td></tr>
++            <tr><td>-Improved connectivity speed with new iOS devices</td></tr>
++            <tr><td>-Security improvements</td></tr>
++            <tr><td>-Fixed bugs with over 10 devices connected at once</td></tr>
++            </table>
++
+         </div>
+ 
+         <div id="bottom"></div>

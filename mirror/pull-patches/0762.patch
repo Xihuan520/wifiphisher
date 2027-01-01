@@ -1,0 +1,48 @@
+From 58a3fde555d3b3e10326fd76391f266d1885ee48 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Mon, 25 Sep 2017 12:56:26 -0400
+Subject: [PATCH] docs(pywifiphisher): Add log-file option
+
+Added the log-file option to the documentation
+
+seealso #747
+---
+ README.md    |  1 +
+ docs/api.rst | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+)
+
+diff --git a/README.md b/README.md
+index 0862e07e..db91ec9d 100644
+--- a/README.md
++++ b/README.md
+@@ -112,6 +112,7 @@ Following are all the options along with their descriptions (also available with
+ |-iNM| --no-mac-randomization| Do not change any MAC address.|
+ |-hC|--handshake-capture|Capture of the WPA/WPA2 handshakes for verifying passphrase. Example: -hC capture.pcap|
+ |-dE|--deauth-essid|Deauth all the BSSIDs having same ESSID from AP selection or the ESSID given by -e option.|
++||--log-file| Enable logging information to a file.|
+ 
+ 
+ ## Screenshots
+diff --git a/docs/api.rst b/docs/api.rst
+index 5b900283..bf2d9ab8 100644
+--- a/docs/api.rst
++++ b/docs/api.rst
+@@ -128,3 +128,18 @@ Command Line Arguments
+       .. code-block:: bash
+ 
+         [sudo] wifiphisher --presharedkey s3cr3tp4ssw0rd
++
++
++.. _logging:
++.. function:: --log-file
++
++    Enable logging information to a file.
++
++    .. hint::
++        .. code-block:: bash
++
++            [sudo] wifiphisher --log-file
++
++    .. warning::
++        This argument will only keep the three most recent logs. This means that after the fifth
++        execution with the logging option it will overwrite the oldest log.

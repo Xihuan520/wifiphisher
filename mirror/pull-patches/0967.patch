@@ -1,0 +1,148 @@
+From 1aa9185106f033f29f3485ccb184941dd69afb77 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Fri, 13 Jul 2018 12:47:47 -0400
+Subject: [PATCH] refactor:firewall module
+
+Applied the follwoing to the firewall module:
+	* add function type annotations
+	* remove excess documenation
+	* improve command execution
+---
+ wifiphisher/common/firewall.py  | 90 ++++++++++++++++++---------------
+ wifiphisher/common/utilities.py | 26 ++++++++++
+ 2 files changed, 76 insertions(+), 40 deletions(-)
+ create mode 100644 wifiphisher/common/utilities.py
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index 423aeb80..3600e519 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -1,46 +1,56 @@
+-#pylint: skip-file
+-import subprocess
+-from wifiphisher.common.constants import *
++"""Serves as an abstraction layer in front of iptables."""
++
++from __future__ import (absolute_import, division, print_function,
++                        unicode_literals)
++from wifiphisher.common.constants import (NETWORK_GW_IP, SSL_PORT, PORT)
++from wifiphisher.common.utilities import execute_commands
+ 
+ 
+ class Fw():
+-    def __init__(self):
+-        pass
+-
+-    def nat(self, internal_interface, external_interface):
+-        subprocess.call(
+-            ('iptables -t nat -A POSTROUTING -o %s -j MASQUERADE' %
+-             (external_interface, )),
+-            shell=True)
+-
+-        subprocess.call(
+-            ('iptables -A FORWARD -i %s -o %s -j ACCEPT' %
+-             (internal_interface, external_interface)),
+-            shell=True)
+-
+-    def clear_rules(self):
+-        subprocess.call('iptables -F', shell=True)
+-        subprocess.call('iptables -X', shell=True)
+-        subprocess.call('iptables -t nat -F', shell=True)
+-        subprocess.call('iptables -t nat -X', shell=True)
+-
+-    def redirect_requests_localhost(self):
+-        subprocess.call(
+-            ('iptables -t nat -A PREROUTING -p tcp --dport 80 -j DNAT --to-destination %s:%s'
+-             % (NETWORK_GW_IP, PORT)),
+-            shell=True)
+-        subprocess.call(
+-            ('iptables -t nat -A PREROUTING -p udp --dport 53 -j DNAT --to-destination %s:%s'
+-             % (NETWORK_GW_IP, 53)),
+-            shell=True)
+-        subprocess.call(
+-            ('iptables -t nat -A PREROUTING -p tcp --dport 53 -j DNAT --to-destination %s:%s'
+-             % (NETWORK_GW_IP, 53)),
+-            shell=True)
+-        subprocess.call(
+-            ('iptables -t nat -A PREROUTING -p tcp --dport 443 -j DNAT --to-destination %s:%s'
+-             % (NETWORK_GW_IP, SSL_PORT)),
+-            shell=True)
++    """Handles all iptables operations."""
++
++    @staticmethod
++    def nat(internal_interface, external_interface):
++        # type: (str, str) -> None
++        """Do NAT."""
++        execute_commands([
++            "iptables -t nat -A POSTROUTING -o {} -j MASQUERADE".format(
++                external_interface),
++            "iptables -A FORWARD -i {} -o {} -j ACCEPT".format(
++                internal_interface, external_interface)
++        ])
++
++    @staticmethod
++    def clear_rules():
++        # type: () -> None
++        """Clear all rules."""
++        execute_commands([
++            "iptables -F", "iptables -X", "iptables -t nat -F",
++            "iptables -t nat -X"
++        ])
++
++    @staticmethod
++    def redirect_requests_localhost():
++        # type: () -> None
++        """Redirect HTTP, HTTPS & DNS requests to localhost.
++
++        Redirect the following requests to localhost:
++            * HTTP (Port 80)
++            * HTTPS (Port 443)
++            * DNS (Port 53)
++        """
++        execute_commands([
++            "iptables -t nat -A PREROUTING -p tcp --dport 80 -j DNAT"
++            "--to-destination {}:{}".format(NETWORK_GW_IP, PORT),
++            "iptables -t nat -A PREROUTING -p udp --dport 53 -j DNAT"
++            "--to-destination {}:{}".format(NETWORK_GW_IP, 53),
++            "iptables -t nat -A PREROUTING -p tcp --dport 53 -j DNAT"
++            "--to-destination {}:{}".format(NETWORK_GW_IP, 53),
++            "iptables -t nat -A PREROUTING -p tcp --dport 443 -j DNAT"
++            "--to-destination {}:{}".format(NETWORK_GW_IP, SSL_PORT)
++        ])
+ 
+     def on_exit(self):
++        # type: () -> None
++        """Start the clean up."""
+         self.clear_rules()
+diff --git a/wifiphisher/common/utilities.py b/wifiphisher/common/utilities.py
+new file mode 100644
+index 00000000..4ee7d432
+--- /dev/null
++++ b/wifiphisher/common/utilities.py
+@@ -0,0 +1,26 @@
++"""Host common and generic functions.
++
++Host all the common and generic functions that are used throughout
++the project.
++
++"""
++
++from __future__ import (absolute_import, division, print_function,
++                        unicode_literals)
++from logging import getLogger
++from subprocess import (PIPE, Popen)
++from wifiphisher.common.constants import DN
++
++# pylint: disable=C0103
++logger = getLogger(__name__)
++
++
++def execute_commands(commands):
++    # type: (List[str]) -> None
++    """Execute each command and log any errors."""
++    for command in commands:
++        _, error = Popen(command.split(), stderr=PIPE, stdout=DN).communicate()
++        if error:
++            logger.error(
++                "{command} has failed with the following error:\n{error}".
++                format(command=command, error=error))

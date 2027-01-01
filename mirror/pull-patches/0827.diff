@@ -1,0 +1,124 @@
+diff --git a/tests/test_interfaces.py b/tests/test_interfaces.py
+index dd16bd7a..08281d6d 100644
+--- a/tests/test_interfaces.py
++++ b/tests/test_interfaces.py
+@@ -1053,11 +1053,9 @@ def test_set_interface_unexpected_error(self, pyw):
+         self.network_manager._name_to_object[interface_name] = adapter
+         self.network_manager._active.add(interface_name)
+ 
+-        with self.assertRaises(pyric.error) as error:
++        with self.assertRaises(interfaces.InvalidMacAddressError):
+             self.network_manager.set_interface_mac(interface_name, mac_address)
+ 
+-        self.assertEqual(error.exception[0], 5534, "Unexpected error")
+-
+     @mock.patch("wifiphisher.common.interfaces.pyw")
+     def test_set_interface_mac_random_none(self, pyw):
+         """
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 15324691..23c44ed6 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -483,6 +483,7 @@ def set_interface_mac(self, interface_name, mac_address):
+         :rtype: None
+         .. note: This method will set the interface to managed mode
+         """
++        self._name_to_object[interface_name].mac_address = mac_address
+         card = self._name_to_object[interface_name].card
+         self.set_interface_mode(interface_name, "managed")
+ 
+@@ -492,10 +493,7 @@ def set_interface_mac(self, interface_name, mac_address):
+             pyw.macset(card, mac_address)
+         # make sure to catch an invalid mac address
+         except pyric.error as error:
+-            if error[0] == 22:
+-                raise InvalidMacAddressError(mac_address)
+-            else:
+-                raise
++            raise InvalidMacAddressError(mac_address)
+ 
+     def get_interface_mac(self, interface_name):
+         """
+@@ -528,8 +526,6 @@ def set_interface_mac_random(self, interface_name):
+ 
+         # generate a new mac address and set it to adapter's new address
+         new_mac_address = generate_random_address()
+-        self._name_to_object[interface_name].mac_address = new_mac_address
+-
+         # change the mac address of adapter
+         self.set_interface_mac(interface_name, new_mac_address)
+ 
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 3988a6c8..4c3f9275 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -259,6 +259,25 @@ def stop(self):
+         print '[' + R + '!' + W + '] Closing'
+         sys.exit(0)
+ 
++    def try_change_mac(self, iface_name, mac_address=None):
++        """
++        :param self: A WifiphisherEngine object
++        :param iface_name: Name of an interface
++        :param mac_addr: A MAC address
++        :type self: WifiphisherEngine
++        :type iface_name: str
++        :type mac_address:str
++        :return: None
++        :rtype: None
++        """
++        try:
++            if mac_address is not None:
++                self.network_manager.set_interface_mac(iface_name, mac_address)
++            else:
++                self.network_manager.set_interface_mac_random(iface_name)
++        except interfaces.InvalidMacAddressError as err:
++            print("[{0}!{1}] {2}").format(R, W, err)
++
+     def start(self):
+ 
+         # Parse args
+@@ -327,16 +346,14 @@ def start(self):
+                 # randomize the mac addresses
+                 if not args.no_mac_randomization:
+                     if args.mac_ap_interface:
+-                        self.network_manager.set_interface_mac(
+-                            ap_iface, args.mac_ap_interface)
++                        self.try_change_mac(ap_iface, args.mac_ap_interface)
+                     else:
+-                        self.network_manager.set_interface_mac_random(ap_iface)
++                        self.try_change_mac(ap_iface)
+                     if args.mac_extensions_interface:
+-                        self.network_manager.set_interface_mac(
+-                            mon_iface, args.mac_deauth_interface)
++                        self.try_change_mac(mon_iface,
++                                            args.mac_extensions_interface)
+                     else:
+-                        self.network_manager.set_interface_mac_random(
+-                            mon_iface)
++                        self.try_change_mac(mon_iface)
+             if not self.opmode.extensions_enabled():
+                 if args.apinterface:
+                     if self.network_manager.is_interface_valid(
+@@ -348,19 +365,15 @@ def start(self):
+ 
+                 if not args.no_mac_randomization:
+                     if args.mac_ap_interface:
+-                        self.network_manager.set_interface_mac(
+-                            ap_iface, args.mac_ap_interface)
++                        self.try_change_mac(ap_iface, args.mac_ap_interface)
+                     else:
+-                        self.network_manager.set_interface_mac_random(ap_iface)
++                        self.try_change_mac(ap_iface)
+ 
+                 print(
+                     "[{0}+{1}] Selecting {0}{2}{1} interface for creating the "
+                     "rogue Access Point").format(G, W, ap_iface)
+                 logger.info("Selecting {} interface for rouge access point"
+                             .format(ap_iface))
+-                # randomize the mac addresses
+-                if not args.no_mac_randomization:
+-                    self.network_manager.set_interface_mac_random(ap_iface)
+ 
+             # make sure interfaces are not blocked
+             logger.info("Unblocking interfaces")

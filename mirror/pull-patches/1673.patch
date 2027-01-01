@@ -1,0 +1,591 @@
+From 7b24c05d491016ccfdaceba0a0667bd3dc06d577 Mon Sep 17 00:00:00 2001
+From: Gateston Johns <gateston136@gmail.com>
+Date: Fri, 6 Dec 2024 18:03:44 -0500
+Subject: [PATCH 1/7] edit README.md
+
+---
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/README.md b/README.md
+index bde67dfa..b85f9ff3 100644
+--- a/README.md
++++ b/README.md
+@@ -5,6 +5,8 @@
+ 
+ <p align="center"><img src="https://wifiphisher.github.io/wifiphisher/wifiphisher.png" /></p>
+ 
++### Gateston's Fork
++
+ ## About
+ <a href="https://wifiphisher.org">Wifiphisher</a> is a rogue Access Point framework for conducting red team engagements or Wi-Fi security testing. Using Wifiphisher, penetration testers can easily achieve a man-in-the-middle position against wireless clients by performing targeted Wi-Fi association attacks. Wifiphisher can be further used to mount victim-customized web phishing attacks against the connected clients in order to capture credentials (e.g. from third party login pages or WPA/WPA2 Pre-Shared Keys) or infect the victim stations with malwares.
+ 
+
+From 25595a383aa1e1502fee32cb37f627aef1bc2d97 Mon Sep 17 00:00:00 2001
+From: Gateston Johns <gateston136@gmail.com>
+Date: Fri, 6 Dec 2024 18:04:59 -0500
+Subject: [PATCH 2/7] revert README edit
+
+---
+ README.md | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/README.md b/README.md
+index b85f9ff3..bde67dfa 100644
+--- a/README.md
++++ b/README.md
+@@ -5,8 +5,6 @@
+ 
+ <p align="center"><img src="https://wifiphisher.github.io/wifiphisher/wifiphisher.png" /></p>
+ 
+-### Gateston's Fork
+-
+ ## About
+ <a href="https://wifiphisher.org">Wifiphisher</a> is a rogue Access Point framework for conducting red team engagements or Wi-Fi security testing. Using Wifiphisher, penetration testers can easily achieve a man-in-the-middle position against wireless clients by performing targeted Wi-Fi association attacks. Wifiphisher can be further used to mount victim-customized web phishing attacks against the connected clients in order to capture credentials (e.g. from third party login pages or WPA/WPA2 Pre-Shared Keys) or infect the victim stations with malwares.
+ 
+
+From bf20692a9ef39d95f3da19474ea9918cd8ab1936 Mon Sep 17 00:00:00 2001
+From: Gateston Johns <gateston136@gmail.com>
+Date: Fri, 6 Dec 2024 20:30:26 -0500
+Subject: [PATCH 3/7] use pyproject.toml
+
+---
+ README.md      |  2 +-
+ pyproject.toml | 56 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 57 insertions(+), 1 deletion(-)
+ create mode 100644 pyproject.toml
+
+diff --git a/README.md b/README.md
+index bde67dfa..e9162685 100644
+--- a/README.md
++++ b/README.md
+@@ -73,7 +73,7 @@ To install the latest development version type the following commands:
+ ```bash
+ git clone https://github.com/wifiphisher/wifiphisher.git # Download the latest revision
+ cd wifiphisher # Switch to tool's directory
+-sudo python setup.py install # Install any dependencies
++pip install . # Install the package and dependencies
+ ```
+ 
+ Alternatively, you can download the latest stable version from the <a href="https://github.com/wifiphisher/wifiphisher/releases">Releases page</a>.
+diff --git a/pyproject.toml b/pyproject.toml
+new file mode 100644
+index 00000000..69dd7f70
+--- /dev/null
++++ b/pyproject.toml
+@@ -0,0 +1,56 @@
++[build-system]
++requires = ["hatchling"]
++build-backend = "hatchling.build"
++
++[project]
++name = "wifiphisher"
++version = "1.4"
++description = "Automated phishing attacks against WiFi networks"
++readme = "README.md"
++license = {text = "GPL-3.0-or-later"}
++requires-python = ">=3.7"
++authors = [
++    {name = "Wifiphisher Project", email = "info@wifiphisher.org"},
++]
++keywords = ["wifi", "wireless", "security", "phishing"]
++classifiers = [
++    "Development Status :: 5 - Production/Stable",
++    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
++    "Natural Language :: English",
++    "Operating System :: Unix",
++    "Programming Language :: Python :: 3.7",
++    "Programming Language :: Python :: 3.8",
++    "Programming Language :: Python :: 3.9",
++    "Programming Language :: Python :: 3.10",
++    "Topic :: Security",
++    "Topic :: System :: Networking",
++]
++dependencies = [
++    "scapy>=2.4.3",
++    "PyRIC>=0.1.6.3",
++    "tornado>=6.0.3",
++    "dbus-python>=1.2.16",
++    "pbkdf2>=1.3",
++    "roguehostapd>=1.2.3",
++    "pyric>=0.1.6.3",
++    "distro>=1.7.0",
++]
++
++[project.urls]
++Homepage = "https://wifiphisher.org"
++Documentation = "https://wifiphisher.readthedocs.io/"
++Repository = "https://github.com/wifiphisher/wifiphisher.git"
++Issues = "https://github.com/wifiphisher/wifiphisher/issues"
++
++[project.scripts]
++wifiphisher = "wifiphisher.pywifiphisher:run"
++
++[tool.hatch.build]
++include = [
++    "wifiphisher/**/*.py",
++    "wifiphisher/data/**/*",
++]
++exclude = [
++    "**/__pycache__",
++    "**/*.pyc",
++] 
+\ No newline at end of file
+
+From c6b76749918189f0e25a41417c06d2b8b2e38e84 Mon Sep 17 00:00:00 2001
+From: Gateston Johns <gateston136@gmail.com>
+Date: Fri, 6 Dec 2024 20:33:29 -0500
+Subject: [PATCH 4/7] setup update
+
+---
+ build.py       |  13 ++++++
+ pre_install.py | 116 +++++++++++++++++++++++++++++++++++++++++++++++++
+ pyproject.toml |   7 ++-
+ 3 files changed, 135 insertions(+), 1 deletion(-)
+ create mode 100644 build.py
+ create mode 100644 pre_install.py
+
+diff --git a/build.py b/build.py
+new file mode 100644
+index 00000000..6da804b4
+--- /dev/null
++++ b/build.py
+@@ -0,0 +1,13 @@
++from hatchling.builders.hooks.plugin.interface import BuildHookInterface
++import subprocess
++import sys
++
++class CustomBuildHook(BuildHookInterface):
++    def initialize(self, version, build_data):
++        """Run pre-installation checks before build"""
++        try:
++            # Run the pre-installation checks
++            subprocess.run([sys.executable, 'pre_install.py'], check=True)
++        except subprocess.CalledProcessError as e:
++            # If checks fail, abort the build
++            sys.exit(1) 
+\ No newline at end of file
+diff --git a/pre_install.py b/pre_install.py
+new file mode 100644
+index 00000000..7d4df10a
+--- /dev/null
++++ b/pre_install.py
+@@ -0,0 +1,116 @@
++#!/usr/bin/env python3
++
++import os
++import sys
++import shutil
++import tempfile
++import distutils.sysconfig
++import distutils.ccompiler
++from distutils.errors import CompileError, LinkError
++from textwrap import dedent
++
++# Code for checking if libnl-dev and libnl-genl-dev exist
++LIBNL_CODE = dedent("""
++#include <netlink/netlink.h>
++#include <netlink/genl/genl.h>
++int main(int argc, char* argv[])
++{
++   struct nl_msg *testmsg;
++   testmsg = nlmsg_alloc();
++   nlmsg_free(testmsg);
++   return 0;
++}
++""")
++
++# Code for checking if openssl library exist
++OPENSSL_CODE = dedent("""
++#include <openssl/ssl.h>
++#include <openssl/err.h>
++int main(int argc, char* argv[])
++{
++    SSL_load_error_strings();
++    return 0;
++}
++""")
++
++LIBNAME_CODE_DICT = {
++    "netlink": LIBNL_CODE,
++    "openssl": OPENSSL_CODE
++}
++
++def check_required_library(libname, libraries=None, include_dir=None):
++    """
++    Check if the required shared library exists
++
++    :param libname: The name of shared library
++    :type libname: str
++    :return True if the required shared lib exists else false
++    :rtype: bool
++    """
++    build_success = True
++    tmp_dir = tempfile.mkdtemp(prefix='tmp_' + libname + '_')
++    bin_file_name = os.path.join(tmp_dir, 'test_' + libname)
++    file_name = bin_file_name + '.c'
++    with open(file_name, 'w') as filep:
++        filep.write(LIBNAME_CODE_DICT[libname])
++    compiler = distutils.ccompiler.new_compiler()
++    distutils.sysconfig.customize_compiler(compiler)
++    try:
++        compiler.link_executable(
++            compiler.compile([file_name],
++                             include_dirs=include_dir),
++            bin_file_name,
++            libraries=libraries,
++        )
++    except CompileError:
++        build_success = False
++    except LinkError:
++        build_success = False
++    finally:
++        shutil.rmtree(tmp_dir)
++    if build_success:
++        return True
++    err_msg = "The development package for " + \
++               libname + " is required " + \
++               "for the compilation of roguehostapd. " + \
++               "Please install it and " + \
++               "rerun the script (e.g. on Debian-based systems " \
++               "run: apt-get install " 
++    if libname == "openssl":
++        err_msg += "libssl-dev"
++    else:
++        err_msg += "libnl-3-dev libnl-genl-3-dev"
++    sys.exit(err_msg)
++
++def check_dnsmasq():
++    """
++    Try to install dnsmasq on host machine if not present.
++
++    :return: None
++    :rtype: None
++    """
++    if not os.path.isfile("/usr/sbin/dnsmasq"):
++        sys.exit("dnsmasq not found in /usr/sbin/dnsmasq. " + 
++              "Please install dnsmasq and rerun the script " +
++              "(e.g. on Debian-based systems: " +
++              "apt-get install dnsmasq)")
++
++def main():
++    """Run all pre-installation checks"""
++    # Check Python version
++    if sys.version_info[0] < 3:
++        sys.exit("Please use Python 3 to install Wifiphisher.")
++
++    # Check for required system dependencies
++    check_dnsmasq()
++    
++    LIB_NL3_PATH = '/usr/include/libnl3'
++    LIB_SSL_PATH = '/usr/include/openssl'
++    
++    check_required_library("netlink", ["nl-3", "nl-genl-3"],
++                           [LIB_NL3_PATH])
++    check_required_library("openssl", ["ssl"],
++                           [LIB_SSL_PATH])
++
++if __name__ == "__main__":
++    main() 
+\ No newline at end of file
+diff --git a/pyproject.toml b/pyproject.toml
+index 69dd7f70..0912d75b 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -49,8 +49,13 @@ wifiphisher = "wifiphisher.pywifiphisher:run"
+ include = [
+     "wifiphisher/**/*.py",
+     "wifiphisher/data/**/*",
++    "pre_install.py",
++    "build.py"
+ ]
+ exclude = [
+     "**/__pycache__",
+     "**/*.pyc",
+-] 
+\ No newline at end of file
++]
++
++[tool.hatch.build.hooks.custom]
++path = "build.py" 
+\ No newline at end of file
+
+From 7e4dbd864b48e838f685c6b5efbd0559b61689a0 Mon Sep 17 00:00:00 2001
+From: gatestonjohns <gateston136@gmail.com>
+Date: Sat, 7 Dec 2024 02:26:55 +0000
+Subject: [PATCH 5/7] updating installation method
+
+---
+ pre_install.py | 26 ++++++++++++++++++--------
+ pyproject.toml |  9 +++++++--
+ 2 files changed, 25 insertions(+), 10 deletions(-)
+
+diff --git a/pre_install.py b/pre_install.py
+index 7d4df10a..111052e6 100644
+--- a/pre_install.py
++++ b/pre_install.py
+@@ -4,11 +4,23 @@
+ import sys
+ import shutil
+ import tempfile
+-import distutils.sysconfig
+-import distutils.ccompiler
+-from distutils.errors import CompileError, LinkError
+ from textwrap import dedent
+ 
++# Try to use setuptools instead of distutils
++try:
++    from setuptools import ccompiler
++    from setuptools.sysconfig import customize_compiler
++except ImportError:
++    try:
++        from distutils import ccompiler
++        from distutils.sysconfig import customize_compiler
++    except ImportError:
++        import sysconfig
++        from distutils import ccompiler
++        def customize_compiler(compiler):
++            sysconfig.get_config_vars()
++            compiler.set_include_dirs([sysconfig.get_path('include')])
++
+ # Code for checking if libnl-dev and libnl-genl-dev exist
+ LIBNL_CODE = dedent("""
+ #include <netlink/netlink.h>
+@@ -53,8 +65,8 @@ def check_required_library(libname, libraries=None, include_dir=None):
+     file_name = bin_file_name + '.c'
+     with open(file_name, 'w') as filep:
+         filep.write(LIBNAME_CODE_DICT[libname])
+-    compiler = distutils.ccompiler.new_compiler()
+-    distutils.sysconfig.customize_compiler(compiler)
++    compiler = ccompiler.new_compiler()
++    customize_compiler(compiler)
+     try:
+         compiler.link_executable(
+             compiler.compile([file_name],
+@@ -62,9 +74,7 @@ def check_required_library(libname, libraries=None, include_dir=None):
+             bin_file_name,
+             libraries=libraries,
+         )
+-    except CompileError:
+-        build_success = False
+-    except LinkError:
++    except Exception:  # Changed to catch any compilation/linking error
+         build_success = False
+     finally:
+         shutil.rmtree(tmp_dir)
+diff --git a/pyproject.toml b/pyproject.toml
+index 0912d75b..7d58f149 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,9 @@
+ [build-system]
+-requires = ["hatchling"]
++requires = [
++    "hatchling",
++    "setuptools>=61.0",
++    "wheel"
++]
+ build-backend = "hatchling.build"
+ 
+ [project]
+@@ -31,9 +35,10 @@ dependencies = [
+     "tornado>=6.0.3",
+     "dbus-python>=1.2.16",
+     "pbkdf2>=1.3",
+-    "roguehostapd>=1.2.3",
++    "roguehostapd==1.1.2",
+     "pyric>=0.1.6.3",
+     "distro>=1.7.0",
++    "setuptools>=61.0",
+ ]
+ 
+ [project.urls]
+
+From ca256b78b52b17cdd838e7ba49eb2c48b23e57d1 Mon Sep 17 00:00:00 2001
+From: gatestonjohns <gateston136@gmail.com>
+Date: Sat, 7 Dec 2024 02:34:46 +0000
+Subject: [PATCH 6/7] noting dependency issues
+
+---
+ README.md | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
+diff --git a/README.md b/README.md
+index e9162685..7ade1c2d 100644
+--- a/README.md
++++ b/README.md
+@@ -185,3 +185,36 @@ Wifiphisher's current version is **1.4**. You can download the latest release fr
+ <b>Note</b>: Be aware of sites pretending to be related with the Wifiphisher Project. They may be delivering malware.
+ 
+ For Wifiphisher news, follow us on <a href="https://www.twitter.com/wifiphisher">Twitter</a> or like us on <a href="https://www.facebook.com/Wifiphisher-129914317622032/">Facebook</a>.
++
++## Dependency Error Resolution
++
++When installing Wifiphisher on newer Python versions (3.12+), you might encounter some dependency errors. Here are the required fixes:
++
++1. In `roguehostapd/roguehostapd/config/hostapdconfig.py`, update the Python 3 import case to:
++```python
++try:
++    from configparser import ConfigParser as SafeConfigParser  # Python 3
++except ImportError:
++    from ConfigParser import SafeConfigParser  # Python 2
++```
++
++2. In `pyric/utils/rfkill.py`, change two lines from using string mode to binary mode:
++```python
++# Change line 104 from:
++fout = open(dpath, 'w')
++# to:
++fout = open(dpath, 'wb')
++
++# Change line 135 from:
++fout = open(dpath, 'w')
++# to:
++fout = open(dpath, 'wb')
++```
++
++These changes are necessary due to:
++- SafeConfigParser being renamed to ConfigParser in newer Python versions
++- rfkill requiring binary mode for writing to device paths
++
++After making these changes, the installation should proceed without errors.
++
++
+
+From 16483d1333241efcbf03f0a30544ad5874bbedbf Mon Sep 17 00:00:00 2001
+From: gatestonjohns <gateston136@gmail.com>
+Date: Mon, 9 Dec 2024 20:26:28 +0000
+Subject: [PATCH 7/7] fixing interface capability assessment logic
+
+---
+ wifiphisher/common/interfaces.py | 44 +++++++++++++++++++++++++-------
+ wifiphisher/common/opmode.py     | 14 +++++-----
+ 2 files changed, 42 insertions(+), 16 deletions(-)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 75b00f25..f623776c 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -762,17 +762,34 @@ def on_exit(self):
+ 
+ def is_add_vif_required(main_interface, internet_interface, wpspbc_assoc_interface):
+     """
+-    Return the card if only that card support both monitor and ap
++    Return the card if only that card support both monitor and ap simultaneously
+     :param args: Arguemnt from pywifiphisher
+     :type args: parse.args
+     :return: tuple of card and is_frequency_hop_allowed
+     :rtype: tuple
+     """
+ 
++    def can_use_modes_simultaneously(card):
++        """Check if the specified card supports AP and monitor modes simultaneously
++        :param card: The network card to check
++        :type card: pyric.pyw.Card
++        """
++        try:
++            # Get valid interface combinations for this card
++            output = subprocess.check_output(['iw', 'phy', f'phy{card.phy}', 'info'], 
++                                          stderr=subprocess.PIPE).decode()
++            # Look for a combination rule that includes both AP and monitor
++            combinations = output.split('valid interface combinations:')[1].split('Device')[0].split('\n\t\t *')
++            for valid_combination in combinations:
++                if 'AP' in valid_combination and 'monitor' in valid_combination:
++                    return True
++            return False
++        except:
++            return False
++
+     def get_perfect_card(phy_map_vifs, vif_score_tups):
+         """
+-        Get the perfect card that both supports ap and monitor when we
+-        have only one phy interface can do that
++        Get the perfect card that both supports ap and monitor simultaneously
+         :param phy_map_vifs: phy number maps to the virtual interfaces
+         :param vif_score_tups: list of tuple containing card and score
+         :type phy_map_vifs: dict
+@@ -786,18 +803,23 @@ def get_perfect_card(phy_map_vifs, vif_score_tups):
+             vif_score_tuple = vif_score_tups[0]
+             card = vif_score_tuple[0]
+             score = vif_score_tuple[1]
+-            # if this card support both monitor and AP mode
+-            if score == 2:
++            # check both score and simultaneous mode support
++            if score == 2 and can_use_modes_simultaneously(card):
+                 return card, True
++            return None, True
+         # case 2 : one phy maps to multiple virtual interfaces
+         # we don't need to create one more virtual interface in this case
+         elif len(phy_map_vifs) == 1 and len(list(phy_map_vifs.values())[0]) > 1:
+-            return None, True
++            if can_use_modes_simultaneously(vif_score_tups[0][0]):
++                return vif_score_tups[0][0], True
++            else:
++                return None, True
+         # case 3 : we have multiple phy interfaces but only
+         # one card support both monitor and AP and the other
+         # ones just support the managed mode only
+         elif len(phy_map_vifs) > 1:
+-            if vif_score_tups[0][1] == 2 and vif_score_tups[1][1] == 0:
++            if vif_score_tups[0][1] == 2 and vif_score_tups[1][1] == 0 and \
++               can_use_modes_simultaneously(vif_score_tups[0][0]):
+                 return vif_score_tups[0][0], True
+         return None, False
+ 
+@@ -824,7 +846,11 @@ def get_perfect_card(phy_map_vifs, vif_score_tups):
+ 
+         phy_to_vifs[phy_number].append((card, score))
+     # each phy number map to a sublist containing (card, score)
+-    vif_score_tuples = [sublist[0] for sublist in list(phy_to_vifs.values())]
++    vif_score_tuples = vif_score_tuples = [
++                            card_score 
++                            for phy_interface_tups in phy_to_vifs.values() 
++                            for card_score in phy_interface_tups
++                        ]
+     # sort with score
+     vif_score_tuples = sorted(vif_score_tuples, key=lambda tup: -tup[1])
+     use_one_phy = False
+@@ -832,7 +858,7 @@ def get_perfect_card(phy_map_vifs, vif_score_tups):
+     if main_interface:
+         card = pyw.getcard(main_interface)
+         phy_number = card.phy
+-        if phy_to_vifs[card.phy][0][1] == 2:
++        if phy_to_vifs[card.phy][0][1] == 2 and can_use_modes_simultaneously(card):
+             perfect_card = card
+             use_one_phy = True
+         else:
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index ff032b9d..c683452f 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -50,10 +50,10 @@ def initialize(self, args):
+         :rtype: None
+         """
+ 
++        self._check_args(args)
+         self._perfect_card, self._use_one_phy =\
+             interfaces.is_add_vif_required(args.interface, 
+                     args.internetinterface, args.wpspbc_assoc_interface)
+-        self._check_args(args)
+ 
+     def _check_args(self, args):
+         """
+@@ -224,12 +224,12 @@ def set_opmode(self, args, network_manager):
+                     self.op_mode = constants.OP_MODE1
+                     logger.info("Starting OP_MODE1 (0x1)")
+             else:
+-                # TODO: We should not add any vifs here.
+-                # These should happen after the interface 
+-                # checks in main engine
+-                if self._perfect_card is not None:
+-                    network_manager.add_virtual_interface(self._perfect_card)
+-                # check if there is WPS association interface
++                # If we're using one card, it must support simultaneous AP and Monitor modes
++                if self._perfect_card is None:
++                    sys.exit('[' + constants.R + '-' + constants.W + 
++                        '] Your wireless card does not support running AP and Monitor modes simultaneously. ' +
++                        'Either use two wireless cards, or run without extensions using --noextensions')
++
+                 if args.wpspbc_assoc_interface:
+                     self.op_mode = constants.OP_MODE8
+                     logger.info("Starting OP_MODE8 (0x8)")

@@ -79,5 +79,75 @@
     "pinned_comment": null
   },
   "comments": [],
-  "timeline": []
+  "timeline": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/2543417981",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/issues/1674#issuecomment-2543417981",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1674",
+      "id": 2543417981,
+      "node_id": "IC_kwDOAXXT5s6XmXp9",
+      "user": {
+        "login": "ramyshafiq",
+        "id": 180269365,
+        "node_id": "U_kgDOCr6xNQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/180269365?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ramyshafiq",
+        "html_url": "https://github.com/ramyshafiq",
+        "followers_url": "https://api.github.com/users/ramyshafiq/followers",
+        "following_url": "https://api.github.com/users/ramyshafiq/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ramyshafiq/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ramyshafiq/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ramyshafiq/subscriptions",
+        "organizations_url": "https://api.github.com/users/ramyshafiq/orgs",
+        "repos_url": "https://api.github.com/users/ramyshafiq/repos",
+        "events_url": "https://api.github.com/users/ramyshafiq/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ramyshafiq/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2024-12-15T02:30:02Z",
+      "updated_at": "2024-12-15T02:30:02Z",
+      "body": "unrecognized arguments: --kali",
+      "author_association": "NONE",
+      "pin": null,
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/2543417981/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "ramyshafiq",
+        "id": 180269365,
+        "node_id": "U_kgDOCr6xNQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/180269365?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ramyshafiq",
+        "html_url": "https://github.com/ramyshafiq",
+        "followers_url": "https://api.github.com/users/ramyshafiq/followers",
+        "following_url": "https://api.github.com/users/ramyshafiq/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ramyshafiq/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ramyshafiq/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ramyshafiq/subscriptions",
+        "organizations_url": "https://api.github.com/users/ramyshafiq/orgs",
+        "repos_url": "https://api.github.com/users/ramyshafiq/repos",
+        "events_url": "https://api.github.com/users/ramyshafiq/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ramyshafiq/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    }
+  ]
 }

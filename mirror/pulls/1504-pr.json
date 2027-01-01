@@ -73,8 +73,196 @@
     "performed_via_github_app": null,
     "state_reason": null
   },
-  "comments": [],
-  "timeline": [],
+  "comments": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1071712244",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1504#issuecomment-1071712244",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1504",
+      "id": 1071712244,
+      "node_id": "IC_kwDOAXXT5s4_4Qf0",
+      "user": {
+        "login": "ParisPantoulas",
+        "id": 47350548,
+        "node_id": "MDQ6VXNlcjQ3MzUwNTQ4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/47350548?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ParisPantoulas",
+        "html_url": "https://github.com/ParisPantoulas",
+        "followers_url": "https://api.github.com/users/ParisPantoulas/followers",
+        "following_url": "https://api.github.com/users/ParisPantoulas/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ParisPantoulas/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ParisPantoulas/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ParisPantoulas/subscriptions",
+        "organizations_url": "https://api.github.com/users/ParisPantoulas/orgs",
+        "repos_url": "https://api.github.com/users/ParisPantoulas/repos",
+        "events_url": "https://api.github.com/users/ParisPantoulas/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ParisPantoulas/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2022-03-17T22:44:32Z",
+      "updated_at": "2022-03-17T22:44:32Z",
+      "body": "Hi, related to that problem I have created the pr #1256 in which i have included some upgrades for Windows, MacOS and iOS and the variable _resolvedOs_ is no longer used.",
+      "author_association": "CONTRIBUTOR",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1071712244/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    }
+  ],
+  "timeline": [
+    {
+      "sha": "a0a34eda2bb981b9107838e58a53023822311713",
+      "node_id": "C_kwDOAXXT5toAKGEwYTM0ZWRhMmJiOTgxYjkxMDc4MzhlNThhNTMwMjM4MjIzMTE3MTM",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/a0a34eda2bb981b9107838e58a53023822311713",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/a0a34eda2bb981b9107838e58a53023822311713",
+      "author": {
+        "name": "Victor Ramos Mello",
+        "email": "772792+m0nad@users.noreply.github.com",
+        "date": "2022-02-18T12:38:31Z"
+      },
+      "committer": {
+        "name": "Victor Ramos Mello",
+        "email": "772792+m0nad@users.noreply.github.com",
+        "date": "2022-02-18T12:38:31Z"
+      },
+      "tree": {
+        "sha": "da250d7bd479180700c22d76d02379f65c2a9595",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/da250d7bd479180700c22d76d02379f65c2a9595"
+      },
+      "message": "Fix WiFi Connect's OS Detection issue\n\nJavascript from the WiFI Connect Plugin presents the iOS page independent of the OS used. This commit fixes this.",
+      "parents": [
+        {
+          "sha": "90b095a7f66ecdab167af2e857196ae0d9702aed",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/90b095a7f66ecdab167af2e857196ae0d9702aed",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/90b095a7f66ecdab167af2e857196ae0d9702aed"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "34a058caed3dd1997d636e7cc3bb54f14b4b99e9",
+      "node_id": "C_kwDOAXXT5toAKDM0YTA1OGNhZWQzZGQxOTk3ZDYzNmU3Y2MzYmI1NGYxNGI0Yjk5ZTk",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/34a058caed3dd1997d636e7cc3bb54f14b4b99e9",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/34a058caed3dd1997d636e7cc3bb54f14b4b99e9",
+      "author": {
+        "name": "Victor Ramos Mello",
+        "email": "772792+m0nad@users.noreply.github.com",
+        "date": "2022-02-19T14:50:51Z"
+      },
+      "committer": {
+        "name": "Victor Ramos Mello",
+        "email": "772792+m0nad@users.noreply.github.com",
+        "date": "2022-02-19T14:50:51Z"
+      },
+      "tree": {
+        "sha": "a03fa116e1ff29429f82686b832b66dd5838eb43",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/a03fa116e1ff29429f82686b832b66dd5838eb43"
+      },
+      "message": "Fix WiFi Connect's MacOS css issue\n\nWiFi Connect's MacOS page was not centralized. This commits aims to fix it.",
+      "parents": [
+        {
+          "sha": "a0a34eda2bb981b9107838e58a53023822311713",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/a0a34eda2bb981b9107838e58a53023822311713",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/a0a34eda2bb981b9107838e58a53023822311713"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1071712244",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1504#issuecomment-1071712244",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1504",
+      "id": 1071712244,
+      "node_id": "IC_kwDOAXXT5s4_4Qf0",
+      "user": {
+        "login": "ParisPantoulas",
+        "id": 47350548,
+        "node_id": "MDQ6VXNlcjQ3MzUwNTQ4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/47350548?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ParisPantoulas",
+        "html_url": "https://github.com/ParisPantoulas",
+        "followers_url": "https://api.github.com/users/ParisPantoulas/followers",
+        "following_url": "https://api.github.com/users/ParisPantoulas/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ParisPantoulas/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ParisPantoulas/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ParisPantoulas/subscriptions",
+        "organizations_url": "https://api.github.com/users/ParisPantoulas/orgs",
+        "repos_url": "https://api.github.com/users/ParisPantoulas/repos",
+        "events_url": "https://api.github.com/users/ParisPantoulas/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ParisPantoulas/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2022-03-17T22:44:32Z",
+      "updated_at": "2022-03-17T22:44:32Z",
+      "body": "Hi, related to that problem I have created the pr #1256 in which i have included some upgrades for Windows, MacOS and iOS and the variable _resolvedOs_ is no longer used.",
+      "author_association": "CONTRIBUTOR",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1071712244/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "ParisPantoulas",
+        "id": 47350548,
+        "node_id": "MDQ6VXNlcjQ3MzUwNTQ4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/47350548?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ParisPantoulas",
+        "html_url": "https://github.com/ParisPantoulas",
+        "followers_url": "https://api.github.com/users/ParisPantoulas/followers",
+        "following_url": "https://api.github.com/users/ParisPantoulas/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ParisPantoulas/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ParisPantoulas/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ParisPantoulas/subscriptions",
+        "organizations_url": "https://api.github.com/users/ParisPantoulas/orgs",
+        "repos_url": "https://api.github.com/users/ParisPantoulas/repos",
+        "events_url": "https://api.github.com/users/ParisPantoulas/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ParisPantoulas/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    }
+  ],
   "pull": {
     "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1504",
     "id": 858603541,
@@ -451,6 +639,184 @@
   },
   "reviews": [],
   "review_comments": [],
-  "files": [],
-  "commits": []
+  "files": [
+    {
+      "sha": "74ce7fe7a6cd3160953c70cd5c29cf4d2eb7bf34",
+      "filename": "wifiphisher/data/phishing-pages/wifi_connect/html/index.html",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/34a058caed3dd1997d636e7cc3bb54f14b4b99e9/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Findex.html",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/34a058caed3dd1997d636e7cc3bb54f14b4b99e9/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Findex.html",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Findex.html?ref=34a058caed3dd1997d636e7cc3bb54f14b4b99e9",
+      "patch": "@@ -201,10 +201,11 @@\n             document.write(\"<link rel='stylesheet' href='/static/style.css'>\");\n             document.write(\"<link href='/static/opensans.css' rel='stylesheet' type='text/css'>\");\n         }\n-        else if (resolvedOs = \"iOS\") {\n+        else if (resolvedOs == \"iOS\") {\n             document.write(\"<link rel='stylesheet' href='/static/ios.css'>\");\n         }\n         else {\n+            document.write(\"<link rel='stylesheet' href='/static/chrome-offline.css' type='text/css' />\")\n             document.write(\"<link rel='stylesheet' href='/static/mac-network-manager.css' />\");\n         }\n "
+    }
+  ],
+  "commits": [
+    {
+      "sha": "a0a34eda2bb981b9107838e58a53023822311713",
+      "node_id": "C_kwDOG3f40doAKGEwYTM0ZWRhMmJiOTgxYjkxMDc4MzhlNThhNTMwMjM4MjIzMTE3MTM",
+      "commit": {
+        "author": {
+          "name": "Victor Ramos Mello",
+          "email": "772792+m0nad@users.noreply.github.com",
+          "date": "2022-02-18T12:38:31Z"
+        },
+        "committer": {
+          "name": "Victor Ramos Mello",
+          "email": "772792+m0nad@users.noreply.github.com",
+          "date": "2022-02-18T12:38:31Z"
+        },
+        "message": "Fix WiFi Connect's OS Detection issue\n\nJavascript from the WiFI Connect Plugin presents the iOS page independent of the OS used. This commit fixes this.",
+        "tree": {
+          "sha": "da250d7bd479180700c22d76d02379f65c2a9595",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/da250d7bd479180700c22d76d02379f65c2a9595"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/a0a34eda2bb981b9107838e58a53023822311713",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/a0a34eda2bb981b9107838e58a53023822311713",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/a0a34eda2bb981b9107838e58a53023822311713",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/a0a34eda2bb981b9107838e58a53023822311713/comments",
+      "author": {
+        "login": "m0nad",
+        "id": 772792,
+        "node_id": "MDQ6VXNlcjc3Mjc5Mg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/772792?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/m0nad",
+        "html_url": "https://github.com/m0nad",
+        "followers_url": "https://api.github.com/users/m0nad/followers",
+        "following_url": "https://api.github.com/users/m0nad/following{/other_user}",
+        "gists_url": "https://api.github.com/users/m0nad/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/m0nad/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/m0nad/subscriptions",
+        "organizations_url": "https://api.github.com/users/m0nad/orgs",
+        "repos_url": "https://api.github.com/users/m0nad/repos",
+        "events_url": "https://api.github.com/users/m0nad/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/m0nad/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "m0nad",
+        "id": 772792,
+        "node_id": "MDQ6VXNlcjc3Mjc5Mg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/772792?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/m0nad",
+        "html_url": "https://github.com/m0nad",
+        "followers_url": "https://api.github.com/users/m0nad/followers",
+        "following_url": "https://api.github.com/users/m0nad/following{/other_user}",
+        "gists_url": "https://api.github.com/users/m0nad/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/m0nad/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/m0nad/subscriptions",
+        "organizations_url": "https://api.github.com/users/m0nad/orgs",
+        "repos_url": "https://api.github.com/users/m0nad/repos",
+        "events_url": "https://api.github.com/users/m0nad/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/m0nad/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "90b095a7f66ecdab167af2e857196ae0d9702aed",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/90b095a7f66ecdab167af2e857196ae0d9702aed",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/90b095a7f66ecdab167af2e857196ae0d9702aed"
+        }
+      ]
+    },
+    {
+      "sha": "34a058caed3dd1997d636e7cc3bb54f14b4b99e9",
+      "node_id": "C_kwDOG3f40doAKDM0YTA1OGNhZWQzZGQxOTk3ZDYzNmU3Y2MzYmI1NGYxNGI0Yjk5ZTk",
+      "commit": {
+        "author": {
+          "name": "Victor Ramos Mello",
+          "email": "772792+m0nad@users.noreply.github.com",
+          "date": "2022-02-19T14:50:51Z"
+        },
+        "committer": {
+          "name": "Victor Ramos Mello",
+          "email": "772792+m0nad@users.noreply.github.com",
+          "date": "2022-02-19T14:50:51Z"
+        },
+        "message": "Fix WiFi Connect's MacOS css issue\n\nWiFi Connect's MacOS page was not centralized. This commits aims to fix it.",
+        "tree": {
+          "sha": "a03fa116e1ff29429f82686b832b66dd5838eb43",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/a03fa116e1ff29429f82686b832b66dd5838eb43"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/34a058caed3dd1997d636e7cc3bb54f14b4b99e9",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/34a058caed3dd1997d636e7cc3bb54f14b4b99e9",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/34a058caed3dd1997d636e7cc3bb54f14b4b99e9",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/34a058caed3dd1997d636e7cc3bb54f14b4b99e9/comments",
+      "author": {
+        "login": "m0nad",
+        "id": 772792,
+        "node_id": "MDQ6VXNlcjc3Mjc5Mg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/772792?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/m0nad",
+        "html_url": "https://github.com/m0nad",
+        "followers_url": "https://api.github.com/users/m0nad/followers",
+        "following_url": "https://api.github.com/users/m0nad/following{/other_user}",
+        "gists_url": "https://api.github.com/users/m0nad/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/m0nad/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/m0nad/subscriptions",
+        "organizations_url": "https://api.github.com/users/m0nad/orgs",
+        "repos_url": "https://api.github.com/users/m0nad/repos",
+        "events_url": "https://api.github.com/users/m0nad/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/m0nad/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "m0nad",
+        "id": 772792,
+        "node_id": "MDQ6VXNlcjc3Mjc5Mg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/772792?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/m0nad",
+        "html_url": "https://github.com/m0nad",
+        "followers_url": "https://api.github.com/users/m0nad/followers",
+        "following_url": "https://api.github.com/users/m0nad/following{/other_user}",
+        "gists_url": "https://api.github.com/users/m0nad/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/m0nad/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/m0nad/subscriptions",
+        "organizations_url": "https://api.github.com/users/m0nad/orgs",
+        "repos_url": "https://api.github.com/users/m0nad/repos",
+        "events_url": "https://api.github.com/users/m0nad/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/m0nad/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "a0a34eda2bb981b9107838e58a53023822311713",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/a0a34eda2bb981b9107838e58a53023822311713",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/a0a34eda2bb981b9107838e58a53023822311713"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,61 @@
+From c9582b1d6601d22d4fe4183894b73994e3cc0657 Mon Sep 17 00:00:00 2001
+From: yungtravla <lilprismontour@gmail.com>
+Date: Sat, 19 Aug 2017 22:38:04 +1000
+Subject: [PATCH 1/2] Only serve specified file types
+
+---
+ wifiphisher/common/phishinghttp.py | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/phishinghttp.py b/wifiphisher/common/phishinghttp.py
+index 62927d5c..36656957 100644
+--- a/wifiphisher/common/phishinghttp.py
++++ b/wifiphisher/common/phishinghttp.py
+@@ -3,6 +3,7 @@
+ from tornado.escape import json_decode
+ import tornado.ioloop
+ import tornado.web
++import mimetypes
+ import os.path
+ import wifiphisher.common.uimethods as uimethods
+ import wifiphisher.common.extensions as extensions
+@@ -81,9 +82,16 @@ def get(self):
+ 
+         requested_file = self.request.path[1:]
+         template_directory = template.get_path()
++        accepted_filetypes = [
++            "text/html",
++            "text/javascript",
++            "text/css",
++            "image/",
++            "video/"
++        ]
+ 
+         # choose the correct file to serve
+-        if os.path.isfile(template_directory + requested_file):
++        if any(filetype in mimetypes.guess_type(template_directory + requested_file) for filetype in accepted_filetypes):
+             render_file = requested_file
+         else:
+             render_file = "index.html"
+
+From 7bca761536aed08364d8387a7e2a47a29548c2ee Mon Sep 17 00:00:00 2001
+From: yungtravla <lilprismontour@gmail.com>
+Date: Sat, 19 Aug 2017 23:08:12 +1000
+Subject: [PATCH 2/2] added audio/* to accepted file types
+
+---
+ wifiphisher/common/phishinghttp.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/wifiphisher/common/phishinghttp.py b/wifiphisher/common/phishinghttp.py
+index 36656957..9cf3ddcc 100644
+--- a/wifiphisher/common/phishinghttp.py
++++ b/wifiphisher/common/phishinghttp.py
+@@ -87,6 +87,7 @@ def get(self):
+             "text/javascript",
+             "text/css",
+             "image/",
++            "audio/",
+             "video/"
+         ]
+ 

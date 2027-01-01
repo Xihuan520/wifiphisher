@@ -1,0 +1,20 @@
+From 5a5e56566fa86f58e0127a001a4f6828ba50fde2 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Thu, 1 Jun 2017 10:32:39 -0400
+Subject: [PATCH] chore(README): add documentation badge
+
+Add documentation badge so people can easily access it.
+---
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/README.md b/README.md
+index b08df2ca..55b87f71 100644
+--- a/README.md
++++ b/README.md
+@@ -1,4 +1,5 @@
+ [![Build Status](https://travis-ci.org/wifiphisher/wifiphisher.svg?branch=master)](https://travis-ci.org/wifiphisher/wifiphisher)
++[![Documentation Status](https://readthedocs.org/projects/wifiphisher/badge/?version=latest)](http://wifiphisher.readthedocs.io/en/latest/?badge=latest)
+ ![Python Version](https://img.shields.io/badge/python-2.7-blue.svg)
+ ![License](https://img.shields.io/badge/license-GPL-blue.svg)
+ [![Chat IRC](https://img.shields.io/badge/chat-IRC-ff69b4.svg)](https://webchat.freenode.net/?channels=%23wifiphisher)

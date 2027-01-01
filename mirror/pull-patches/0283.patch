@@ -1,0 +1,120 @@
+From 229598dc707b1ac9d6449dd2b6541f0688306743 Mon Sep 17 00:00:00 2001
+From: Leonidas Vrachnis <leo.al.vra@gmail.com>
+Date: Sat, 18 Jun 2016 13:37:42 +0300
+Subject: [PATCH] Dynamicly include pages from phishing page folder
+
+use config file to provide name and description
+---
+ .../connection_reset/config.ini               |  3 +
+ .../firmware-upgrade/config.ini               |  3 +
+ .../phishing-pages/plugin_update/config.ini   |  3 +
+ wifiphisher/phishingpage.py                   | 56 ++++++++++---------
+ 4 files changed, 38 insertions(+), 27 deletions(-)
+ create mode 100644 wifiphisher/phishing-pages/connection_reset/config.ini
+ create mode 100644 wifiphisher/phishing-pages/firmware-upgrade/config.ini
+ create mode 100644 wifiphisher/phishing-pages/plugin_update/config.ini
+
+diff --git a/wifiphisher/phishing-pages/connection_reset/config.ini b/wifiphisher/phishing-pages/connection_reset/config.ini
+new file mode 100644
+index 00000000..ad1fae62
+--- /dev/null
++++ b/wifiphisher/phishing-pages/connection_reset/config.ini
+@@ -0,0 +1,3 @@
++[info]
++Name: Browser Connection Reset
++Description: A generic browser plugin update template that can be used to serve payloads to Windows targets. Mobile-friendly.
+\ No newline at end of file
+diff --git a/wifiphisher/phishing-pages/firmware-upgrade/config.ini b/wifiphisher/phishing-pages/firmware-upgrade/config.ini
+new file mode 100644
+index 00000000..1647dc20
+--- /dev/null
++++ b/wifiphisher/phishing-pages/firmware-upgrade/config.ini
+@@ -0,0 +1,3 @@
++[info]
++Name: Firmware Upgrade Page
++Description: A router configuration page without logos or brands asking for WPA/WPA2 password due to a firmware upgrade. Mobile-friendly.
+\ No newline at end of file
+diff --git a/wifiphisher/phishing-pages/plugin_update/config.ini b/wifiphisher/phishing-pages/plugin_update/config.ini
+new file mode 100644
+index 00000000..101334d1
+--- /dev/null
++++ b/wifiphisher/phishing-pages/plugin_update/config.ini
+@@ -0,0 +1,3 @@
++[info]
++Name: Browser Plugin Update
++Description:A generic browser plugin update template that can be used to serve payloads to Windows targets. Mobile-friendly.
+\ No newline at end of file
+diff --git a/wifiphisher/phishingpage.py b/wifiphisher/phishingpage.py
+index b58935fb..4e9f887c 100644
+--- a/wifiphisher/phishingpage.py
++++ b/wifiphisher/phishingpage.py
+@@ -6,6 +6,25 @@
+ import os
+ from constants import *
+ 
++import ConfigParser
++
++
++def config_section_map(config_file, section):
++    """
++    Map the values of a config file to a dictionary.
++    """
++
++    config = ConfigParser.ConfigParser()
++    config.read(config_file)
++    dict1 = {}
++    options = config.options(section)
++    for option in options:
++        try:
++            dict1[option] = config.get(section, option)
++        except:
++            print("exception on %s!" % option)
++            dict1[option] = None
++    return dict1
+ 
+ class InvalidTemplate(Exception):
+     """ Exception class to raise in case of a invalid template """
+@@ -104,33 +123,16 @@ def __init__(self):
+         # setup the templates
+         self._template_directory = PHISHING_PAGES_DIR
+ 
+-        # Firmware Upgrade
+-        display_name = "Firmware Upgrade Page"
+-        description = ("A router configuration page without logos or " +
+-                       "brands asking for WPA/WPA2 password due to a " +
+-                       "firmware upgrade. Mobile-friendly.")
+-        firmware_upgrade = PhishingTemplate("firmware-upgrade", display_name,
+-                                            description)
+-
+-        # Connection Reset
+-        display_name = "Browser Connection Reset"
+-        description = ("Browser message asking for WPA/WPA2 password " +
+-                       "due to a connection reset. Style changes according " +
+-                       "the user-agent header. Mobile-friendly.")
+-        connection = PhishingTemplate("connection_reset", display_name,
+-                                      description)
+-
+-        # Browser Plugin Update
+-        display_name = "Browser Plugin Update"
+-        description = ("A generic browser plugin update template that " +
+-                       "can be used to serve payloads to Windows targets. " +
+-                       "Mobile-friendly.")
+-        plugin_update = PhishingTemplate("plugin_update",
+-                                         display_name, description)
+-
+-        self._templates = {"connection_reset": connection,
+-                           "firmware-upgrade": firmware_upgrade,
+-                           "plugin_update": plugin_update}
++        page_dirs = os.listdir(PHISHING_PAGES_DIR)
++
++        self._templates = {}
++
++        for page in page_dirs:
++            config_path = os.path.join(PHISHING_PAGES_DIR, page, 'config.ini')
++            config = config_section_map(config_path, 'info')
++            desc = config['description']
++            self._templates[page] = PhishingTemplate(page, config['name'],
++                                                     desc)
+ 
+         # add all the user templates to the database
+         self.add_user_templates()

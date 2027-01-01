@@ -1,0 +1,10 @@
+2019-08-02 00:30:36,672 -        wifiphisher.pywifiphisher - INFO - Starting Wifiphisher
+2019-08-02 00:30:36,675 -        wifiphisher.common.opmode - INFO - Starting OP_MODE1 (0x1)
+2019-08-02 00:30:36,723 -        wifiphisher.pywifiphisher - INFO - Selecting wlo1 for deauthentication and wlx000f007547b0 for the rogue Access Point
+2019-08-02 00:30:36,724 -        wifiphisher.pywifiphisher - INFO - Changing wlx000f007547b0 MAC address to XX:XX:XX:XX:XX:XX
+2019-08-02 00:30:36,725 -        wifiphisher.pywifiphisher - INFO - Changing wlo1 MAC address to XX:XX:XX:XX:XX:XX
+2019-08-02 00:30:36,726 -        wifiphisher.pywifiphisher - INFO - Unblocking interfaces
+2019-08-02 00:30:36,787 -        wifiphisher.pywifiphisher - INFO - Killing all interfering processes
+2019-08-02 00:30:54,246 -        wifiphisher.pywifiphisher - INFO - Selecting Network Manager Connect template
+2019-08-02 00:30:56,217 -    wifiphisher.extensions.deauth - INFO - Target deauth BSSID found: XX:XX:XX:XX:XX:XX
+2019-08-02 00:30:56,238 -    wifiphisher.extensions.deauth - INFO - Client with BSSID XX:XX:XX:XX:XX:XXis now getting deauthenticated

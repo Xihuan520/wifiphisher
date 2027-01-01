@@ -1,0 +1,21 @@
+diff --git a/wifiphisher/interfaces.py b/wifiphisher/interfaces.py
+index f549891a..d877e89d 100644
+--- a/wifiphisher/interfaces.py
++++ b/wifiphisher/interfaces.py
+@@ -191,6 +191,16 @@ def has_monitor_mode(self):
+         return self._support_monitor_mode
+ 
+     def set_channel(self, channel):
++        """
++        Set the device channel to the provided channel.
++        
++        :param self: A NetworkAdapter object
++        :param channel: A channel number
++        :type self: NetworkAdapter
++        :type channel: string
++        :return: None
++        :rtype: None
++        """
+         card = pyw.getcard(self._name)
+         pyw.chset(card, channel, None)
+ 

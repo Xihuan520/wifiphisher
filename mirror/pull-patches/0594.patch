@@ -1,0 +1,170 @@
+From bec96b444333ca675de79620b0d442e0b696dca6 Mon Sep 17 00:00:00 2001
+From: Anakin <anakin@example.com>
+Date: Sat, 29 Apr 2017 17:42:16 +0800
+Subject: [PATCH 1/3] fixed the exception for changing to managed mode but not
+ waiting sniff done
+
+---
+ wifiphisher/common/interfaces.py | 1 -
+ wifiphisher/common/recon.py      | 1 +
+ wifiphisher/pywifiphisher.py     | 7 ++++++-
+ 3 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index d4fffc02..7289ecca 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -392,5 +392,4 @@ def on_exit(self):
+         :return: None
+         :rtype: None 
+         """
+-
+         self.reset_ifaces_to_managed()
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 7a63c80f..59843799 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -351,6 +351,7 @@ def find_all_access_points(self):
+         # start channel hopping in a separate thread
+         channel_hop_thread = threading.Thread(target=self._channel_hop)
+         channel_hop_thread.start()
++        return sniff_packets_thread, channel_hop_thread
+ 
+     def stop_finding_access_points(self):
+         """
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 195f387a..460043a9 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -281,7 +281,8 @@ def select_access_point(screen, interface, mac_matcher):
+     access_point_finder = recon.AccessPointFinder(interface)
+     if args.lure10_capture:
+         access_point_finder.capture_aps()
+-    access_point_finder.find_all_access_points()
++    sniff_packet_thread, channel_hop_thread = access_point_finder.\
++            find_all_access_points()
+ 
+     position = 1
+     page_number = 1
+@@ -347,10 +348,14 @@ def select_access_point(screen, interface, mac_matcher):
+ 
+             # turn off access point discovery and return the result
+             access_point_finder.stop_finding_access_points()
++            sniff_packet_thread.join()
++            channel_hop_thread.join()
+             return access_points[position-1]
+ 
+     # turn off access point discovery
+     access_point_finder.stop_finding_access_points()
++    sniff_packet_thread.join()
++    channel_hop_thread.join()
+ 
+ 
+ def key_movement(information):
+
+From 2abf84cb9a2f1e297897ed99c75309c80585bc02 Mon Sep 17 00:00:00 2001
+From: Anakin <anakin@example.com>
+Date: Sat, 29 Apr 2017 21:28:31 +0800
+Subject: [PATCH 2/3] correct the docstring
+
+---
+ wifiphisher/common/recon.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 59843799..a7f29aa1 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -340,8 +340,8 @@ def find_all_access_points(self):
+ 
+         :param self: An AccessPointFinder object
+         :type self: AccessPointFinder
+-        :return: None
+-        :rtype: None
++        :return: An tuple of sniff and channel hop threads
++        :rtype: tuple
+         """
+ 
+         # start finding access points in a separate thread
+
+From bcf4b8a087b899c4538098723e2385ed998f0c4a Mon Sep 17 00:00:00 2001
+From: Anakin <anakin@example.com>
+Date: Sat, 29 Apr 2017 22:00:23 +0800
+Subject: [PATCH 3/3] fixed the exception when not waiting send_deauth_thread
+ done
+
+---
+ wifiphisher/common/deauth.py | 23 ++++++++++++++++-------
+ wifiphisher/pywifiphisher.py |  2 ++
+ 2 files changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/wifiphisher/common/deauth.py b/wifiphisher/common/deauth.py
+index 06c36e30..86c3dd64 100644
+--- a/wifiphisher/common/deauth.py
++++ b/wifiphisher/common/deauth.py
+@@ -24,9 +24,15 @@ def __init__(self, ap_bssid, jamming_interface):
+         :param self: A Deauthentication object.
+         :param ap_bssid: The MAC address of the selected access point.
+         :param jamming_interface: The interface to be used for jamming.
++        :param send_deauth_thread: The thread used to send the deauth \
++                and disassoc frames
++        :param find_client_thread: The thread used to find the target\
++                deauth clients
+         :type self: Deauthentication
+         :type ap_bssid: string
+         :type jamming_interface: string
++        :type send_deauth_thread: Thread
++        :type find_client_thread: Thread
+         :return: None
+         :rtype: None
+         """
+@@ -37,6 +43,10 @@ def __init__(self, ap_bssid, jamming_interface):
+         self._should_continue = True
+         self._jamming_interface = jamming_interface
+         self._non_client_addresses = constants.NON_CLIENT_ADDRESSES
++        self._send_deauth_packets_thread = threading.Thread(\
++                target = self._send_deauthentication_packets)
++        self._find_client_thread = threading.Thread(\
++                target=self._find_clients)
+ 
+         # create a socket for sending packets
+         self._socket = linux.L2Socket(iface=self._jamming_interface)
+@@ -205,13 +215,10 @@ def deauthenticate(self):
+         """
+ 
+         # start finding clients in a separate thread
+-        find_clients_thread = threading.Thread(target=self._find_clients)
+-        find_clients_thread.start()
++        self._find_client_thread.start()
+ 
+         # start deauthenticating in a separate thread
+-        send_deauth_packets_thread = threading.Thread(
+-            target=self._send_deauthentication_packets)
+-        send_deauth_packets_thread.start()
++        self._send_deauth_packets_thread.start()
+ 
+     def on_exit(self):
+         """
+@@ -221,5 +228,7 @@ def on_exit(self):
+         :return: None
+         :rtype: None
+         """
+-
+-        self.stop_deauthentication()
++        if self._should_continue:
++            self.stop_deauthentication()
++            self._send_deauth_packets_thread.join()
++            self._find_client_thread.join()
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 460043a9..d7e1cc05 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -770,6 +770,8 @@ def start(self):
+                         if phishinghttp.terminate and args.quitonsuccess:
+                             raise KeyboardInterrupt
+         except KeyboardInterrupt:
++            if deauthentication != None:
++                deauthentication.on_exit()
+             self.stop()
+ 
+ 

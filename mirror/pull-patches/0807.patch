@@ -1,0 +1,1790 @@
+From adacf8f007bf7898070c695391b27871b245ceb4 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 15 Nov 2017 10:13:26 -0500
+Subject: [PATCH 1/3] Change column length for code
+
+Changed the column length from 99 back to 79 for more of a consistent
+layout.
+
+see also: #807
+---
+ .style.yapf | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/.style.yapf b/.style.yapf
+index 7bf9f891..557fa7bf 100644
+--- a/.style.yapf
++++ b/.style.yapf
+@@ -1,3 +1,2 @@
+ [style]
+ based_on_style = pep8
+-column_limit = 99
+
+From a5dd8dcb7fd0a826ef9727badfbaad3ae0bd1655 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 15 Nov 2017 10:14:08 -0500
+Subject: [PATCH 2/3] Run yapf on all files
+
+Run yapf(formatter) on all the files for the first time to ensure that
+all files are formatted from this point onward.
+---
+ wifiphisher/common/accesspoint.py         |  57 +++----
+ wifiphisher/common/constants.py           |  38 ++---
+ wifiphisher/common/extensions.py          |  25 +--
+ wifiphisher/common/firewall.py            |  10 +-
+ wifiphisher/common/interfaces.py          |  48 +++---
+ wifiphisher/common/macmatcher.py          |   1 +
+ wifiphisher/common/opmode.py              | 110 +++++---------
+ wifiphisher/common/phishinghttp.py        |  33 ++--
+ wifiphisher/common/phishingpage.py        |  14 +-
+ wifiphisher/common/recon.py               |  24 +--
+ wifiphisher/common/tui.py                 | 109 ++++++-------
+ wifiphisher/common/uimethods.py           |   2 +
+ wifiphisher/extensions/deauth.py          |  66 ++++----
+ wifiphisher/extensions/handshakeverify.py |  28 ++--
+ wifiphisher/extensions/lure10.py          |  21 ++-
+ wifiphisher/pywifiphisher.py              | 177 +++++++++++-----------
+ 16 files changed, 372 insertions(+), 391 deletions(-)
+
+diff --git a/wifiphisher/common/accesspoint.py b/wifiphisher/common/accesspoint.py
+index c05a153a..43625419 100644
+--- a/wifiphisher/common/accesspoint.py
++++ b/wifiphisher/common/accesspoint.py
+@@ -105,39 +105,40 @@ def start_dhcp_dns(self):
+         :rtype: None
+         """
+ 
+-        config = (
+-            'no-resolv\n'
+-            'interface=%s\n'
+-            'dhcp-range=%s\n'
+-        )
++        config = ('no-resolv\n' 'interface=%s\n' 'dhcp-range=%s\n')
+ 
+         with open('/tmp/dhcpd.conf', 'w') as dhcpconf:
+             dhcpconf.write(config % (self.interface, constants.DHCP_LEASE))
+ 
+         with open('/tmp/dhcpd.conf', 'a+') as dhcpconf:
+             if self.internet_interface:
+-                dhcpconf.write("server=%s" % (constants.PUBLIC_DNS,))
++                dhcpconf.write("server=%s" % (constants.PUBLIC_DNS, ))
+             else:
+-                dhcpconf.write("address=/#/%s" % (constants.NETWORK_GW_IP,))
++                dhcpconf.write("address=/#/%s" % (constants.NETWORK_GW_IP, ))
+         # catch the exception if dnsmasq is not installed
+         try:
+-            subprocess.Popen(['dnsmasq', '-C', '/tmp/dhcpd.conf'],
+-                             stdout=subprocess.PIPE, stderr=constants.DN)
++            subprocess.Popen(
++                ['dnsmasq', '-C', '/tmp/dhcpd.conf'],
++                stdout=subprocess.PIPE,
++                stderr=constants.DN)
+         except OSError:
+-            print ("[" + constants.R + "!" + constants.W + "] " +
+-                   "dnsmasq is not installed!")
++            print("[" + constants.R + "!" + constants.W + "] " +
++                  "dnsmasq is not installed!")
+             raise Exception
+ 
+-        subprocess.Popen(['ifconfig', str(self.interface), 'mtu', '1400'],
+-                         stdout=constants.DN, stderr=constants.DN)
++        subprocess.Popen(
++            ['ifconfig', str(self.interface), 'mtu', '1400'],
++            stdout=constants.DN,
++            stderr=constants.DN)
+ 
+         subprocess.Popen(
+-            ['ifconfig', str(self.interface), 'up', constants.NETWORK_GW_IP,
+-             'netmask', constants.NETWORK_MASK
++            [
++                'ifconfig',
++                str(self.interface), 'up', constants.NETWORK_GW_IP, 'netmask',
++                constants.NETWORK_MASK
+             ],
+             stdout=constants.DN,
+-            stderr=constants.DN
+-        )
++            stderr=constants.DN)
+         # Give it some time to avoid "SIOCADDRT: Network is unreachable"
+         time.sleep(1)
+         # Make sure that we have set the network properly.
+@@ -159,14 +160,17 @@ def start(self):
+             "ssid": self.essid,
+             "interface": self.interface,
+             "channel": self.channel,
+-            "karma_enable": 1}
++            "karma_enable": 1
++        }
+         if self.psk:
+             hostapd_config['wpa_passphrase'] = self.psk
+ 
+         # create the option dictionary
+-        hostapd_options = {'debug_level': hostapd_constants.HOSTAPD_DEBUG_OFF,
+-                           'mute': True,
+-                           "eloop_term_disable": True}
++        hostapd_options = {
++            'debug_level': hostapd_constants.HOSTAPD_DEBUG_OFF,
++            'mute': True,
++            "eloop_term_disable": True
++        }
+ 
+         try:
+             self.hostapd_object = hostapd_controller.Hostapd()
+@@ -185,17 +189,18 @@ def start(self):
+             try:
+                 self.hostapd_object = subprocess.Popen(
+                     ['hostapd', hostapd_constants.HOSTAPD_CONF_PATH],
+-                    stdout=constants.DN, stderr=constants.DN)
++                    stdout=constants.DN,
++                    stderr=constants.DN)
+             except OSError:
+-                print ("[" + constants.R + "!" + constants.W + "] " +
+-                       "hostapd is not installed!")
++                print("[" + constants.R + "!" + constants.W + "] " +
++                      "hostapd is not installed!")
+                 # just raise exception when hostapd is not installed
+                 raise Exception
+ 
+             time.sleep(2)
+             if self.hostapd_object.poll() is not None:
+-                print ("[" + constants.R + "!" + constants.W + "] " +
+-                       "hostapd failed to lunch!")
++                print("[" + constants.R + "!" + constants.W + "] " +
++                      "hostapd failed to lunch!")
+                 raise Exception
+ 
+     def on_exit(self):
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index d6418fd2..83b23559 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -36,15 +36,18 @@
+ WIFI_IPV6MCAST2 = "33:33:ff:"
+ WIFI_SPANNINGTREE = "01:80:c2:00:00:00"
+ WIFI_MULTICAST = "01:00:5e:"
+-NON_CLIENT_ADDRESSES = set([WIFI_BROADCAST, WIFI_INVALID, WIFI_MULTICAST, WIFI_IPV6MCAST1,
+-                        WIFI_IPV6MCAST2, WIFI_SPANNINGTREE, None])
++NON_CLIENT_ADDRESSES = set([
++    WIFI_BROADCAST, WIFI_INVALID, WIFI_MULTICAST, WIFI_IPV6MCAST1,
++    WIFI_IPV6MCAST2, WIFI_SPANNINGTREE, None
++])
+ DEFAULT_OUI = '00:00:00'
+ LINES_OUTPUT = 3
+ DN = open(os.devnull, 'w')
+-INTERFERING_PROCS = ["wpa_action", "wpa_supplicant", "wpa_cli", "dhclient",
+-                    "ifplugd", "dhcdbd", "dhcpcd", "udhcpc",
+-                    "avahi-autoipd", "avahi-daemon", "wlassistant",
+-                    "wifibox", "NetworkManager", "knetworkmanager"]
++INTERFERING_PROCS = [
++    "wpa_action", "wpa_supplicant", "wpa_cli", "dhclient", "ifplugd", "dhcdbd",
++    "dhcpcd", "udhcpc", "avahi-autoipd", "avahi-daemon", "wlassistant",
++    "wifibox", "NetworkManager", "knetworkmanager"
++]
+ 
+ # Modes of operation
+ # Advanced
+@@ -75,15 +78,15 @@
+ AP_RATES = "\x0c\x12\x18\x24\x30\x48\x60\x6c"
+ 
+ # Console colors
+-W = '\033[0m'    # white (normal)
+-R = '\033[31m'   # red
+-G = '\033[32m'   # green
+-O = '\033[33m'   # orange
+-B = '\033[34m'   # blue
+-P = '\033[35m'   # purple
+-C = '\033[36m'   # cyan
++W = '\033[0m'  # white (normal)
++R = '\033[31m'  # red
++G = '\033[32m'  # green
++O = '\033[33m'  # orange
++B = '\033[34m'  # blue
++P = '\033[35m'  # purple
++C = '\033[36m'  # cyan
+ GR = '\033[37m'  # gray
+-T = '\033[93m'   # tan
++T = '\033[93m'  # tan
+ 
+ # Logging configurations
+ # possible values for debug levels are:
+@@ -110,10 +113,11 @@
+     },
+     'root': {
+         'level': 'DEBUG',
+-        'handlers': ['file', ],
+-    },
+-    "loggers": {
++        'handlers': [
++            'file',
++        ],
+     },
++    "loggers": {},
+     'disable_existing_loggers': False
+ }
+ 
+diff --git a/wifiphisher/common/extensions.py b/wifiphisher/common/extensions.py
+index 1c88ae81..5cbef582 100644
+--- a/wifiphisher/common/extensions.py
++++ b/wifiphisher/common/extensions.py
+@@ -12,7 +12,6 @@
+ import scapy.arch.linux as linux
+ import wifiphisher.common.constants as constants
+ 
+-
+ logger = logging.getLogger(__name__)
+ 
+ 
+@@ -140,8 +139,8 @@ def _channel_hop(self):
+         """
+ 
+         # set the current channel to the ap channel
+-        self._nm.set_interface_channel(
+-            self._interface, int(self._current_channel))
++        self._nm.set_interface_channel(self._interface,
++                                       int(self._current_channel))
+ 
+         # if the stop flag not set, change the channel
+         while self._should_continue:
+@@ -213,8 +212,8 @@ def init_extensions(self, shared_data):
+ 
+         # Initialize all extensions with the shared data
+         for extension in self._extensions_str:
+-            mod = importlib.import_module(
+-                constants.EXTENSIONS_LOADPATH + extension)
++            mod = importlib.import_module(constants.EXTENSIONS_LOADPATH +
++                                          extension)
+             extension_class = getattr(mod, extension.title())
+             obj = extension_class(shared_data)
+             self._extensions.append(obj)
+@@ -260,9 +259,9 @@ def on_exit(self):
+             self._listen_thread.join(3)
+         if self._send_thread.is_alive():
+             self._send_thread.join(3)
+-        if (self._shared_data is not None and
+-                self._shared_data.is_freq_hop_allowed and
+-                self._channelhop_thread.is_alive()):
++        if (self._shared_data is not None
++                and self._shared_data.is_freq_hop_allowed
++                and self._channelhop_thread.is_alive()):
+             self._channelhop_thread.join(3)
+         # Close socket if it's open
+         try:
+@@ -287,8 +286,8 @@ def get_channels(self):
+             number_of_channels = len(channels_interested)
+             if channels_interested and number_of_channels > 0:
+                 # Append only new channels (no duplicates)
+-                self._channels_to_hop += list(set(channels_interested) -
+-                                              set(self._channels_to_hop))
++                self._channels_to_hop += list(
++                    set(channels_interested) - set(self._channels_to_hop))
+ 
+     def get_output(self):
+         """
+@@ -379,8 +378,10 @@ def _send(self):
+             for pkt in self._packets_to_send[self._current_channel] + \
+                     self._packets_to_send["*"]:
+                 try:
+-                    logger.debug("Send pkt with addr1:%s addr3:%s subtype:%s in channel:%s",
+-                                 pkt.addr1, pkt.addr2, pkt.subtype, self._current_channel)
++                    logger.debug(
++                        "Send pkt with addr1:%s addr3:%s subtype:%s in channel:%s",
++                        pkt.addr1, pkt.addr2, pkt.subtype,
++                        self._current_channel)
+                     self._socket.send(pkt)
+                 except BaseException:
+                     continue
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index c1bdea2e..423aeb80 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -2,20 +2,20 @@
+ import subprocess
+ from wifiphisher.common.constants import *
+ 
+-class Fw():
+ 
++class Fw():
+     def __init__(self):
+         pass
+ 
+     def nat(self, internal_interface, external_interface):
+         subprocess.call(
+-            ('iptables -t nat -A POSTROUTING -o %s -j MASQUERADE'
+-            % (external_interface,)),
++            ('iptables -t nat -A POSTROUTING -o %s -j MASQUERADE' %
++             (external_interface, )),
+             shell=True)
+ 
+         subprocess.call(
+-            ('iptables -A FORWARD -i %s -o %s -j ACCEPT'
+-            % (internal_interface, external_interface)),
++            ('iptables -A FORWARD -i %s -o %s -j ACCEPT' %
++             (internal_interface, external_interface)),
+             shell=True)
+ 
+     def clear_rules(self):
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index a0425ff2..3c8fe450 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -29,11 +29,13 @@ def __init__(self, interface_name, mode=None):
+         :rtype: None
+         """
+ 
+-        message = "The provided interface \"{0}\" is invalid!".format(interface_name)
++        message = "The provided interface \"{0}\" is invalid!".format(
++            interface_name)
+ 
+         # provide more information if mode is given
+         if mode:
+-            message += "Interface {0} doesn't support {1} mode".format(interface_name, mode)
++            message += "Interface {0} doesn't support {1} mode".format(
++                interface_name, mode)
+ 
+         Exception.__init__(self, message)
+ 
+@@ -79,8 +81,8 @@ def __init__(self, value, correct_value_type):
+ 
+         value_type = type(value)
+ 
+-        message = ("Expected value type to be {0} while got {1}."
+-                   .format(correct_value_type, value_type))
++        message = ("Expected value type to be {0} while got {1}.".format(
++            correct_value_type, value_type))
+         Exception.__init__(self, message)
+ 
+ 
+@@ -123,6 +125,7 @@ class InterfaceManagedByNetworkManagerError(Exception):
+     """
+     Exception class to raise in case of NetworkManager controls the AP or deauth interface
+     """
++
+     def __init__(self, interface_name):
+         """
+         Construct the class.
+@@ -575,10 +578,11 @@ def get_interface(self, has_ap_mode=False, has_monitor_mode=False):
+         possible_adapters = list()
+         for interface, adapter in self._name_to_object.iteritems():
+             # check to make sure interface is not active and not already in the possible list
+-            if (interface not in self._active) and (adapter not in possible_adapters):
++            if (interface not in self._active) and (
++                    adapter not in possible_adapters):
+                 # in case of perfect match case
+-                if (adapter.has_ap_mode == has_ap_mode and
+-                        adapter.has_monitor_mode == has_monitor_mode):
++                if (adapter.has_ap_mode == has_ap_mode
++                        and adapter.has_monitor_mode == has_monitor_mode):
+                     possible_adapters.insert(0, adapter)
+ 
+                 # in case of requested AP mode and interface has AP mode (Partial match)
+@@ -589,8 +593,8 @@ def get_interface(self, has_ap_mode=False, has_monitor_mode=False):
+                     possible_adapters.append(adapter)
+ 
+         for adapter in possible_adapters:
+-            if ((not adapter.is_managed_by_nm and self.internet_access_enable) or
+-                    (not self.internet_access_enable)):
++            if ((not adapter.is_managed_by_nm and self.internet_access_enable)
++                    or (not self.internet_access_enable)):
+                 chosen_interface = adapter.name
+                 self._active.add(chosen_interface)
+                 return chosen_interface
+@@ -736,6 +740,7 @@ def on_exit(self):
+         # remove all the virtual added virtual interfaces
+         self.remove_vifs_added()
+ 
++
+ def is_add_vif_required(args):
+     """
+     Return the card if only that card support both monitor and ap
+@@ -811,11 +816,12 @@ def get_perfect_card(phy_map_vifs, vif_score_tups):
+     # sort with score
+     vif_score_tuples = sorted(vif_score_tuples, key=lambda tup: -tup[1])
+ 
+-    perfect_card, is_single_perfect_phy = get_perfect_card(phy_to_vifs,
+-                                                           vif_score_tuples)
++    perfect_card, is_single_perfect_phy = get_perfect_card(
++        phy_to_vifs, vif_score_tuples)
+ 
+     return perfect_card, is_single_perfect_phy
+ 
++
+ def get_network_manager_objects(system_bus):
+     """
+     Get the required objects that implement the given interface_paths
+@@ -838,6 +844,7 @@ def get_network_manager_objects(system_bus):
+         network_manager_proxy, dbus_interface=dbus.PROPERTIES_IFACE)
+     return network_manager, prop_accesser
+ 
++
+ def is_managed_by_network_manager(interface_name):
+     """
+     Check if the interface is managed by NetworkManager
+@@ -869,11 +876,14 @@ def is_managed_by_network_manager(interface_name):
+             device_proxy = bus.get_object(constants.NM_APP_PATH, dev_obj_path)
+ 
+             # get the device object that implements the PROPERTIES_IFACE interface
+-            device = dbus.Interface(device_proxy, dbus_interface=dbus.PROPERTIES_IFACE)
++            device = dbus.Interface(
++                device_proxy, dbus_interface=dbus.PROPERTIES_IFACE)
+ 
+             # check if the device is the target interface
+-            if device.Get(constants.NM_DEV_INTERFACE_PATH, 'Interface') == interface_name:
+-                is_managed = device.Get(constants.NM_DEV_INTERFACE_PATH, 'Managed')
++            if device.Get(constants.NM_DEV_INTERFACE_PATH,
++                          'Interface') == interface_name:
++                is_managed = device.Get(constants.NM_DEV_INTERFACE_PATH,
++                                        'Managed')
+                 break
+     except dbus.exceptions.DBusException:
+         # NetworkManager service is not running so the devices must be unmanaged
+@@ -901,7 +911,9 @@ def interface_property_detector(network_adapter):
+         network_adapter.has_ap_mode = True
+ 
+     interface_name = network_adapter.name
+-    network_adapter.is_managed_by_nm = is_managed_by_network_manager(interface_name)
++    network_adapter.is_managed_by_nm = is_managed_by_network_manager(
++        interface_name)
++
+ 
+ def is_wireless_interface(interface_name):
+     """
+@@ -917,6 +929,7 @@ def is_wireless_interface(interface_name):
+         return True
+     return False
+ 
++
+ def generate_random_address():
+     """
+     Make and return the randomized MAC address
+@@ -926,9 +939,8 @@ def generate_random_address():
+     .. warning: The first 3 octets are 00:00:00 by default
+     """
+ 
+-    mac_address = constants.DEFAULT_OUI + ":{:02x}:{:02x}:{:02x}".format(random.randint(0, 255),
+-                                                                         random.randint(0, 255),
+-                                                                         random.randint(0, 255))
++    mac_address = constants.DEFAULT_OUI + ":{:02x}:{:02x}:{:02x}".format(
++        random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
+     return mac_address
+ 
+ 
+diff --git a/wifiphisher/common/macmatcher.py b/wifiphisher/common/macmatcher.py
+index 68e02d62..f8ac83ba 100644
+--- a/wifiphisher/common/macmatcher.py
++++ b/wifiphisher/common/macmatcher.py
+@@ -4,6 +4,7 @@
+ 
+ import wifiphisher.common.constants as constants
+ 
++
+ class MACMatcher(object):
+     """
+     This class handles Organizationally Unique Identifiers (OUIs).
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index 79128ec3..92609751 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -13,7 +13,6 @@
+ import wifiphisher.common.constants as constants
+ import wifiphisher.extensions.handshakeverify as handshakeverify
+ 
+-
+ logger = logging.getLogger(__name__)
+ 
+ 
+@@ -66,87 +65,55 @@ def _check_args(self, args):
+         if args.presharedkey and \
+             (len(args.presharedkey) < 8 or
+              len(args.presharedkey) > 64):
+-            sys.exit(
+-                '[' +
+-                constants.R +
+-                '-' +
+-                constants.W +
+-                '] Pre-shared key must be between 8 and 63 printable'
+-                'characters.')
++            sys.exit('[' + constants.R + '-' + constants.W +
++                     '] Pre-shared key must be between 8 and 63 printable'
++                     'characters.')
+ 
+         if args.handshake_capture and not os.path.isfile(
+                 args.handshake_capture):
+-            sys.exit('[' +
+-                     constants.R +
+-                     '-' +
+-                     constants.W +
++            sys.exit('[' + constants.R + '-' + constants.W +
+                      '] handshake capture does not exist.')
+         elif args.handshake_capture and not handshakeverify.\
+                 is_valid_handshake_capture(args.handshake_capture):
+-            sys.exit('[' +
+-                     constants.R +
+-                     '-' +
+-                     constants.W +
++            sys.exit('[' + constants.R + '-' + constants.W +
+                      '] handshake capture does not contain valid handshake')
+ 
+         if ((args.jamminginterface and not args.apinterface) or
+                 (not args.jamminginterface and args.apinterface)) and \
+                 not (args.nojamming and args.apinterface):
+-            sys.exit(
+-                '[' +
+-                constants.R +
+-                '-' +
+-                constants.W +
+-                '] --apinterface (-aI) and --jamminginterface (-jI)'
+-                '(or --nojamming (-nJ)) are used in conjuction.')
++            sys.exit('[' + constants.R + '-' + constants.W +
++                     '] --apinterface (-aI) and --jamminginterface (-jI)'
++                     '(or --nojamming (-nJ)) are used in conjuction.')
+ 
+         if args.nojamming and args.jamminginterface:
+-            sys.exit(
+-                '[' +
+-                constants.R +
+-                '-' +
+-                constants.W +
+-                '] --nojamming (-nJ) and --jamminginterface (-jI)'
+-                'cannot work together.')
++            sys.exit('[' + constants.R + '-' + constants.W +
++                     '] --nojamming (-nJ) and --jamminginterface (-jI)'
++                     'cannot work together.')
+ 
+         if args.lure10_exploit and args.nojamming:
+-            sys.exit(
+-                '[' +
+-                constants.R +
+-                '-' +
+-                constants.W +
+-                '] --lure10-exploit (-lE) and --nojamming (-nJ)'
+-                'cannot work together.')
+-
+-        if args.lure10_exploit and not os.path.isfile(
+-                constants.LOCS_DIR + args.lure10_exploit):
+-            sys.exit('[' +
+-                     constants.R +
+-                     '-' +
+-                     constants.W +
++            sys.exit('[' + constants.R + '-' + constants.W +
++                     '] --lure10-exploit (-lE) and --nojamming (-nJ)'
++                     'cannot work together.')
++
++        if args.lure10_exploit and not os.path.isfile(constants.LOCS_DIR +
++                                                      args.lure10_exploit):
++            sys.exit('[' + constants.R + '-' + constants.W +
+                      '] Lure10 capture does not exist. Listing directory'
+                      'of captures: ' + str(os.listdir(constants.LOCS_DIR)))
+ 
+         if (args.mac_ap_interface and args.no_mac_randomization) or \
+                 (args.mac_deauth_interface and args.no_mac_randomization):
+             sys.exit(
+-                '[' +
+-                constants.R +
+-                '-' +
+-                constants.W +
++                '[' + constants.R + '-' + constants.W +
+                 '] --no-mac-randomization (-iNM) cannot work together with'
+                 '--mac-ap-interface or --mac-deauth-interface (-iDM)')
+ 
+         # if args.deauth_essid is set we need the second card to
+         # do the frequency hopping
+         if args.deauth_essid and self._is_one_phy_interface:
+-            print(
+-                '[' +
+-                constants.R +
+-                '!' +
+-                constants.W +
+-                '] Only one card was found. Wifiphisher will deauth only '
+-                'on the target AP channel')
++            print('[' + constants.R + '!' + constants.W +
++                  '] Only one card was found. Wifiphisher will deauth only '
++                  'on the target AP channel')
+ 
+     def set_opmode(self, args, network_manager):
+         """
+@@ -191,8 +158,7 @@ def set_opmode(self, args, network_manager):
+                 logger.info("Starting OP_MODE1 (0x1)")
+             else:
+                 if self._perfect_card is not None:
+-                    network_manager.add_virtual_interface(
+-                        self._perfect_card)
++                    network_manager.add_virtual_interface(self._perfect_card)
+                 self.op_mode = constants.OP_MODE5
+                 logger.info("Starting OP_MODE5 (0x5)")
+         if args.internetinterface and not args.nojamming:
+@@ -201,8 +167,7 @@ def set_opmode(self, args, network_manager):
+                 logger.info("Starting OP_MODE2 (0x2)")
+             else:
+                 if self._perfect_card is not None:
+-                    network_manager.add_virtual_interface(
+-                        self._perfect_card)
++                    network_manager.add_virtual_interface(self._perfect_card)
+                 self.op_mode = constants.OP_MODE6
+                 logger.info("Starting OP_MODE6 (0x6)")
+ 
+@@ -233,10 +198,10 @@ def advanced_enabled(self):
+         :rtype: bool
+         """
+ 
+-        return self.op_mode in [constants.OP_MODE1,
+-                                constants.OP_MODE2,
+-                                constants.OP_MODE5,
+-                                constants.OP_MODE6]
++        return self.op_mode in [
++            constants.OP_MODE1, constants.OP_MODE2, constants.OP_MODE5,
++            constants.OP_MODE6
++        ]
+ 
+     def deauth_enabled(self):
+         """
+@@ -247,10 +212,10 @@ def deauth_enabled(self):
+         :rtype: bool
+         """
+ 
+-        return self.op_mode in [constants.OP_MODE1,
+-                                constants.OP_MODE2,
+-                                constants.OP_MODE5,
+-                                constants.OP_MODE6]
++        return self.op_mode in [
++            constants.OP_MODE1, constants.OP_MODE2, constants.OP_MODE5,
++            constants.OP_MODE6
++        ]
+ 
+     def freq_hopping_enabled(self):
+         """
+@@ -263,8 +228,7 @@ def freq_hopping_enabled(self):
+         lunch ap so it is not allowed to do frequency hopping.
+         """
+ 
+-        return self.op_mode in [constants.OP_MODE1,
+-                                constants.OP_MODE2]
++        return self.op_mode in [constants.OP_MODE1, constants.OP_MODE2]
+ 
+ 
+ def validate_ap_interface(interface):
+@@ -277,6 +241,8 @@ def validate_ap_interface(interface):
+     :rtype: None
+     :raises: argparse.ArgumentTypeError in case of invalid interface
+     """
+-    if not(pyric.pyw.isinterface(interface) and interfaces.does_have_mode(interface, "AP")):
+-        raise argparse.ArgumentTypeError("Provided interface ({}) either doesn't exist or "
+-                                         " supports AP mode".format(interface))
++    if not (pyric.pyw.isinterface(interface)
++            and interfaces.does_have_mode(interface, "AP")):
++        raise argparse.ArgumentTypeError(
++            "Provided interface ({}) either doesn't exist or "
++            " supports AP mode".format(interface))
+diff --git a/wifiphisher/common/phishinghttp.py b/wifiphisher/common/phishinghttp.py
+index 54af6a4a..a1a7b7bc 100644
+--- a/wifiphisher/common/phishinghttp.py
++++ b/wifiphisher/common/phishinghttp.py
+@@ -8,7 +8,6 @@
+ import wifiphisher.common.extensions as extensions
+ import wifiphisher.common.constants as constants
+ 
+-
+ hn = logging.NullHandler()
+ hn.setLevel(logging.DEBUG)
+ logging.getLogger('tornado.access').disabled = True
+@@ -21,7 +20,6 @@
+ 
+ 
+ class DowngradeToHTTP(tornado.web.RequestHandler):
+-
+     def get(self):
+         self.redirect("http://10.0.0.1:8080/")
+ 
+@@ -59,8 +57,7 @@ def post(self):
+         for func_name in list(json_obj.keys()):
+             if func_name in backend_methods:
+                 # get the corresponding callback
+-                callback = getattr(backend_methods[func_name],
+-                                   func_name)
++                callback = getattr(backend_methods[func_name], func_name)
+                 # fire the corresponding varification method
+                 response_to_send[func_name] = callback(json_obj[func_name])
+             else:
+@@ -70,7 +67,6 @@ def post(self):
+ 
+ 
+ class CaptivePortalHandler(tornado.web.RequestHandler):
+-
+     def get(self):
+         """
+         Override the get method
+@@ -99,8 +95,8 @@ def get(self):
+             log_file.write("GET request from {0} for {1}\n".format(
+                 self.request.remote_ip, self.request.full_url()))
+         # record the GET request in the logging file
+-        logger.info("GET request from %s for %s",
+-                self.request.remote_ip, self.request.full_url())
++        logger.info("GET request from %s for %s", self.request.remote_ip,
++                    self.request.full_url())
+ 
+     def post(self):
+         """
+@@ -161,25 +157,24 @@ def runHTTPServer(ip, port, ssl_port, t, em):
+ 
+     app = tornado.web.Application(
+         [
+-            (r"/backend/.*", BackendHandler, {"em": em}),
++            (r"/backend/.*", BackendHandler, {
++                "em": em
++            }),
+             (r"/.*", CaptivePortalHandler),
+         ],
+         template_path=template.get_path(),
+         static_path=template.get_path_static(),
+         compiled_template_cache=False,
+-        ui_methods=uimethods
+-    )
++        ui_methods=uimethods)
+     app.listen(port, address=ip)
+ 
+-    ssl_app = tornado.web.Application(
+-        [
+-            (r"/.*", DowngradeToHTTP)
+-        ]
+-    )
+-    https_server = tornado.httpserver.HTTPServer(ssl_app, ssl_options={
+-        "certfile": constants.PEM,
+-        "keyfile": constants.PEM,
+-    })
++    ssl_app = tornado.web.Application([(r"/.*", DowngradeToHTTP)])
++    https_server = tornado.httpserver.HTTPServer(
++        ssl_app,
++        ssl_options={
++            "certfile": constants.PEM,
++            "keyfile": constants.PEM,
++        })
+     https_server.listen(ssl_port, address=ip)
+ 
+     tornado.ioloop.IOLoop.instance().start()
+diff --git a/wifiphisher/common/phishingpage.py b/wifiphisher/common/phishingpage.py
+index 7e031593..72af93ea 100644
+--- a/wifiphisher/common/phishingpage.py
++++ b/wifiphisher/common/phishingpage.py
+@@ -54,7 +54,8 @@ def __init__(self, name):
+ 
+         # setup all the variables
+ 
+-        config_path = os.path.join(constants.PHISHING_PAGES_DIR, name, 'config.ini')
++        config_path = os.path.join(constants.PHISHING_PAGES_DIR, name,
++                                   'config.ini')
+         info = config_section_map(config_path, 'info')
+ 
+         self._name = name
+@@ -98,8 +99,7 @@ def update_config_file(payload_filename, config_path):
+         options = original_config.options('info')
+         for option in options:
+             if option != "payloadpath":
+-                config.set('info', option,
+-                           original_config.get('info', option))
++                config.set('info', option, original_config.get('info', option))
+             else:
+                 dirname = os.path.dirname(
+                     original_config.get('info', 'payloadpath'))
+@@ -125,8 +125,8 @@ def update_payload_path(self, filename):
+         :rtype: None
+         """
+ 
+-        config_path = os.path.join(constants.PHISHING_PAGES_DIR,
+-                                   self._name, 'config.ini')
++        config_path = os.path.join(constants.PHISHING_PAGES_DIR, self._name,
++                                   'config.ini')
+         self.update_config_file(filename, config_path)
+         # update payload attribute
+         info = config_section_map(config_path, 'info')
+@@ -365,8 +365,8 @@ def find_user_templates(self):
+         # loop through the directory content
+         for name in os.listdir(self._template_directory):
+             # check to see if it is a directory and not in the database
+-            if (os.path.isdir(os.path.join(self._template_directory, name)) and
+-                    name not in self._templates):
++            if (os.path.isdir(os.path.join(self._template_directory, name))
++                    and name not in self._templates):
+                 # check template
+                 is_valid, output = self.is_valid_template(name)
+                 # if template successfully validated, then...
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 9c1af81a..2006222e 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -10,7 +10,6 @@
+ import scapy.layers.dot11 as dot11
+ import wifiphisher.common.constants as constants
+ 
+-
+ logger = logging.getLogger(__name__)
+ 
+ 
+@@ -286,9 +285,12 @@ def _create_ap_with_info(self, packet):
+ 
+         # with all the information gathered create and add the
+         # access point
+-        access_point = AccessPoint(name, mac_address, channel,
+-                                   encryption_type,
+-                                   capture_file=self._capture_file)
++        access_point = AccessPoint(
++            name,
++            mac_address,
++            channel,
++            encryption_type,
++            capture_file=self._capture_file)
+         access_point.set_signal_strength(new_signal_strength)
+         self._observed_access_points.append(access_point)
+ 
+@@ -355,8 +357,11 @@ def _sniff_packets(self):
+ 
+         # continue to find clients until otherwise told
+         while self._should_continue:
+-            dot11.sniff(iface=self._interface, prn=self._process_packets,
+-                        count=1, store=0)
++            dot11.sniff(
++                iface=self._interface,
++                prn=self._process_packets,
++                count=1,
++                store=0)
+ 
+     def capture_aps(self):
+         self._capture_file = constants.LOCS_DIR + "area_" +\
+@@ -509,8 +514,9 @@ def get_sorted_access_points(self):
+ 
+         # sort access points in descending order based on
+         # signal strength
+-        sorted_access_points = sorted(self._observed_access_points,
+-                                      key=lambda ap: ap.get_signal_strength(),
+-                                      reverse=True)
++        sorted_access_points = sorted(
++            self._observed_access_points,
++            key=lambda ap: ap.get_signal_strength(),
++            reverse=True)
+ 
+         return sorted_access_points
+diff --git a/wifiphisher/common/tui.py b/wifiphisher/common/tui.py
+index 716ed27e..252d6573 100644
+--- a/wifiphisher/common/tui.py
++++ b/wifiphisher/common/tui.py
+@@ -13,7 +13,6 @@
+ import wifiphisher.common.recon as recon
+ import wifiphisher.common.phishingpage as phishingpage
+ 
+-
+ # information for the main terminal
+ MainInfo = namedtuple("MainInfo", constants.MAIN_TUI_ATTRS)
+ # information for the AP selection terminal
+@@ -150,14 +149,14 @@ def key_movement(self, screen, number_of_sections, key):
+ 
+         if key == curses.KEY_DOWN:
+             if self.heightlight_number < number_of_sections - 1:
+-                page_number = self.sec_page_map[self.heightlight_number+1]
++                page_number = self.sec_page_map[self.heightlight_number + 1]
+                 if page_number > self.page_number:
+                     self.page_number += 1
+                     screen.erase()
+                 self.heightlight_number += 1
+         elif key == curses.KEY_UP:
+             if self.heightlight_number > 0:
+-                page_number = self.sec_page_map[self.heightlight_number-1]
++                page_number = self.sec_page_map[self.heightlight_number - 1]
+                 if page_number < self.page_number:
+                     self.page_number -= 1
+                     screen.erase()
+@@ -186,8 +185,8 @@ def display_phishing_scenarios(self, screen):
+             display_str = "Options: [Up Arrow] Move Up  [Down Arrow] Move Down"
+             screen.addstr(0, 0, display_string(max_window_len, display_str))
+             display_str = "Available Phishing Scenarios:"
+-            screen.addstr(3, 0, display_string(max_window_len,
+-                                               display_str),
++            screen.addstr(3, 0,
++                          display_string(max_window_len, display_str),
+                           curses.A_BOLD)
+         except curses.error:
+             return 0
+@@ -462,12 +461,11 @@ def init_display_info(self, screen, info):
+         # get window height, length and create a box inside
+         max_window_height, max_window_length = screen.getmaxyx()
+         if max_window_height < 14 or max_window_length < 9:
+-            box = curses.newwin(max_window_height,
+-                                max_window_length, 0, 0)
++            box = curses.newwin(max_window_height, max_window_length, 0, 0)
+             self.renew_box = True
+         else:
+-            box = curses.newwin(max_window_height-9,
+-                                max_window_length-5, 4, 3)
++            box = curses.newwin(max_window_height - 9, max_window_length - 5,
++                                4, 3)
+         box.box()
+ 
+         # calculate the box's maximum number of row's
+@@ -475,11 +473,9 @@ def init_display_info(self, screen, info):
+         # subtracting 2 from the height for the border
+         max_row = box_height - 2
+         key = 0
+-        box_info = [max_window_height, max_window_length, max_row,
+-                    key]
++        box_info = [max_window_height, max_window_length, max_row, key]
+ 
+-        ap_info = ApDisplayInfo(position, page_number, box,
+-                                box_info)
++        ap_info = ApDisplayInfo(position, page_number, box, box_info)
+ 
+         self.mac_matcher = info.mac_matcher
+         # start finding access points
+@@ -524,7 +520,7 @@ def gather_info(self, screen, info):
+             if is_done:
+                 # turn off access point discovery and return the result
+                 self.access_point_finder.stop_finding_access_points()
+-                return self.access_points[ap_info.pos-1]
++                return self.access_points[ap_info.pos - 1]
+ 
+         # turn off access point discovery
+         self.access_point_finder.stop_finding_access_points()
+@@ -607,10 +603,10 @@ def key_movement(self, ap_info):
+         # in case arrow up key has been pressed
+         elif key == curses.KEY_UP:
+             # if not the first item
+-            if (pos-1) > 0:
++            if (pos - 1) > 0:
+                 # if previous item is in previous page_number, change page
+                 # and move up otherwise just move up
+-                if (pos-1) % max_row == 0:
++                if (pos - 1) % max_row == 0:
+                     pos -= 1
+                     page_number -= 1
+                 else:
+@@ -638,8 +634,8 @@ def display_info(self, screen, ap_info):
+         self.resize_window(screen, ap_info)
+ 
+         # check if any new access points have been discovered
+-        new_total_ap_number = len(self.access_point_finder.
+-                                  get_all_access_points())
++        new_total_ap_number = len(
++            self.access_point_finder.get_all_access_points())
+ 
+         if new_total_ap_number != self.total_ap_number:
+             self.access_points = self.access_point_finder.\
+@@ -655,8 +651,8 @@ def display_info(self, screen, ap_info):
+         ap_info.key = screen.getch()
+         if ap_info.key == ord("\n") and self.total_ap_number != 0:
+             # show message and exit
+-            screen.addstr(ap_info.max_h-2, 3, "YOU HAVE SELECTED " +
+-                          self.access_points[ap_info.pos-1].get_name())
++            screen.addstr(ap_info.max_h - 2, 3, "YOU HAVE SELECTED " +
++                          self.access_points[ap_info.pos - 1].get_name())
+             screen.refresh()
+             time.sleep(1)
+             is_apsel_end = True
+@@ -701,9 +697,10 @@ def display_access_points(self, screen, ap_info):
+         """
+ 
+         # get the page boundary
+-        page_boundary = range(1+(ap_info.max_row*(ap_info.page_number-1)),
+-                              ap_info.max_row+1+(
+-                                  ap_info.max_row*(ap_info.page_number-1)))
++        page_boundary = range(1 + (ap_info.max_row *
++                                   (ap_info.page_number - 1)),
++                              ap_info.max_row + 1 +
++                              (ap_info.max_row * (ap_info.page_number - 1)))
+ 
+         # remove previous content and draw border
+         ap_info.box.erase()
+@@ -711,19 +708,15 @@ def display_access_points(self, screen, ap_info):
+ 
+         # show the header
+         header_fmt = "{0:30} {1:16} {2:3} {3:4} {4:9} {5:5} {6:20}"
+-        header = header_fmt.format("ESSID", "BSSID", "CH",
+-                                   "PWR", "ENCR", "CLIENTS",
+-                                   "VENDOR")
++        header = header_fmt.format("ESSID", "BSSID", "CH", "PWR", "ENCR",
++                                   "CLIENTS", "VENDOR")
+         opt_str = ("Options:  [Esc] Quit  [Up Arrow] Move Up  "
+                    "[Down Arrow] Move Down")
+ 
+         try:
+             window_l = screen.getmaxyx()[1]
+-            screen.addstr(1, 3,
+-                          display_string(window_l - 3, opt_str))
+-            screen.addstr(3, 5,
+-                          display_string(window_l - 5,
+-                                         header))
++            screen.addstr(1, 3, display_string(window_l - 3, opt_str))
++            screen.addstr(3, 5, display_string(window_l - 5, header))
+         except curses.error:
+             return
+ 
+@@ -742,21 +735,20 @@ def display_access_points(self, screen, ap_info):
+             # in case of at least one access point
+             else:
+                 # get the access point and it's vendor
+-                access_point = self.access_points[item_position-1]
++                access_point = self.access_points[item_position - 1]
+                 vendor = self.mac_matcher.get_vendor_name(
+                     access_point.get_mac_address())
+ 
+                 # the display format for showing access points
+-                display_text = (("{0:30} {1:17} {2:2} {3:3}% {4:^7} {5:^5}"
+-                                 " {6:20}")
+-                                .format(access_point.get_name(),
+-                                        access_point.get_mac_address(),
+-                                        access_point.get_channel(),
+-                                        access_point.get_signal_strength(),
+-                                        access_point.get_encryption(),
+-                                        access_point.
+-                                        get_number_connected_clients(),
+-                                        vendor))
++                display_text = ((
++                    "{0:30} {1:17} {2:2} {3:3}% {4:^7} {5:^5}"
++                    " {6:20}").format(
++                        access_point.get_name(),
++                        access_point.get_mac_address(),
++                        access_point.get_channel(),
++                        access_point.get_signal_strength(),
++                        access_point.get_encryption(),
++                        access_point.get_number_connected_clients(), vendor))
+                 # shows whether the access point should be highlighted or not
+                 # based on our current position
+                 print_row_number = item_position - ap_info.max_row * (
+@@ -767,15 +759,15 @@ def display_access_points(self, screen, ap_info):
+ 
+                     if item_position == ap_info.pos:
+                         ap_info.box.addstr(print_row_number, 2,
+-                                           display_string(ap_info.max_l - 2,
+-                                                          display_text),
++                                           display_string(
++                                               ap_info.max_l - 2,
++                                               display_text),
+                                            self.highlight_text)
+                     else:
+-                        ap_info.box.addstr(
+-                            print_row_number,
+-                            2, display_string(ap_info.max_l - 2,
+-                                              display_text),
+-                            self.normal_text)
++                        ap_info.box.addstr(print_row_number, 2,
++                                           display_string(
++                                               ap_info.max_l - 2,
++                                               display_text), self.normal_text)
+                 except curses.error:
+                     return
+ 
+@@ -792,6 +784,7 @@ class TuiMain(object):
+     """
+     TuiMain class to represent the main terminal window
+     """
++
+     def __init__(self):
+         """
+         Construct the class
+@@ -889,8 +882,7 @@ def print_http_requests(self, screen, start_row_num, http_output):
+             start_col += len(for_or_with)
+ 
+             # resource url
+-            screen.addstr(start_row_num, start_col, resource,
+-                          self.yellow_text)
++            screen.addstr(start_row_num, start_col, resource, self.yellow_text)
+ 
+             start_row_num += 1
+ 
+@@ -927,12 +919,11 @@ def display_info(self, screen, info):
+                           "|" + " AP interface: " + info.ap_iface)
+             screen.addstr(5, max_window_length - 30,
+                           "|" + " Options: [Esc] Quit")
+-            screen.addstr(6, max_window_length - 30, "|" + "_"*29)
++            screen.addstr(6, max_window_length - 30, "|" + "_" * 29)
+ 
+             # make Deauthenticating clients to blue color
+             # print the deauthentication section
+-            screen.addstr(1, 0, "Deauthenticating clients: ",
+-                          self.blue_text)
++            screen.addstr(1, 0, "Deauthenticating clients: ", self.blue_text)
+         except curses.error:
+             pass
+ 
+@@ -946,15 +937,15 @@ def display_info(self, screen, info):
+             # print the dhcp lease section
+             screen.addstr(7, 0, "DHCP Leases", self.blue_text)
+             if os.path.isfile('/var/lib/misc/dnsmasq.leases'):
+-                dnsmasq_output = check_output(['tail', '-5',
+-                                               '/var/lib/misc/dnsmasq.leases'])
++                dnsmasq_output = check_output(
++                    ['tail', '-5', '/var/lib/misc/dnsmasq.leases'])
+                 screen.addstr(8, 0, dnsmasq_output)
+ 
+             # print the http request section
+             screen.addstr(13, 0, "HTTP requests: ", self.blue_text)
+             if os.path.isfile('/tmp/wifiphisher-webserver.tmp'):
+-                http_output = check_output(['tail', '-5',
+-                                            '/tmp/wifiphisher-webserver.tmp'])
++                http_output = check_output(
++                    ['tail', '-5', '/tmp/wifiphisher-webserver.tmp'])
+                 self.print_http_requests(screen, 14, http_output)
+         except curses.error:
+             pass
+@@ -996,5 +987,5 @@ def line_splitter(num_of_words, line):
+     :rtype: tuple
+     """
+     pieces = line.split()
+-    return (" ".join(pieces[i:i+num_of_words])
++    return (" ".join(pieces[i:i + num_of_words])
+             for i in xrange(0, len(pieces), num_of_words))
+diff --git a/wifiphisher/common/uimethods.py b/wifiphisher/common/uimethods.py
+index d1b254a6..0df83ef4 100644
+--- a/wifiphisher/common/uimethods.py
++++ b/wifiphisher/common/uimethods.py
+@@ -2,9 +2,11 @@
+ import importlib
+ from functools import wraps
+ 
++
+ def uimethod(func):
+     def _decorator(data, *args, **kwargs):
+         response = func(data, *args, **kwargs)
+         return response
++
+     func.is_uimethod = True
+     return wraps(func)(_decorator)
+diff --git a/wifiphisher/extensions/deauth.py b/wifiphisher/extensions/deauth.py
+index bae0e8b5..f6c89ecc 100644
+--- a/wifiphisher/extensions/deauth.py
++++ b/wifiphisher/extensions/deauth.py
+@@ -10,7 +10,6 @@
+ import scapy.layers.dot11 as dot11
+ import wifiphisher.common.constants as constants
+ 
+-
+ logger = logging.getLogger(__name__)
+ 
+ 
+@@ -56,11 +55,14 @@ def _craft_packet(sender, receiver, bssid):
+         """
+ 
+         # craft disassociation packet
+-        disassoc_part = dot11.Dot11(type=0, subtype=10, addr1=receiver, addr2=sender, addr3=bssid)
+-        disassoc_packet = (dot11.RadioTap() / disassoc_part / dot11.Dot11Disas())
++        disassoc_part = dot11.Dot11(
++            type=0, subtype=10, addr1=receiver, addr2=sender, addr3=bssid)
++        disassoc_packet = (
++            dot11.RadioTap() / disassoc_part / dot11.Dot11Disas())
+ 
+         # craft deauthentication packet
+-        deauth_part = dot11.Dot11(type=0, subtype=12, addr1=receiver, addr2=sender, addr3=bssid)
++        deauth_part = dot11.Dot11(
++            type=0, subtype=12, addr1=receiver, addr2=sender, addr3=bssid)
+         deauth_packet = (dot11.RadioTap() / deauth_part / dot11.Dot11Deauth())
+ 
+         return [disassoc_packet, deauth_packet]
+@@ -84,10 +86,9 @@ def _extract_bssid(packet):
+         from_ds = ds_value & 0x2 != 0
+ 
+         # return the correct bssid based on the type
+-        return ((not to_ds and not from_ds and packet.addr3) or
+-                (not to_ds and from_ds and packet.addr2) or
+-                (to_ds and not from_ds and packet.addr1) or
+-                None)
++        return ((not to_ds and not from_ds and packet.addr3)
++                or (not to_ds and from_ds and packet.addr2)
++                or (to_ds and not from_ds and packet.addr1) or None)
+ 
+     def _is_target(self, packet):
+         """
+@@ -100,8 +101,8 @@ def _is_target(self, packet):
+         :rtype: bool
+         """
+ 
+-        if (packet.addr3 != self._data.rogue_ap_mac and packet.addr3
+-                not in self._deauth_bssids):
++        if (packet.addr3 != self._data.rogue_ap_mac
++                and packet.addr3 not in self._deauth_bssids):
+             try:
+                 essid = packet[dot11.Dot11Elt].info.decode("utf8")
+             except UnicodeDecodeError:
+@@ -110,15 +111,14 @@ def _is_target(self, packet):
+                 return False
+ 
+             # only compare essid when -dE is given
+-            return ((self._data.args.deauth_essid and
+-                     essid == self._data.target_ap_essid) or
++            return ((self._data.args.deauth_essid
++                     and essid == self._data.target_ap_essid) or
+                     # frenzy deauth
+-                    (not self._data.args.deauth_essid and
+-                     not self._data.target_ap_bssid) or
++                    (not self._data.args.deauth_essid
++                     and not self._data.target_ap_bssid) or
+                     # target_ap_bssid without -dE option
+-                    (not self._data.args.deauth_essid and
+-                     self._data.target_ap_bssid == packet.addr3) or
+-                    False)
++                    (not self._data.args.deauth_essid
++                     and self._data.target_ap_bssid == packet.addr3) or False)
+ 
+     def get_packet(self, packet):
+         """
+@@ -162,13 +162,13 @@ def get_packet(self, packet):
+ 
+         bssid = self._extract_bssid(packet)
+         # check beacon if this is our target deauthing BSSID
+-        if (packet.haslayer(dot11.Dot11Beacon) and bssid not in self._deauth_bssids
++        if (packet.haslayer(dot11.Dot11Beacon)
++                and bssid not in self._deauth_bssids
+                 and self._is_target(packet)):
+             # listen beacon to get the target attacking BSSIDs for the
+             # specified ESSID
+-            packets_to_send += self._craft_packet(bssid,
+-                                                  constants.WIFI_BROADCAST,
+-                                                  bssid)
++            packets_to_send += self._craft_packet(
++                bssid, constants.WIFI_BROADCAST, bssid)
+             logger.info("Target deauth BSSID found: {0}".format(bssid))
+             # remember the channel of the given bssid
+             self._deauth_bssids[bssid] = str(channel)
+@@ -176,9 +176,10 @@ def get_packet(self, packet):
+             # the bssid is already in the deauth set and we need to check
+             # if the channel of the target AP has been changed
+             if str(channel) != self._deauth_bssids[bssid]:
+-                logger.info("BSSID: {0} changes channel to {1}".format(bssid, channel))
+-                self._update_target_ap_frames(str(channel),
+-                                              str(self._deauth_bssids[bssid]), bssid)
++                logger.info("BSSID: {0} changes channel to {1}".format(
++                    bssid, channel))
++                self._update_target_ap_frames(
++                    str(channel), str(self._deauth_bssids[bssid]), bssid)
+         if bssid not in self._deauth_bssids:
+             return self._packets_to_send
+ 
+@@ -186,7 +187,9 @@ def get_packet(self, packet):
+         if clients:
+             self._observed_clients.add(clients[0])
+             packets_to_send += clients[1]
+-            logger.info("Client with BSSID {} is now getting deauthenticated".format(clients[0]))
++            logger.info(
++                "Client with BSSID {} is now getting deauthenticated".format(
++                    clients[0]))
+ 
+         self._packets_to_send[str(channel)] += packets_to_send
+ 
+@@ -236,7 +239,8 @@ def _add_clients(self, sender, receiver, bssid):
+         """
+ 
+         # addresses that are not acceptable
+-        non_valid_addresses = constants.NON_CLIENT_ADDRESSES.union(self._observed_clients)
++        non_valid_addresses = constants.NON_CLIENT_ADDRESSES.union(
++            self._observed_clients)
+ 
+         # craft the packets
+         packets = lambda: (self._craft_packet(receiver, sender, bssid) +
+@@ -244,11 +248,11 @@ def _add_clients(self, sender, receiver, bssid):
+ 
+         # return the client and packets if valid and None otherwise
+         # it uses short circuiting to improve performance
+-        return (sender not in non_valid_addresses and
+-                receiver not in non_valid_addresses and
+-                (sender == bssid and (receiver, packets()) or
+-                 receiver == bssid and (sender, packets())) or
+-                None)
++        return (sender not in non_valid_addresses
++                and receiver not in non_valid_addresses and
++                (sender == bssid and
++                 (receiver, packets()) or receiver == bssid and
++                 (sender, packets())) or None)
+ 
+     def send_output(self):
+         """
+diff --git a/wifiphisher/extensions/handshakeverify.py b/wifiphisher/extensions/handshakeverify.py
+index 2e29bf1e..4a3a0217 100644
+--- a/wifiphisher/extensions/handshakeverify.py
++++ b/wifiphisher/extensions/handshakeverify.py
+@@ -15,7 +15,6 @@
+ import wifiphisher.common.constants as constants
+ import wifiphisher.common.extensions as extensions
+ 
+-
+ logger = logging.getLogger(__name__)
+ 
+ # define the verification state
+@@ -114,8 +113,8 @@ def _prf512(key, const_a, const_b):
+         index = 0
+         return_array = ''
+         while index <= ((blen * 8 + 159) / 160):
+-            hmacsha1 = hmac.new(key, const_a + chr(0x00) + const_b +
+-                                chr(index), hashlib.sha1)
++            hmacsha1 = hmac.new(
++                key, const_a + chr(0x00) + const_b + chr(index), hashlib.sha1)
+             index += 1
+             return_array = return_array + hmacsha1.digest()
+         return return_array[:blen]
+@@ -138,13 +137,13 @@ def _verify_creds(self, passphrase):
+         try:
+             essid = self._data.target_ap_essid
+             # constant for calculating PTK of 80211
+-            ap_mac = binascii.a2b_hex(''.join(self._data.target_ap_bssid.
+-                                              split(":")))
++            ap_mac = binascii.a2b_hex(''.join(
++                self._data.target_ap_bssid.split(":")))
+             # extract the APNonce from MSG-1
+             ap_nonce = self._eapols[0].load[13:45]
+             # address one of the MSG-1 is client's MAC address
+-            client_mac = binascii.a2b_hex(''.join(self._eapols[0].
+-                                                  addr1.split(":")))
++            client_mac = binascii.a2b_hex(''.join(
++                self._eapols[0].addr1.split(":")))
+             # extract the SNonce from MSG-2
+             client_nonce = self._eapols[1].load[13:45]
+             # constant for calculating PTK of 80211
+@@ -170,8 +169,7 @@ def _verify_creds(self, passphrase):
+             # compare the MIC calculated with the MIC from air
+             if key_version:
+                 # use SHA1 Hash
+-                msg4_mic_cal = hmac.new(ptk[0:16],
+-                                        msg4_data,
++                msg4_mic_cal = hmac.new(ptk[0:16], msg4_data,
+                                         hashlib.sha1).hexdigest()[:32]
+             else:
+                 # use MD5 Hash
+@@ -319,22 +317,18 @@ def send_output(self):
+         """
+ 
+         ret_info = []
+-        pw_str = "ESSID: {0}".format(
+-            self._data.target_ap_essid)
++        pw_str = "ESSID: {0}".format(self._data.target_ap_essid)
+ 
+         # handshake has been captured but verify fail
+         if self._is_captured and self._is_done == FAIL:
+-            ret_info = ["PSK Captured - " + pw_str +
+-                        " NOT correct!"]
++            ret_info = ["PSK Captured - " + pw_str + " NOT correct!"]
+         # handshake has been captured and wait for victim to
+         # type credentials
+         elif self._is_captured and self._is_done == NOT_YET:
+-            ret_info = ["PSK Captured - " + pw_str +
+-                        " Wait for credential"]
++            ret_info = ["PSK Captured - " + pw_str + " Wait for credential"]
+         # passphrase correct
+         elif self._is_captured and self._is_done == DONE:
+-            ret_info = ["PSK Captured - " + pw_str +
+-                        " correct"]
++            ret_info = ["PSK Captured - " + pw_str + " correct"]
+         else:
+             ret_info = ["WAIT for HANDSHAKE"]
+         return ret_info
+diff --git a/wifiphisher/extensions/lure10.py b/wifiphisher/extensions/lure10.py
+index 4f370c0b..87a9139c 100644
+--- a/wifiphisher/extensions/lure10.py
++++ b/wifiphisher/extensions/lure10.py
+@@ -11,9 +11,9 @@
+ import wifiphisher.common.constants as constants
+ import scapy.layers.dot11 as dot11
+ 
+-
+ logger = logging.getLogger(__name__)
+ 
++
+ class Lure10(object):
+     """
+     Sends a number of beacons to fool Windows Location Service
+@@ -71,16 +71,21 @@ def get_packet(self, pkt):
+ 
+                     # craft the required packet parts
+                     frame_part_0 = dot11.RadioTap()
+-                    frame_part_1 = dot11.Dot11(subtype=8, addr1=constants.WIFI_BROADCAST,
+-                                               addr2=bssid, addr3=bssid)
++                    frame_part_1 = dot11.Dot11(
++                        subtype=8,
++                        addr1=constants.WIFI_BROADCAST,
++                        addr2=bssid,
++                        addr3=bssid)
+                     frame_part_2 = dot11.Dot11Beacon(cap=0x2105)
+                     frame_part_3 = dot11.Dot11Elt(ID="SSID", info="")
+-                    frame_part_4 = dot11.Dot11Elt(ID="Rates", info=constants.AP_RATES)
++                    frame_part_4 = dot11.Dot11Elt(
++                        ID="Rates", info=constants.AP_RATES)
+                     frame_part_5 = dot11.Dot11Elt(ID="DSset", info=chr(7))
+ 
+                     # create a complete packet by combining the parts
+-                    complete_frame = (frame_part_0 / frame_part_1 / frame_part_2 / frame_part_3 /
+-                                      frame_part_4 / frame_part_5)
++                    complete_frame = (
++                        frame_part_0 / frame_part_1 / frame_part_2 /
++                        frame_part_3 / frame_part_4 / frame_part_5)
+                     logger.debug("Add lure10-beacon frame with BSSID %s",
+                                  bssid)
+                     # add the frame to the list
+@@ -103,8 +108,8 @@ def send_output(self):
+             clutters
+         """
+ 
+-        return (not self.first_run and self.data.args.lure10_exploit and
+-                ["Lure10 - Spoofing location services"] or [])
++        return (not self.first_run and self.data.args.lure10_exploit
++                and ["Lure10 - Spoofing location services"] or [])
+ 
+     def send_channels(self):
+         """
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 1ce52a7e..d80e7211 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -43,47 +43,35 @@ def parse_args():
+         "-jI",
+         "--jamminginterface",
+         help=("Manually choose an interface that supports monitor mode for " +
+-              "deauthenticating the victims. " +
+-              "Example: -jI wlan1"
+-              )
+-    )
++              "deauthenticating the victims. " + "Example: -jI wlan1"))
+     parser.add_argument(
+         "-aI",
+         "--apinterface",
+         type=opmode.validate_ap_interface,
+         help=("Manually choose an interface that supports AP mode for  " +
+-              "spawning an AP. " +
+-              "Example: -aI wlan0"
+-              )
+-    )
++              "spawning an AP. " + "Example: -aI wlan0"))
+     parser.add_argument(
+         "-iI",
+         "--internetinterface",
+         help=("Choose an interface that is connected on the Internet" +
+-              "Example: -iI ppp0"
+-              )
+-    )
++              "Example: -iI ppp0"))
+     parser.add_argument(
+         "-nJ",
+         "--nojamming",
+         help=("Skip the deauthentication phase. When this option is used, " +
+-              "only one wireless interface is required"
+-              ),
++              "only one wireless interface is required"),
+         action='store_true')
+     parser.add_argument(
+         "-e",
+         "--essid",
+         help=("Enter the ESSID of the rogue Access Point. " +
+               "This option will skip Access Point selection phase. " +
+-              "Example: --essid 'Free WiFi'"
+-              )
+-    )
++              "Example: --essid 'Free WiFi'"))
+     parser.add_argument(
+         "-dE",
+         "--deauth-essid",
+         help=("Deauth all the BSSIDs having same ESSID from AP selection or " +
+-              "the ESSID given by -e option"
+-              ),
++              "the ESSID given by -e option"),
+         action='store_true')
+     parser.add_argument(
+         "-p",
+@@ -130,18 +118,18 @@ def parse_args():
+     parser.add_argument(
+         "-iNM",
+         "--no-mac-randomization",
+-        help=("Do not change any MAC address"), action='store_true')
++        help=("Do not change any MAC address"),
++        action='store_true')
+     parser.add_argument(
+-        "--logging",
+-        help=("Log activity to file"),
+-        action="store_true")
++        "--logging", help=("Log activity to file"), action="store_true")
+     parser.add_argument(
+         "--payload-path",
+         help=("Payload path for scenarios serving a payload"))
+-    parser.add_argument("-cM",
+-                        "--channel-monitor",
+-                        help="Monitor if target access point changes the channel.",
+-                        action='store_true')
++    parser.add_argument(
++        "-cM",
++        "--channel-monitor",
++        help="Monitor if target access point changes the channel.",
++        action='store_true')
+ 
+     return parser.parse_args()
+ 
+@@ -171,11 +159,7 @@ def set_ip_fwd():
+     """
+     Set kernel variables.
+     """
+-    Popen(
+-        ['sysctl', '-w', 'net.ipv4.ip_forward=1'],
+-        stdout=DN,
+-        stderr=PIPE
+-    )
++    Popen(['sysctl', '-w', 'net.ipv4.ip_forward=1'], stdout=DN, stderr=PIPE)
+ 
+ 
+ def set_route_localnet():
+@@ -185,8 +169,7 @@ def set_route_localnet():
+     Popen(
+         ['sysctl', '-w', 'net.ipv4.conf.all.route_localnet=1'],
+         stdout=DN,
+-        stderr=PIPE
+-    )
++        stderr=PIPE)
+ 
+ 
+ def kill_interfering_procs():
+@@ -200,15 +183,18 @@ def kill_interfering_procs():
+     # stop the NetworkManager related services
+     # incase service is not installed catch OSError
+     try:
+-        subprocess.Popen(['service', 'network-manager', 'stop'],
+-                         stdout=subprocess.PIPE,
+-                         stderr=DN)
+-        subprocess.Popen(['service', 'NetworkManager', 'stop'],
+-                         stdout=subprocess.PIPE,
+-                         stderr=DN)
+-        subprocess.Popen(['service', 'avahi-daemon', 'stop'],
+-                         stdout=subprocess.PIPE,
+-                         stderr=DN)
++        subprocess.Popen(
++            ['service', 'network-manager', 'stop'],
++            stdout=subprocess.PIPE,
++            stderr=DN)
++        subprocess.Popen(
++            ['service', 'NetworkManager', 'stop'],
++            stdout=subprocess.PIPE,
++            stderr=DN)
++        subprocess.Popen(
++            ['service', 'avahi-daemon', 'stop'],
++            stdout=subprocess.PIPE,
++            stderr=DN)
+     except OSError:
+         pass
+ 
+@@ -229,7 +215,6 @@ def kill_interfering_procs():
+ 
+ 
+ class WifiphisherEngine:
+-
+     def __init__(self):
+         self.mac_matcher = macmatcher.MACMatcher(MAC_PREFIX_FILE)
+         self.network_manager = interfaces.NetworkManager()
+@@ -298,9 +283,9 @@ def start(self):
+                 if self.network_manager.is_interface_valid(
+                         args.internetinterface, "internet"):
+                     internet_interface = args.internetinterface
+-                    if interfaces.is_wireless_interface(
+-                            internet_interface):
+-                        self.network_manager.unblock_interface(internet_interface)
++                    if interfaces.is_wireless_interface(internet_interface):
++                        self.network_manager.unblock_interface(
++                            internet_interface)
+                 logger.info("Selecting %s interface for accessing internet",
+                             args.internetinterface)
+             if self.opmode.advanced_enabled():
+@@ -313,15 +298,16 @@ def start(self):
+                             args.apinterface, "AP"):
+                         ap_iface = args.apinterface
+                 else:
+-                    mon_iface, ap_iface = self.network_manager.get_interface_automatically()
++                    mon_iface, ap_iface = self.network_manager.get_interface_automatically(
++                    )
+                 # display selected interfaces to the user
+-                logger.info("Selecting {} for deauthentication and {} for rouge access point"
+-                            .format(mon_iface, ap_iface))
+-                print (
++                logger.info(
++                    "Selecting {} for deauthentication and {} for rouge access point"
++                    .format(mon_iface, ap_iface))
++                print(
+                     "[{0}+{1}] Selecting {0}{2}{1} interface for the deauthentication "
+                     "attack\n[{0}+{1}] Selecting {0}{3}{1} interface for creating the "
+-                    "rogue Access Point").format(
+-                    G, W, mon_iface, ap_iface)
++                    "rogue Access Point").format(G, W, mon_iface, ap_iface)
+ 
+                 # randomize the mac addresses
+                 if not args.no_mac_randomization:
+@@ -352,10 +338,9 @@ def start(self):
+                     else:
+                         self.network_manager.set_interface_mac_random(ap_iface)
+ 
+-                print (
++                print(
+                     "[{0}+{1}] Selecting {0}{2}{1} interface for creating the "
+-                    "rogue Access Point").format(
+-                    G, W, ap_iface)
++                    "rogue Access Point").format(G, W, ap_iface)
+                 logger.info("Selecting {} interface for rouge access point"
+                             .format(ap_iface))
+                 # randomize the mac addresses
+@@ -373,7 +358,7 @@ def start(self):
+                 interfaces.InterfaceCantBeFoundError,
+                 interfaces.InterfaceManagedByNetworkManagerError) as err:
+             logger.exception("The following error has occurred:")
+-            print ("[{0}!{1}] {2}").format(R, W, err)
++            print("[{0}!{1}] {2}").format(R, W, err)
+ 
+             time.sleep(1)
+             self.stop()
+@@ -384,13 +369,17 @@ def start(self):
+ 
+         rogue_ap_mac = self.network_manager.get_interface_mac(ap_iface)
+         if not args.no_mac_randomization:
+-            logger.info("Changing {} MAC address to {}".format(ap_iface, rogue_ap_mac))
+-            print "[{0}+{1}] Changing {2} MAC addr (BSSID) to {3}".format(G, W, ap_iface, rogue_ap_mac)
++            logger.info("Changing {} MAC address to {}".format(
++                ap_iface, rogue_ap_mac))
++            print "[{0}+{1}] Changing {2} MAC addr (BSSID) to {3}".format(
++                G, W, ap_iface, rogue_ap_mac)
+ 
+             if self.opmode.advanced_enabled():
+                 mon_mac = self.network_manager.get_interface_mac(mon_iface)
+-                logger.info("Changing {} MAC address to {}".format(mon_iface, mon_mac))
+-                print ("[{0}+{1}] Changing {2} MAC addr to {3}".format(G, W, mon_iface, mon_mac))
++                logger.info("Changing {} MAC address to {}".format(
++                    mon_iface, mon_mac))
++                print("[{0}+{1}] Changing {2} MAC addr to {3}".format(
++                    G, W, mon_iface, mon_mac))
+ 
+         if self.opmode.internet_sharing_enabled():
+             self.fw.nat(ap_iface, args.internetinterface)
+@@ -432,10 +421,12 @@ def start(self):
+         self.template_manager = phishingpage.TemplateManager()
+         # get the correct template
+         tui_template_obj = tui.TuiTemplateSelection()
+-        template = tui_template_obj.gather_info(args.phishingscenario, self.template_manager)
+-        logger.info("Selecting {} template".format(template.get_display_name()))
+-        print ("[" + G + "+" + W + "] Selecting " +
+-               template.get_display_name() + " template")
++        template = tui_template_obj.gather_info(args.phishingscenario,
++                                                self.template_manager)
++        logger.info("Selecting {} template".format(
++            template.get_display_name()))
++        print("[" + G + "+" + W + "] Selecting " +
++              template.get_display_name() + " template")
+ 
+         # payload selection for browser plugin update
+         if template.has_payload():
+@@ -444,29 +435,26 @@ def start(self):
+             while not payload_path or not os.path.isfile(payload_path):
+                 # get payload path
+                 payload_path = raw_input(
+-                    "[" +
+-                    G +
+-                    "+" +
+-                    W +
+-                    "] Enter the [" +
+-                    G +
+-                    "full path" +
+-                    W +
++                    "[" + G + "+" + W + "] Enter the [" + G + "full path" + W +
+                     "] to the payload you wish to serve: ")
+                 if not os.path.isfile(payload_path):
+                     print '[' + R + '-' + W + '] Invalid file path!'
+             print '[' + T + '*' + W + '] Using ' + G + payload_path + W + ' as payload '
+             template.update_payload_path(os.path.basename(payload_path))
+-            copyfile(payload_path, PHISHING_PAGES_DIR +
+-                     template.get_payload_path())
++            copyfile(payload_path,
++                     PHISHING_PAGES_DIR + template.get_payload_path())
+ 
+         APs_context = []
+         for i in APs:
+             APs_context.append({
+-                'channel': APs[i][0] or "",
+-                'essid': APs[i][1] or "",
+-                'bssid': APs[i][2] or "",
+-                'vendor': self.mac_matcher.get_vendor_name(APs[i][2]) or ""
++                'channel':
++                APs[i][0] or "",
++                'essid':
++                APs[i][1] or "",
++                'bssid':
++                APs[i][2] or "",
++                'vendor':
++                self.mac_matcher.get_vendor_name(APs[i][2]) or ""
+             })
+ 
+         template.merge_context({'APs': APs_context})
+@@ -478,12 +466,18 @@ def start(self):
+                 self.mac_matcher.get_vendor_logo_path(target_ap_mac))
+ 
+         template.merge_context({
+-            'target_ap_channel': channel or "",
+-            'target_ap_essid': essid or "",
+-            'target_ap_bssid': target_ap_mac or "",
+-            'target_ap_encryption': enctype or "",
+-            'target_ap_vendor': self.mac_matcher.get_vendor_name(target_ap_mac) or "",
+-            'target_ap_logo_path': ap_logo_path or ""
++            'target_ap_channel':
++            channel or "",
++            'target_ap_essid':
++            essid or "",
++            'target_ap_bssid':
++            target_ap_mac or "",
++            'target_ap_encryption':
++            enctype or "",
++            'target_ap_vendor':
++            self.mac_matcher.get_vendor_name(target_ap_mac) or "",
++            'target_ap_logo_path':
++            ap_logo_path or ""
+         })
+ 
+         # We want to set this now for hostapd. Maybe the interface was in "monitor"
+@@ -532,9 +526,11 @@ def start(self):
+         # With configured DHCP, we may now start the web server
+         if not self.opmode.internet_sharing_enabled():
+             # Start HTTP server in a background thread
+-            print '[' + T + '*' + W + '] Starting HTTP/HTTPS server at ports ' + str(PORT) + ", " + str(SSL_PORT)
+-            webserver = Thread(target=phishinghttp.runHTTPServer,
+-                               args=(NETWORK_GW_IP, PORT, SSL_PORT, template, self.em))
++            print '[' + T + '*' + W + '] Starting HTTP/HTTPS server at ports ' + str(
++                PORT) + ", " + str(SSL_PORT)
++            webserver = Thread(
++                target=phishinghttp.runHTTPServer,
++                args=(NETWORK_GW_IP, PORT, SSL_PORT, template, self.em))
+             webserver.daemon = True
+             webserver.start()
+ 
+@@ -549,8 +545,7 @@ def start(self):
+         # Main loop.
+         try:
+             main_info = tui.MainInfo(VERSION, essid, channel, ap_iface,
+-                                     self.em, phishinghttp,
+-                                     args)
++                                     self.em, phishinghttp, args)
+             tui_main_object = tui.TuiMain()
+             curses.wrapper(tui_main_object.gather_info, main_info)
+             self.stop()
+@@ -560,8 +555,8 @@ def start(self):
+ 
+ def run():
+     try:
+-        print ('[' + T + '*' + W + '] Starting Wifiphisher %s ( %s ) at %s' %
+-               (VERSION, WEBSITE, time.strftime("%Y-%m-%d %H:%M")))
++        print('[' + T + '*' + W + '] Starting Wifiphisher %s ( %s ) at %s' %
++              (VERSION, WEBSITE, time.strftime("%Y-%m-%d %H:%M")))
+         engine = WifiphisherEngine()
+         engine.start()
+     except KeyboardInterrupt:
+
+From 1dab9fce68ec3c5ddc719eab1221c915b628f8d5 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sat, 9 Dec 2017 17:15:30 -0500
+Subject: [PATCH 3/3] Fix: syntax error in constants
+
+Fix a syntax error produced by previous commits.
+---
+ wifiphisher/common/constants.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index f4c64c65..3af48c7a 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -48,6 +48,7 @@
+     "wpa_action", "wpa_supplicant", "wpa_cli", "dhclient", "ifplugd", "dhcdbd",
+     "dhcpcd", "udhcpc", "avahi-autoipd", "avahi-daemon", "wlassistant",
+     "wifibox", "NetworkManager", "knetworkmanager"
++]
+ NEW_YEAR = "01-01"
+ BIRTHDAY = "01-05"
+ 

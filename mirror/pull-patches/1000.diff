@@ -1,0 +1,13 @@
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 453aff33..24c09e5b 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -498,7 +498,7 @@ def start(self):
+         logger.info("Selecting {} template".format(
+             template.display_name))
+         print("[" + G + "+" + W + "] Selecting " +
+-              template.get_display_name() + " template")
++              template.display_name + " template")
+ 
+         # payload selection for browser plugin update
+         if template.has_payload():

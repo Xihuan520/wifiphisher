@@ -1,0 +1,46 @@
+From d9b509bf15acf4ad238508ad6a656f5097126c9b Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?=7B=E2=80=9Ctext=E2=80=9D=EF=BC=9A=E2=80=9Cjson=E2=80=9D?=
+ =?UTF-8?q?=7D?= <36883093+nios34@users.noreply.github.com>
+Date: Tue, 14 Apr 2020 23:36:55 +0800
+Subject: [PATCH 1/2] Fix INSTALL_REQUIRES [tornado]
+
+---
+ setup.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/setup.py b/setup.py
+index 7851c183..7860ab44 100644
+--- a/setup.py
++++ b/setup.py
+@@ -151,7 +151,7 @@ def check_dnsmasq():
+                "Intended Audience :: Information Technology"]
+ ENTRY_POINTS = {"console_scripts": ["wifiphisher = wifiphisher.pywifiphisher:run"]}
+ # WORKAROUND: Download tornado 4.5.3 instead of latest so travis won't complain
+-INSTALL_REQUIRES = ["pbkdf2", "scapy", "tornado==4.5.3", "roguehostapd", "pyric"]
++INSTALL_REQUIRES = ["pbkdf2", "scapy", "tornado>=5.0.0", "roguehostapd", "pyric"]
+ DEPENDENCY_LINKS = \
+ ["http://github.com/wifiphisher/roguehostapd/tarball/master#egg=roguehostapd-1.9.0", \
+ "http://github.com/sophron/pyric/tarball/master#egg=pyric-0.5.0"]
+
+From 2bd0751f969e49396a7cd528e648713e585ecc46 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?=7B=E2=80=9Ctext=E2=80=9D=EF=BC=9A=E2=80=9Cjson=E2=80=9D?=
+ =?UTF-8?q?=7D?= <36883093+nios34@users.noreply.github.com>
+Date: Tue, 14 Apr 2020 23:41:28 +0800
+Subject: [PATCH 2/2] Deleted some unrelated comments
+
+---
+ setup.py | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/setup.py b/setup.py
+index 7860ab44..e32c7063 100644
+--- a/setup.py
++++ b/setup.py
+@@ -150,7 +150,6 @@ def check_dnsmasq():
+                "Intended Audience :: System Administrators",
+                "Intended Audience :: Information Technology"]
+ ENTRY_POINTS = {"console_scripts": ["wifiphisher = wifiphisher.pywifiphisher:run"]}
+-# WORKAROUND: Download tornado 4.5.3 instead of latest so travis won't complain
+ INSTALL_REQUIRES = ["pbkdf2", "scapy", "tornado>=5.0.0", "roguehostapd", "pyric"]
+ DEPENDENCY_LINKS = \
+ ["http://github.com/wifiphisher/roguehostapd/tarball/master#egg=roguehostapd-1.9.0", \

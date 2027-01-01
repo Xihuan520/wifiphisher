@@ -1,0 +1,26 @@
+From 917bdb7c3f48491aa093756df528efbf241237fd Mon Sep 17 00:00:00 2001
+From: calculatortamer <87210024+calculatortamer@users.noreply.github.com>
+Date: Fri, 21 Oct 2022 22:38:27 +0200
+Subject: [PATCH] increase deauth channels limit to ch.233 (6GHz)
+
+---
+ wifiphisher/common/opmode.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index ff032b9d..3379e005 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -148,10 +148,10 @@ def _check_args(self, args):
+ 
+         if args.deauth_channels:
+             for channel in args.deauth_channels:
+-                if channel > 14 or channel < 0:
++                if channel > 233 or channel < 0:
+                     sys.exit(
+                         '[' + constants.R + '!' + constants.W +
+-                        '] --deauth-channels (-dC) requires channels in range 1-14.'
++                        '] --deauth-channels (-dC) requires channels in range 1-233.'
+                     )
+ 
+         # If both args.mitminterface and args.internetinterface are provided, the

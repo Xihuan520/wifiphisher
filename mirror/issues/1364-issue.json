@@ -99,5 +99,39 @@
     "pinned_comment": null
   },
   "comments": [],
-  "timeline": []
+  "timeline": [
+    {
+      "id": 3592171890,
+      "node_id": "MDExOkNsb3NlZEV2ZW50MzU5MjE3MTg5MA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/3592171890",
+      "actor": {
+        "login": "d33p3r",
+        "id": 57047469,
+        "node_id": "MDQ6VXNlcjU3MDQ3NDY5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/57047469?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/d33p3r",
+        "html_url": "https://github.com/d33p3r",
+        "followers_url": "https://api.github.com/users/d33p3r/followers",
+        "following_url": "https://api.github.com/users/d33p3r/following{/other_user}",
+        "gists_url": "https://api.github.com/users/d33p3r/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/d33p3r/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/d33p3r/subscriptions",
+        "organizations_url": "https://api.github.com/users/d33p3r/orgs",
+        "repos_url": "https://api.github.com/users/d33p3r/repos",
+        "events_url": "https://api.github.com/users/d33p3r/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/d33p3r/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2020-07-28T00:57:37Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ]
 }

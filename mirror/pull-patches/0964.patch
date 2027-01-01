@@ -1,0 +1,465 @@
+From 5b87aad89d6c37b6a98a022ce4cb532b766facc4 Mon Sep 17 00:00:00 2001
+From: dipus <jacopo.ferrigno@gmail.com>
+Date: Wed, 31 Jan 2018 13:57:05 +0100
+Subject: [PATCH] Added several configuration switches
+
+Changed action for network manager
+
+Added an option for selecting the path for the dns config file
+
+Added option to save creddential to specific file
+
+Added timestamp to the credentials
+
+Added the possibility to chose where to save the log file
+
+improved help messsage
+
+Fixed a problem with the log path
+
+Fixed a problem with the log path
+
+Resolved conflict on the file phishinghttp
+
+Changed the log path switch with the convention
+
+Minor configuration switches #964:
+Moved and renamed DNS_PATH
+
+Added varius configuration switches
+
+Minor configuration switches #964:
+Renamed nokillnetoworkmanager to keepnetworkmanager
+
+Minor configuration switches #964:
+Renamed data_path and dns_path
+
+Minor configuration switches #964:
+Renamed credential_log_path and cleaning
+
+Minor configuration switches #964:
+PHISHING_PAGES_DIR to lowercase
+
+Minor configuration switches #964:
+PHISHING_PAGES_DIR to lowercase in pywifiphisher
+
+Minor configuration switches #964:
+Added CREDENTIALS_DATETIME_FORMAT in constants
+Removed datetime.now() and used strftime instead
+
+Minor configuration switches #964:
+Added CREDENTIALS_DATETIME_FORMAT in constants
+DNS_CONF_PATH to lower
+
+Minor configuration switches #964:
+Updated the description for dnsmasq-conf
+
+Minor configuration switches #964:
+Added the switch the README.md to include the configuration switches
+
+Minor configuration switches #964:
+Added the switch the README.md to include the configuration switches and params
+
+Minor configuration switches #964:
+Removed additional return for argparse
+
+Minor configuration switches #964:
+added checks for the logging parameters
+
+Fixed a bug in the usage of templates
+
+Removed unecessary print message
+
+Removed code added during the rabasing
+---
+ README.md                          |  5 +++
+ wifiphisher/common/accesspoint.py  |  7 ++--
+ wifiphisher/common/constants.py    |  4 +-
+ wifiphisher/common/opmode.py       | 14 +++++++
+ wifiphisher/common/phishinghttp.py | 12 +++++-
+ wifiphisher/common/phishingpage.py | 21 +++++++----
+ wifiphisher/pywifiphisher.py       | 59 ++++++++++++++++++++++++++----
+ 7 files changed, 102 insertions(+), 20 deletions(-)
+
+diff --git a/README.md b/README.md
+index 11aa2c2b..4c140297 100644
+--- a/README.md
++++ b/README.md
+@@ -119,8 +119,10 @@ Following are all the options along with their descriptions (also available with
+ |-i INTERFACE| --interface INTERFACE| Manually choose an interface that supports both AP and monitor modes for spawning the rogue AP as well as mounting additional Wi-Fi attacks from Extensions (i.e. deauth). Example: -i wlan1 |
+ |-eI EXTENSIONSINTERFACE| --extensionsinterface EXTENSIONSINTERFACE|	Manually choose an interface that supports monitor mode for running the extensions. Example: -eI wlan1|
+ |-aI APINTERFACE| --apinterface APINTERFACE|	Manually choose an interface that supports AP mode for spawning an AP. Example: -aI wlan0|
++|-kN| --keepnetworkmanager| Do not kill NetworkManager.|
+ |-nJ| --noextensions|	Do not load any extensions.|
+ |-e ESSID| --essid ESSID|	Enter the ESSID of the rogue Access Point. This option will skip Access Point selection phase. Example: --essid 'Free WiFi'|
++|-pPD PHISHING_PAGES_DIRECTORY|--phishing-pages-directory PHISHING_PAGES_DIRECTORY| Search for phishing pages in this location|
+ |-p PHISHINGSCENARIO| --phishingscenario PHISHINGSCENARIO	|Choose the phishing scenario to run.This option will skip the scenario selection phase. Example: -p firmware_upgrade|
+ |-pK PRESHAREDKEY| --presharedkey PRESHAREDKEY|	Add WPA/WPA2 protection on the rogue Access Point. Example: -pK s3cr3tp4ssw0rd|
+ |-qS| --quitonsuccess|	Stop the script after successfully retrieving one pair of credentials.|
+@@ -132,12 +134,15 @@ Following are all the options along with their descriptions (also available with
+ |-hC|--handshake-capture|Capture of the WPA/WPA2 handshakes for verifying passphrase. Example: -hC capture.pcap|
+ |-dE|--deauth-essid|Deauth all the BSSIDs having same ESSID from AP selection or the ESSID given by -e option.|
+ ||--logging| Enable logging. Output will be saved to wifiphisher.log file.|
++|-lP LOGPATH| --logpath LOGPATH| Determine the full path of the logfile.|
++|-cP CREDENTIAL_LOG_PATH|--credential-log-path CREDENTIAL_LOG_PATH|Determine the full path of the file that will store any captured credentials|
+ |-cM|--channel-monitor|Monitor if the target access point changes the channel.|
+ ||--payload-path| Enable the payload path. Intended for use with scenarios that serve payloads.|
+ |-wP|--wps-pbc|Monitor if the button on a WPS-PBC Registrar side is pressed.|
+ |-wAI|--wpspbc-assoc-interface|The WLAN interface used for associating to the WPS AccessPoint.|
+ |-kb|--known-beacons|Perform the known beacons Wi-Fi automatic association technique.|
+ |-fH|--force-hostapd|Force the usage of hostapd installed in the system.|
++|-dC DNSMASQ_CONF|--dnsmasq-conf DNSMASQ_CONF|Determine the full path of a custom dnmasq.conf file|
+ 
+ 
+ ## Screenshots
+diff --git a/wifiphisher/common/accesspoint.py b/wifiphisher/common/accesspoint.py
+index d199164d..34ae217e 100644
+--- a/wifiphisher/common/accesspoint.py
++++ b/wifiphisher/common/accesspoint.py
+@@ -25,16 +25,17 @@ def __init__(self):
+         # roguehostapd object
+         self.hostapd_object = None
+         self.deny_mac_addrs = []  # type: List[str]
++        self.dns_conf_path = constants.DNS_CONF_PATH
+ 
+     def start_dhcp_dns(self):
+         # type: () -> None
+         """Start the dhcp server."""
+         config = ('no-resolv\n' 'interface=%s\n' 'dhcp-range=%s\n')
+ 
+-        with open('/tmp/dhcpd.conf', 'w') as dhcpconf:
++        with open(self.dns_conf_path, 'w') as dhcpconf:
+             dhcpconf.write(config % (self.interface, constants.DHCP_LEASE))
+ 
+-        with open('/tmp/dhcpd.conf', 'a+') as dhcpconf:
++        with open(self.dns_conf_path, 'a+') as dhcpconf:
+             if self.internet_interface:
+                 dhcpconf.write("server=%s" % (constants.PUBLIC_DNS, ))
+             else:
+@@ -42,7 +43,7 @@ def start_dhcp_dns(self):
+         # catch the exception if dnsmasq is not installed
+         try:
+             subprocess.Popen(
+-                ['dnsmasq', '-C', '/tmp/dhcpd.conf'],
++                ['dnsmasq', '-C', self.dns_conf_path],
+                 stdout=subprocess.PIPE,
+                 stderr=constants.DN)
+         except OSError:
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index c4ca7215..c20130f3 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -7,6 +7,7 @@
+ path_to_project_root = os.path.abspath(
+     os.path.join(dir_of_executable, '../../wifiphisher'))
+ dir_of_data = path_to_project_root + '/data/'
++phishing_pages_dir = dir_of_data + "phishing-pages/"
+ 
+ # Basic configuration
+ DEV = 1
+@@ -25,7 +26,6 @@
+ WEBSITE = "https://wifiphisher.org"
+ PUBLIC_DNS = "8.8.8.8"
+ PEM = dir_of_data + 'cert/server.pem'
+-PHISHING_PAGES_DIR = dir_of_data + "phishing-pages/"
+ SCENARIO_HTML_DIR = "html/"
+ LOGOS_DIR = dir_of_data + "logos/"
+ LOCS_DIR = dir_of_data + "locs/"
+@@ -54,6 +54,7 @@
+     "dhcpcd", "udhcpc", "avahi-autoipd", "avahi-daemon", "wlassistant",
+     "wifibox", "NetworkManager", "knetworkmanager"
+ ]
++DNS_CONF_PATH = '/tmp/dnsmasq.conf'
+ NEW_YEAR = "01-01"
+ BIRTHDAY = "01-05"
+ 
+@@ -137,6 +138,7 @@
+     "loggers": {},
+     'disable_existing_loggers': False
+ }
++CREDENTIALS_DATETIME_FORMAT = '%Y-%m-%d %H:%M:%S'
+ 
+ # Phishinghttp
+ VALID_POST_CONTENT_TYPE = "application/x-www-form-urlencoded"
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index fc55ce2c..2f4e5dba 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -130,6 +130,20 @@ def _check_args(self, args):
+                 '] --wpspbc-assoc-interface (-wAI) requires --wps-pbc (-wP) option.'
+             )
+ 
++        # if args.logpath is defined args.logging must be set too
++        if args.logpath and not args.logging:
++            sys.exit(
++                '[' + constants.R + '!' + constants.W +
++                '] --logpath (-lP) requires --logging option.'
++            )
++
++        # if args.credential_log_path is defined args.logging must be set too
++        if args.credential_log_path and not args.logging:
++            sys.exit(
++                '[' + constants.R + '!' + constants.W +
++                '] --credential-log-path (-cP) requires --logging option.'
++            )
++
+     def set_opmode(self, args, network_manager):
+         """
+         Sets the operation mode.
+diff --git a/wifiphisher/common/phishinghttp.py b/wifiphisher/common/phishinghttp.py
+index af1224e8..44a1e8df 100644
+--- a/wifiphisher/common/phishinghttp.py
++++ b/wifiphisher/common/phishinghttp.py
+@@ -1,6 +1,8 @@
++import datetime
+ import logging
+ import json
+ import re
++import time
+ from tornado.escape import json_decode
+ import tornado.ioloop
+ import tornado.web
+@@ -18,6 +20,7 @@
+ terminate = False
+ creds = []
+ logger = logging.getLogger(__name__)
++credential_log_path = None
+ 
+ 
+ class DowngradeToHTTP(tornado.web.RequestHandler):
+@@ -131,7 +134,13 @@ def post(self):
+                 logger.info("POST request from %s with %s",
+                             self.request.remote_ip, post_data)
+             if re.search(constants.REGEX_PWD, post_data, re.IGNORECASE) or \
+-            re.search(constants.REGEX_UNAME, post_data, re.IGNORECASE):
++               re.search(constants.REGEX_UNAME, post_data, re.IGNORECASE):
++                if credential_log_path:
++                    with open(credential_log_path, 'a+') as credential_log:
++                        credential_log.write("{} {}".format(
++                            time.strftime(constants.CREDENTIALS_DATETIME_FORMAT),
++                            "POST request from {0} with {1}\n".format(
++                                self.request.remote_ip, post_data)))
+                 creds.append(post_data)
+                 terminate = True
+ 
+@@ -171,6 +180,7 @@ def runHTTPServer(ip, port, ssl_port, t, em):
+     app.listen(port, address=ip)
+ 
+     ssl_app = tornado.web.Application([(r"/.*", DowngradeToHTTP)])
++
+     https_server = tornado.httpserver.HTTPServer(
+         ssl_app,
+         ssl_options={
+diff --git a/wifiphisher/common/phishingpage.py b/wifiphisher/common/phishingpage.py
+index adc27f82..d2e6771b 100644
+--- a/wifiphisher/common/phishingpage.py
++++ b/wifiphisher/common/phishingpage.py
+@@ -54,7 +54,7 @@ def __init__(self, name):
+ 
+         # setup all the variables
+ 
+-        config_path = os.path.join(constants.PHISHING_PAGES_DIR, name,
++        config_path = os.path.join(constants.phishing_pages_dir, name,
+                                    'config.ini')
+         info = config_section_map(config_path, 'info')
+ 
+@@ -62,15 +62,15 @@ def __init__(self, name):
+         self._display_name = info['name']
+         self._description = info['description']
+         self._payload = False
+-        self._config_path = os.path.join(constants.PHISHING_PAGES_DIR,
++        self._config_path = os.path.join(constants.phishing_pages_dir,
+                                          self._name, 'config.ini')
+         if 'payloadpath' in info:
+             self._payload = info['payloadpath']
+ 
+-        self._path = os.path.join(constants.PHISHING_PAGES_DIR,
++        self._path = os.path.join(constants.phishing_pages_dir,
+                                   self._name.lower(),
+                                   constants.SCENARIO_HTML_DIR)
+-        self._path_static = os.path.join(constants.PHISHING_PAGES_DIR,
++        self._path_static = os.path.join(constants.phishing_pages_dir,
+                                          self._name.lower(),
+                                          constants.SCENARIO_HTML_DIR,
+                                          'static')
+@@ -285,20 +285,23 @@ def __str__(self):
+ class TemplateManager(object):
+     """ This class handles all the template management operations """
+ 
+-    def __init__(self):
++    def __init__(self, data_pages=None):
+         """
+         Construct object.
+ 
+         :param self: A TemplateManager object
++        :param data_pages: The directory containing the templates
+         :type self: TemplateManager
+         :return: None
+         :rtype: None
+         """
+ 
+         # setup the templates
+-        self._template_directory = constants.PHISHING_PAGES_DIR
++        self._template_directory = data_pages or constants.phishing_pages_dir
++        if data_pages:
++            constants.phishing_pages_dir = data_pages
+ 
+-        page_dirs = os.listdir(constants.PHISHING_PAGES_DIR)
++        page_dirs = os.listdir(self._template_directory)
+ 
+         self._templates = {}
+ 
+@@ -400,6 +403,10 @@ def add_user_templates(self):
+             local_template = PhishingTemplate(template)
+             self._templates[template] = local_template
+ 
++    @property
++    def template_directory(self):
++        return self._template_directory
++
+     def on_exit(self):
+         """
+         Delete any extra files on exit
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 0b9b2b34..1cb8f855 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -77,6 +77,11 @@ def parse_args():
+         "--no-mac-randomization",
+         help=("Do not change any MAC address"),
+         action='store_true')
++    parser.add_argument(
++        "-kN",
++        "--keepnetworkmanager",
++        action='store_true',
++        help=("Do not kill NetworkManager"))
+     parser.add_argument(
+         "-nE",
+         "--noextensions",
+@@ -115,6 +120,7 @@ def parse_args():
+         "--handshake-capture",
+         help=("Capture of the WPA/WPA2 handshakes for verifying passphrase" +
+               "Example : -hC capture.pcap"))
++
+     parser.add_argument(
+         "-qS",
+         "--quitonsuccess",
+@@ -134,7 +140,19 @@ def parse_args():
+               "to believe it is within an area that was previously captured "
+               "with --lure10-capture. Part of the Lure10 attack."))
+     parser.add_argument(
+-        "--logging", help=("Log activity to file"), action="store_true")
++        "--logging",
++        help="Log activity to file",
++        action="store_true")
++    parser.add_argument(
++        "-lP",
++        "--logpath",
++        default=None,
++        help="Determine the full path of the logfile.")
++    parser.add_argument(
++        "-cP",
++        "--credential-log-path",
++        help="Determine the full path of the file that will store any captured credentials",
++        default=None)
+     parser.add_argument(
+         "--payload-path",
+         help=("Payload path for scenarios serving a payload"))
+@@ -158,6 +176,15 @@ def parse_args():
+         help="Force the usage of hostapd installed in the system",
+         action='store_true')
+ 
++    parser.add_argument("-pPD",
++                        "--phishing-pages-directory",
++                        help="Search for phishing pages in this location")
++    parser.add_argument(
++        "-dC",
++        "--dnsmasq-conf",
++        help="Determine the full path of a custom dnmasq.conf file",
++        default='/tmp/dnsmasq.conf')
++
+     return parser.parse_args()
+ 
+ 
+@@ -173,11 +200,13 @@ def setup_logging(args):
+     root_logger = logging.getLogger()
+     # logging setup
+     if args.logging:
++        if args.logpath:
++            LOGGING_CONFIG['handlers']['file']['filename'] = args.logpath
+         logging.config.dictConfig(LOGGING_CONFIG)
+         should_roll_over = False
+         # use root logger to rotate the log file
+-        if os.path.getsize(LOG_FILEPATH) > 0:
+-            should_roll_over = os.path.isfile(LOG_FILEPATH)
++        if os.path.getsize(LOGGING_CONFIG['handlers']['file']['filename']) > 0:
++            should_roll_over = os.path.isfile(LOGGING_CONFIG['handlers']['file']['filename'])
+         should_roll_over and root_logger.handlers[0].doRollover()
+         logger.info("Starting Wifiphisher")
+ 
+@@ -258,7 +287,7 @@ def stop(self):
+             print "[" + G + "+" + W + "] Like us: https://www.facebook.com/Wifiphisher"
+         print "[" + G + "+" + W + "] Captured credentials:"
+         for cred in phishinghttp.creds:
+-            logger.info("Creds: %s", cred)
++            logger.info("Credentials: %s", cred)
+             print cred
+ 
+         # EM depends on Network Manager.
+@@ -306,6 +335,20 @@ def start(self):
+         # setup the logging configuration
+         setup_logging(args)
+ 
++        if args.phishing_pages_directory:
++            # check if the path ends with the proper separator, if not add it
++            # this is to prevent problems when joining path with string concatenation
++            if args.phishing_pages_directory[-1] != os.path.sep:
++                args.phishing_pages_directory += os.path.sep
++            phishing_pages_dir = args.phishing_pages_directory
++            logger.info("Searching for scenario in %s" % phishing_pages_dir)
++
++        if args.dnsmasq_conf:
++            self.access_point.dns_conf_path = args.dnsmasq_conf
++
++        if args.credential_log_path:
++            phishinghttp.credential_log_path = args.credential_log_path
++
+         # Initialize the operation mode manager
+         self.opmode.initialize(args)
+         # Set operation mode
+@@ -406,7 +449,7 @@ def start(self):
+             time.sleep(1)
+             self.stop()
+ 
+-        if not args.internetinterface:
++        if not args.internetinterface and not args.keepnetworkmanager:
+             kill_interfering_procs()
+             logger.info("Killing all interfering processes")
+ 
+@@ -447,7 +490,7 @@ def start(self):
+             else:
+                 self.stop()
+         # create a template manager object
+-        self.template_manager = phishingpage.TemplateManager()
++        self.template_manager = phishingpage.TemplateManager(data_pages=args.phishing_pages_directory)
+         # get the correct template
+         tui_template_obj = tui.TuiTemplateSelection()
+         template = tui_template_obj.gather_info(args.phishingscenario,
+@@ -471,7 +514,7 @@ def start(self):
+             print '[' + T + '*' + W + '] Using ' + G + payload_path + W + ' as payload '
+             template.update_payload_path(os.path.basename(payload_path))
+             copyfile(payload_path,
+-                     PHISHING_PAGES_DIR + template.get_payload_path())
++                     self.template_manager.template_directory + template.get_payload_path())
+ 
+         APs_context = []
+         for i in APs:
+@@ -551,7 +594,7 @@ def start(self):
+                 'target_ap_bssid': target_ap_mac or "",
+                 'target_ap_encryption': enctype or "",
+                 'target_ap_logo_path': ap_logo_path or "",
+-                'rogue_ap_essid': essid or "", 
++                'rogue_ap_essid': essid or "",
+                 'rogue_ap_mac': self.network_manager.get_interface_mac(ap_iface),
+                 'roguehostapd': self.access_point.hostapd_object,
+                 'APs': APs_context,

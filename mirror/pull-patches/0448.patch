@@ -1,0 +1,31 @@
+From 1ddc12a3fb3f4de098fb525b3ecf81d5c84786fc Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Tue, 14 Feb 2017 17:09:13 -0500
+Subject: [PATCH] Fix #447 This fixes the bug where wifiphisher would crash if
+ the --nojamming flag was used.
+
+---
+ wifiphisher/pywifiphisher.py | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 73215dcc..c2e0f033 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -876,10 +876,12 @@ def run():
+                     print term.move(4, term.width - 30) + "|" + " AP interface: " + mon_iface.get_name()
+                     print term.move(5, term.width - 30) + "|" + "_"*29
+                     print term.move(1, 0) + term.blue("Jamming the following clients: ")
+-                    if deauthentication.get_clients():
+-                        # show the 5 most recent devices
+-                        for client in deauthentication.get_clients()[-5:]:
+-                            print client
++                    if not args.nojamming:
++                        # only show clients when jamming
++                        if deauthentication.get_clients():
++                            # show the 5 most recent devices
++                            for client in deauthentication.get_clients()[-5:]:
++                                print client
+                     print term.move(9,0) + term.blue("DHCP Leases: ")
+                     if os.path.isfile('/var/lib/misc/dnsmasq.leases'):
+                         proc = check_output(['tail', '-5', '/var/lib/misc/dnsmasq.leases'])

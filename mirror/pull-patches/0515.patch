@@ -1,0 +1,22 @@
+From cef7ec241aee2b2d31d62edec905846c9e37cd79 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 15 Mar 2017 10:47:39 -0400
+Subject: [PATCH] docs(README): add IRC channel badge
+
+This patch will add our IRC chat badge to the README file.
+---
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/README.md b/README.md
+index 10e3543a..7e107fb8 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,7 @@
+ [![Build Status](https://travis-ci.org/wifiphisher/wifiphisher.svg?branch=master)](https://travis-ci.org/wifiphisher/wifiphisher)
+ ![Python Version](https://img.shields.io/badge/python-2.7-blue.svg)
+ ![License](https://img.shields.io/badge/license-GPL-blue.svg)
++[![Chat IRC](https://img.shields.io/badge/chat-IRC-ff69b4.svg)](https://webchat.freenode.net/?channels=%23wifiphisher)
+ 
+ <p align="center"><img src="https://wifiphisher.github.io/wifiphisher/wifiphisher.png" /></p>
+ 

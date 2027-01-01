@@ -1,0 +1,35 @@
+From e8e7cebc0fddc0b5b82833a1d4ec0004db3890f9 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=2EYasoob=20Ullah=20Khalid=20=E2=98=BA?=
+ <yasoob.khld@gmail.com>
+Date: Mon, 5 Jan 2015 21:58:40 +0500
+Subject: [PATCH] Closes #7
+
+closes https://github.com/sophron/wifiphisher/issues/7
+---
+ wifiphisher.py | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 7eeac196..27bb49ac 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -728,7 +728,10 @@ def get_hostapd():
+     Popen(['sysctl', '-w', 'net.ipv4.conf.all.route_localnet=1'], stdout=DN, stderr=PIPE)
+ 
+     print '[' + T + '*' + W + '] Cleared leases, started DHCP, set up iptables'
+-
++    
++    # Innitialize the lock
++    lock = Lock()
++    
+     # Copy AP
+     time.sleep(3)
+     hop = Thread(target=channel_hop, args=(mon_iface,))
+@@ -752,7 +755,6 @@ def get_hostapd():
+     clients_APs = []
+     APs = []
+     DN = open(os.devnull, 'w')
+-    lock = Lock()
+     args = parse_args()
+     args.accesspoint = ap_mac
+     args.channel = channel

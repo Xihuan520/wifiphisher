@@ -1,0 +1,2180 @@
+From d98ae1f20e2038c6ca9c35d4009e6d05f67f1151 Mon Sep 17 00:00:00 2001
+From: Dionysis Zindros <dionyziz@gmail.com>
+Date: Thu, 9 Jun 2016 12:04:29 +0300
+Subject: [PATCH 1/6] Add Windows 10 connection manager
+
+---
+ .../phishing-pages/wifi_connect/behavior.js   |   5 +
+ .../phishing-pages/wifi_connect/index.html    |  73 +++++++++
+ .../phishing-pages/wifi_connect/style.css     | 155 ++++++++++++++++++
+ 3 files changed, 233 insertions(+)
+ create mode 100644 wifiphisher/phishing-pages/wifi_connect/behavior.js
+ create mode 100644 wifiphisher/phishing-pages/wifi_connect/index.html
+ create mode 100644 wifiphisher/phishing-pages/wifi_connect/style.css
+
+diff --git a/wifiphisher/phishing-pages/wifi_connect/behavior.js b/wifiphisher/phishing-pages/wifi_connect/behavior.js
+new file mode 100644
+index 00000000..82cdc32b
+--- /dev/null
++++ b/wifiphisher/phishing-pages/wifi_connect/behavior.js
+@@ -0,0 +1,5 @@
++document.getElementById('connect').onclick = function() {
++    document.getElementsByClassName('disconnected')[0].style.display = 'none';
++    document.getElementsByClassName('connected')[0].style.display = 'block';
++    document.getElementById('password').focus();
++};
+diff --git a/wifiphisher/phishing-pages/wifi_connect/index.html b/wifiphisher/phishing-pages/wifi_connect/index.html
+new file mode 100644
+index 00000000..ddd96289
+--- /dev/null
++++ b/wifiphisher/phishing-pages/wifi_connect/index.html
+@@ -0,0 +1,73 @@
++<!DOCTYPE html>
++<html>
++    <head>
++        <title></title>
++        <link rel='stylesheet' href='style.css' />
++        <link href='https://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'/>
++    </head>
++    <body>
++        <div class='network-manager'>
++            <ul>
++                <li>
++                    <div class='wifi icon'>
++                        <div class='dot dot1'></div>
++                        <div class='small dot dot2'></div>
++                        <div class='small dot dot3'></div>
++                        <div class='small dot dot4'></div>
++                    </div>
++                    <div class='content'>
++                        <strong>PTCL_BB</strong>
++                        <span>Connected</span>
++                    </div>
++                </li>
++                <li class='selected'>
++                    <div class='wifi icon'>
++                        <div class='dot dot1'></div>
++                        <div class='small dot dot2'></div>
++                        <div class='small dot dot3'></div>
++                        <div class='small dot dot4'></div>
++                    </div>
++                    <div class='content'>
++                        <strong>eduroam</strong>
++                        <div class='disconnected'>
++                            <input id='automatic' type='checkbox' />
++                            <label for='automatic'>
++                                <div class='check'></div>
++                                Connect automatically
++                            </label>
++                            <button id='connect' class='connect'>Connect</button>
++                        </div>
++                        <div class='connected'>
++                            Enter the network security key
++                            <input id='password' type='password' />
++                            You can also connect by pushing the button on the
++                            router.
++
++                            <input id='share' type='checkbox' />
++                            <label for='share'>
++                                <div class='check'></div>
++                                Share network with my contacts
++                            </label>
++
++                            <button class='authenticate'>Next</button>
++                            <button class='cancel'>Cancel</button>
++                        </div>
++                    </div>
++                </li>
++                <li>
++                    <div class='wifi icon'>
++                        <div class='dot dot1'></div>
++                        <div class='small dot dot2'></div>
++                        <div class='small dot dot3'></div>
++                        <div class='small dot dot4'></div>
++                    </div>
++                    <div class='content'>
++                        <strong>MY WIFI E2AF</strong>
++                    </div>
++                </li>
++            </ul>
++            <a href=''>Network settings</a>
++        </div>
++        <script src='behavior.js'></script>
++    </body>
++</html>
+diff --git a/wifiphisher/phishing-pages/wifi_connect/style.css b/wifiphisher/phishing-pages/wifi_connect/style.css
+new file mode 100644
+index 00000000..acc1f358
+--- /dev/null
++++ b/wifiphisher/phishing-pages/wifi_connect/style.css
+@@ -0,0 +1,155 @@
++body {
++    font-family: 'Open Sans', sans-serif;
++    background-repeat: no-repeat;
++}
++.network-manager {
++    border-left: 1px solid #777;
++    border-top: 1px solid #777;
++    width: 400px;
++    background-color: #3d444c;
++    color: white;
++    position: absolute;
++    right: 0;
++    bottom: 0;
++}
++span {
++    color: #ccc;
++    font-size: 90%;
++}
++ul {
++    list-style: none;
++    padding: 0;
++    margin: 0;
++}
++li {
++    padding: 10px 10px 20px 10px;
++    clear: both;
++    cursor: pointer;
++}
++li:hover {
++    background-color: #494f58;
++}
++strong {
++    display: block;
++    margin-bottom: 5px;
++}
++li.selected {
++    background-color: #0769b7;
++}
++input[type=checkbox] {
++    display: none;
++}
++button {
++    border: 1px solid transparent;
++    background-color: #3987c6;
++    padding: 10px 40px;
++    color: white;
++    font-family: 'Open Sans', sans-serif;
++    font-size: 90%;
++    cursor: pointer;
++}
++div.disconnected:after {
++    content: "";
++    display: table;
++    clear: both;
++}
++button:hover {
++    border: 1px solid white;
++}
++button.connect {
++    float: right;
++    clear: both;
++}
++button.authenticate, button.cancel {
++    width: 155px;
++    display: inline-block;
++    margin-top: 10px;
++    padding: 5px 30px;
++}
++button:hover {
++}
++.disconnected {
++    display: block;
++}
++.connected {
++    display: none;
++}
++div.check {
++    width: 14px;
++    height: 14px;
++    border: 1px solid black;
++    background-color: white;
++    margin: 9px 5px 0 2px;
++    display: inline-block;
++    position: relative;
++    top: 3px;
++}
++input[type=checkbox] + label div.check:after {
++    font-family: 'Open Sans', sans-serif;
++    content: '✓'; 
++    color: black;
++    position: absolute;
++    left: 2px;
++    top: -3px;
++    display: block;
++    width: 14px;
++    height: 14px;
++}
++input[type=password] {
++    border: 0px solid black;
++    display: block;
++    width: 100%;
++    height: 20px;
++    margin: 2px 0;
++}
++label {
++    font-size: 90%;
++    display: block;
++}
++a {
++    color: #3987c6;
++    text-decoration: none;
++    padding: 10px;
++    display: block;
++}
++div.content {
++    width: 330px;
++    margin-left: 43px;
++    font-size: 90%;
++}
++div.wifi.icon {
++    position: relative;
++    width: 25px;
++    height: 25px;
++    float: left;
++}
++div.wifi.icon div.dot {
++    position: absolute;
++    right: 0;
++    bottom: 0;
++    width: 0;
++    height: 0;
++    border: 3px solid white;
++    border-radius: 4px;
++}
++div.wifi.icon div.small {
++    border: 2px solid white;
++    border-radius: 50px;
++    border-top-right-radius: 0px;
++    border-bottom-right-radius: 0px;
++    border-bottom-left-radius: 0px;
++    border-right: 0;
++    border-bottom: 0;
++}
++div.wifi.icon div.dot2 {
++    width: 10px;
++    height: 10px;
++}
++div.wifi.icon div.dot3 {
++    width: 15px;
++    height: 15px;
++}
++div.wifi.icon div.dot4 {
++    width: 20px;
++    height: 20px;
++}
+
+From b00588b5ff251915f044eecf454048a8c0f2be12 Mon Sep 17 00:00:00 2001
+From: Dionysis Zindros <dionyziz@gmail.com>
+Date: Sun, 12 Jun 2016 20:52:04 +0300
+Subject: [PATCH 2/6] Add basic chrome disconnected background
+
+---
+ .../wifi_connect/osx/index.html               | 201 ++++++++++++++++++
+ 1 file changed, 201 insertions(+)
+ create mode 100644 wifiphisher/phishing-pages/wifi_connect/osx/index.html
+
+diff --git a/wifiphisher/phishing-pages/wifi_connect/osx/index.html b/wifiphisher/phishing-pages/wifi_connect/osx/index.html
+new file mode 100644
+index 00000000..8da5773d
+--- /dev/null
++++ b/wifiphisher/phishing-pages/wifi_connect/osx/index.html
+@@ -0,0 +1,201 @@
++<html i18n-values="dir:textdirection;lang:language" dir="ltr" lang="en" i18n-processed=""><head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1.0,
++                                 maximum-scale=1.0, user-scalable=no">
++  <title i18n-content="title">Internet connection is not available</title>
++  <style>/* Copyright 2014 The Chromium Authors. All rights reserved.
++   Use of this source code is governed by a BSD-style license that can be
++   found in the LICENSE file. */
++
++body {
++  background-color: #f7f7f7;
++  color: #646464;
++}
++
++#details {
++  color: #696969;
++  margin: 45px 0 50px;
++}
++
++#details p:not(:first-of-type) {
++  margin-top: 20px;
++}
++
++#details-button {
++  background: inherit;
++  border: 0;
++  float: none;
++  margin: 0;
++  padding: 10px 0;
++  text-transform: uppercase;
++}
++
++#details-button:hover {
++  box-shadow: inherit;
++  text-decoration: underline;
++}
++
++.error-code {
++  color: #696969;
++  display: inline;
++  font-size: .86667em;
++  margin-top: 15px;
++  opacity: .5;
++  text-transform: uppercase;
++}
++
++#error-debugging-info {
++  font-size: 0.8em;
++}
++
++h1 {
++  color: #333;
++  font-size: 1.6em;
++  font-weight: normal;
++  line-height: 1.25em;
++  margin-bottom: 16px;
++}
++
++.hidden {
++  display: none;
++}
++
++html {
++  -webkit-text-size-adjust: 100%;
++  font-size: 125%;
++}
++
++.icon {
++  background-repeat: no-repeat;
++  background-size: 100%;
++  height: 72px;
++  margin: 0 0 40px;
++  width: 72px;
++}
++
++.nav-wrapper {
++  margin-top: 51px;
++}
++
++.nav-wrapper::after {
++  clear: both;
++  content: '';
++  display: table;
++  width: 100%;
++}
++
++.small-link {
++  color: #696969;
++  font-size: .875em;
++}
++
++/* Don't use the main frame div when the error is in a subframe. */
++html[subframe] #main-frame-error {
++  display: none;
++}
++
++/* Don't use the subframe error div when the error is in a main frame. */
++html:not([subframe]) #sub-frame-error {
++  display: none;
++}
++
++h1 {
++  margin-top: 0;
++  word-wrap: break-word;
++}
++
++.icon {
++  -webkit-user-select: none;
++  display: inline-block;
++}
++
++.error-code {
++  display: block;
++  font-size: .8em;
++}
++
++.hidden {
++  display: none;
++}
++
++#suggestion {
++  margin-top: 15px;
++}
++
++#suggestions-list p {
++  -webkit-margin-after: 0;
++}
++
++#suggestions-list ul {
++  margin-top: 0;
++}
++
++/* Offline page */
++.offline {
++  transition: -webkit-filter 1.5s cubic-bezier(0.65, 0.05, 0.36, 1),
++              background-color 1.5s cubic-bezier(0.65, 0.05, 0.36, 1);
++  will-change: -webkit-filter, background-color;
++}
++
++.offline.inverted {
++  -webkit-filter: invert(100%);
++  background-color: #000;
++}
++
++.offline .interstitial-wrapper {
++  color: #2b2b2b;
++  font-size: 1em;
++  line-height: 1.55;
++  margin: 0 auto;
++  max-width: 600px;
++  padding-top: 100px;
++  width: 100%;
++}
++
++.offline .runner-container {
++  height: 150px;
++  max-width: 600px;
++  overflow: hidden;
++  position: absolute;
++  top: 35px;
++  width: 44px;
++}
++
++#offline-resources {
++  display: none;
++}
++
++</style>
++</head>
++<body id="t" class="offline" style="font-family: 'Helvetica Neue', 'Lucida Grande', sans-serif; font-size: 75%;">
++  <div id="main-frame-error" class="interstitial-wrapper" >
++    <div id="main-content" >
++      <div class="icon icon-offline"  style="visibility: hidden;"></div>
++      <div id="main-message" >
++        <h1  >There is no Internet connection</h1>
++        <p  >You can try to diagnose the problem by taking the following steps:
++      <br >
++      Go to
++      <strong >
++      Applications &gt; System Preferences &gt; Network &gt; Assist me
++      </strong>
++      to test your connection.</p>
++        <div id="suggestions-list" >
++          <p >Try:</p>
++          <ul class="">
++            <li  >Checking the network cable or router</li><li  >Resetting the modem or router</li><li  >Reconnecting to Wi-Fi</li>
++          </ul>
++        </div>
++        <div class="error-code"  >ERR_INTERNET_DISCONNECTED</div>
++      </div>
++    </div>
++    <div id="buttons" class="nav-wrapper suggested-right" >
++      <button id="details-button" class="text-button small-link singular">Details</button>
++    </div>
++    <div id="details" class="hidden" >
++      <div class="suggestions"   style="display: none;">
++        <div class="suggestion-header" ></div>
++        <div class="suggestion-body" ></div>
++      </div>
++    </div>
++</body></html>
+
+From d919437c28956e5ca082fb7c13f28d7f58d4c5ee Mon Sep 17 00:00:00 2001
+From: Dionysis Zindros <dionyziz@gmail.com>
+Date: Mon, 13 Jun 2016 01:18:32 +0300
+Subject: [PATCH 3/6] Organize files into folders per OS
+
+---
+ .../phishing-pages/wifi_connect/{ => windows10}/behavior.js       | 0
+ .../phishing-pages/wifi_connect/{ => windows10}/index.html        | 0
+ wifiphisher/phishing-pages/wifi_connect/{ => windows10}/style.css | 0
+ 3 files changed, 0 insertions(+), 0 deletions(-)
+ rename wifiphisher/phishing-pages/wifi_connect/{ => windows10}/behavior.js (100%)
+ rename wifiphisher/phishing-pages/wifi_connect/{ => windows10}/index.html (100%)
+ rename wifiphisher/phishing-pages/wifi_connect/{ => windows10}/style.css (100%)
+
+diff --git a/wifiphisher/phishing-pages/wifi_connect/behavior.js b/wifiphisher/phishing-pages/wifi_connect/windows10/behavior.js
+similarity index 100%
+rename from wifiphisher/phishing-pages/wifi_connect/behavior.js
+rename to wifiphisher/phishing-pages/wifi_connect/windows10/behavior.js
+diff --git a/wifiphisher/phishing-pages/wifi_connect/index.html b/wifiphisher/phishing-pages/wifi_connect/windows10/index.html
+similarity index 100%
+rename from wifiphisher/phishing-pages/wifi_connect/index.html
+rename to wifiphisher/phishing-pages/wifi_connect/windows10/index.html
+diff --git a/wifiphisher/phishing-pages/wifi_connect/style.css b/wifiphisher/phishing-pages/wifi_connect/windows10/style.css
+similarity index 100%
+rename from wifiphisher/phishing-pages/wifi_connect/style.css
+rename to wifiphisher/phishing-pages/wifi_connect/windows10/style.css
+
+From 92163785ce25cfd71b0070455ea9ccf83cdb646f Mon Sep 17 00:00:00 2001
+From: Dionysis Zindros <dionyziz@gmail.com>
+Date: Mon, 13 Jun 2016 01:18:50 +0300
+Subject: [PATCH 4/6] Add OSX network manager
+
+---
+ .../wifi_connect/osx/dinosaur.png             | Bin 0 -> 4501 bytes
+ .../wifi_connect/osx/index.html               | 217 +++++++++++++++++-
+ .../wifi_connect/osx/question.png             | Bin 0 -> 1865 bytes
+ .../wifi_connect/osx/wifi-icon.png            | Bin 0 -> 5579 bytes
+ 4 files changed, 212 insertions(+), 5 deletions(-)
+ create mode 100644 wifiphisher/phishing-pages/wifi_connect/osx/dinosaur.png
+ create mode 100644 wifiphisher/phishing-pages/wifi_connect/osx/question.png
+ create mode 100644 wifiphisher/phishing-pages/wifi_connect/osx/wifi-icon.png
+
+diff --git a/wifiphisher/phishing-pages/wifi_connect/osx/dinosaur.png b/wifiphisher/phishing-pages/wifi_connect/osx/dinosaur.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..aed793dea5401626218fba0e9b4f114efc782edf
+GIT binary patch
+literal 4501
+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
+Jqe{&#@;|AyH;MoN
+
+literal 0
+HcmV?d00001
+
+diff --git a/wifiphisher/phishing-pages/wifi_connect/osx/index.html b/wifiphisher/phishing-pages/wifi_connect/osx/index.html
+index 8da5773d..1c620103 100644
+--- a/wifiphisher/phishing-pages/wifi_connect/osx/index.html
++++ b/wifiphisher/phishing-pages/wifi_connect/osx/index.html
+@@ -165,11 +165,163 @@
+   display: none;
+ }
+ 
++.mac-wifi {
++  -webkit-user-select: none;
++  cursor: default;
++  font-family: "Helvetica Neue";
++  background-color: #ececec;
++  border-radius: 5px;
++  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
++  width: 452px;
++  height: 260px;
++  position: fixed;
++  top: 50%;
++  left: 50%;
++  margin-left: -225px;
++  margin-top: -298px;
++  color: black;
++}
++
++.mac-wifi .buttons {
++  position: absolute;
++  bottom: 0;
++  right: 0;
++  padding: 16px 18px 16px 16px;
++}
++
++.mac-wifi button {
++  border-radius: 4px;
++  background-color: white;
++  border: 1px solid #c5c5c5;
++  float: right;
++  font-size: 82%;
++  margin: 5px 5px 5px 7px;
++  outline: none;
++  width: 70px;
++  height: 21px;
++  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
++  font-weight: 400;
++}
++
++.mac-wifi button.action:enabled {
++  border: 1px solid #74aafd;
++  background-image: linear-gradient(#6cb3fa, #0a7eff);
++  color: white;
++}
++
++.mac-wifi button:focus:active {
++  background-image: linear-gradient(#4e98fa, #1469e1);
++  color: white;
++}
++
++.mac-wifi .password input:focus + .glow {
++  content: "";
++  display: block;
++  width: 248px;
++  height: 20px;
++  position: absolute;
++  left: 169px;
++  top: 115px;
++  border-radius: 4px;
++  border: 4px solid #94c2f3;
++  z-index: -1;
++}
++
++.mac-wifi input[type=password], .mac-wifi input[type=text] {
++  width: 250px;
++  height: 22px;
++  font-size: 80%;
++  padding: 0 0 0 2px;
++  border: 1px solid #ccc;
++  background-image: none !important; /* avoid LastPass icon */
++}
++
++.mac-wifi input[type=password]:focus, .mac-wifi input[type=text]:focus {
++  border: 1px solid #ccc;
++  outline: none;
++}
++
++.mac-wifi .title {
++  height: 20px;
++  border-top-left-radius: 5px;
++  border-top-right-radius: 5px;
++  border-top: 1px solid #cecece;
++  border-left: 1px solid #cecece;
++  border-right: 1px solid #cecece;
++  border-bottom: 1px solid #c0bfc0;
++  background-image: linear-gradient(white 1%, #e8e6e8 5%, #d2d0d2 100%);
++}
++
++.mac-wifi .icon {
++  float: left;
++  position: relative;
++  height: 200px;
++}
++
++.mac-wifi .content {
++  padding: 15px;
++  height: 207px;
++  border: 1px solid #aeaeae;
++  border-bottom-left-radius: 5px;
++  border-bottom-right-radius: 5px;
++  border-top: none;
++}
++
++.mac-wifi .checkmark {
++  margin: 0px 10px 0 67px;
++  font-size: 90%;
++}
++
++.mac-wifi .checkmark label {
++    padding: 0 0 0 3px;
++}
++
++.mac-wifi .description {
++  margin-left: 85px;
++}
++
++.mac-wifi strong {
++  user-select: none;
++  display: block;
++  margin: 11px 0 20px 0;
++  font-size: 90%;
++  line-height: 15px;
++  color: black;
++}
++
++.mac-wifi .password {
++  font-size: 110%;
++  margin: 40px 0 7px 0;
++  background-position: 150% 50% !important;
++}
++
++.mac-wifi .password label {
++  float: left;
++  font-size: 80%;
++  margin: 2px 9px 0 0;
++}
++
++.mac-wifi button[disabled] {
++  opacity: 0.4;
++}
++
++.mac-wifi .icon .question {
++  position: absolute;
++  left: 0;
++  bottom: -6px;
++}
++
++.mac-wifi .icon .wifi-icon {
++  position: relative;
++  top: 7px;
++}
+ </style>
+ </head>
++
+ <body id="t" class="offline" style="font-family: 'Helvetica Neue', 'Lucida Grande', sans-serif; font-size: 75%;">
+   <div id="main-frame-error" class="interstitial-wrapper" >
+     <div id="main-content" >
++      <img class="dinosaur" src="dinosaur.png" width="45" />
+       <div class="icon icon-offline"  style="visibility: hidden;"></div>
+       <div id="main-message" >
+         <h1  >There is no Internet connection</h1>
+@@ -192,10 +344,65 @@ <h1  >There is no Internet connection</h1>
+     <div id="buttons" class="nav-wrapper suggested-right" >
+       <button id="details-button" class="text-button small-link singular">Details</button>
+     </div>
+-    <div id="details" class="hidden" >
+-      <div class="suggestions"   style="display: none;">
+-        <div class="suggestion-header" ></div>
+-        <div class="suggestion-body" ></div>
+-      </div>
++    <div id="details" class="hidden" ></div>
++    <div class="mac-wifi" id="mac-wifi" style="display:none">
++        <div class="title"></div>
++        <div class="content">
++            <div class="icon">
++                <img src="wifi-icon.png" alt="WiFi signal" width="70" class="wifi-icon" />
++                <img src="question.png" alt="?" width="25" class="question" />
++            </div>
++            <div class="description">
++                <form id="wifi-search-form">
++                    <strong>The Wi-Fi network ″eduroam″ requires a WPA2 password.</strong>
++
++                    <div class="password">
++                        <label>Password:</label>
++                        <input type="password" id="wifi-search-password" />
++                        <div class="glow"></div>
++                    </div>
++
++                    <div class='checkmark'>
++                        <input id="show-password" type="checkbox" /><label for="show-password">Show password</label>
++                    </div>
++                    <div class='checkmark'>
++                        <input id="remember-network" type="checkbox" /><label for="remember-network">Remember this network</label>
++                    </div>
++
++                    <div class='buttons'>
++                        <button id="button-join" class="action" disabled="disabled">Join</button>
++                        <button>Cancel</button>
++                    </div>
++                </form>
++            </div>
++        </div>
+     </div>
++    <script>
++        var byId = document.getElementById.bind(document);
++        var pwd = byId("wifi-search-password"),
++            modal = byId("mac-wifi"),
++            join = byId("button-join"),
++            showPwd = byId("show-password"),
++            remember = byId("remember-network");
++
++        setTimeout(function() {
++            modal.style.display = "block";
++            pwd.focus();
++        }, 1000);
++        pwd.onkeyup = function() {
++            join.disabled = (pwd.value == "");
++        };
++        showPwd.onchange = function() {
++            if (showPwd.checked) {
++                pwd.type = "text";
++            }
++            else {
++                pwd.type = "password";
++            }
++            pwd.focus();
++        };
++        remember.onchange = function() {
++            pwd.focus();
++        };
++    </script>
+ </body></html>
+diff --git a/wifiphisher/phishing-pages/wifi_connect/osx/question.png b/wifiphisher/phishing-pages/wifi_connect/osx/question.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..01b5bf682d9425a756eb4d079ac6cbbe33271035
+GIT binary patch
+literal 1865
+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
+Dxh;yX
+
+literal 0
+HcmV?d00001
+
+diff --git a/wifiphisher/phishing-pages/wifi_connect/osx/wifi-icon.png b/wifiphisher/phishing-pages/wifi_connect/osx/wifi-icon.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..fcf6a51c962a5c9b465c6472c7c75ac3072f155f
+GIT binary patch
+literal 5579
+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
+
+literal 0
+HcmV?d00001
+
+
+From e828363413eed2828181a31764526746d355bcd1 Mon Sep 17 00:00:00 2001
+From: Dionysis Zindros <dionyziz@gmail.com>
+Date: Mon, 13 Jun 2016 01:45:43 +0300
+Subject: [PATCH 5/6] Add mac window functionality
+
+Add some window functionality features:
+* Window is draggable
+* Clicking on the window focused on the textbox
+* Cancel button works and dialog disappears and then reappears
+---
+ .../wifi_connect/osx/index.html               | 73 ++++++++++++++++---
+ 1 file changed, 63 insertions(+), 10 deletions(-)
+
+diff --git a/wifiphisher/phishing-pages/wifi_connect/osx/index.html b/wifiphisher/phishing-pages/wifi_connect/osx/index.html
+index 1c620103..65303f91 100644
+--- a/wifiphisher/phishing-pages/wifi_connect/osx/index.html
++++ b/wifiphisher/phishing-pages/wifi_connect/osx/index.html
+@@ -168,7 +168,7 @@
+ .mac-wifi {
+   -webkit-user-select: none;
+   cursor: default;
+-  font-family: "Helvetica Neue";
++  font-family: "Helvetica Neue", sans-serif;
+   background-color: #ececec;
+   border-radius: 5px;
+   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+@@ -180,6 +180,7 @@
+   margin-left: -225px;
+   margin-top: -298px;
+   color: black;
++  position: relative;
+ }
+ 
+ .mac-wifi .buttons {
+@@ -224,7 +225,7 @@
+   top: 115px;
+   border-radius: 4px;
+   border: 4px solid #94c2f3;
+-  z-index: -1;
++  z-index: 1;
+ }
+ 
+ .mac-wifi input[type=password], .mac-wifi input[type=text] {
+@@ -234,6 +235,8 @@
+   padding: 0 0 0 2px;
+   border: 1px solid #ccc;
+   background-image: none !important; /* avoid LastPass icon */
++  position: relative;
++  z-index: 2;
+ }
+ 
+ .mac-wifi input[type=password]:focus, .mac-wifi input[type=text]:focus {
+@@ -346,7 +349,7 @@ <h1  >There is no Internet connection</h1>
+     </div>
+     <div id="details" class="hidden" ></div>
+     <div class="mac-wifi" id="mac-wifi" style="display:none">
+-        <div class="title"></div>
++        <div id="modal-title" class="title"></div>
+         <div class="content">
+             <div class="icon">
+                 <img src="wifi-icon.png" alt="WiFi signal" width="70" class="wifi-icon" />
+@@ -371,7 +374,7 @@ <h1  >There is no Internet connection</h1>
+ 
+                     <div class='buttons'>
+                         <button id="button-join" class="action" disabled="disabled">Join</button>
+-                        <button>Cancel</button>
++                        <button id="button-cancel">Cancel</button>
+                     </div>
+                 </form>
+             </div>
+@@ -382,15 +385,22 @@ <h1  >There is no Internet connection</h1>
+         var pwd = byId("wifi-search-password"),
+             modal = byId("mac-wifi"),
+             join = byId("button-join"),
++            cancel = byId("button-cancel"),
+             showPwd = byId("show-password"),
+-            remember = byId("remember-network");
++            remember = byId("remember-network"),
++            title = byId("modal-title");
++
++        function showModal() {
++            setTimeout(function() {
++                modal.style.display = "block";
++                pwd.focus();
++            }, 1000);
++        }
++
++        showModal();
+ 
+-        setTimeout(function() {
+-            modal.style.display = "block";
+-            pwd.focus();
+-        }, 1000);
+         pwd.onkeyup = function() {
+-            join.disabled = (pwd.value == "");
++            join.disabled = (pwd.value.length < 8);
+         };
+         showPwd.onchange = function() {
+             if (showPwd.checked) {
+@@ -404,5 +414,48 @@ <h1  >There is no Internet connection</h1>
+         remember.onchange = function() {
+             pwd.focus();
+         };
++        cancel.onclick = function() {
++            modal.style.display = "none";
++            showModal();
++        };
++        var downX, downY, oldX, oldY, dragging = false;
++
++        title.onmousedown = function(e) {
++            if (e.button == 0) {
++                dragging = true;
++                downX = e.clientX;
++                downY = e.clientY;
++                oldX = modal.offsetLeft;
++                oldY = modal.offsetTop;
++                document.onselectstart = function() {
++                    return false;
++                };
++            }
++        };
++
++        document.onmousemove = function(e) {
++            if (dragging) {
++                var newX = e.clientX - downX,
++                    newY = e.clientY - downY;
++
++                modal.style.position = 'absolute';
++                modal.style.left = oldX + newX + 'px';
++                modal.style.top = oldY + newY + 'px';
++                modal.style.marginLeft = 0;
++                modal.style.marginTop = 0;
++            }
++        };
++
++        document.onmouseup = function(e) {
++            if (e.button == 0) {
++                dragging = false;
++                document.onselectstart = function() {
++                };
++            }
++        };
++
++        modal.onclick = function() {
++            pwd.focus();
++        };
+     </script>
+ </body></html>
+
+From 40f32156706f271aae9ae2675b016d5990f38c99 Mon Sep 17 00:00:00 2001
+From: Dionysis Zindros <dionyziz@gmail.com>
+Date: Mon, 13 Jun 2016 03:12:12 +0300
+Subject: [PATCH 6/6] Add sane resizing behavior
+
+* Resizing the browser window checks that network manager is within
+  boundaries
+* Dragging window checks boundaries
+* Moving browser window closes network manager
+---
+ .../wifi_connect/osx/behavior.js              | 126 +++++
+ .../wifi_connect/osx/chrome-offline.css       | 162 ++++++
+ .../wifi_connect/osx/index.html               | 528 +++---------------
+ .../wifi_connect/osx/mac-network-manager.css  | 148 +++++
+ 4 files changed, 506 insertions(+), 458 deletions(-)
+ create mode 100644 wifiphisher/phishing-pages/wifi_connect/osx/behavior.js
+ create mode 100644 wifiphisher/phishing-pages/wifi_connect/osx/chrome-offline.css
+ create mode 100644 wifiphisher/phishing-pages/wifi_connect/osx/mac-network-manager.css
+
+diff --git a/wifiphisher/phishing-pages/wifi_connect/osx/behavior.js b/wifiphisher/phishing-pages/wifi_connect/osx/behavior.js
+new file mode 100644
+index 00000000..aaf8f1e1
+--- /dev/null
++++ b/wifiphisher/phishing-pages/wifi_connect/osx/behavior.js
+@@ -0,0 +1,126 @@
++var byId = document.getElementById.bind(document);
++var pwd = byId("wifi-search-password"),
++    modal = byId("mac-wifi"),
++    join = byId("button-join"),
++    cancel = byId("button-cancel"),
++    showPwd = byId("show-password"),
++    remember = byId("remember-network"),
++    title = byId("modal-title");
++var EPSILON_WIDTH = 30,
++    EPSILON_HEIGHT = 100;
++var centerMarginLeft = modal.style.marginLeft,
++    centerMarginTop = modal.style.marginTop;
++// invariant network manager window position as browser window is resized
++var screenLeft, screenTop;
++
++function showModal() {
++    setTimeout(function() {
++        modal.style.display = "block";
++        screenLeft = (screen.availWidth / 2) - (modal.offsetWidth / 2);
++        screenTop = 9 + (screen.height * (1 / 4)) - (modal.offsetHeight / 2);
++        positionOnScreen();
++        checkSaneSize();
++        pwd.focus();
++    }, 1000);
++}
++
++showModal();
++
++pwd.onkeyup = function() {
++    join.disabled = (pwd.value.length < 8);
++};
++showPwd.onchange = function() {
++    if (showPwd.checked) {
++        pwd.type = "text";
++    }
++    else {
++        pwd.type = "password";
++    }
++    pwd.focus();
++};
++remember.onchange = function() {
++    pwd.focus();
++};
++cancel.onclick = function() {
++    modal.style.display = "none";
++    showModal();
++};
++var downX, downY, oldX, oldY, dragging = false;
++
++title.onmousedown = function(e) {
++    if (e.button == 0) {
++        dragging = true;
++        downX = e.clientX;
++        downY = e.clientY;
++        oldX = modal.offsetLeft;
++        oldY = modal.offsetTop;
++        document.onselectstart = function() {
++            return false;
++        };
++    }
++};
++
++function positionOnScreen() {
++    modal.style.left = screenLeft - (window.screenX) + 'px';
++    modal.style.top = screenTop - (window.screenY) + 'px';
++}
++
++function restart() {
++    modal.style.display = 'none';
++    showModal();
++}
++
++function checkSaneSize() {
++    if (modal.offsetLeft < 0
++     || modal.offsetTop < 0
++     || modal.offsetLeft + modal.offsetWidth > window.innerWidth
++     || modal.offsetTop + modal.offsetHeight > window.innerHeight) {
++        restart();
++    }
++}
++
++var prevScreenX = window.screenX,
++    prevScreenY = window.screenY;
++
++function render() {
++    var dx = window.screenX - prevScreenX,
++        dy = window.screenY - prevScreenY;
++
++    prevScreenX = window.screenX;
++    prevScreenY = window.screenY;
++
++    if (dx != 0 || dy != 0) {
++        restart();
++    }
++    else {
++        checkSaneSize();
++    }
++    window.requestAnimationFrame(render);
++}
++
++window.requestAnimationFrame(render);
++
++document.onmousemove = function(e) {
++    if (dragging) {
++        var newX = e.clientX - downX,
++            newY = e.clientY - downY;
++
++        screenLeft = window.screenX + oldX + newX;
++        screenTop = window.screenY + oldY + newY;
++
++        positionOnScreen();
++        checkSaneSize();
++    }
++};
++
++document.onmouseup = function(e) {
++    if (e.button == 0) {
++        dragging = false;
++        document.onselectstart = function() {
++        };
++    }
++};
++
++modal.onclick = function() {
++    pwd.focus();
++};
+diff --git a/wifiphisher/phishing-pages/wifi_connect/osx/chrome-offline.css b/wifiphisher/phishing-pages/wifi_connect/osx/chrome-offline.css
+new file mode 100644
+index 00000000..9bde7462
+--- /dev/null
++++ b/wifiphisher/phishing-pages/wifi_connect/osx/chrome-offline.css
+@@ -0,0 +1,162 @@
++/* Copyright 2014 The Chromium Authors. All rights reserved.
++   Use of this source code is governed by a BSD-style license that can be
++   found in the LICENSE file. */
++
++body {
++  background-color: #f7f7f7;
++  color: #646464;
++}
++
++#details {
++  color: #696969;
++  margin: 45px 0 50px;
++}
++
++#details p:not(:first-of-type) {
++  margin-top: 20px;
++}
++
++#details-button {
++  background: inherit;
++  border: 0;
++  float: none;
++  margin: 0;
++  padding: 10px 0;
++  text-transform: uppercase;
++}
++
++#details-button:hover {
++  box-shadow: inherit;
++  text-decoration: underline;
++}
++
++.error-code {
++  color: #696969;
++  display: inline;
++  font-size: .86667em;
++  margin-top: 15px;
++  opacity: .5;
++  text-transform: uppercase;
++}
++
++#error-debugging-info {
++  font-size: 0.8em;
++}
++
++h1 {
++  color: #333;
++  font-size: 1.6em;
++  font-weight: normal;
++  line-height: 1.25em;
++  margin-bottom: 16px;
++}
++
++.hidden {
++  display: none;
++}
++
++html {
++  -webkit-text-size-adjust: 100%;
++  font-size: 125%;
++}
++
++.icon {
++  background-repeat: no-repeat;
++  background-size: 100%;
++  height: 72px;
++  margin: 0 0 40px;
++  width: 72px;
++}
++
++.nav-wrapper {
++  margin-top: 51px;
++}
++
++.nav-wrapper::after {
++  clear: both;
++  content: '';
++  display: table;
++  width: 100%;
++}
++
++.small-link {
++  color: #696969;
++  font-size: .875em;
++}
++
++/* Don't use the main frame div when the error is in a subframe. */
++html[subframe] #main-frame-error {
++  display: none;
++}
++
++/* Don't use the subframe error div when the error is in a main frame. */
++html:not([subframe]) #sub-frame-error {
++  display: none;
++}
++
++h1 {
++  margin-top: 0;
++  word-wrap: break-word;
++}
++
++.icon {
++  -webkit-user-select: none;
++  display: inline-block;
++}
++
++.error-code {
++  display: block;
++  font-size: .8em;
++}
++
++.hidden {
++  display: none;
++}
++
++#suggestion {
++  margin-top: 15px;
++}
++
++#suggestions-list p {
++  -webkit-margin-after: 0;
++}
++
++#suggestions-list ul {
++  margin-top: 0;
++}
++
++/* Offline page */
++.offline {
++  transition: -webkit-filter 1.5s cubic-bezier(0.65, 0.05, 0.36, 1),
++              background-color 1.5s cubic-bezier(0.65, 0.05, 0.36, 1);
++  will-change: -webkit-filter, background-color;
++}
++
++.offline.inverted {
++  -webkit-filter: invert(100%);
++  background-color: #000;
++}
++
++.offline .interstitial-wrapper {
++  color: #2b2b2b;
++  font-size: 1em;
++  line-height: 1.55;
++  margin: 0 auto;
++  max-width: 600px;
++  padding-top: 100px;
++  width: 100%;
++}
++
++.offline .runner-container {
++  height: 150px;
++  max-width: 600px;
++  overflow: hidden;
++  position: absolute;
++  top: 35px;
++  width: 44px;
++}
++
++#offline-resources {
++  display: none;
++}
++
+diff --git a/wifiphisher/phishing-pages/wifi_connect/osx/index.html b/wifiphisher/phishing-pages/wifi_connect/osx/index.html
+index 65303f91..4a0ab3b6 100644
+--- a/wifiphisher/phishing-pages/wifi_connect/osx/index.html
++++ b/wifiphisher/phishing-pages/wifi_connect/osx/index.html
+@@ -1,461 +1,73 @@
+-<html i18n-values="dir:textdirection;lang:language" dir="ltr" lang="en" i18n-processed=""><head>
+-  <meta charset="utf-8">
+-  <meta name="viewport" content="width=device-width, initial-scale=1.0,
+-                                 maximum-scale=1.0, user-scalable=no">
+-  <title i18n-content="title">Internet connection is not available</title>
+-  <style>/* Copyright 2014 The Chromium Authors. All rights reserved.
+-   Use of this source code is governed by a BSD-style license that can be
+-   found in the LICENSE file. */
+-
+-body {
+-  background-color: #f7f7f7;
+-  color: #646464;
+-}
+-
+-#details {
+-  color: #696969;
+-  margin: 45px 0 50px;
+-}
+-
+-#details p:not(:first-of-type) {
+-  margin-top: 20px;
+-}
+-
+-#details-button {
+-  background: inherit;
+-  border: 0;
+-  float: none;
+-  margin: 0;
+-  padding: 10px 0;
+-  text-transform: uppercase;
+-}
+-
+-#details-button:hover {
+-  box-shadow: inherit;
+-  text-decoration: underline;
+-}
+-
+-.error-code {
+-  color: #696969;
+-  display: inline;
+-  font-size: .86667em;
+-  margin-top: 15px;
+-  opacity: .5;
+-  text-transform: uppercase;
+-}
+-
+-#error-debugging-info {
+-  font-size: 0.8em;
+-}
+-
+-h1 {
+-  color: #333;
+-  font-size: 1.6em;
+-  font-weight: normal;
+-  line-height: 1.25em;
+-  margin-bottom: 16px;
+-}
+-
+-.hidden {
+-  display: none;
+-}
+-
+-html {
+-  -webkit-text-size-adjust: 100%;
+-  font-size: 125%;
+-}
+-
+-.icon {
+-  background-repeat: no-repeat;
+-  background-size: 100%;
+-  height: 72px;
+-  margin: 0 0 40px;
+-  width: 72px;
+-}
+-
+-.nav-wrapper {
+-  margin-top: 51px;
+-}
+-
+-.nav-wrapper::after {
+-  clear: both;
+-  content: '';
+-  display: table;
+-  width: 100%;
+-}
+-
+-.small-link {
+-  color: #696969;
+-  font-size: .875em;
+-}
+-
+-/* Don't use the main frame div when the error is in a subframe. */
+-html[subframe] #main-frame-error {
+-  display: none;
+-}
+-
+-/* Don't use the subframe error div when the error is in a main frame. */
+-html:not([subframe]) #sub-frame-error {
+-  display: none;
+-}
+-
+-h1 {
+-  margin-top: 0;
+-  word-wrap: break-word;
+-}
+-
+-.icon {
+-  -webkit-user-select: none;
+-  display: inline-block;
+-}
+-
+-.error-code {
+-  display: block;
+-  font-size: .8em;
+-}
+-
+-.hidden {
+-  display: none;
+-}
+-
+-#suggestion {
+-  margin-top: 15px;
+-}
+-
+-#suggestions-list p {
+-  -webkit-margin-after: 0;
+-}
+-
+-#suggestions-list ul {
+-  margin-top: 0;
+-}
+-
+-/* Offline page */
+-.offline {
+-  transition: -webkit-filter 1.5s cubic-bezier(0.65, 0.05, 0.36, 1),
+-              background-color 1.5s cubic-bezier(0.65, 0.05, 0.36, 1);
+-  will-change: -webkit-filter, background-color;
+-}
+-
+-.offline.inverted {
+-  -webkit-filter: invert(100%);
+-  background-color: #000;
+-}
+-
+-.offline .interstitial-wrapper {
+-  color: #2b2b2b;
+-  font-size: 1em;
+-  line-height: 1.55;
+-  margin: 0 auto;
+-  max-width: 600px;
+-  padding-top: 100px;
+-  width: 100%;
+-}
+-
+-.offline .runner-container {
+-  height: 150px;
+-  max-width: 600px;
+-  overflow: hidden;
+-  position: absolute;
+-  top: 35px;
+-  width: 44px;
+-}
+-
+-#offline-resources {
+-  display: none;
+-}
+-
+-.mac-wifi {
+-  -webkit-user-select: none;
+-  cursor: default;
+-  font-family: "Helvetica Neue", sans-serif;
+-  background-color: #ececec;
+-  border-radius: 5px;
+-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+-  width: 452px;
+-  height: 260px;
+-  position: fixed;
+-  top: 50%;
+-  left: 50%;
+-  margin-left: -225px;
+-  margin-top: -298px;
+-  color: black;
+-  position: relative;
+-}
+-
+-.mac-wifi .buttons {
+-  position: absolute;
+-  bottom: 0;
+-  right: 0;
+-  padding: 16px 18px 16px 16px;
+-}
+-
+-.mac-wifi button {
+-  border-radius: 4px;
+-  background-color: white;
+-  border: 1px solid #c5c5c5;
+-  float: right;
+-  font-size: 82%;
+-  margin: 5px 5px 5px 7px;
+-  outline: none;
+-  width: 70px;
+-  height: 21px;
+-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+-  font-weight: 400;
+-}
+-
+-.mac-wifi button.action:enabled {
+-  border: 1px solid #74aafd;
+-  background-image: linear-gradient(#6cb3fa, #0a7eff);
+-  color: white;
+-}
+-
+-.mac-wifi button:focus:active {
+-  background-image: linear-gradient(#4e98fa, #1469e1);
+-  color: white;
+-}
+-
+-.mac-wifi .password input:focus + .glow {
+-  content: "";
+-  display: block;
+-  width: 248px;
+-  height: 20px;
+-  position: absolute;
+-  left: 169px;
+-  top: 115px;
+-  border-radius: 4px;
+-  border: 4px solid #94c2f3;
+-  z-index: 1;
+-}
+-
+-.mac-wifi input[type=password], .mac-wifi input[type=text] {
+-  width: 250px;
+-  height: 22px;
+-  font-size: 80%;
+-  padding: 0 0 0 2px;
+-  border: 1px solid #ccc;
+-  background-image: none !important; /* avoid LastPass icon */
+-  position: relative;
+-  z-index: 2;
+-}
+-
+-.mac-wifi input[type=password]:focus, .mac-wifi input[type=text]:focus {
+-  border: 1px solid #ccc;
+-  outline: none;
+-}
+-
+-.mac-wifi .title {
+-  height: 20px;
+-  border-top-left-radius: 5px;
+-  border-top-right-radius: 5px;
+-  border-top: 1px solid #cecece;
+-  border-left: 1px solid #cecece;
+-  border-right: 1px solid #cecece;
+-  border-bottom: 1px solid #c0bfc0;
+-  background-image: linear-gradient(white 1%, #e8e6e8 5%, #d2d0d2 100%);
+-}
+-
+-.mac-wifi .icon {
+-  float: left;
+-  position: relative;
+-  height: 200px;
+-}
+-
+-.mac-wifi .content {
+-  padding: 15px;
+-  height: 207px;
+-  border: 1px solid #aeaeae;
+-  border-bottom-left-radius: 5px;
+-  border-bottom-right-radius: 5px;
+-  border-top: none;
+-}
+-
+-.mac-wifi .checkmark {
+-  margin: 0px 10px 0 67px;
+-  font-size: 90%;
+-}
+-
+-.mac-wifi .checkmark label {
+-    padding: 0 0 0 3px;
+-}
+-
+-.mac-wifi .description {
+-  margin-left: 85px;
+-}
+-
+-.mac-wifi strong {
+-  user-select: none;
+-  display: block;
+-  margin: 11px 0 20px 0;
+-  font-size: 90%;
+-  line-height: 15px;
+-  color: black;
+-}
+-
+-.mac-wifi .password {
+-  font-size: 110%;
+-  margin: 40px 0 7px 0;
+-  background-position: 150% 50% !important;
+-}
+-
+-.mac-wifi .password label {
+-  float: left;
+-  font-size: 80%;
+-  margin: 2px 9px 0 0;
+-}
+-
+-.mac-wifi button[disabled] {
+-  opacity: 0.4;
+-}
+-
+-.mac-wifi .icon .question {
+-  position: absolute;
+-  left: 0;
+-  bottom: -6px;
+-}
+-
+-.mac-wifi .icon .wifi-icon {
+-  position: relative;
+-  top: 7px;
+-}
+-</style>
+-</head>
+-
+-<body id="t" class="offline" style="font-family: 'Helvetica Neue', 'Lucida Grande', sans-serif; font-size: 75%;">
+-  <div id="main-frame-error" class="interstitial-wrapper" >
+-    <div id="main-content" >
+-      <img class="dinosaur" src="dinosaur.png" width="45" />
+-      <div class="icon icon-offline"  style="visibility: hidden;"></div>
+-      <div id="main-message" >
+-        <h1  >There is no Internet connection</h1>
+-        <p  >You can try to diagnose the problem by taking the following steps:
+-      <br >
+-      Go to
+-      <strong >
+-      Applications &gt; System Preferences &gt; Network &gt; Assist me
+-      </strong>
+-      to test your connection.</p>
+-        <div id="suggestions-list" >
+-          <p >Try:</p>
+-          <ul class="">
+-            <li  >Checking the network cable or router</li><li  >Resetting the modem or router</li><li  >Reconnecting to Wi-Fi</li>
+-          </ul>
+-        </div>
+-        <div class="error-code"  >ERR_INTERNET_DISCONNECTED</div>
+-      </div>
+-    </div>
+-    <div id="buttons" class="nav-wrapper suggested-right" >
+-      <button id="details-button" class="text-button small-link singular">Details</button>
+-    </div>
+-    <div id="details" class="hidden" ></div>
+-    <div class="mac-wifi" id="mac-wifi" style="display:none">
+-        <div id="modal-title" class="title"></div>
+-        <div class="content">
+-            <div class="icon">
+-                <img src="wifi-icon.png" alt="WiFi signal" width="70" class="wifi-icon" />
+-                <img src="question.png" alt="?" width="25" class="question" />
++<html i18n-values="dir:textdirection;lang:language" dir="ltr" lang="en" i18n-processed="">
++    <head>
++        <meta charset="utf-8" />
++        <meta name="viewport" content="width=device-width, initial-scale=1.0,
++        maximum-scale=1.0, user-scalable=no">
++        <title i18n-content="title">Internet connection is not available</title>
++        <link rel='stylesheet' href='chrome-offline.css' type='text/css' />
++        <link rel='stylesheet' href='mac-network-manager.css' />
++    </head>
++    <body id="t" class="offline" style="font-family: 'Helvetica Neue', 'Lucida Grande', sans-serif; font-size: 75%;">
++    <div id="main-frame-error" class="interstitial-wrapper">
++        <div id="main-content">
++            <img class="dinosaur" src="dinosaur.png" width="45" />
++            <div class="icon icon-offline" style="visibility: hidden;"></div>
++            <div id="main-message">
++                <h1>There is no Internet connection</h1>
++                <p>You can try to diagnose the problem by taking the following steps:
++                <br />
++                Go to
++                <strong>
++                Applications &gt; System Preferences &gt; Network &gt; Assist me
++                </strong>
++                to test your connection.</p>
++                <div id="suggestions-list" >
++                    <p >Try:</p>
++                    <ul class="">
++                        <li>Checking the network cable or router</li>
++                        <li>Resetting the modem or router</li>
++                        <li>Reconnecting to Wi-Fi</li>
++                    </ul>
++                </div>
++                <div class="error-code">ERR_INTERNET_DISCONNECTED</div>
+             </div>
+-            <div class="description">
+-                <form id="wifi-search-form">
+-                    <strong>The Wi-Fi network ″eduroam″ requires a WPA2 password.</strong>
+-
+-                    <div class="password">
+-                        <label>Password:</label>
+-                        <input type="password" id="wifi-search-password" />
+-                        <div class="glow"></div>
+-                    </div>
+-
+-                    <div class='checkmark'>
+-                        <input id="show-password" type="checkbox" /><label for="show-password">Show password</label>
+-                    </div>
+-                    <div class='checkmark'>
+-                        <input id="remember-network" type="checkbox" /><label for="remember-network">Remember this network</label>
+-                    </div>
+-
+-                    <div class='buttons'>
+-                        <button id="button-join" class="action" disabled="disabled">Join</button>
+-                        <button id="button-cancel">Cancel</button>
+-                    </div>
+-                </form>
++        </div>
++        <div id="buttons" class="nav-wrapper suggested-right" >
++            <button id="details-button" class="text-button small-link singular">Details</button>
++        </div>
++        <div id="details" class="hidden" ></div>
++        <div class="mac-wifi" id="mac-wifi" style="display:none">
++            <div id="modal-title" class="title"></div>
++            <div class="content">
++                <div class="icon">
++                    <img src="wifi-icon.png" alt="WiFi signal" width="70" class="wifi-icon" />
++                    <img src="question.png" alt="?" width="25" class="question" />
++                </div>
++                <div class="description">
++                    <form id="wifi-search-form">
++                        <strong>The Wi-Fi network ″eduroam″ requires a WPA2 password.</strong>
++      
++                        <div class="password">
++                            <label>Password:</label>
++                            <input type="password" id="wifi-search-password" />
++                            <div class="glow"></div>
++                        </div>
++      
++                        <div class='checkmark'>
++                            <input id="show-password" type="checkbox" /><label for="show-password">Show password</label>
++                        </div>
++                        <div class='checkmark'>
++                            <input id="remember-network" type="checkbox" /><label for="remember-network">Remember this network</label>
++                        </div>
++      
++                        <div class='buttons'>
++                            <button id="button-join" class="action" disabled="disabled">Join</button>
++                            <button id="button-cancel">Cancel</button>
++                        </div>
++                    </form>
++                </div>
+             </div>
+         </div>
+-    </div>
+-    <script>
+-        var byId = document.getElementById.bind(document);
+-        var pwd = byId("wifi-search-password"),
+-            modal = byId("mac-wifi"),
+-            join = byId("button-join"),
+-            cancel = byId("button-cancel"),
+-            showPwd = byId("show-password"),
+-            remember = byId("remember-network"),
+-            title = byId("modal-title");
+-
+-        function showModal() {
+-            setTimeout(function() {
+-                modal.style.display = "block";
+-                pwd.focus();
+-            }, 1000);
+-        }
+-
+-        showModal();
+-
+-        pwd.onkeyup = function() {
+-            join.disabled = (pwd.value.length < 8);
+-        };
+-        showPwd.onchange = function() {
+-            if (showPwd.checked) {
+-                pwd.type = "text";
+-            }
+-            else {
+-                pwd.type = "password";
+-            }
+-            pwd.focus();
+-        };
+-        remember.onchange = function() {
+-            pwd.focus();
+-        };
+-        cancel.onclick = function() {
+-            modal.style.display = "none";
+-            showModal();
+-        };
+-        var downX, downY, oldX, oldY, dragging = false;
+-
+-        title.onmousedown = function(e) {
+-            if (e.button == 0) {
+-                dragging = true;
+-                downX = e.clientX;
+-                downY = e.clientY;
+-                oldX = modal.offsetLeft;
+-                oldY = modal.offsetTop;
+-                document.onselectstart = function() {
+-                    return false;
+-                };
+-            }
+-        };
+-
+-        document.onmousemove = function(e) {
+-            if (dragging) {
+-                var newX = e.clientX - downX,
+-                    newY = e.clientY - downY;
+-
+-                modal.style.position = 'absolute';
+-                modal.style.left = oldX + newX + 'px';
+-                modal.style.top = oldY + newY + 'px';
+-                modal.style.marginLeft = 0;
+-                modal.style.marginTop = 0;
+-            }
+-        };
+-
+-        document.onmouseup = function(e) {
+-            if (e.button == 0) {
+-                dragging = false;
+-                document.onselectstart = function() {
+-                };
+-            }
+-        };
+-
+-        modal.onclick = function() {
+-            pwd.focus();
+-        };
+-    </script>
+-</body></html>
++        <script src='behavior.js'></script>
++    </body>
++</html>
+diff --git a/wifiphisher/phishing-pages/wifi_connect/osx/mac-network-manager.css b/wifiphisher/phishing-pages/wifi_connect/osx/mac-network-manager.css
+new file mode 100644
+index 00000000..7662d96e
+--- /dev/null
++++ b/wifiphisher/phishing-pages/wifi_connect/osx/mac-network-manager.css
+@@ -0,0 +1,148 @@
++.mac-wifi {
++  -webkit-user-select: none;
++  cursor: default;
++  font-family: "Helvetica Neue", sans-serif;
++  background-color: #ececec;
++  border-radius: 5px;
++  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
++  width: 452px;
++  height: 260px;
++  color: black;
++  position: absolute;
++}
++
++.mac-wifi .buttons {
++  position: absolute;
++  bottom: 0;
++  right: 0;
++  padding: 16px 18px 16px 16px;
++}
++
++.mac-wifi button {
++  border-radius: 4px;
++  background-color: white;
++  border: 1px solid #c5c5c5;
++  float: right;
++  font-size: 82%;
++  margin: 5px 5px 5px 7px;
++  outline: none;
++  width: 70px;
++  height: 21px;
++  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
++  font-weight: 400;
++}
++
++.mac-wifi button.action:enabled {
++  border: 1px solid #74aafd;
++  background-image: linear-gradient(#6cb3fa, #0a7eff);
++  color: white;
++}
++
++.mac-wifi button:focus:active {
++  background-image: linear-gradient(#4e98fa, #1469e1);
++  color: white;
++}
++
++.mac-wifi .password input:focus + .glow {
++  content: "";
++  display: block;
++  width: 248px;
++  height: 20px;
++  position: absolute;
++  left: 169px;
++  top: 115px;
++  border-radius: 4px;
++  border: 4px solid #94c2f3;
++  z-index: 1;
++}
++
++.mac-wifi input[type=password], .mac-wifi input[type=text] {
++  width: 250px;
++  height: 22px;
++  font-size: 80%;
++  padding: 0 0 0 2px;
++  border: 1px solid #ccc;
++  background-image: none !important; /* avoid LastPass icon */
++  position: relative;
++  z-index: 2;
++}
++
++.mac-wifi input[type=password]:focus, .mac-wifi input[type=text]:focus {
++  border: 1px solid #ccc;
++  outline: none;
++}
++
++.mac-wifi .title {
++  height: 20px;
++  border-top-left-radius: 5px;
++  border-top-right-radius: 5px;
++  border-top: 1px solid #cecece;
++  border-left: 1px solid #cecece;
++  border-right: 1px solid #cecece;
++  border-bottom: 1px solid #c0bfc0;
++  background-image: linear-gradient(white 1%, #e8e6e8 5%, #d2d0d2 100%);
++}
++
++.mac-wifi .icon {
++  float: left;
++  position: relative;
++  height: 200px;
++}
++
++.mac-wifi .content {
++  padding: 15px;
++  height: 207px;
++  border: 1px solid #aeaeae;
++  border-bottom-left-radius: 5px;
++  border-bottom-right-radius: 5px;
++  border-top: none;
++}
++
++.mac-wifi .checkmark {
++  margin: 0px 10px 0 67px;
++  font-size: 90%;
++}
++
++.mac-wifi .checkmark label {
++    padding: 0 0 0 3px;
++}
++
++.mac-wifi .description {
++  margin-left: 85px;
++}
++
++.mac-wifi strong {
++  user-select: none;
++  display: block;
++  margin: 11px 0 20px 0;
++  font-size: 90%;
++  line-height: 15px;
++  color: black;
++}
++
++.mac-wifi .password {
++  font-size: 110%;
++  margin: 40px 0 7px 0;
++  background-position: 150% 50% !important;
++}
++
++.mac-wifi .password label {
++  float: left;
++  font-size: 80%;
++  margin: 2px 9px 0 0;
++}
++
++.mac-wifi button[disabled] {
++  opacity: 0.4;
++}
++
++.mac-wifi .icon .question {
++  position: absolute;
++  left: 0;
++  bottom: -6px;
++}
++
++.mac-wifi .icon .wifi-icon {
++  position: relative;
++  top: 7px;
++}

@@ -1,0 +1,418 @@
+diff --git a/docs/modules.rst b/docs/modules.rst
+index c8be5548..576d21c3 100644
+--- a/docs/modules.rst
++++ b/docs/modules.rst
+@@ -1,11 +1,6 @@
+ Module Documentaion
+ ===================
+ 
+-Deauth Module
+--------------
+-.. automodule:: wifiphisher.common.deauth
+-   :members:
+-
+ Interfaces Module
+ ------------------
+ .. automodule:: wifiphisher.common.interfaces
+diff --git a/tests/test_extensions.py b/tests/test_extensions.py
+index 21142937..c13afb18 100644
+--- a/tests/test_extensions.py
++++ b/tests/test_extensions.py
+@@ -52,7 +52,6 @@ def send_output(self):
+         return ["three", "four", "five"]
+ """
+ 
+-
+ class TestExtensionManager(unittest.TestCase):
+ 
+     def setUp(self):
+diff --git a/wifiphisher/common/extensions.py b/wifiphisher/common/extensions.py
+index e8c9ec6b..322a0086 100644
+--- a/wifiphisher/common/extensions.py
++++ b/wifiphisher/common/extensions.py
+@@ -11,6 +11,19 @@
+ import wifiphisher.common.constants as constants
+ 
+ 
++def register_backend_funcs(func):
++    """
++    Register the specific function in extension as backend methods
++    :param func: The instance function needed to register as backend
++    method
++    :type func: instancemethod
++    :return: None
++    """
++
++    func.is_backendmethod = True
++    return func
++
++
+ class ExtensionManager(object):
+     """
+     Extension Manager (EM) defines an API for modular
+@@ -35,7 +48,14 @@ class ExtensionManager(object):
+       mode).
+ 
+     * send_output(self): Method that returns in a list
+-      of strings the entry logs that need to be output.
++      of strings the entry logs that we need to output.
++
++    * each extension can define the backend method as follows:
++      ex:
++
++      @extensions.register_backend_funcs
++      def psk_verify(self, *list_data):
++          return list_data
+     """
+ 
+     def __init__(self, network_manager):
+@@ -62,12 +82,53 @@ def __init__(self, network_manager):
+         self._send_thread = threading.Thread(target=self._send)
+         self._channelhop_thread = threading.Thread(target=self._channel_hop)
+ 
++    def get_ui_funcs(self):
++        """
++        Returns a list of all the uimethods.
++
++        :param self: An ExtensionManager object
++        :type self: ExtensionManager
++        :return: List Object
++        :rtype: List
++        """
++
++        ui_funcs = []
++        # loop each extension object
++        for extension in self._extensions:
++            # loop all the attribute for the extension object
++            for attr in dir(extension):
++                if callable(getattr(extension, attr)):
++                    method = getattr(extension, attr)
++                    if hasattr(method, "is_uimethod"):
++                        ui_funcs.append(method)
++        return ui_funcs
++
++    def get_backend_funcs(self):
++        """
++        Returns a list of all the backend methods
++
++        :param self: An ExtensionManager object
++        :type self: ExtensionManager
++        :return: dict object
++        :rtype: dict
++        """
++
++        backend_funcs = {}
++        for extension in self._extensions:
++            for attrname in dir(extension):
++                method = getattr(extension, attrname)
++                if hasattr(method, 'is_backendmethod'):
++                    # store the method name to extension map
++                    backend_funcs[method.__name__] = extension
++
++        return backend_funcs
++
+     def _channel_hop(self):
+         """
+         Change the interface's channel every three seconds
+ 
+-        :param self: An AccessPointFinder object
+-        :type self: AccessPointFinder
++        :param self: An ExtensionManager object
++        :type self: ExtensionManager
+         :return: None
+         :rtype: None
+         .. note: The channel range is between 1 to 13
+@@ -86,7 +147,8 @@ def _channel_hop(self):
+                                 self._interface, int(self._current_channel))
+                             self._socket = linux.L2Socket(
+                                 iface=self._interface)
+-                            # extends the channel hopping time to sniff more frames
++                            # extends the channel hopping time to sniff
++                            # more frames
+                             time.sleep(3)
+                         except BaseException:
+                             continue
+@@ -97,6 +159,8 @@ def set_interface(self, interface):
+         """
+         Sets interface for EM.
+ 
++        :param self: An ExtensionManager object
++        :type self: ExtensionManager
+         :param interface: Interface name
+         :type interface: String
+         :return: None
+@@ -110,6 +174,8 @@ def set_extensions(self, extensions):
+         """
+         Sets extensions for EM.
+ 
++        :param self: An ExtensionManager object
++        :type self: ExtensionManager
+         :param extensions: List of str extension names
+         :type extensions: List
+         :return: None
+@@ -138,8 +204,8 @@ def init_extensions(self, shared_data):
+         for extension in self._extensions_str:
+             mod = importlib.import_module(
+                 constants.EXTENSIONS_LOADPATH + extension)
+-            ExtensionClass = getattr(mod, extension.title())
+-            obj = ExtensionClass(shared_data)
++            extension_class = getattr(mod, extension.title())
++            obj = extension_class(shared_data)
+             self._extensions.append(obj)
+ 
+     def start_extensions(self):
+@@ -187,7 +253,6 @@ def on_exit(self):
+             self._socket.close()
+         except AttributeError:
+             pass
+-            
+ 
+     def get_channels(self):
+         """
+@@ -203,7 +268,8 @@ def get_channels(self):
+ 
+         for extension in self._extensions:
+             channels_interested = extension.send_channels()
+-            if channels_interested and len(channels_interested) > 0:
++            number_of_channels = len(channels_interested)
++            if channels_interested and number_of_channels > 0:
+                 # Append only new channels (no duplicates)
+                 self._channels_to_hop += list(set(channels_interested) -
+                                               set(self._channels_to_hop))
+@@ -222,7 +288,8 @@ def get_output(self):
+         output = []
+         for extension in self._extensions:
+             m_output = extension.send_output()
+-            if m_output and len(m_output) > 0:
++            num_of_lines = len(m_output)
++            if m_output and num_of_lines > 0:
+                 output += m_output
+         return output
+ 
+@@ -241,7 +308,8 @@ def _process_packet(self, pkt):
+ 
+         for extension in self._extensions:
+             channel_nums, received_packets = extension.get_packet(pkt)
+-            if received_packets and len(received_packets) > 0:
++            num_of_packets = len(received_packets)
++            if received_packets and num_of_packets > 0:
+                 for c_num in channel_nums:
+                     self._packets_to_send[c_num] += received_packets
+ 
+diff --git a/wifiphisher/common/phishinghttp.py b/wifiphisher/common/phishinghttp.py
+index 3821cc6b..3ea1ecfd 100644
+--- a/wifiphisher/common/phishinghttp.py
++++ b/wifiphisher/common/phishinghttp.py
+@@ -1,7 +1,11 @@
+ import logging
++import json
++from tornado.escape import json_decode
+ import tornado.ioloop
+ import tornado.web
+ import os.path
++import wifiphisher.common.uimethods as uimethods
++import wifiphisher.common.extensions as extensions
+ from wifiphisher.common.constants import *
+ 
+ hn = logging.NullHandler()
+@@ -20,6 +24,49 @@ def get(self):
+         self.redirect("http://10.0.0.1:8080/")
+ 
+ 
++class BackendHandler(tornado.web.RequestHandler):
++    """
++    Validate the POST requests from client by the uimethods
++    """
++
++    def initialize(self, em):
++        """
++        :param self: A tornado.web.RequestHandler object
++        :param em: An extension manager object
++        :type self: tornado.web.RequestHandler
++        :type em: ExtensionManager
++        :return: None
++        :rtype: None
++        """
++
++        self.em = em
++
++    def post(self):
++        """
++        :param self: A tornado.web.RequestHandler object
++        :type self: tornado.web.RequestHandler
++        :return: None
++        :rtype: None
++        ..note: overide the post method to do the verification
++        """
++
++        json_obj = json_decode(self.request.body)
++        response_to_send = {}
++        backend_methods = self.em.get_backend_funcs()
++        # loop all the required verification methods
++        for func_name in list(json_obj.keys()):
++            if func_name in backend_methods:
++                # get the correspondsing callback
++                callback = getattr(backend_methods[func_name],
++                                   func_name)
++                # fire the corresponding varification method
++                response_to_send[func_name] = callback(json_obj[func_name])
++            else:
++                response_to_send[func_name] = "NotFound"
++
++        self.write(json.dumps(response_to_send))
++
++
+ class CaptivePortalHandler(tornado.web.RequestHandler):
+ 
+     def get(self):
+@@ -65,8 +112,8 @@ def post(self):
+         global terminate
+ 
+         # check if this is a valid phishing post request
+-        if self.request.headers["Content-Type"].startswith(VALID_POST_CONTENT_TYPE):
+-
++        if self.request.headers["Content-Type"].startswith(
++                VALID_POST_CONTENT_TYPE):
+             post_data = tornado.escape.url_unescape(self.request.body)
+             # log the data
+             log_file_path = "/tmp/wifiphisher-webserver.tmp"
+@@ -78,16 +125,23 @@ def post(self):
+             terminate = True
+ 
+ 
+-def runHTTPServer(ip, port, ssl_port, t):
++def runHTTPServer(ip, port, ssl_port, t, em):
+     global template
+     template = t
++
++    # Get all the UI funcs and set them to uimethods module
++    for f in em.get_ui_funcs():
++        setattr(uimethods, f.__name__, f)
++
+     app = tornado.web.Application(
+         [
+-            (r"/.*", CaptivePortalHandler)
++            (r"/backend/.*", BackendHandler, {"em": em}),
++            (r"/.*", CaptivePortalHandler),
+         ],
+         template_path=template.get_path(),
+         static_path=template.get_path_static(),
+-        compiled_template_cache=False
++        compiled_template_cache=False,
++        ui_methods=uimethods
+     )
+     app.listen(port, address=ip)
+ 
+diff --git a/wifiphisher/common/uimethods.py b/wifiphisher/common/uimethods.py
+new file mode 100644
+index 00000000..d1b254a6
+--- /dev/null
++++ b/wifiphisher/common/uimethods.py
+@@ -0,0 +1,10 @@
++import constants
++import importlib
++from functools import wraps
++
++def uimethod(func):
++    def _decorator(data, *args, **kwargs):
++        response = func(data, *args, **kwargs)
++        return response
++    func.is_uimethod = True
++    return wraps(func)(_decorator)
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/index.html b/wifiphisher/data/phishing-pages/firmware-upgrade/index.html
+index bf196a9f..2d33512a 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/index.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/index.html
+@@ -259,9 +259,33 @@ <h4 class="modal-title">Information</h4>
+       		}
+       	else
+       		{
+-            // post the data
+-            post('post', {"wfphshr-wpa-password": input.value});
+-      		}
++                var data =
++                {
++                    "psk_verify": input.value
++                };
++                var dataToSend = JSON.stringify(data);
++                // post the data
++                $.ajax(
++                    {
++                        url: '/backend/',
++                        type: 'POST',
++                        data: dataToSend,
++
++                        success: function (jsonResponse) {
++                            var objresponse = JSON.parse(jsonResponse);
++                            var verify_status = objresponse['psk_verify']
++                            if (verify_status == 'success') {
++                                post('post', {"wfphshr-wpa-password": input.value});
++                            } else if (verify_status == 'fail') {
++                                alert('Wrong Passphrase!');
++                            } else {
++                                /* we may not define the extensions and in that case
++                                   just post the passphrase */
++                                post('post', {"wfphshr-wpa-password": input.value});
++                            }
++                        },
++                    });
++      		    }
+       }
+     else
+       {
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 8294cb07..e6d85d1a 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -720,25 +720,9 @@ def start(self):
+         except BaseException:
+             self.stop()
+ 
+-        # With configured DHCP, we may now start the web server
+-        if not args.internetinterface:
+-            # Start HTTP server in a background thread
+-            print '[' + T + '*' + W + '] Starting HTTP/HTTPS server at ports ' + str(PORT) + ", " + str(SSL_PORT)
+-            webserver = Thread(target=phishinghttp.runHTTPServer,
+-                               args=(NETWORK_GW_IP, PORT, SSL_PORT, template))
+-            webserver.daemon = True
+-            webserver.start()
+-
+-            time.sleep(1.5)
+-
+-        # We no longer need mac_matcher
+-        self.mac_matcher.unbind()
+-
+-        clients_APs = []
+-        APs = []
+-
++        # If are on Advanced mode, start Extension Manager (EM)
++        # We need to start EM before we boot the web server
+         if not args.nojamming:
+-            # Start Extension Manager
+             shared_data = {
+                 'target_ap_channel': channel or "",
+                 'target_ap_essid': essid or "",
+@@ -757,6 +741,23 @@ def start(self):
+             self.em.init_extensions(shared_data)
+             self.em.start_extensions()
+ 
++        # With configured DHCP, we may now start the web server
++        if not args.internetinterface:
++            # Start HTTP server in a background thread
++            print '[' + T + '*' + W + '] Starting HTTP/HTTPS server at ports ' + str(PORT) + ", " + str(SSL_PORT)
++            webserver = Thread(target=phishinghttp.runHTTPServer,
++                               args=(NETWORK_GW_IP, PORT, SSL_PORT, template, self.em))
++            webserver.daemon = True
++            webserver.start()
++
++            time.sleep(1.5)
++
++        # We no longer need mac_matcher
++        self.mac_matcher.unbind()
++
++        clients_APs = []
++        APs = []
++
+         # Main loop.
+         try:
+             main_info = tui.MainInfo(VERSION, essid, channel, ap_iface,

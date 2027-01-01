@@ -1,0 +1,25 @@
+From 0a288fd5e4e3d53a58258dfbed7c229923f949d8 Mon Sep 17 00:00:00 2001
+From: Christian Clauss <cclauss@me.com>
+Date: Sun, 3 Nov 2019 07:09:57 +0100
+Subject: [PATCH] Travis CI: Run tests on all branches
+
+---
+ .travis.yml | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/.travis.yml b/.travis.yml
+index e021b99e..3c872718 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -20,11 +20,6 @@ script:
+   - pylint --errors-only wifiphisher
+   - tox -e ALL
+ 
+-branches:
+-  only:
+-  - master
+-  - python3
+-
+ notifications:
+   email:
+     on_success: never

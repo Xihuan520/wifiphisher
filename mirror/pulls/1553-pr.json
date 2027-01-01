@@ -74,7 +74,44 @@
     "state_reason": null
   },
   "comments": [],
-  "timeline": [],
+  "timeline": [
+    {
+      "sha": "917bdb7c3f48491aa093756df528efbf241237fd",
+      "node_id": "C_kwDOAXXT5toAKDkxN2JkYjdjM2Y0ODQ5MWFhMDkzNzU2ZGY1MjhlZmJmMjQxMjM3ZmQ",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/917bdb7c3f48491aa093756df528efbf241237fd",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/917bdb7c3f48491aa093756df528efbf241237fd",
+      "author": {
+        "name": "calculatortamer",
+        "email": "87210024+calculatortamer@users.noreply.github.com",
+        "date": "2022-10-21T20:38:27Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2022-10-21T20:38:27Z"
+      },
+      "tree": {
+        "sha": "b51b0ae5115c0de14056aeece510d2e443a8a8a0",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/b51b0ae5115c0de14056aeece510d2e443a8a8a0"
+      },
+      "message": "increase deauth channels limit to ch.233 (6GHz)",
+      "parents": [
+        {
+          "sha": "b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b20bc7461e3f53a74a38edcd03d71438b5ff5369"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJjUwNDCRBK7hj4Ov3rIwAA3KgIAK6KxeAbUNFWQLPufByeVf+k\n6FCWhxKxxq0H/B6hjRggSZ54Q2m0X47mcQ68SlJkwGu2sWHOxFda8x3ffxtLe2KF\nhMgVuGhjXt8UUsn805UZ4JQAyhxKsTC8pwrjzB7II/7kRSQZJAjJ/fJIzxtHa0lT\nBbtE5VvnukevB3vg72TSddaPYDjxbFBa14MXZNv8Cku+HTuHc9argOMxjTiNEB7g\nX+vSIMragj7cuqoubZDegIVAYT0fcHpwCEyfFi1Deaf/TB6Zm8zdDDiP/j60HjZg\nuYxLSHJPqQKRbz5A0ad2hg0q78eaXBUhn7aUzaCHgL5l1Iuk3wJtPkWJtHCeP2o=\n=++2g\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree b51b0ae5115c0de14056aeece510d2e443a8a8a0\nparent b20bc7461e3f53a74a38edcd03d71438b5ff5369\nauthor calculatortamer <87210024+calculatortamer@users.noreply.github.com> 1666384707 +0200\ncommitter GitHub <noreply@github.com> 1666384707 +0200\n\nincrease deauth channels limit to ch.233 (6GHz)",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    }
+  ],
   "pull": {
     "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1553",
     "id": 1096144589,
@@ -452,5 +489,88 @@
   "reviews": [],
   "review_comments": [],
   "files": [],
-  "commits": []
+  "commits": [
+    {
+      "sha": "917bdb7c3f48491aa093756df528efbf241237fd",
+      "node_id": "C_kwDOIRzasNoAKDkxN2JkYjdjM2Y0ODQ5MWFhMDkzNzU2ZGY1MjhlZmJmMjQxMjM3ZmQ",
+      "commit": {
+        "author": {
+          "name": "calculatortamer",
+          "email": "87210024+calculatortamer@users.noreply.github.com",
+          "date": "2022-10-21T20:38:27Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2022-10-21T20:38:27Z"
+        },
+        "message": "increase deauth channels limit to ch.233 (6GHz)",
+        "tree": {
+          "sha": "b51b0ae5115c0de14056aeece510d2e443a8a8a0",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/b51b0ae5115c0de14056aeece510d2e443a8a8a0"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/917bdb7c3f48491aa093756df528efbf241237fd",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJjUwNDCRBK7hj4Ov3rIwAA3KgIAK6KxeAbUNFWQLPufByeVf+k\n6FCWhxKxxq0H/B6hjRggSZ54Q2m0X47mcQ68SlJkwGu2sWHOxFda8x3ffxtLe2KF\nhMgVuGhjXt8UUsn805UZ4JQAyhxKsTC8pwrjzB7II/7kRSQZJAjJ/fJIzxtHa0lT\nBbtE5VvnukevB3vg72TSddaPYDjxbFBa14MXZNv8Cku+HTuHc9argOMxjTiNEB7g\nX+vSIMragj7cuqoubZDegIVAYT0fcHpwCEyfFi1Deaf/TB6Zm8zdDDiP/j60HjZg\nuYxLSHJPqQKRbz5A0ad2hg0q78eaXBUhn7aUzaCHgL5l1Iuk3wJtPkWJtHCeP2o=\n=++2g\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree b51b0ae5115c0de14056aeece510d2e443a8a8a0\nparent b20bc7461e3f53a74a38edcd03d71438b5ff5369\nauthor calculatortamer <87210024+calculatortamer@users.noreply.github.com> 1666384707 +0200\ncommitter GitHub <noreply@github.com> 1666384707 +0200\n\nincrease deauth channels limit to ch.233 (6GHz)",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/917bdb7c3f48491aa093756df528efbf241237fd",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/917bdb7c3f48491aa093756df528efbf241237fd",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/917bdb7c3f48491aa093756df528efbf241237fd/comments",
+      "author": {
+        "login": "calculatortamer",
+        "id": 87210024,
+        "node_id": "MDQ6VXNlcjg3MjEwMDI0",
+        "avatar_url": "https://avatars.githubusercontent.com/u/87210024?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/calculatortamer",
+        "html_url": "https://github.com/calculatortamer",
+        "followers_url": "https://api.github.com/users/calculatortamer/followers",
+        "following_url": "https://api.github.com/users/calculatortamer/following{/other_user}",
+        "gists_url": "https://api.github.com/users/calculatortamer/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/calculatortamer/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/calculatortamer/subscriptions",
+        "organizations_url": "https://api.github.com/users/calculatortamer/orgs",
+        "repos_url": "https://api.github.com/users/calculatortamer/repos",
+        "events_url": "https://api.github.com/users/calculatortamer/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/calculatortamer/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b20bc7461e3f53a74a38edcd03d71438b5ff5369"
+        }
+      ]
+    }
+  ]
 }

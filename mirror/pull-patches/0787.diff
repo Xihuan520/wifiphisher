@@ -1,0 +1,37 @@
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index d9e53a97..5abb42d7 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -107,6 +107,14 @@ def _check_args(self, args):
+                 '] --nojamming (-nJ) and --jamminginterface (-jI)'
+                 'cannot work together.')
+ 
++	if args.captiveportal and not args.internetinterface:
++            sys.exit(
++                 '[' +
++                 constants.R +
++                 '-' +
++                 constants.W +
++                '] --captiveportal (-cP) and --internetinterfaces (iI) must work together in order to work')
++        
+         if args.lure10_exploit and args.nojamming:
+             sys.exit(
+                 '[' +
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 34e2ba2e..55e18a8b 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -55,6 +55,13 @@ def parse_args():
+               "Example: -aI wlan0"
+               )
+     )
++    parser.add_argument(
++		"-cP",
++		"--captiveportal",
++		help=("You can choose if you want to use captiveportal or not. " +
++			  "It also requires --internetinterface -iI "
++			  ),
++                action='store_true')
+     parser.add_argument(
+         "-iI",
+         "--internetinterface",

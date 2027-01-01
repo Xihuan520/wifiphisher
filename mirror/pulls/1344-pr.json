@@ -1306,5 +1306,88 @@
       "patch": "@@ -408,7 +408,7 @@ def start(self):\n         # Set operation mode\n         self.opmode.set_opmode(args, self.network_manager)\n \n-        self.network_manager.start()\n+        self.network_manager.start(args)\n \n         # TODO: We should have more checks here:\n         # Is anything binded to our HTTP(S) ports?\n@@ -423,8 +423,17 @@ def start(self):\n                         args.internetinterface, \"internet\"):\n                     internet_interface = args.internetinterface\n                     if interfaces.is_wireless_interface(internet_interface):\n-                        self.network_manager.unblock_interface(\n+                        try:\n+                          self.network_manager.unblock_interface(\n                             internet_interface)\n+                        except KeyError:\n+                            # TODO: Find a workaround for managing blocked adapters that do not support nl80211\n+                            # Calling unblock on internet interfaces might return a `Key Error` if it does not \n+                            # support nl80211. This will be a problem if the interface is blocked as it cannot\n+                            # be unblocked automatically. Let the user know with a warning.\n+                            logger.warning(\"Interface {} does not support 'nl80211'. In case it is blocked,\\\n+                                    you must unblock it manually\".format(internet_interface))\n+                            pass\n                 logger.info(\"Selecting %s interface for accessing internet\",\n                             args.internetinterface)\n             # check if the interface for WPS is valid"
     }
   ],
-  "commits": []
+  "commits": [
+    {
+      "sha": "1184d4bd2893cb57c4399c152691b5a5a90bfcb7",
+      "node_id": "MDY6Q29tbWl0MjUzMDg2NzAwOjExODRkNGJkMjg5M2NiNTdjNDM5OWMxNTI2OTFiNWE1YTkwYmZjYjc=",
+      "commit": {
+        "author": {
+          "name": "manosf",
+          "email": "manosf@protonmail.com",
+          "date": "2020-06-08T18:20:10Z"
+        },
+        "committer": {
+          "name": "manosf",
+          "email": "manosf@protonmail.com",
+          "date": "2020-06-08T18:20:10Z"
+        },
+        "message": "Bypass nl80211 errors for internetinterfaces",
+        "tree": {
+          "sha": "d8fdcad177228b4b07ba44ca8bc16a5ae2e371d9",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/d8fdcad177228b4b07ba44ca8bc16a5ae2e371d9"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/1184d4bd2893cb57c4399c152691b5a5a90bfcb7",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/1184d4bd2893cb57c4399c152691b5a5a90bfcb7",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1184d4bd2893cb57c4399c152691b5a5a90bfcb7",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/1184d4bd2893cb57c4399c152691b5a5a90bfcb7/comments",
+      "author": {
+        "login": "manosf",
+        "id": 31221999,
+        "node_id": "MDQ6VXNlcjMxMjIxOTk5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/31221999?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/manosf",
+        "html_url": "https://github.com/manosf",
+        "followers_url": "https://api.github.com/users/manosf/followers",
+        "following_url": "https://api.github.com/users/manosf/following{/other_user}",
+        "gists_url": "https://api.github.com/users/manosf/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/manosf/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/manosf/subscriptions",
+        "organizations_url": "https://api.github.com/users/manosf/orgs",
+        "repos_url": "https://api.github.com/users/manosf/repos",
+        "events_url": "https://api.github.com/users/manosf/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/manosf/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "manosf",
+        "id": 31221999,
+        "node_id": "MDQ6VXNlcjMxMjIxOTk5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/31221999?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/manosf",
+        "html_url": "https://github.com/manosf",
+        "followers_url": "https://api.github.com/users/manosf/followers",
+        "following_url": "https://api.github.com/users/manosf/following{/other_user}",
+        "gists_url": "https://api.github.com/users/manosf/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/manosf/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/manosf/subscriptions",
+        "organizations_url": "https://api.github.com/users/manosf/orgs",
+        "repos_url": "https://api.github.com/users/manosf/repos",
+        "events_url": "https://api.github.com/users/manosf/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/manosf/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "809174109b1f728346dcc2f3c3bb4ff549617f7a",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/809174109b1f728346dcc2f3c3bb4ff549617f7a",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/809174109b1f728346dcc2f3c3bb4ff549617f7a"
+        }
+      ]
+    }
+  ]
 }

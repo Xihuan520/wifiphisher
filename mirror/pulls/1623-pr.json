@@ -105,8 +105,271 @@
     "performed_via_github_app": null,
     "state_reason": null
   },
-  "comments": [],
-  "timeline": [],
+  "comments": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1898888324",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1623#issuecomment-1898888324",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1623",
+      "id": 1898888324,
+      "node_id": "IC_kwDOAXXT5s5xLryE",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2024-01-18T17:11:28Z",
+      "updated_at": "2024-01-18T17:11:28Z",
+      "body": "We do not support other languages at the moment. Thank you.",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1898888324/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    }
+  ],
+  "timeline": [
+    {
+      "sha": "08530caeea9e1b8f3ffa8d56ea2609e9d07a7ad2",
+      "node_id": "C_kwDOAXXT5toAKDA4NTMwY2FlZWE5ZTFiOGYzZmZhOGQ1NmVhMjYwOWU5ZDA3YTdhZDI",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/08530caeea9e1b8f3ffa8d56ea2609e9d07a7ad2",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/08530caeea9e1b8f3ffa8d56ea2609e9d07a7ad2",
+      "author": {
+        "name": "RemarkMedia",
+        "email": "spbremark@gmail.com",
+        "date": "2023-12-17T01:56:11Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2023-12-17T01:56:11Z"
+      },
+      "tree": {
+        "sha": "9131a61e37333b54ed2b8d3ec02efd7fe3f0e09c",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/9131a61e37333b54ed2b8d3ec02efd7fe3f0e09c"
+      },
+      "message": "Update README.md\n\nTranslate readme file intro to Russian language",
+      "parents": [
+        {
+          "sha": "bc4a077e090d59b065cf2c65b0ec1890b9eb4698",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/bc4a077e090d59b065cf2c65b0ec1890b9eb4698",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/bc4a077e090d59b065cf2c65b0ec1890b9eb4698"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJlflU7CRBK7hj4Ov3rIwAA8xAIAG87znE3uOon7agpqw1TWABk\nUSwXOTYGy2rPScJ4G/TAHk8Dse/uLs1RMXNJ/chmJ3tTUoeBhMdT9okJJPzMjHQ3\nL5H+ct5i+fqnu3IJMOYpWxfq+4k5xv48DHlWnQ0uhcML4Cq6E9MJX0aOsDZh9q7A\n98ST5n2LHg03EcPZfVs+EOXa28CIV2QKzZFp9Sw8Ex9VISpVi7jzmb4cgzuw3F8X\nIguqNLq4NB0+bJGT07USqIjQ5yrSe4JWnc4ON3MXVQYS4LmfKcpDZ25jMEciPldi\nOWrRaJ/ATe5Bn63l7eqCY3qxjQlFDh/F4WUXQt/mzoMOlaqtfsamtdwpLiXHIW0=\n=/5BY\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 9131a61e37333b54ed2b8d3ec02efd7fe3f0e09c\nparent bc4a077e090d59b065cf2c65b0ec1890b9eb4698\nauthor RemarkMedia <spbremark@gmail.com> 1702778171 +0300\ncommitter GitHub <noreply@github.com> 1702778171 +0300\n\nUpdate README.md\n\nTranslate readme file intro to Russian language",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "id": 1785327568,
+      "node_id": "PRR_kwDOAXXT5s5qae_Q",
+      "user": {
+        "login": "RemarkMediaGroup",
+        "id": 120284917,
+        "node_id": "U_kgDOBytm9Q",
+        "avatar_url": "https://avatars.githubusercontent.com/u/120284917?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RemarkMediaGroup",
+        "html_url": "https://github.com/RemarkMediaGroup",
+        "followers_url": "https://api.github.com/users/RemarkMediaGroup/followers",
+        "following_url": "https://api.github.com/users/RemarkMediaGroup/following{/other_user}",
+        "gists_url": "https://api.github.com/users/RemarkMediaGroup/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/RemarkMediaGroup/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/RemarkMediaGroup/subscriptions",
+        "organizations_url": "https://api.github.com/users/RemarkMediaGroup/orgs",
+        "repos_url": "https://api.github.com/users/RemarkMediaGroup/repos",
+        "events_url": "https://api.github.com/users/RemarkMediaGroup/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/RemarkMediaGroup/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Just intro readme file translate ",
+      "commit_id": "08530caeea9e1b8f3ffa8d56ea2609e9d07a7ad2",
+      "state": "commented",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1623#pullrequestreview-1785327568",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1623",
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/1623#pullrequestreview-1785327568"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1623"
+        }
+      },
+      "submitted_at": "2023-12-17T02:02:55Z",
+      "updated_at": "2023-12-17T02:02:55Z",
+      "author_association": "NONE",
+      "event": "reviewed"
+    },
+    {
+      "id": 11527989235,
+      "node_id": "LE_lADOAXXT5s555I_OzwAAAAKvHyfz",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/11527989235",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "labeled",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2024-01-18T17:11:14Z",
+      "label": {
+        "name": "invalid",
+        "color": "d4c5f9"
+      },
+      "intent": null,
+      "performed_via_github_app": null
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1898888324",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1623#issuecomment-1898888324",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1623",
+      "id": 1898888324,
+      "node_id": "IC_kwDOAXXT5s5xLryE",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2024-01-18T17:11:28Z",
+      "updated_at": "2024-01-18T17:11:28Z",
+      "body": "We do not support other languages at the moment. Thank you.",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1898888324/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    {
+      "id": 11527991833,
+      "node_id": "CE_lADOAXXT5s555I_OzwAAAAKvHzIZ",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/11527991833",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2024-01-18T17:11:28Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ],
   "pull": {
     "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1623",
     "id": 1647159048,
@@ -493,8 +756,134 @@
     "deletions": 2,
     "changed_files": 1
   },
-  "reviews": [],
+  "reviews": [
+    {
+      "id": 1785327568,
+      "node_id": "PRR_kwDOAXXT5s5qae_Q",
+      "user": {
+        "login": "RemarkMediaGroup",
+        "id": 120284917,
+        "node_id": "U_kgDOBytm9Q",
+        "avatar_url": "https://avatars.githubusercontent.com/u/120284917?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RemarkMediaGroup",
+        "html_url": "https://github.com/RemarkMediaGroup",
+        "followers_url": "https://api.github.com/users/RemarkMediaGroup/followers",
+        "following_url": "https://api.github.com/users/RemarkMediaGroup/following{/other_user}",
+        "gists_url": "https://api.github.com/users/RemarkMediaGroup/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/RemarkMediaGroup/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/RemarkMediaGroup/subscriptions",
+        "organizations_url": "https://api.github.com/users/RemarkMediaGroup/orgs",
+        "repos_url": "https://api.github.com/users/RemarkMediaGroup/repos",
+        "events_url": "https://api.github.com/users/RemarkMediaGroup/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/RemarkMediaGroup/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Just intro readme file translate ",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1623#pullrequestreview-1785327568",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1623",
+      "author_association": "NONE",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/1623#pullrequestreview-1785327568"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1623"
+        }
+      },
+      "submitted_at": "2023-12-17T02:02:55Z",
+      "commit_id": "08530caeea9e1b8f3ffa8d56ea2609e9d07a7ad2"
+    }
+  ],
   "review_comments": [],
   "files": [],
-  "commits": []
+  "commits": [
+    {
+      "sha": "08530caeea9e1b8f3ffa8d56ea2609e9d07a7ad2",
+      "node_id": "C_kwDOK6mUV9oAKDA4NTMwY2FlZWE5ZTFiOGYzZmZhOGQ1NmVhMjYwOWU5ZDA3YTdhZDI",
+      "commit": {
+        "author": {
+          "name": "RemarkMedia",
+          "email": "spbremark@gmail.com",
+          "date": "2023-12-17T01:56:11Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2023-12-17T01:56:11Z"
+        },
+        "message": "Update README.md\n\nTranslate readme file intro to Russian language",
+        "tree": {
+          "sha": "9131a61e37333b54ed2b8d3ec02efd7fe3f0e09c",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/9131a61e37333b54ed2b8d3ec02efd7fe3f0e09c"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/08530caeea9e1b8f3ffa8d56ea2609e9d07a7ad2",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJlflU7CRBK7hj4Ov3rIwAA8xAIAG87znE3uOon7agpqw1TWABk\nUSwXOTYGy2rPScJ4G/TAHk8Dse/uLs1RMXNJ/chmJ3tTUoeBhMdT9okJJPzMjHQ3\nL5H+ct5i+fqnu3IJMOYpWxfq+4k5xv48DHlWnQ0uhcML4Cq6E9MJX0aOsDZh9q7A\n98ST5n2LHg03EcPZfVs+EOXa28CIV2QKzZFp9Sw8Ex9VISpVi7jzmb4cgzuw3F8X\nIguqNLq4NB0+bJGT07USqIjQ5yrSe4JWnc4ON3MXVQYS4LmfKcpDZ25jMEciPldi\nOWrRaJ/ATe5Bn63l7eqCY3qxjQlFDh/F4WUXQt/mzoMOlaqtfsamtdwpLiXHIW0=\n=/5BY\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 9131a61e37333b54ed2b8d3ec02efd7fe3f0e09c\nparent bc4a077e090d59b065cf2c65b0ec1890b9eb4698\nauthor RemarkMedia <spbremark@gmail.com> 1702778171 +0300\ncommitter GitHub <noreply@github.com> 1702778171 +0300\n\nUpdate README.md\n\nTranslate readme file intro to Russian language",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/08530caeea9e1b8f3ffa8d56ea2609e9d07a7ad2",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/08530caeea9e1b8f3ffa8d56ea2609e9d07a7ad2",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/08530caeea9e1b8f3ffa8d56ea2609e9d07a7ad2/comments",
+      "author": {
+        "login": "RemarkMediaGroup",
+        "id": 120284917,
+        "node_id": "U_kgDOBytm9Q",
+        "avatar_url": "https://avatars.githubusercontent.com/u/120284917?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RemarkMediaGroup",
+        "html_url": "https://github.com/RemarkMediaGroup",
+        "followers_url": "https://api.github.com/users/RemarkMediaGroup/followers",
+        "following_url": "https://api.github.com/users/RemarkMediaGroup/following{/other_user}",
+        "gists_url": "https://api.github.com/users/RemarkMediaGroup/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/RemarkMediaGroup/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/RemarkMediaGroup/subscriptions",
+        "organizations_url": "https://api.github.com/users/RemarkMediaGroup/orgs",
+        "repos_url": "https://api.github.com/users/RemarkMediaGroup/repos",
+        "events_url": "https://api.github.com/users/RemarkMediaGroup/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/RemarkMediaGroup/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "bc4a077e090d59b065cf2c65b0ec1890b9eb4698",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/bc4a077e090d59b065cf2c65b0ec1890b9eb4698",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/bc4a077e090d59b065cf2c65b0ec1890b9eb4698"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,35 @@
+diff --git a/setup.py b/setup.py
+index bf90681a..c1f91862 100644
+--- a/setup.py
++++ b/setup.py
+@@ -79,7 +79,7 @@ def get_dnsmasq():
+ ENTRY_POINTS = {"console_scripts": ["wifiphisher = wifiphisher.pywifiphisher:run"]}
+ # WORKAROUND: Download tornado 4.5.3 instead of latest so travis won't complain
+ INSTALL_REQUIRES = ["PyRIC", "tornado==4.5.3",
+-                    "pbkdf2", "roguehostapd", "scapy"]
++                    "pbkdf2", "roguehostapd", "scapy", "future"]
+ CMDCLASS = {"clean": CleanCommand,}
+ 
+ # run setup
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index c4ca7215..e45332d4 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -1,6 +1,8 @@
+ #!/usr/bin/env python2
+ # -*- coding: utf-8 -*-
+ # pylint: skip-file
++from __future__ import unicode_literals
++from builtins import range
+ import os
+ 
+ dir_of_executable = os.path.dirname(__file__)
+@@ -21,7 +23,7 @@
+ PORT = 8080
+ SSL_PORT = 443
+ CHANNEL = 6
+-ALL_2G_CHANNELS = range(1, 14)
++ALL_2G_CHANNELS = list(range(1, 14))
+ WEBSITE = "https://wifiphisher.org"
+ PUBLIC_DNS = "8.8.8.8"
+ PEM = dir_of_data + 'cert/server.pem'

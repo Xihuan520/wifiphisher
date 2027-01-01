@@ -79,5 +79,75 @@
     "pinned_comment": null
   },
   "comments": [],
-  "timeline": []
+  "timeline": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1029579647",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/issues/1480#issuecomment-1029579647",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1480",
+      "id": 1029579647,
+      "node_id": "IC_kwDOAXXT5s49XiN_",
+      "user": {
+        "login": "cond8r",
+        "id": 67705220,
+        "node_id": "MDQ6VXNlcjY3NzA1MjIw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/67705220?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cond8r",
+        "html_url": "https://github.com/cond8r",
+        "followers_url": "https://api.github.com/users/cond8r/followers",
+        "following_url": "https://api.github.com/users/cond8r/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cond8r/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cond8r/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cond8r/subscriptions",
+        "organizations_url": "https://api.github.com/users/cond8r/orgs",
+        "repos_url": "https://api.github.com/users/cond8r/repos",
+        "events_url": "https://api.github.com/users/cond8r/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cond8r/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2022-02-04T02:22:13Z",
+      "updated_at": "2022-02-04T02:22:13Z",
+      "body": "I just found out what the problem is, I only keep one wireless card, through ifconfig wlan0 down, and then run sudo wifiphisher and it works!",
+      "author_association": "NONE",
+      "pin": null,
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1029579647/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "cond8r",
+        "id": 67705220,
+        "node_id": "MDQ6VXNlcjY3NzA1MjIw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/67705220?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cond8r",
+        "html_url": "https://github.com/cond8r",
+        "followers_url": "https://api.github.com/users/cond8r/followers",
+        "following_url": "https://api.github.com/users/cond8r/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cond8r/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cond8r/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cond8r/subscriptions",
+        "organizations_url": "https://api.github.com/users/cond8r/orgs",
+        "repos_url": "https://api.github.com/users/cond8r/repos",
+        "events_url": "https://api.github.com/users/cond8r/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cond8r/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    }
+  ]
 }

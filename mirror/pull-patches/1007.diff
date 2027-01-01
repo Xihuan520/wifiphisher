@@ -1,0 +1,447 @@
+diff --git a/tests/test_victims.py b/tests/test_victims.py
+new file mode 100644
+index 00000000..58517ec2
+--- /dev/null
++++ b/tests/test_victims.py
+@@ -0,0 +1,87 @@
++"""This module tests the victims class."""
++
++import sys
++import os
++import unittest
++dir_of_executable = os.path.dirname(__file__)
++path_to_project_root = os.path.abspath(os.path.join(dir_of_executable, '..'))
++sys.path.insert(0, path_to_project_root)
++os.chdir(path_to_project_root)
++import wifiphisher.common.victim as victim
++
++
++class TestVictim(unittest.TestCase):
++    """Tests victim class."""
++
++    def test_victims_inserted_to_dic_and_vendor(self):
++        """Create two victims and check if their attributes are correct."""
++        victims_instance = victim.Victims.get_instance()
++        new_victim = victim.Victim("68:CC:6E:23:44:53", "10.0.0.5")
++        victims_instance.add_to_victim_dic(new_victim)
++        new_victim.associate_victim_mac_to_vendor("68:CC:6E:23:44:53")
++
++        victims_instance = victim.Victims.get_instance()
++        new_victim = victim.Victim("5C:BA:37:23:44:53", "10.0.0.6")
++        victims_instance.add_to_victim_dic(new_victim)
++        new_victim.associate_victim_mac_to_vendor("5C:BA:37:23:44:53")
++
++        victims_instance = victim.Victims.get_instance()
++        self.assertTrue("68:CC:6E:23:44:53" in victims_instance.victims_dic)
++        self.assertTrue("10.0.0.5" == victims_instance.victims_dic["68:CC:6E:23:44:53"].ip_address)
++        self.assertTrue("5C:BA:37:23:44:53" in victims_instance.victims_dic)
++        self.assertTrue("10.0.0.6" == victims_instance.victims_dic["5C:BA:37:23:44:53"].ip_address)
++
++        # Check if the vendors match correctly
++        self.assertTrue("Huawei Technologies" == victims_instance.victims_dic["68:CC:6E:23:44:53"].vendor)
++        self.assertTrue("Microsoft" == victims_instance.victims_dic["5C:BA:37:23:44:53"].vendor)
++
++    def test_victim_changed_ipaddr(self):
++        """Create and insert a new victim and then change its IP address,"""
++        victims_instance = victim.Victims.get_instance()
++        new_victim = victim.Victim("5C:BA:37:23:44:53", "10.0.0.6")
++        victims_instance.add_to_victim_dic(new_victim)
++        new_victim.associate_victim_mac_to_vendor("5C:BA:37:23:44:53")
++
++        victims_instance = victim.Victims.get_instance()
++        existing_victim = victims_instance.victims_dic["5C:BA:37:23:44:53"]
++        existing_victim.assign_ip_to_victim("5C:BA:37:23:44:53", "10.0.0.10")
++        self.assertTrue("10.0.0.10" == victims_instance.victims_dic["5C:BA:37:23:44:53"].ip_address)
++
++    def test_os_of_victims(self):
++        """Create three victims, checks os against urls."""
++        victims_instance = victim.Victims.get_instance()
++        new_victim = victim.Victim("68:CC:6E:23:44:53", "10.0.0.5")
++        victims_instance.add_to_victim_dic(new_victim)
++        new_victim.associate_victim_mac_to_vendor("68:CC:6E:23:44:53")
++
++        victims_instance = victim.Victims.get_instance()
++        new_victim = victim.Victim("68:CC:6E:23:44:33", "10.0.0.3")
++        victims_instance.add_to_victim_dic(new_victim)
++        new_victim.associate_victim_mac_to_vendor("68:CC:6E:23:44:33")
++
++        victims_instance = victim.Victims.get_instance()
++        new_victim = victim.Victim("5C:BA:37:23:44:53", "10.0.0.6")
++        victims_instance.add_to_victim_dic(new_victim)
++        new_victim.associate_victim_mac_to_vendor("5C:BA:37:23:44:53")
++
++        victims_instance = victim.Victims.get_instance()
++        victims_instance.associate_victim_ip_to_os(
++            "10.0.0.5",
++            "http://connectivitycheck.android.com/generate_204/gener/plox/")
++
++        victims_instance = victim.Victims.get_instance()
++        victims_instance.associate_victim_ip_to_os(
++            "10.0.0.3",
++            "http://gstatic.com/generate_204/")
++
++        victims_instance = victim.Victims.get_instance()
++        victims_instance.associate_victim_ip_to_os(
++            "10.0.0.6",
++            "http://msftncsi.com/lalala/loulou/sasasas.php")
++
++        victims_instance = victim.Victims.get_instance()
++        self.assertTrue("Windows" == victims_instance.victims_dic["5C:BA:37:23:44:53"].os)
++        self.assertTrue("Android" == victims_instance.victims_dic["68:CC:6E:23:44:53"].os)
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/wifiphisher/common/accesspoint.py b/wifiphisher/common/accesspoint.py
+index 34ae217e..a6b6af1d 100644
+--- a/wifiphisher/common/accesspoint.py
++++ b/wifiphisher/common/accesspoint.py
+@@ -5,17 +5,34 @@
+ import os
+ import time
+ import subprocess
++from subprocess import check_output
+ import wifiphisher.common.constants as constants
+ import roguehostapd.config.hostapdconfig as hostapdconfig
+ import roguehostapd.apctrl as apctrl
++import wifiphisher.common.victim as victim
+ 
+ 
+ class AccessPoint(object):
+     """This class forks the softAP."""
+ 
++    # Instance will be stored here.
++    __instance = None
++
++    @staticmethod
++    def get_instance():
++        """Return the instance of the class or create new if none exists."""
++        if AccessPoint.__instance is None:
++            AccessPoint()
++        return AccessPoint.__instance
++
+     def __init__(self):
+         # type: () -> None
+-        """Intialize the class."""
++        """Initialize the class."""
++        if AccessPoint.__instance:
++            raise Exception("Error: AccessPoint class is a singleton!")
++        else:
++            AccessPoint.__instance = self
++
+         self.interface = ""
+         self.internet_interface = ""
+         self.channel = ""
+@@ -151,3 +168,26 @@ def on_exit(self):
+         # sleep 2 seconds to wait all the hostapd process is
+         # killed
+         time.sleep(2)
++
++    def read_connected_victims_file(self):
++        """Update the Victims dictionary by reading dnsmasq.leases file."""
++        if (not os.path.isfile('/var/lib/misc/dnsmasq.leases')):
++            return
++        with open("/var/lib/misc/dnsmasq.leases", "r") as dnsmasq_leases:
++            for line in dnsmasq_leases:
++                line = line.split()
++                if not line:
++                    return
++                mac_address = line[1].strip()
++                ip_address = line[2].strip()
++                # Get instance of victims dic
++                victims_instance = victim.Victims.get_instance()
++                if mac_address in victims_instance.victims_dic:
++                    existing_victim = victims_instance.victims_dic[mac_address]
++                    if ip_address == existing_victim.ip_address:
++                        return
++                    existing_victim.assign_ip_to_victim(mac_address, ip_address)
++                else:
++                    new_victim = victim.Victim(mac_address, ip_address)
++                    victims_instance.add_to_victim_dic(new_victim)
++                    new_victim.associate_victim_mac_to_vendor(mac_address)
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index c20130f3..7983c938 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -30,6 +30,7 @@
+ LOGOS_DIR = dir_of_data + "logos/"
+ LOCS_DIR = dir_of_data + "locs/"
+ MAC_PREFIX_FILE = dir_of_data + "wifiphisher-mac-prefixes"
++URL_TO_OS_FILE = dir_of_data + "wifiphiser-os-initial-requests"
+ KNOWN_WLANS_FILE = dir_of_data + "wifiphisher-known-open-wlans"
+ POST_VALUE_PREFIX = "wfphshr"
+ NETWORK_IP = "10.0.0.0"
+diff --git a/wifiphisher/common/phishinghttp.py b/wifiphisher/common/phishinghttp.py
+index 44a1e8df..d3ad9287 100644
+--- a/wifiphisher/common/phishinghttp.py
++++ b/wifiphisher/common/phishinghttp.py
+@@ -10,6 +10,7 @@
+ import wifiphisher.common.uimethods as uimethods
+ import wifiphisher.common.extensions as extensions
+ import wifiphisher.common.constants as constants
++import wifiphisher.common.victim as victim
+ 
+ hn = logging.NullHandler()
+ hn.setLevel(logging.DEBUG)
+@@ -102,6 +103,13 @@ def get(self):
+         logger.info("GET request from %s for %s", self.request.remote_ip,
+                     self.request.full_url())
+ 
++        # Find the victim object that corresponds to the ip address
++        # And try to Discover OS by requestt
++        victims_instance = victim.Victims.get_instance()
++        victims_instance.associate_victim_ip_to_os(
++            self.request.remote_ip,
++            self.request.full_url())
++
+     def post(self):
+         """
+         Override the post method
+@@ -157,6 +165,12 @@ def post(self):
+         file_path = template_directory + render_file
+         self.render(file_path, **template.get_context())
+ 
++        # Find the victim object that corresponds to the ip address
++        # And try to Discover OS by request
++        victims_instance = victim.Victims.get_instance()
++        victims_instance.associate_victim_ip_to_os(
++            self.request.remote_ip,
++            self.request.full_url())
+ 
+ def runHTTPServer(ip, port, ssl_port, t, em):
+     global template
+diff --git a/wifiphisher/common/tui.py b/wifiphisher/common/tui.py
+index ad52ea94..69df5126 100644
+--- a/wifiphisher/common/tui.py
++++ b/wifiphisher/common/tui.py
+@@ -12,6 +12,8 @@
+ import wifiphisher.common.constants as constants
+ import wifiphisher.common.recon as recon
+ import wifiphisher.common.phishingpage as phishingpage
++import wifiphisher.common.victim as victim
++import wifiphisher.common.accesspoint as accesspoint
+ 
+ # information for the main terminal
+ MainInfo = namedtuple("MainInfo", constants.MAIN_TUI_ATTRS)
+@@ -822,8 +824,10 @@ def gather_info(self, screen, info):
+         screen.nodelay(True)
+         curses.init_pair(1, curses.COLOR_BLUE, screen.getbkgd())
+         curses.init_pair(2, curses.COLOR_YELLOW, screen.getbkgd())
++        curses.init_pair(3, curses.COLOR_RED, screen.getbkgd())
+         self.blue_text = curses.color_pair(1) | curses.A_BOLD
+         self.yellow_text = curses.color_pair(2) | curses.A_BOLD
++        self.red_text = curses.color_pair(3) | curses.A_BOLD
+ 
+         while True:
+             # catch the exception when screen size is smaller than
+@@ -905,6 +909,10 @@ def display_info(self, screen, info):
+         :rtype: bool
+         """
+ 
++        # Get accesspoint instance and read victims from file
++        accesspoint_instance = accesspoint.AccessPoint.get_instance()
++        accesspoint_instance.read_connected_victims_file()
++
+         is_done = False
+         screen.erase()
+ 
+@@ -939,14 +947,16 @@ def display_info(self, screen, info):
+                 screen.addstr(raw_num, 0, client)
+                 raw_num += 1
+         try:
+-            # print the dhcp lease section
+-            screen.addstr(7, 0, "DHCP Leases: ", self.blue_text)
+-            if os.path.isfile('/var/lib/misc/dnsmasq.leases'):
+-                dnsmasq_output = check_output(
+-                    ['head', '-5', '/var/lib/misc/dnsmasq.leases'])
+-                screen.addstr(8, 0, dnsmasq_output)
+-
+-            # print the http request section
++            # Print the connected victims section
++            screen.addstr(7, 0, "Connected Victims: ", self.blue_text)
++            victims_instance = victim.Victims.get_instance()
++            vict_dic = victims_instance.get_print_representation()
++            row_counter = 8
++            for key in vict_dic:
++                screen.addstr(row_counter, 0, key, self.red_text)
++                screen.addstr(row_counter, 22, vict_dic[key])
++                row_counter += 1
++            # Print the http request section
+             screen.addstr(13, 0, "HTTP requests: ", self.blue_text)
+             if os.path.isfile('/tmp/wifiphisher-webserver.tmp'):
+                 http_output = check_output(
+diff --git a/wifiphisher/common/victim.py b/wifiphisher/common/victim.py
+new file mode 100644
+index 00000000..e7f56139
+--- /dev/null
++++ b/wifiphisher/common/victim.py
+@@ -0,0 +1,128 @@
++"""Module to keep track the victims connected to the rogue AP."""
++
++import time
++from macmatcher import MACMatcher as macmatcher
++import wifiphisher.common.constants as constants
++
++
++class Victim(object):
++    """Resembles a Victim (i.e. a connected device to the rogue AP)."""
++
++    def __init__(self, vmac_address, ip_address):
++        """Create a Victim object."""
++        self.vmac_address = vmac_address
++        self.ip_address = ip_address
++        self.os = ""
++        self.vendor = ""
++        self.timestamp = time.time()
++
++    def associate_victim_mac_to_vendor(self, vmac_address):
++        """Find the victims vendor by its mac address.
++
++        Receives a victims mac address as input, finds the corresponding vendor
++        by using a macmacther object and then accesses the victim
++        dictionary and changes the vendor for the victim with the
++        corresponding mac address
++
++        :param self: empty Victim instance
++        :type self: Victim
++        :param vmac_address: mac address of the victim
++        :type vmac_address: str
++
++        """
++        macmacther_instance = macmatcher(constants.MAC_PREFIX_FILE)
++        vendor = macmacther_instance.get_vendor_name(vmac_address)
++        victims_instance = Victims.get_instance()
++        if vmac_address in victims_instance.victims_dic:
++            victims_instance.victims_dic[vmac_address].vendor = vendor
++        else:
++            raise Exception("Error: No such mac address exists in dictionary")
++
++    def assign_ip_to_victim(self, vmac_address, ip_address):
++        """Update the ip address of the victim by mac address."""
++        victims_instance = Victims.get_instance()
++        if vmac_address in victims_instance.victims_dic:
++            victims_instance.victims_dic[vmac_address].ip_address = ip_address
++        else:
++            raise Exception("Error: No such mac address exists in dictionary")
++
++
++class Victims():
++    """Singleton class that manages all of the victims."""
++
++    # Instance will be stored here.
++    __instance = None
++
++    @staticmethod
++    def get_instance():
++        """Return the instance of the class or create new if none exists."""
++        if Victims.__instance is None:
++            Victims()
++        return Victims.__instance
++
++    def __init__(self):
++        """Initialize the class."""
++        if Victims.__instance:
++            raise Exception("Error: Victims class is a singleton!")
++        else:
++            Victims.__instance = self
++            self.victims_dic = {}
++            self.url_file = open(constants.URL_TO_OS_FILE, "r")
++
++    def add_to_victim_dic(self, victim_obj):
++        """Add new victim to the dictionary."""
++        self.victims_dic[victim_obj.vmac_address] = victim_obj
++
++    def get_print_representation(self):
++        """Return dic with five most recent victims in order to be printed.
++
++        :param self: Victims instance
++        :type self: Victims
++        :rtype str
++
++        """
++        mac_timestamp = {}
++        sorted_mac_timestamp = []
++        most_recent_dic = {}
++        max_victim_counter = 0
++        for value in self.victims_dic.values():
++            mac_timestamp[value.vmac_address] = value.timestamp
++
++        sorted_mac_timestamp = sorted(mac_timestamp.iteritems(),
++                                      key=lambda p: float(p[1]))
++
++        for item in reversed(sorted_mac_timestamp):
++            if max_victim_counter >= 5:
++                return most_recent_dic
++            victim_obj = self.victims_dic[item[0]]
++            victim_value = '\t' + victim_obj.ip_address + '\t' \
++                + victim_obj.vendor + '\t' + victim_obj.os
++            most_recent_dic[victim_obj.vmac_address] = victim_value
++            max_victim_counter += 1
++        return most_recent_dic
++
++    def associate_victim_ip_to_os(self, ip_address, url):
++        """Find and update Victims os based on the url it requests.
++
++        Receives a victims ip address and request as input, finds the
++        corresponding os by reading the initial requests file and then accesses
++        the victim dictionary and changes the os for the victim with the
++        corresponding ip address.
++
++        :param self: Victims instance
++        :type self: Victims
++        :param ip_address: ip address of the victim
++        :type ip_address: str
++        :param url: request of the victim
++        :type url: str
++
++        """
++        self.url_file.seek(0)
++        for line in self.url_file:
++            line = line.split("|")
++            url_check = line[1].strip()
++            os = line[0].strip()
++            if url_check in url:
++                for key in self.victims_dic:
++                    if ip_address == self.victims_dic[key].ip_address:
++                        self.victims_dic[key].os = os
+diff --git a/wifiphisher/data/wifiphiser-os-initial-requests b/wifiphisher/data/wifiphiser-os-initial-requests
+new file mode 100644
+index 00000000..667880ca
+--- /dev/null
++++ b/wifiphisher/data/wifiphiser-os-initial-requests
+@@ -0,0 +1,16 @@
++Android|google.com/generate_204
++Android|connectivitycheck.gstatic.com/generate_204
++Android|connectivitycheck.android.com/generate_204
++Android|gstatic.com/generate_204
++Android|clients3.google.com
++Android|spectrum.s3.amazonaws.com/kindle-wifi/wifistub.html
++iOS/MacOS|captive.apple.com
++iOS/MacOS|www.ibook.info
++iOS/MacOS|www.itools.info
++iOS/MacOS|www.thinkdifferent.us
++iOS/MacOS|apple.com/library/test/success.html
++iOS/MacOS|gsp1.apple.com
++iOS/MacOS|www.appleiphonecell.com
++iOS/MacOS|apple.com.edgekey.net
++Windows|msftconnecttest.com
++Windows|msftncsi.com
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 1cb8f855..105a5d6f 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -27,6 +27,7 @@
+ import wifiphisher.common.accesspoint as accesspoint
+ import wifiphisher.common.tui as tui
+ import wifiphisher.common.opmode as opmode
++import wifiphisher.common.victim as victim
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -279,6 +280,7 @@ def __init__(self):
+         self.fw = firewall.Fw()
+         self.em = extensions.ExtensionManager(self.network_manager)
+         self.opmode = opmode.OpMode()
++        self.victim = victim.Victims()
+ 
+     def stop(self):
+         if DEV:

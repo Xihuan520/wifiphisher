@@ -1,0 +1,12 @@
+diff --git a/LICENSE b/LICENSE.txt
+similarity index 100%
+rename from LICENSE
+rename to LICENSE.txt
+diff --git a/MANIFEST.in b/MANIFEST.in
+index f3905eae..df1f4ebe 100644
+--- a/MANIFEST.in
++++ b/MANIFEST.in
+@@ -1,2 +1,2 @@
+-include LICENSE README.md
++include LICENSE.txt README.md
+ recursive-include wifiphisher/data *

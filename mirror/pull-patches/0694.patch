@@ -1,0 +1,189 @@
+From 1567319aa6c0f94b349343b2db38cd5b6a4f6d94 Mon Sep 17 00:00:00 2001
+From: Anakin <anakin1028@gmail.com>
+Date: Thu, 3 Aug 2017 23:22:01 +0800
+Subject: [PATCH] fix(phishingpage): Fixed hardcode filepath for plugin-update
+
+---
+ wifiphisher/common/phishingpage.py | 97 +++++++++++++++++++++++++-----
+ wifiphisher/pywifiphisher.py       |  1 +
+ 2 files changed, 82 insertions(+), 16 deletions(-)
+
+diff --git a/wifiphisher/common/phishingpage.py b/wifiphisher/common/phishingpage.py
+index cc2a154f..22b824f9 100644
+--- a/wifiphisher/common/phishingpage.py
++++ b/wifiphisher/common/phishingpage.py
+@@ -1,14 +1,12 @@
+-#pylint: skip-file
+ """
+ This module handles all the phishing related operations for
+ Wifiphisher.py
+ """
+ 
+ import os
+-from wifiphisher.common.constants import *
+-from shutil import copyfile
+-
+ import ConfigParser
++from shutil import copyfile
++import wifiphisher.common.constants as constants
+ 
+ 
+ def config_section_map(config_file, section):
+@@ -27,7 +25,7 @@ def config_section_map(config_file, section):
+     for option in options:
+         try:
+             dict1[option] = config.get(section, option)
+-        except:
++        except KeyError:
+             dict1[option] = None
+     return dict1
+ 
+@@ -48,7 +46,7 @@ def __init__(self, name):
+         Construct object.
+ 
+         :param self: A PhishingTemplate object
+-        :type self: PhishingScenario
++        :type self: PhishingTemplate
+         :return: None
+         :rtype: None
+         .. todo:: Maybe add a category field
+@@ -56,7 +54,7 @@ def __init__(self, name):
+ 
+         # setup all the variables
+ 
+-        config_path = os.path.join(PHISHING_PAGES_DIR, name, 'config.ini')
++        config_path = os.path.join(constants.PHISHING_PAGES_DIR, name, 'config.ini')
+         info = config_section_map(config_path, 'info')
+ 
+         self._name = name
+@@ -66,8 +64,75 @@ def __init__(self, name):
+         if 'payloadpath' in info:
+             self._payload = info['payloadpath']
+ 
+-        self._path = PHISHING_PAGES_DIR + self._name.lower() + "/"
+-        self._path_static = PHISHING_PAGES_DIR + self._name.lower() + "/static/"
++        self._path = constants.PHISHING_PAGES_DIR +\
++            self._name.lower() + "/"
++        self._path_static = constants.PHISHING_PAGES_DIR +\
++            self._name.lower() + "/static/"
++
++        self._context = config_section_map(config_path, 'context')
++        self._extra_files = []
++
++    @staticmethod
++    def update_config_file(payload_filename, config_path):
++        """
++        Update the configuration file
++
++        :param self: A PhishingTemplate object
++        :param payload_filename: the filename for the payload
++        :param config_path: the file path for the configuration
++        :type self: PhishingTemplate
++        :type payload_filename: str
++        :type config_path: str
++        :return: None
++        :rtype: None
++        """
++
++        original_config = ConfigParser.ConfigParser()
++        original_config.read(config_path)
++
++        # new config file object
++        config = ConfigParser.RawConfigParser()
++
++        # update the info section
++        config.add_section('info')
++        options = original_config.options('info')
++        for option in options:
++            if option != "payloadpath":
++                config.set('info', option,
++                           original_config.get('info', option))
++            else:
++                dirname = os.path.dirname(
++                    original_config.get('info', 'payloadpath'))
++                filepath = os.path.join(dirname, payload_filename)
++                config.set('info', option, filepath)
++
++        # update the context section
++        config.add_section('context')
++        dirname = os.path.dirname(
++            original_config.get('context', 'update_path'))
++        filepath = os.path.join(dirname, payload_filename)
++        config.set('context', 'update_path', filepath)
++        with open(config_path, 'wb') as configfile:
++            config.write(configfile)
++
++    def update_payload_path(self, filename):
++        """
++        :param self: A PhishingTemplate object
++        :filename: the filename for the payload
++        :type self: PhishingTemplate
++        :type filename: str
++        :return: None
++        :rtype: None
++        """
++
++        config_path = os.path.join(constants.PHISHING_PAGES_DIR,
++                                   self._name, 'config.ini')
++        self.update_config_file(filename, config_path)
++        # update payload attribute
++        info = config_section_map(config_path, 'info')
++        self._payload = False
++        if 'payloadpath' in info:
++            self._payload = info['payloadpath']
+ 
+         self._context = config_section_map(config_path, 'context')
+         self._extra_files = []
+@@ -196,9 +261,9 @@ def remove_extra_files(self):
+         :rtype: None
+         """
+ 
+-        for f in self._extra_files:
+-            if os.path.isfile(f):
+-                os.remove(f)
++        for filename in self._extra_files:
++            if os.path.isfile(filename):
++                os.remove(filename)
+ 
+     def __str__(self):
+         """
+@@ -210,7 +275,7 @@ def __str__(self):
+         :rtype: str
+         """
+ 
+-        return (self._display_name + "\n\t" + self._description + "\n")
++        return self._display_name + "\n\t" + self._description + "\n"
+ 
+ 
+ class TemplateManager(object):
+@@ -227,9 +292,9 @@ def __init__(self):
+         """
+ 
+         # setup the templates
+-        self._template_directory = PHISHING_PAGES_DIR
++        self._template_directory = constants.PHISHING_PAGES_DIR
+ 
+-        page_dirs = os.listdir(PHISHING_PAGES_DIR)
++        page_dirs = os.listdir(constants.PHISHING_PAGES_DIR)
+ 
+         self._templates = {}
+ 
+@@ -305,5 +370,5 @@ def on_exit(self):
+         :rtype: None
+         """
+ 
+-        for templ_name, templ_obj in self._templates.iteritems():
++        for templ_obj in self._templates.values():
+             templ_obj.remove_extra_files()
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 33b93c32..be009b0e 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -676,6 +676,7 @@ def start(self):
+                 if not os.path.isfile(payload_path):
+                     print '[' + R + '-' + W + '] Invalid file path!'
+             print '[' + T + '*' + W + '] Using ' + G + payload_path + W + ' as payload '
++            template.update_payload_path(os.path.basename(payload_path))
+             copyfile(payload_path, PHISHING_PAGES_DIR +
+                      template.get_payload_path())
+ 

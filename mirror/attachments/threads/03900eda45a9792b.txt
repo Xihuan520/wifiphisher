@@ -1,0 +1,24 @@
+   Options:  [Esc] Quit  [Up Arrow] Move Up  [Down Arrow] Move Down                                                                                             
+                                                                                                                                                                
+     ESSID                          BSSID            CH  PWR  ENCR      CLIENTS VENDOR                  pyw.chset(card, channel)n3.9/dist-packages/wifiphisher-1.4-py3.9.egg/wifiphisher/common/interfaces.py", line 669, in set_interface_channel────────────────────────────────  File "/usr/l  File "/usr/local/lib/python3.9/dist-packages/PyRIC-0.1.6.4-py3.9.egg/pyric/pyw.py", line 1282, in chsetror(abs(e),strerror(abs(e)))chnology                                                │  
+     File "/usr/local/lib/python3.9/dist-packages/PyRIC-0.1.6.4-py3.9.egg/pyric/pyw.py", line 1321, ilibnl.error: [Errno 22] Invalid argument                │  
+   │ Familie Luteijn 2G             3c:a6:2f:84:a0:4a 1    0% WPA2/WPS   0   Unknown                                                                         │  
+   │ Kole                           b8:66:85:fc:da:41 1    0%   WPA      0   Unknown                                                         During handling of the above exception, another exception occurred:62:0a 1    0% WPA/WPS    0   zte                                                                             │  
+   │ WiFimodem-7878                 60:a4:b7:11:c9:ea 3    0% WPA2/WPS   0   Unknown                                                                         │  
+   │ Eetkamer.b                     fa:8f:ca:94:Traceback (most recent call last):wn                                                                         │  
+   │ Ots_Gast_Wifi                  9a:9b:cb:e6:fa:ba 6    0%   WPA2     0   Unkno  File "/usr/lib/python3.9/threading.py", line 973, in _bootstrap_inner    │  
+   │ FRITZ!Box 7530 FZ              3c:37:12:2c:9e:b5 6    0% WPA2/WPS   1   Unknown                                                                         │  
+   │ DIRECT-3F-HP ENVY 6000 series  4a:9e:bd:b8:24:3f 6    0% WPA2/WPS   0   Unknown                                                                         │  
+   │ NetTopdo9                      98:9b:cb:e6:fa:ba 6    0%   WPA2     0   Unknown                                                                         │  
+   │ DIRECT-78-HP ENVY 5000 series  02:68:eb:74:7a:78 6    0% WPA2/WPS   0   Unknown                                                                         │  
+   │ Ots_Gast_Wifi                  9a:9b:cb:ef:c2:66 11   0%   WPA2     0   Unknown                                                                         │  
+   │ 2GMhof                         d0:57:94:86:69:bf 11   0% WPA2/WPS   7   Unknown                                                                         │  
+   │ NetTopdo9                      98:9b:cb:ef:c2:66 11   0%   WPA2     4   Unknown                                                                         │  
+   │ van koeveringe                 78:65:59:ff:a2:b5 11   0% WPA/WPS   10   Unknown                 if nlsock is None: return _nlstub_(chset, card, ch, chw)│  
+   │ DELTA WifiSpots                8a:ad:43:fb:0b:7d 11   0%   WPA2     0   Unknown                                            File "/usr/loc  File "/usr/lo  File "Weststrate/lib/python3.9/dist-p88:ad:43:fb:0b:7c 11   0%   WPA/pyric6   Pegatronne 2279, in _nlstub_l_hop                                               │  
+   │                                                                                 msg = nlmsg_fromstre    return fct(*argv)k_manager.set_interface_channel(  
+   │                                                                                                                            File "/usr/local/lib/python3.9/dist-packages/PyRIC-0.1.6.4-py3.9.egg/pyric/pyw.py", line 1283, in chset                                                                                      │  
+   │                                                                       return freqset(card, channels.ch2rf(ch), chw, nlsock)                             │  
+   │                                                                                                                              File "/usr/local/lib/python3.9/dist-packages/PyRIC-0.1.6.4-py3.9.egg/pyric/pyw.py", line 1328, in freqset                                                                                  │  
+   │                                                                           raise pyric.error(e.errno, e.strerror)                                        │  
+   │                                                                                                                 pyric.error: [Errno 22] Invalid argument│  

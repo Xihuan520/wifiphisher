@@ -1,0 +1,20 @@
+From c3cbca2e68c9942e71a86a205496dc7380ccb4b0 Mon Sep 17 00:00:00 2001
+From: jaseg <githubaccount@jaseg.net>
+Date: Mon, 5 Jan 2015 00:29:07 +0100
+Subject: [PATCH] Changed shebang to python2
+
+...for compatibility with systems defaulting to python3
+---
+ wifiphisher.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 7eeac196..9fda3581 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python
++#!/usr/bin/env python2
+ # -*- coding: utf-8 -*-
+ 
+ import os

@@ -1,0 +1,38 @@
+From 103e859241af6cee7cc533ce9ff5d6d270c7b57d Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 22 Mar 2017 09:13:30 -0400
+Subject: [PATCH 1/2] docs(LICENSE):add proper file type
+
+This patch will add the proper file type to the LICENSE file where
+perviously was did not have a type. With this patch the file
+LICENSE becomes LICENSE.txt. This also will result in github
+identifying it as a proper license file for the project.
+---
+ LICENSE => LICENSE.txt | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ rename LICENSE => LICENSE.txt (100%)
+
+diff --git a/LICENSE b/LICENSE.txt
+similarity index 100%
+rename from LICENSE
+rename to LICENSE.txt
+
+From 98509d407d7edbe11d3027f64ce569a898263393 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Wed, 22 Mar 2017 09:20:05 -0400
+Subject: [PATCH 2/2] docs(MANIFEST):change the LICENSE file type
+
+This patch will add the proper file type in the MANIFEST file
+for the LICENSE file.
+---
+ MANIFEST.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/MANIFEST.in b/MANIFEST.in
+index f3905eae..df1f4ebe 100644
+--- a/MANIFEST.in
++++ b/MANIFEST.in
+@@ -1,2 +1,2 @@
+-include LICENSE README.md
++include LICENSE.txt README.md
+ recursive-include wifiphisher/data *

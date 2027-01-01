@@ -1,0 +1,115 @@
+From 3196c03ac7cf0d9bd1677a3c44f2ab0af7137269 Mon Sep 17 00:00:00 2001
+From: George Chatzisofroniou <sophron@latthi.com>
+Date: Tue, 5 Jun 2018 13:35:37 -0400
+Subject: [PATCH] Add protect-interface argument.
+
+---
+ README.md                        |  1 +
+ wifiphisher/common/interfaces.py | 27 +++++++++++++++++++++++++--
+ wifiphisher/pywifiphisher.py     | 16 +++++++++++++---
+ 3 files changed, 39 insertions(+), 5 deletions(-)
+
+diff --git a/README.md b/README.md
+index db3cc552..bcd0d283 100644
+--- a/README.md
++++ b/README.md
+@@ -84,6 +84,7 @@ Following are all the options along with their descriptions (also available with
+ |-h | --help| show this help message and exit |
+ |-eI EXTENSIONSINTERFACE| --extensionsinterface EXTENSIONSINTERFACE|	Manually choose an interface that supports monitor mode for running the extensions. Example: -eI wlan1|
+ |-aI APINTERFACE| --apinterface APINTERFACE|	Manually choose an interface that supports AP mode for spawning an AP. Example: -aI wlan0|
++|-pI INTERFACE| --protectinterface INTERFACE| Choose an interface that you want to protect its connection.|
+ |-nJ| --noextensions|	Do not load any extensions.|
+ |-e ESSID| --essid ESSID|	Enter the ESSID of the rogue Access Point. This option will skip Access Point selection phase. Example: --essid 'Free WiFi'|
+ |-p PHISHINGSCENARIO| --phishingscenario PHISHINGSCENARIO	|Choose the phishing scenario to run.This option will skip the scenario selection phase. Example: -p firmware_upgrade|
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 57a42fd5..fcd6f4c7 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -387,6 +387,27 @@ def internet_access_enable(self, value):
+         else:
+             raise InvalidValueError(value, bool)
+ 
++    def nm_unmanage(self, interface):
++        """
++        Set an interface to unmanaged.
++
++        :param interface: Name of the interface
++        :type interface: str
++
++        :return: True upon success
++        :rtype bool
++        """
++
++        try:
++            out = check_output(["nmcli", "dev",  interface, "managed", "no"])
++        # (CalledProcessError)
++        except:
++            raise InterfaceManagedByNetworkManagerError(interface)
++
++        # Make sure.
++        if not is_managed_by_network_manager(interface):
++            raise InterfaceManagedByNetworkManagerError(interface)
++
+     def is_interface_valid(self, interface_name, mode=None):
+         """
+         Check if interface is valid
+@@ -421,9 +442,10 @@ def is_interface_valid(self, interface_name, mode=None):
+         if mode == "internet" or mode == "WPS":
+             self._exclude_shutdown.add(interface_name)
+         # raise an error if interface doesn't support the mode
+-        if mode != "internet" and interface_adapter.is_managed_by_nm\
++        if mode != "internet" and interface_adapter.is_managed_by_nm \
+                 and self.internet_access_enable:
+-            raise InterfaceManagedByNetworkManagerError(interface_name)
++            # TODO: This is a check method. This should be done elsewhere.
++            self.nm_unmanage(interface_name)
+         if mode == "monitor" and not interface_adapter.has_monitor_mode:
+             raise InvalidInterfaceError(interface_name, mode)
+         elif mode == "AP" and not interface_adapter.has_ap_mode:
+@@ -923,3 +945,4 @@ def does_have_mode(interface, mode):
+     card = pyric.pyw.getcard(interface)
+ 
+     return mode in pyric.pyw.devmodes(card)
++
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 6bcedbbc..5a16fd46 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -53,8 +53,14 @@ def parse_args():
+     parser.add_argument(
+         "-iI",
+         "--internetinterface",
+-        help=("Choose an interface that is connected on the Internet" +
++        help=("Choose an interface that is connected on the Internet. " +
+               "Example: -iI ppp0"))
++    parser.add_argument(
++        "-pI",
++        "--protectinterface",
++        nargs='+',
++        help=("Choose an interface that you want to protect and persist its connection. " +
++              "Example: -pI wlan1"))
+     parser.add_argument(
+         "-nE",
+         "--noextensions",
+@@ -382,7 +388,7 @@ def start(self):
+                 print(
+                     "[{0}+{1}] Selecting {0}{2}{1} interface for creating the "
+                     "rogue Access Point").format(G, W, ap_iface)
+-                logger.info("Selecting {} interface for rouge access point"
++                logger.info("Selecting {} interface for rogue Access Point"
+                             .format(ap_iface))
+ 
+             # make sure interfaces are not blocked
+@@ -401,7 +407,11 @@ def start(self):
+             time.sleep(1)
+             self.stop()
+ 
+-        if not args.internetinterface:
++        if args.protectinterface:
++            for iface in args.protectinterface:
++                self.network_manager.nm_unmanage(iface)
++
++        if not args.internetinterface and not args.protectinterface:
+             kill_interfering_procs()
+             logger.info("Killing all interfering processes")
+ 

@@ -105,8 +105,338 @@
     "performed_via_github_app": null,
     "state_reason": null
   },
-  "comments": [],
-  "timeline": [],
+  "comments": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1745649765",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1612#issuecomment-1745649765",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1612",
+      "id": 1745649765,
+      "node_id": "IC_kwDOAXXT5s5oDIBl",
+      "user": {
+        "login": "MakiK17",
+        "id": 125721644,
+        "node_id": "U_kgDOB35cLA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/125721644?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/MakiK17",
+        "html_url": "https://github.com/MakiK17",
+        "followers_url": "https://api.github.com/users/MakiK17/followers",
+        "following_url": "https://api.github.com/users/MakiK17/following{/other_user}",
+        "gists_url": "https://api.github.com/users/MakiK17/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/MakiK17/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/MakiK17/subscriptions",
+        "organizations_url": "https://api.github.com/users/MakiK17/orgs",
+        "repos_url": "https://api.github.com/users/MakiK17/repos",
+        "events_url": "https://api.github.com/users/MakiK17/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/MakiK17/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2023-10-03T20:09:00Z",
+      "updated_at": "2023-10-03T20:09:00Z",
+      "body": "J",
+      "author_association": "NONE",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1745649765/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    }
+  ],
+  "timeline": [
+    {
+      "sha": "8419481322109f79a57316447808d430f7566e78",
+      "node_id": "C_kwDOAXXT5toAKDg0MTk0ODEzMjIxMDlmNzlhNTczMTY0NDc4MDhkNDMwZjc1NjZlNzg",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/8419481322109f79a57316447808d430f7566e78",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8419481322109f79a57316447808d430f7566e78",
+      "author": {
+        "name": "TheGreatPayload",
+        "email": "67967491+thegreatpayload@users.noreply.github.com",
+        "date": "2023-09-26T19:57:14Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2023-09-26T19:57:14Z"
+      },
+      "tree": {
+        "sha": "05019dcc9e904f1dc04299659d30dac275a7e662",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/05019dcc9e904f1dc04299659d30dac275a7e662"
+      },
+      "message": "Create python-app.yml",
+      "parents": [
+        {
+          "sha": "bc4a077e090d59b065cf2c65b0ec1890b9eb4698",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/bc4a077e090d59b065cf2c65b0ec1890b9eb4698",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/bc4a077e090d59b065cf2c65b0ec1890b9eb4698"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJlEzeaCRBK7hj4Ov3rIwAAIRcIAG8jG+EkElyErqZ3FLYyTt3r\nfeU81mm3fUDGyS1MguFhdbb24xdQgBmRFJUybFSbuHHWgbXALkx5vHz+YWPpPFjz\nOs03+75Ghz6NwSGl/QJzV9nncDfNJ20r82J+10cjUYLS75/Rph7UekfP8TxL0hBB\nINZaPeVENiKKYBljYgToKBbiuyQ3tKMtQIlSPbNSo2j+WSfFWulIy/xt6ZvgaxPz\nJ6euXI3cfRr6jNM3Gl8rrM8IR/eB4K8mV0Mk9KGxJO6CW/MtFd2Lp6L06/x3Rq/p\nudS6FdwcCr/gLa4RKWFyPKmADRFRuiR0zyMdXDUfp4WFp6jG+7biS5T4LEzqj9I=\n=YVGV\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 05019dcc9e904f1dc04299659d30dac275a7e662\nparent bc4a077e090d59b065cf2c65b0ec1890b9eb4698\nauthor TheGreatPayload <67967491+thegreatpayload@users.noreply.github.com> 1695758234 +0530\ncommitter GitHub <noreply@github.com> 1695758234 +0530\n\nCreate python-app.yml",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "040550ab9c5baa6ef149116363f43849e36c5afc",
+      "node_id": "C_kwDOAXXT5toAKDA0MDU1MGFiOWM1YmFhNmVmMTQ5MTE2MzYzZjQzODQ5ZTM2YzVhZmM",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/040550ab9c5baa6ef149116363f43849e36c5afc",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/040550ab9c5baa6ef149116363f43849e36c5afc",
+      "author": {
+        "name": "TheGreatPayload",
+        "email": "67967491+thegreatpayload@users.noreply.github.com",
+        "date": "2023-09-26T19:57:29Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2023-09-26T19:57:29Z"
+      },
+      "tree": {
+        "sha": "d620fb4aa200b0f6ef15106b4e04b6d4488aa55b",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/d620fb4aa200b0f6ef15106b4e04b6d4488aa55b"
+      },
+      "message": "Create generator-generic-ossf-slsa3-publish.yml",
+      "parents": [
+        {
+          "sha": "8419481322109f79a57316447808d430f7566e78",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/8419481322109f79a57316447808d430f7566e78",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8419481322109f79a57316447808d430f7566e78"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJlEzepCRBK7hj4Ov3rIwAAuIcIAGPPrEbxf/6l/UuYZqob/ZYB\nf/xUT75gnjPDnpzAZDQfjNSDldgubLevr4oJ1rSGzettrvnyBTtKOYRTjiwA+mWD\nIuq5nFLWL1I8MRm6cycGjJMfxUoMgp3KaznW3Ciwh+HplUdebWMvSHF0LQyjbFSq\nOXifl53qPixug66+sXUcansOI0g/i7TC4K6ds4q9rZAnIw50hUTxdiy9DDhpWarI\nrdBl4MYnhYCAhLmp47AqprB9K0G7wJDSK3rqM9m/KU77fyR8pHaurkCSycIAPgwZ\nXqFoLhOSM5XCByNyc0EKEdih7zYyf1FdTi8Nqq8pX7kpydsf6vXYbTc7wuhtHio=\n=sY3m\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree d620fb4aa200b0f6ef15106b4e04b6d4488aa55b\nparent 8419481322109f79a57316447808d430f7566e78\nauthor TheGreatPayload <67967491+thegreatpayload@users.noreply.github.com> 1695758249 +0530\ncommitter GitHub <noreply@github.com> 1695758249 +0530\n\nCreate generator-generic-ossf-slsa3-publish.yml",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1745649765",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1612#issuecomment-1745649765",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1612",
+      "id": 1745649765,
+      "node_id": "IC_kwDOAXXT5s5oDIBl",
+      "user": {
+        "login": "MakiK17",
+        "id": 125721644,
+        "node_id": "U_kgDOB35cLA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/125721644?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/MakiK17",
+        "html_url": "https://github.com/MakiK17",
+        "followers_url": "https://api.github.com/users/MakiK17/followers",
+        "following_url": "https://api.github.com/users/MakiK17/following{/other_user}",
+        "gists_url": "https://api.github.com/users/MakiK17/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/MakiK17/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/MakiK17/subscriptions",
+        "organizations_url": "https://api.github.com/users/MakiK17/orgs",
+        "repos_url": "https://api.github.com/users/MakiK17/repos",
+        "events_url": "https://api.github.com/users/MakiK17/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/MakiK17/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2023-10-03T20:09:00Z",
+      "updated_at": "2023-10-03T20:09:00Z",
+      "body": "J",
+      "author_association": "NONE",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1745649765/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "MakiK17",
+        "id": 125721644,
+        "node_id": "U_kgDOB35cLA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/125721644?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/MakiK17",
+        "html_url": "https://github.com/MakiK17",
+        "followers_url": "https://api.github.com/users/MakiK17/followers",
+        "following_url": "https://api.github.com/users/MakiK17/following{/other_user}",
+        "gists_url": "https://api.github.com/users/MakiK17/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/MakiK17/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/MakiK17/subscriptions",
+        "organizations_url": "https://api.github.com/users/MakiK17/orgs",
+        "repos_url": "https://api.github.com/users/MakiK17/repos",
+        "events_url": "https://api.github.com/users/MakiK17/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/MakiK17/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    {
+      "id": 11527304666,
+      "node_id": "SE_lADOAXXT5s5yGHlwzwAAAAKvFLXa",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/11527304666",
+      "actor": {
+        "login": "Abdalurhmanahmed",
+        "id": 120056337,
+        "node_id": "U_kgDOByfqEQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/120056337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Abdalurhmanahmed",
+        "html_url": "https://github.com/Abdalurhmanahmed",
+        "followers_url": "https://api.github.com/users/Abdalurhmanahmed/followers",
+        "following_url": "https://api.github.com/users/Abdalurhmanahmed/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Abdalurhmanahmed/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Abdalurhmanahmed/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Abdalurhmanahmed/subscriptions",
+        "organizations_url": "https://api.github.com/users/Abdalurhmanahmed/orgs",
+        "repos_url": "https://api.github.com/users/Abdalurhmanahmed/repos",
+        "events_url": "https://api.github.com/users/Abdalurhmanahmed/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Abdalurhmanahmed/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "subscribed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2024-01-18T16:12:25Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 1830111531,
+      "node_id": "PRR_kwDOAXXT5s5tFUkr",
+      "user": {
+        "login": "Abdalurhmanahmed",
+        "id": 120056337,
+        "node_id": "U_kgDOByfqEQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/120056337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Abdalurhmanahmed",
+        "html_url": "https://github.com/Abdalurhmanahmed",
+        "followers_url": "https://api.github.com/users/Abdalurhmanahmed/followers",
+        "following_url": "https://api.github.com/users/Abdalurhmanahmed/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Abdalurhmanahmed/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Abdalurhmanahmed/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Abdalurhmanahmed/subscriptions",
+        "organizations_url": "https://api.github.com/users/Abdalurhmanahmed/orgs",
+        "repos_url": "https://api.github.com/users/Abdalurhmanahmed/repos",
+        "events_url": "https://api.github.com/users/Abdalurhmanahmed/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Abdalurhmanahmed/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Git\n",
+      "commit_id": "040550ab9c5baa6ef149116363f43849e36c5afc",
+      "state": "commented",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1612#pullrequestreview-1830111531",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1612",
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/1612#pullrequestreview-1830111531"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1612"
+        }
+      },
+      "submitted_at": "2024-01-18T16:30:48Z",
+      "updated_at": "2024-01-18T16:30:48Z",
+      "author_association": "NONE",
+      "event": "reviewed"
+    },
+    {
+      "id": 11527986321,
+      "node_id": "CE_lADOAXXT5s5yGHlwzwAAAAKvHxyR",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/11527986321",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2024-01-18T17:10:58Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    },
+    {
+      "id": 11527987244,
+      "node_id": "LE_lADOAXXT5s5yGHlwzwAAAAKvHyAs",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/11527987244",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "labeled",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2024-01-18T17:11:03Z",
+      "label": {
+        "name": "invalid",
+        "color": "d4c5f9"
+      },
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ],
   "pull": {
     "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1612",
     "id": 1531234522,
@@ -493,8 +823,241 @@
     "deletions": 0,
     "changed_files": 2
   },
-  "reviews": [],
+  "reviews": [
+    {
+      "id": 1830111531,
+      "node_id": "PRR_kwDOAXXT5s5tFUkr",
+      "user": {
+        "login": "Abdalurhmanahmed",
+        "id": 120056337,
+        "node_id": "U_kgDOByfqEQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/120056337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Abdalurhmanahmed",
+        "html_url": "https://github.com/Abdalurhmanahmed",
+        "followers_url": "https://api.github.com/users/Abdalurhmanahmed/followers",
+        "following_url": "https://api.github.com/users/Abdalurhmanahmed/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Abdalurhmanahmed/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Abdalurhmanahmed/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Abdalurhmanahmed/subscriptions",
+        "organizations_url": "https://api.github.com/users/Abdalurhmanahmed/orgs",
+        "repos_url": "https://api.github.com/users/Abdalurhmanahmed/repos",
+        "events_url": "https://api.github.com/users/Abdalurhmanahmed/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Abdalurhmanahmed/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Git\n",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1612#pullrequestreview-1830111531",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1612",
+      "author_association": "NONE",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/1612#pullrequestreview-1830111531"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1612"
+        }
+      },
+      "submitted_at": "2024-01-18T16:30:48Z",
+      "commit_id": "040550ab9c5baa6ef149116363f43849e36c5afc"
+    }
+  ],
   "review_comments": [],
-  "files": [],
-  "commits": []
+  "files": [
+    {
+      "sha": "a36e782cbf722f3c67a96ff7c90fc934cc8f700b",
+      "filename": ".github/workflows/generator-generic-ossf-slsa3-publish.yml",
+      "status": "added",
+      "additions": 66,
+      "deletions": 0,
+      "changes": 66,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/040550ab9c5baa6ef149116363f43849e36c5afc/.github%2Fworkflows%2Fgenerator-generic-ossf-slsa3-publish.yml",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/040550ab9c5baa6ef149116363f43849e36c5afc/.github%2Fworkflows%2Fgenerator-generic-ossf-slsa3-publish.yml",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/.github%2Fworkflows%2Fgenerator-generic-ossf-slsa3-publish.yml?ref=040550ab9c5baa6ef149116363f43849e36c5afc",
+      "patch": "@@ -0,0 +1,66 @@\n+# This workflow uses actions that are not certified by GitHub.\n+# They are provided by a third-party and are governed by\n+# separate terms of service, privacy policy, and support\n+# documentation.\n+\n+# This workflow lets you generate SLSA provenance file for your project.\n+# The generation satisfies level 3 for the provenance requirements - see https://slsa.dev/spec/v0.1/requirements\n+# The project is an initiative of the OpenSSF (openssf.org) and is developed at\n+# https://github.com/slsa-framework/slsa-github-generator.\n+# The provenance file can be verified using https://github.com/slsa-framework/slsa-verifier.\n+# For more information about SLSA and how it improves the supply-chain, visit slsa.dev.\n+\n+name: SLSA generic generator\n+on:\n+  workflow_dispatch:\n+  release:\n+    types: [created]\n+\n+jobs:\n+  build:\n+    runs-on: ubuntu-latest\n+    outputs:\n+      digests: ${{ steps.hash.outputs.digests }}\n+\n+    steps:\n+      - uses: actions/checkout@v3\n+\n+      # ========================================================\n+      #\n+      # Step 1: Build your artifacts.\n+      #\n+      # ========================================================\n+      - name: Build artifacts\n+        run: |\n+            # These are some amazing artifacts.\n+            echo \"artifact1\" > artifact1\n+            echo \"artifact2\" > artifact2\n+\n+      # ========================================================\n+      #\n+      # Step 2: Add a step to generate the provenance subjects\n+      #         as shown below. Update the sha256 sum arguments\n+      #         to include all binaries that you generate\n+      #         provenance for.\n+      #\n+      # ========================================================\n+      - name: Generate subject for provenance\n+        id: hash\n+        run: |\n+          set -euo pipefail\n+\n+          # List the artifacts the provenance will refer to.\n+          files=$(ls artifact*)\n+          # Generate the subjects (base64 encoded).\n+          echo \"hashes=$(sha256sum $files | base64 -w0)\" >> \"${GITHUB_OUTPUT}\"\n+\n+  provenance:\n+    needs: [build]\n+    permissions:\n+      actions: read   # To read the workflow path.\n+      id-token: write # To sign the provenance.\n+      contents: write # To add assets to a release.\n+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v1.4.0\n+    with:\n+      base64-subjects: \"${{ needs.build.outputs.digests }}\"\n+      upload-assets: true # Optional: Upload to a new release"
+    },
+    {
+      "sha": "7f453c08b56a9fab7d92adf945dda2452ccb92ab",
+      "filename": ".github/workflows/python-app.yml",
+      "status": "added",
+      "additions": 39,
+      "deletions": 0,
+      "changes": 39,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/040550ab9c5baa6ef149116363f43849e36c5afc/.github%2Fworkflows%2Fpython-app.yml",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/040550ab9c5baa6ef149116363f43849e36c5afc/.github%2Fworkflows%2Fpython-app.yml",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/.github%2Fworkflows%2Fpython-app.yml?ref=040550ab9c5baa6ef149116363f43849e36c5afc",
+      "patch": "@@ -0,0 +1,39 @@\n+# This workflow will install Python dependencies, run tests and lint with a single version of Python\n+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python\n+\n+name: Python application\n+\n+on:\n+  push:\n+    branches: [ \"master\" ]\n+  pull_request:\n+    branches: [ \"master\" ]\n+\n+permissions:\n+  contents: read\n+\n+jobs:\n+  build:\n+\n+    runs-on: ubuntu-latest\n+\n+    steps:\n+    - uses: actions/checkout@v3\n+    - name: Set up Python 3.10\n+      uses: actions/setup-python@v3\n+      with:\n+        python-version: \"3.10\"\n+    - name: Install dependencies\n+      run: |\n+        python -m pip install --upgrade pip\n+        pip install flake8 pytest\n+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi\n+    - name: Lint with flake8\n+      run: |\n+        # stop the build if there are Python syntax errors or undefined names\n+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics\n+        # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide\n+        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics\n+    - name: Test with pytest\n+      run: |\n+        pytest"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "8419481322109f79a57316447808d430f7566e78",
+      "node_id": "C_kwDOKYsMYNoAKDg0MTk0ODEzMjIxMDlmNzlhNTczMTY0NDc4MDhkNDMwZjc1NjZlNzg",
+      "commit": {
+        "author": {
+          "name": "TheGreatPayload",
+          "email": "67967491+thegreatpayload@users.noreply.github.com",
+          "date": "2023-09-26T19:57:14Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2023-09-26T19:57:14Z"
+        },
+        "message": "Create python-app.yml",
+        "tree": {
+          "sha": "05019dcc9e904f1dc04299659d30dac275a7e662",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/05019dcc9e904f1dc04299659d30dac275a7e662"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/8419481322109f79a57316447808d430f7566e78",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJlEzeaCRBK7hj4Ov3rIwAAIRcIAG8jG+EkElyErqZ3FLYyTt3r\nfeU81mm3fUDGyS1MguFhdbb24xdQgBmRFJUybFSbuHHWgbXALkx5vHz+YWPpPFjz\nOs03+75Ghz6NwSGl/QJzV9nncDfNJ20r82J+10cjUYLS75/Rph7UekfP8TxL0hBB\nINZaPeVENiKKYBljYgToKBbiuyQ3tKMtQIlSPbNSo2j+WSfFWulIy/xt6ZvgaxPz\nJ6euXI3cfRr6jNM3Gl8rrM8IR/eB4K8mV0Mk9KGxJO6CW/MtFd2Lp6L06/x3Rq/p\nudS6FdwcCr/gLa4RKWFyPKmADRFRuiR0zyMdXDUfp4WFp6jG+7biS5T4LEzqj9I=\n=YVGV\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 05019dcc9e904f1dc04299659d30dac275a7e662\nparent bc4a077e090d59b065cf2c65b0ec1890b9eb4698\nauthor TheGreatPayload <67967491+thegreatpayload@users.noreply.github.com> 1695758234 +0530\ncommitter GitHub <noreply@github.com> 1695758234 +0530\n\nCreate python-app.yml",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/8419481322109f79a57316447808d430f7566e78",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8419481322109f79a57316447808d430f7566e78",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/8419481322109f79a57316447808d430f7566e78/comments",
+      "author": {
+        "login": "thegreatpayload",
+        "id": 67967491,
+        "node_id": "MDQ6VXNlcjY3OTY3NDkx",
+        "avatar_url": "https://avatars.githubusercontent.com/u/67967491?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/thegreatpayload",
+        "html_url": "https://github.com/thegreatpayload",
+        "followers_url": "https://api.github.com/users/thegreatpayload/followers",
+        "following_url": "https://api.github.com/users/thegreatpayload/following{/other_user}",
+        "gists_url": "https://api.github.com/users/thegreatpayload/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/thegreatpayload/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/thegreatpayload/subscriptions",
+        "organizations_url": "https://api.github.com/users/thegreatpayload/orgs",
+        "repos_url": "https://api.github.com/users/thegreatpayload/repos",
+        "events_url": "https://api.github.com/users/thegreatpayload/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/thegreatpayload/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "bc4a077e090d59b065cf2c65b0ec1890b9eb4698",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/bc4a077e090d59b065cf2c65b0ec1890b9eb4698",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/bc4a077e090d59b065cf2c65b0ec1890b9eb4698"
+        }
+      ]
+    },
+    {
+      "sha": "040550ab9c5baa6ef149116363f43849e36c5afc",
+      "node_id": "C_kwDOKYsMYNoAKDA0MDU1MGFiOWM1YmFhNmVmMTQ5MTE2MzYzZjQzODQ5ZTM2YzVhZmM",
+      "commit": {
+        "author": {
+          "name": "TheGreatPayload",
+          "email": "67967491+thegreatpayload@users.noreply.github.com",
+          "date": "2023-09-26T19:57:29Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2023-09-26T19:57:29Z"
+        },
+        "message": "Create generator-generic-ossf-slsa3-publish.yml",
+        "tree": {
+          "sha": "d620fb4aa200b0f6ef15106b4e04b6d4488aa55b",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/d620fb4aa200b0f6ef15106b4e04b6d4488aa55b"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/040550ab9c5baa6ef149116363f43849e36c5afc",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJlEzepCRBK7hj4Ov3rIwAAuIcIAGPPrEbxf/6l/UuYZqob/ZYB\nf/xUT75gnjPDnpzAZDQfjNSDldgubLevr4oJ1rSGzettrvnyBTtKOYRTjiwA+mWD\nIuq5nFLWL1I8MRm6cycGjJMfxUoMgp3KaznW3Ciwh+HplUdebWMvSHF0LQyjbFSq\nOXifl53qPixug66+sXUcansOI0g/i7TC4K6ds4q9rZAnIw50hUTxdiy9DDhpWarI\nrdBl4MYnhYCAhLmp47AqprB9K0G7wJDSK3rqM9m/KU77fyR8pHaurkCSycIAPgwZ\nXqFoLhOSM5XCByNyc0EKEdih7zYyf1FdTi8Nqq8pX7kpydsf6vXYbTc7wuhtHio=\n=sY3m\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree d620fb4aa200b0f6ef15106b4e04b6d4488aa55b\nparent 8419481322109f79a57316447808d430f7566e78\nauthor TheGreatPayload <67967491+thegreatpayload@users.noreply.github.com> 1695758249 +0530\ncommitter GitHub <noreply@github.com> 1695758249 +0530\n\nCreate generator-generic-ossf-slsa3-publish.yml",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/040550ab9c5baa6ef149116363f43849e36c5afc",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/040550ab9c5baa6ef149116363f43849e36c5afc",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/040550ab9c5baa6ef149116363f43849e36c5afc/comments",
+      "author": {
+        "login": "thegreatpayload",
+        "id": 67967491,
+        "node_id": "MDQ6VXNlcjY3OTY3NDkx",
+        "avatar_url": "https://avatars.githubusercontent.com/u/67967491?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/thegreatpayload",
+        "html_url": "https://github.com/thegreatpayload",
+        "followers_url": "https://api.github.com/users/thegreatpayload/followers",
+        "following_url": "https://api.github.com/users/thegreatpayload/following{/other_user}",
+        "gists_url": "https://api.github.com/users/thegreatpayload/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/thegreatpayload/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/thegreatpayload/subscriptions",
+        "organizations_url": "https://api.github.com/users/thegreatpayload/orgs",
+        "repos_url": "https://api.github.com/users/thegreatpayload/repos",
+        "events_url": "https://api.github.com/users/thegreatpayload/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/thegreatpayload/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "8419481322109f79a57316447808d430f7566e78",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/8419481322109f79a57316447808d430f7566e78",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8419481322109f79a57316447808d430f7566e78"
+        }
+      ]
+    }
+  ]
 }

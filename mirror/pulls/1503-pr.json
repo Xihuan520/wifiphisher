@@ -74,7 +74,44 @@
     "state_reason": null
   },
   "comments": [],
-  "timeline": [],
+  "timeline": [
+    {
+      "sha": "a0a34eda2bb981b9107838e58a53023822311713",
+      "node_id": "C_kwDOAXXT5toAKGEwYTM0ZWRhMmJiOTgxYjkxMDc4MzhlNThhNTMwMjM4MjIzMTE3MTM",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/a0a34eda2bb981b9107838e58a53023822311713",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/a0a34eda2bb981b9107838e58a53023822311713",
+      "author": {
+        "name": "Victor Ramos Mello",
+        "email": "772792+m0nad@users.noreply.github.com",
+        "date": "2022-02-18T12:38:31Z"
+      },
+      "committer": {
+        "name": "Victor Ramos Mello",
+        "email": "772792+m0nad@users.noreply.github.com",
+        "date": "2022-02-18T12:38:31Z"
+      },
+      "tree": {
+        "sha": "da250d7bd479180700c22d76d02379f65c2a9595",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/da250d7bd479180700c22d76d02379f65c2a9595"
+      },
+      "message": "Fix WiFi Connect's OS Detection issue\n\nJavascript from the WiFI Connect Plugin presents the iOS page independent of the OS used. This commit fixes this.",
+      "parents": [
+        {
+          "sha": "90b095a7f66ecdab167af2e857196ae0d9702aed",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/90b095a7f66ecdab167af2e857196ae0d9702aed",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/90b095a7f66ecdab167af2e857196ae0d9702aed"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    }
+  ],
   "pull": {
     "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1503",
     "id": 856966794,
@@ -452,5 +489,88 @@
   "reviews": [],
   "review_comments": [],
   "files": [],
-  "commits": []
+  "commits": [
+    {
+      "sha": "a0a34eda2bb981b9107838e58a53023822311713",
+      "node_id": "C_kwDOG3f40doAKGEwYTM0ZWRhMmJiOTgxYjkxMDc4MzhlNThhNTMwMjM4MjIzMTE3MTM",
+      "commit": {
+        "author": {
+          "name": "Victor Ramos Mello",
+          "email": "772792+m0nad@users.noreply.github.com",
+          "date": "2022-02-18T12:38:31Z"
+        },
+        "committer": {
+          "name": "Victor Ramos Mello",
+          "email": "772792+m0nad@users.noreply.github.com",
+          "date": "2022-02-18T12:38:31Z"
+        },
+        "message": "Fix WiFi Connect's OS Detection issue\n\nJavascript from the WiFI Connect Plugin presents the iOS page independent of the OS used. This commit fixes this.",
+        "tree": {
+          "sha": "da250d7bd479180700c22d76d02379f65c2a9595",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/da250d7bd479180700c22d76d02379f65c2a9595"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/a0a34eda2bb981b9107838e58a53023822311713",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/a0a34eda2bb981b9107838e58a53023822311713",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/a0a34eda2bb981b9107838e58a53023822311713",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/a0a34eda2bb981b9107838e58a53023822311713/comments",
+      "author": {
+        "login": "m0nad",
+        "id": 772792,
+        "node_id": "MDQ6VXNlcjc3Mjc5Mg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/772792?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/m0nad",
+        "html_url": "https://github.com/m0nad",
+        "followers_url": "https://api.github.com/users/m0nad/followers",
+        "following_url": "https://api.github.com/users/m0nad/following{/other_user}",
+        "gists_url": "https://api.github.com/users/m0nad/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/m0nad/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/m0nad/subscriptions",
+        "organizations_url": "https://api.github.com/users/m0nad/orgs",
+        "repos_url": "https://api.github.com/users/m0nad/repos",
+        "events_url": "https://api.github.com/users/m0nad/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/m0nad/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "m0nad",
+        "id": 772792,
+        "node_id": "MDQ6VXNlcjc3Mjc5Mg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/772792?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/m0nad",
+        "html_url": "https://github.com/m0nad",
+        "followers_url": "https://api.github.com/users/m0nad/followers",
+        "following_url": "https://api.github.com/users/m0nad/following{/other_user}",
+        "gists_url": "https://api.github.com/users/m0nad/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/m0nad/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/m0nad/subscriptions",
+        "organizations_url": "https://api.github.com/users/m0nad/orgs",
+        "repos_url": "https://api.github.com/users/m0nad/repos",
+        "events_url": "https://api.github.com/users/m0nad/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/m0nad/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "90b095a7f66ecdab167af2e857196ae0d9702aed",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/90b095a7f66ecdab167af2e857196ae0d9702aed",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/90b095a7f66ecdab167af2e857196ae0d9702aed"
+        }
+      ]
+    }
+  ]
 }

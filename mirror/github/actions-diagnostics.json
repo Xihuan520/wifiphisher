@@ -1,0 +1,22 @@
+{
+  "generated_at": "2027-01-01T06:25:52.260913+00:00",
+  "note": "Job logs returning HTTP 410 are expired/removed by GitHub retention; run metadata, job metadata and original failure records are retained.",
+  "results": [
+    {
+      "run_id": 26302952882,
+      "job_id": 77432485025,
+      "action": "expired_or_unavailable",
+      "http_status": 410,
+      "error": "gh: Server Error (HTTP 410)\n",
+      "error_record": "work/mirror/github/actions-logs/77432485025.error.json"
+    },
+    {
+      "run_id": 26302793786,
+      "job_id": 77431945889,
+      "action": "expired_or_unavailable",
+      "http_status": 410,
+      "error": "gh: Server Error (HTTP 410)\n",
+      "error_record": "work/mirror/github/actions-logs/77431945889.error.json"
+    }
+  ]
+}

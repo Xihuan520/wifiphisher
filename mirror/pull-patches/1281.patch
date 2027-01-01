@@ -1,0 +1,23 @@
+From 95a1232c01fa810e7205fbecd2fd6b961235ca4f Mon Sep 17 00:00:00 2001
+From: Om Prakash Shanmugam <prakash1996@gmail.com>
+Date: Wed, 11 Mar 2020 18:55:19 +0530
+Subject: [PATCH] Fixes #1232: Causing config.ini become empty file
+
+When a user provides a plugin input file path for a plugin update attack, the config.ini of the plugin update attack becomes empty due to invalid file mode used to write the new config.ini after selecting the plugin input file path i.e. `wb`. When the user tries to run the script in the next run, the config parser causes issue #1232 since the config.ini is empty. changing the config.ini write mode from `wb` to `w` fixes this issue.
+---
+ wifiphisher/common/phishingpage.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/phishingpage.py b/wifiphisher/common/phishingpage.py
+index 1025796c..bb5c741b 100644
+--- a/wifiphisher/common/phishingpage.py
++++ b/wifiphisher/common/phishingpage.py
+@@ -124,7 +124,7 @@ def update_config_file(payload_filename, config_path):
+             original_config.get('context', 'update_path'))
+         filepath = os.path.join(dirname, payload_filename)
+         config.set('context', 'update_path', filepath)
+-        with open(config_path, 'wb') as configfile:
++        with open(config_path, 'w') as configfile:
+             config.write(configfile)
+ 
+     def update_payload_path(self, filename):

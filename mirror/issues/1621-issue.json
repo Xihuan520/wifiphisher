@@ -79,5 +79,75 @@
     "pinned_comment": null
   },
   "comments": [],
-  "timeline": []
+  "timeline": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1826461736",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/issues/1621#issuecomment-1826461736",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1621",
+      "id": 1826461736,
+      "node_id": "IC_kwDOAXXT5s5s3Zgo",
+      "user": {
+        "login": "W4RR3N7-3XP14Y",
+        "id": 152038970,
+        "node_id": "U_kgDOCQ_uOg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/152038970?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/W4RR3N7-3XP14Y",
+        "html_url": "https://github.com/W4RR3N7-3XP14Y",
+        "followers_url": "https://api.github.com/users/W4RR3N7-3XP14Y/followers",
+        "following_url": "https://api.github.com/users/W4RR3N7-3XP14Y/following{/other_user}",
+        "gists_url": "https://api.github.com/users/W4RR3N7-3XP14Y/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/W4RR3N7-3XP14Y/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/W4RR3N7-3XP14Y/subscriptions",
+        "organizations_url": "https://api.github.com/users/W4RR3N7-3XP14Y/orgs",
+        "repos_url": "https://api.github.com/users/W4RR3N7-3XP14Y/repos",
+        "events_url": "https://api.github.com/users/W4RR3N7-3XP14Y/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/W4RR3N7-3XP14Y/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2023-11-26T01:32:57Z",
+      "updated_at": "2023-11-26T01:32:57Z",
+      "body": "root@kali:~/wifiphisher# apt-get install libnl-3-dev libnl-genl-3-dev\r\nReading package lists... Done\r\nBuilding dependency tree... Done\r\nReading state information... Done\r\nE: Unable to locate package libnl-3-dev\r\nE: Unable to locate package libnl-genl-3-dev\r\nroot@kali:~/wifiphisher# \r\n\r\n",
+      "author_association": "NONE",
+      "pin": null,
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/1826461736/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "W4RR3N7-3XP14Y",
+        "id": 152038970,
+        "node_id": "U_kgDOCQ_uOg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/152038970?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/W4RR3N7-3XP14Y",
+        "html_url": "https://github.com/W4RR3N7-3XP14Y",
+        "followers_url": "https://api.github.com/users/W4RR3N7-3XP14Y/followers",
+        "following_url": "https://api.github.com/users/W4RR3N7-3XP14Y/following{/other_user}",
+        "gists_url": "https://api.github.com/users/W4RR3N7-3XP14Y/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/W4RR3N7-3XP14Y/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/W4RR3N7-3XP14Y/subscriptions",
+        "organizations_url": "https://api.github.com/users/W4RR3N7-3XP14Y/orgs",
+        "repos_url": "https://api.github.com/users/W4RR3N7-3XP14Y/repos",
+        "events_url": "https://api.github.com/users/W4RR3N7-3XP14Y/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/W4RR3N7-3XP14Y/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    }
+  ]
 }

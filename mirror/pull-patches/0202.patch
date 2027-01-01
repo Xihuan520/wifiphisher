@@ -1,0 +1,112 @@
+From 52ca8a19d431b0b5db14f9e77776b636a0e97091 Mon Sep 17 00:00:00 2001
+From: Riccardo Bonafede <bonaff@live.it>
+Date: Sun, 24 Jan 2016 22:32:44 +0100
+Subject: [PATCH 1/3] added support for linux dep
+
+---
+ wifiphisher.py | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index b6db79c6..60a2e584 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -836,7 +836,10 @@ def get_hostapd():
+              'in /usr/sbin/hostapd, install now? [y/n] ')
+         )
+         if install == 'y':
+-            os.system('apt-get -y install hostapd')
++            if os.path.isfile('/bin/pacman'):
++                os.system('pacman -S hostapd')
++            else:
++                os.system('apt-get -y install hostapd')
+         else:
+             sys.exit(('[' + R + '-' + W + '] hostapd' +
+                      'not found in /usr/sbin/hostapd'))
+
+From da54b7580023ec0577fa654b254483049fe23bf9 Mon Sep 17 00:00:00 2001
+From: Riccardo Bonafede <bonaff@live.it>
+Date: Sun, 24 Jan 2016 22:48:45 +0100
+Subject: [PATCH 2/3] added other more dep for arch
+
+---
+ wifiphisher.py | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 60a2e584..257816bc 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -828,6 +828,30 @@ def sniff_dot11(mon_iface):
+     """
+     sniff(iface=mon_iface, store=0, prn=cb)
+ 
++def get_dnsmasq():
++    if not os.path.isfile('/usr/bin/dnsmasq'):
++        install = raw_input(
++            ('[' + T + '*' + W + '] dnsmasq not found ' +
++             'in /usr/bin/dnsmasq, install now? [y/n] ')
++        )
++        if install == 'y':
++            if os.path.isfile('/bin/pacman'):
++                os.system('pacman -S dnsmasq')
++            else:
++                os.system('apt-get -y install dnsmasq')
++        else:
++            sys.exit(('[' + R + '-' + W + '] dnsmasq' +
++                     'not found in /usr/sbin/dnsmasq'))
++    if not os.path.isfile('/usr/bin/dnsmasq'):
++        sys.exit((
++            '\n[' + R + '-' + W + '] Unable to install the \'dnsmasq\' package!\n' +
++            '[' + T + '*' + W + '] This process requires a persistent internet connection!\n' +
++            'Please follow the link below to configure your sources.list\n' +
++            B + 'http://docs.kali.org/general-use/kali-linux-sources-list-repositories\n' + W +
++            '[' + G + '+' + W + '] Run apt-get update for changes to take effect.\n' +
++            '[' + G + '+' + W + '] Rerun the script again to install dnsmasq.\n' +
++            '[' + R + '!' + W + '] Closing'
++         ))
+ 
+ def get_hostapd():
+     if not os.path.isfile('/usr/sbin/hostapd'):
+@@ -879,6 +903,9 @@ def get_hostapd():
+     # Get hostapd if needed
+     get_hostapd()
+ 
++    # get dnsmasq if needed
++    get_dnsmasq()
++
+     # get template_database
+     template_database = phishingpage.get_template_database()
+ 
+
+From 1bd4912bde3927d1ea350007849b3c590bcb0ee7 Mon Sep 17 00:00:00 2001
+From: Riccardo Bonafede <bonaff@live.it>
+Date: Mon, 25 Jan 2016 11:10:28 +0100
+Subject: [PATCH 3/3] add installiation dep with yum
+
+---
+ wifiphisher.py | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 257816bc..dbe6089f 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -837,6 +837,8 @@ def get_dnsmasq():
+         if install == 'y':
+             if os.path.isfile('/bin/pacman'):
+                 os.system('pacman -S dnsmasq')
++            else if os.path.isfile('/usr/bin/yum'):
++                os.system('yum install dnsmasq')
+             else:
+                 os.system('apt-get -y install dnsmasq')
+         else:
+@@ -862,6 +864,8 @@ def get_hostapd():
+         if install == 'y':
+             if os.path.isfile('/bin/pacman'):
+                 os.system('pacman -S hostapd')
++            else if os.path.isfile('/usr/bin/yum'):
++                os.system('yum install hostapd')
+             else:
+                 os.system('apt-get -y install hostapd')
+         else:

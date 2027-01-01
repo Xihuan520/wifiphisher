@@ -1,0 +1,715 @@
+From b80226a5515c95eedad9a97320a10bcc90180a95 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 08:54:33 -0400
+Subject: [PATCH 01/17] chore:make accesspoint 3 compatible
+
+Make accesspoint module 3 compatible
+---
+ wifiphisher/common/accesspoint.py | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/wifiphisher/common/accesspoint.py b/wifiphisher/common/accesspoint.py
+index d199164d..291dc43d 100644
+--- a/wifiphisher/common/accesspoint.py
++++ b/wifiphisher/common/accesspoint.py
+@@ -1,7 +1,5 @@
+ """This module was made to fork the rogue access point."""
+ 
+-from __future__ import (absolute_import, division, print_function,
+-                        unicode_literals)
+ import os
+ import time
+ import subprocess
+
+From 1d7e83b68c94ce63ba025d725948192ecb29235f Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 08:56:36 -0400
+Subject: [PATCH 02/17] chore:make constants 3 compatible
+
+Make constants file python3 compatible
+---
+ wifiphisher/common/constants.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index c4ca7215..4d72b4c1 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -21,7 +21,7 @@
+ PORT = 8080
+ SSL_PORT = 443
+ CHANNEL = 6
+-ALL_2G_CHANNELS = range(1, 14)
++ALL_2G_CHANNELS = list(range(1, 14))
+ WEBSITE = "https://wifiphisher.org"
+ PUBLIC_DNS = "8.8.8.8"
+ PEM = dir_of_data + 'cert/server.pem'
+
+From c3efbaf78129972c3983f075f97e42a482523dd9 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 08:59:43 -0400
+Subject: [PATCH 03/17] chore:make extensions module 3 compatible
+
+Make the extensions module python3 compatible
+---
+ wifiphisher/common/extensions.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/extensions.py b/wifiphisher/common/extensions.py
+index 2bf04879..ec7ec1d0 100644
+--- a/wifiphisher/common/extensions.py
++++ b/wifiphisher/common/extensions.py
+@@ -211,7 +211,7 @@ def init_extensions(self, shared_data):
+ 
+         # Convert shared_data from dict to named tuple
+         shared_data = collections.namedtuple('GenericDict',
+-                                             shared_data.keys())(**shared_data)
++                                             list(shared_data.keys()))(**shared_data)
+         self._shared_data = shared_data
+ 
+         # Initialize all extensions with the shared data
+
+From 185e4cbbbb9a8d8aef98e49009eed37a93972b78 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 09:00:40 -0400
+Subject: [PATCH 04/17] chore:make firewall  module 3 compatible
+
+Make firewall module python3 compatible
+---
+ wifiphisher/common/firewall.py | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index 1f039e69..9148029d 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -1,7 +1,5 @@
+ """Serves as an abstraction layer in front of iptables."""
+ 
+-from __future__ import (absolute_import, division, print_function,
+-                        unicode_literals)
+ from wifiphisher.common.constants import (NETWORK_GW_IP, SSL_PORT, PORT)
+ from wifiphisher.common.utilities import execute_commands
+ 
+
+From 05e8d5490239b2b0ea5f93ec722110d877cad288 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 09:03:01 -0400
+Subject: [PATCH 05/17] chore:make interfaces 3 compatible
+
+Make interfaces module python3 compatible.
+---
+ wifiphisher/common/interfaces.py | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 80a84216..ea7c9b28 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -576,7 +576,7 @@ def get_interface(self, has_ap_mode=False, has_monitor_mode=False):
+         """
+ 
+         possible_adapters = list()
+-        for interface, adapter in self._name_to_object.iteritems():
++        for interface, adapter in self._name_to_object.items():
+             # check to make sure interface is not active and not already in the possible list
+             if (interface not in self._active) and (
+                     adapter not in possible_adapters):
+@@ -762,7 +762,7 @@ def get_perfect_card(phy_map_vifs, vif_score_tups):
+         :rtype: tuple
+         """
+         # case 1 : one phy maps to one virtual interface
+-        if len(phy_map_vifs) == 1 and len(phy_map_vifs.values()[0]) == 1:
++        if len(phy_map_vifs) == 1 and len(list(phy_map_vifs.values())[0]) == 1:
+             # only take the first tuple
+             vif_score_tuple = vif_score_tups[0]
+             card = vif_score_tuple[0]
+@@ -772,7 +772,7 @@ def get_perfect_card(phy_map_vifs, vif_score_tups):
+                 return card, True
+         # case 2 : one phy maps to multiple virtual interfaces
+         # we don't need to create one more virtual interface in this case
+-        elif len(phy_map_vifs) == 1 and len(phy_map_vifs.values()[0]) > 1:
++        elif len(phy_map_vifs) == 1 and len(list(phy_map_vifs.values())[0]) > 1:
+             return None, True
+         # case 3 : we have multiple phy interfaces but only
+         # one card support both monitor and AP and the other
+@@ -816,7 +816,7 @@ def get_perfect_card(phy_map_vifs, vif_score_tups):
+         phy_to_vifs[phy_number].append((card, score))
+ 
+     # each phy number map to a sublist containing (card, score)
+-    vif_score_tuples = [sublist[0] for sublist in phy_to_vifs.values()]
++    vif_score_tuples = [sublist[0] for sublist in list(phy_to_vifs.values())]
+     # sort with score
+     vif_score_tuples = sorted(vif_score_tuples, key=lambda tup: -tup[1])
+ 
+
+From 9f64aa330b93f5f990dc4b740537a88f2e54c782 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 09:06:12 -0400
+Subject: [PATCH 06/17] chore:make opmode 3 compatible
+
+Make opmode module python3 compatible.
+---
+ wifiphisher/common/opmode.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index fc55ce2c..9a33b70e 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -119,9 +119,9 @@ def _check_args(self, args):
+         # if args.deauth_essid is set we need the second card to
+         # do the frequency hopping
+         if args.deauth_essid and self._use_one_phy:
+-            print('[' + constants.R + '!' + constants.W +
++            print(('[' + constants.R + '!' + constants.W +
+                   '] Only one card was found. Wifiphisher will deauth only '
+-                  'on the target AP channel')
++                  'on the target AP channel'))
+ 
+         # args.wAI should be used with args.wE
+         if args.wpspbc_assoc_interface and not args.wps_pbc:
+
+From f42c5535230b54dfdc8c6bb54457974e06659cf4 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 09:08:46 -0400
+Subject: [PATCH 07/17] chore:make phishingpage 3 compatible
+
+Make phishingpage python3 compatible.
+---
+ wifiphisher/common/phishingpage.py | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/wifiphisher/common/phishingpage.py b/wifiphisher/common/phishingpage.py
+index adc27f82..23ddb0f3 100644
+--- a/wifiphisher/common/phishingpage.py
++++ b/wifiphisher/common/phishingpage.py
+@@ -4,7 +4,7 @@
+ """
+ 
+ import os
+-import ConfigParser
++import configparser
+ from shutil import copyfile
+ import wifiphisher.common.constants as constants
+ 
+@@ -14,7 +14,7 @@ def config_section_map(config_file, section):
+     Map the values of a config file to a dictionary.
+     """
+ 
+-    config = ConfigParser.ConfigParser()
++    config = configparser.ConfigParser()
+     config.read(config_file)
+     dict1 = {}
+ 
+@@ -93,11 +93,11 @@ def update_config_file(payload_filename, config_path):
+         :rtype: None
+         """
+ 
+-        original_config = ConfigParser.ConfigParser()
++        original_config = configparser.ConfigParser()
+         original_config.read(config_path)
+ 
+         # new config file object
+-        config = ConfigParser.RawConfigParser()
++        config = configparser.RawConfigParser()
+ 
+         # update the info section
+         config.add_section('info')
+@@ -377,7 +377,7 @@ def find_user_templates(self):
+                 else:
+                     # TODO: We should throw an exception instead here.
+                     # but if not then display which problem occurred
+-                    print "[" + constants.R + "!" + constants.W + "] " + output + name
++                    print("[" + constants.R + "!" + constants.W + "] " + output + name)
+ 
+         return local_templates
+ 
+@@ -410,5 +410,5 @@ def on_exit(self):
+         :rtype: None
+         """
+ 
+-        for templ_obj in self._templates.values():
++        for templ_obj in list(self._templates.values()):
+             templ_obj.remove_extra_files()
+
+From 43e96a7ab32e5127f3e0f13f8d93cb9ba2e7e113 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 09:11:26 -0400
+Subject: [PATCH 08/17] chore:make recon 3 compatible
+
+Make recon module python3 compatible.
+---
+ wifiphisher/common/recon.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 2f7bfc77..8afec8aa 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -3,7 +3,7 @@
+ available access points
+ """
+ 
+-from __future__ import division
++
+ import threading
+ import time
+ import logging
+
+From 169a710c7d225f860409767177f0555b70ef604f Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 09:12:34 -0400
+Subject: [PATCH 09/17] chore:make tui 3 compatible
+
+Make tui module python3 compatible.
+---
+ wifiphisher/common/tui.py | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/wifiphisher/common/tui.py b/wifiphisher/common/tui.py
+index 3383c885..eb90dfca 100644
+--- a/wifiphisher/common/tui.py
++++ b/wifiphisher/common/tui.py
+@@ -702,10 +702,10 @@ def display_access_points(self, screen, ap_info):
+         """
+ 
+         # get the page boundary
+-        page_boundary = range(1 + (ap_info.max_row *
++        page_boundary = list(range(1 + (ap_info.max_row *
+                                    (ap_info.page_number - 1)),
+                               ap_info.max_row + 1 +
+-                              (ap_info.max_row * (ap_info.page_number - 1)))
++                              (ap_info.max_row * (ap_info.page_number - 1))))
+ 
+         # remove previous content and draw border
+         ap_info.box.erase()
+@@ -993,4 +993,4 @@ def line_splitter(num_of_words, line):
+     """
+     pieces = line.split()
+     return (" ".join(pieces[i:i + num_of_words])
+-            for i in xrange(0, len(pieces), num_of_words))
++            for i in range(0, len(pieces), num_of_words))
+
+From 416fc80c49e3866afddbb8bc2f6fe6643aba92b7 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 09:13:48 -0400
+Subject: [PATCH 10/17] chore:make uimethods 3 compatible
+
+Make uimethods python3 compatible.
+---
+ wifiphisher/common/uimethods.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/common/uimethods.py b/wifiphisher/common/uimethods.py
+index 0df83ef4..8dd926e1 100644
+--- a/wifiphisher/common/uimethods.py
++++ b/wifiphisher/common/uimethods.py
+@@ -1,4 +1,4 @@
+-import constants
++from . import constants
+ import importlib
+ from functools import wraps
+ 
+
+From 00834fbbe4d255fbf375b4133aba8c3c6a9d4361 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 09:14:32 -0400
+Subject: [PATCH 11/17] chore:make utilities 3 compatible
+
+make utilities module python3 compatible.
+---
+ wifiphisher/common/utilities.py | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/wifiphisher/common/utilities.py b/wifiphisher/common/utilities.py
+index 4ee7d432..8be75cdf 100644
+--- a/wifiphisher/common/utilities.py
++++ b/wifiphisher/common/utilities.py
+@@ -5,8 +5,6 @@
+ 
+ """
+ 
+-from __future__ import (absolute_import, division, print_function,
+-                        unicode_literals)
+ from logging import getLogger
+ from subprocess import (PIPE, Popen)
+ from wifiphisher.common.constants import DN
+
+From 4cd42aa9e6809a99356399e0390d0b2a489f110c Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 09:15:42 -0400
+Subject: [PATCH 12/17] chore:make deauth 3 compatible
+
+Make deauth moduel python3 compatible.
+---
+ wifiphisher/extensions/deauth.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/wifiphisher/extensions/deauth.py b/wifiphisher/extensions/deauth.py
+index aa0501b2..76412c6d 100644
+--- a/wifiphisher/extensions/deauth.py
++++ b/wifiphisher/extensions/deauth.py
+@@ -273,7 +273,7 @@ def send_output(self):
+         :rtype: list
+         """
+ 
+-        return map("DEAUTH/DISAS - {}".format, self._observed_clients)
++        return list(map("DEAUTH/DISAS - {}".format, self._observed_clients))
+ 
+     def send_channels(self):
+         """
+@@ -291,7 +291,7 @@ def send_channels(self):
+         if self._data.target_ap_bssid and not self._data.args.deauth_essid\
+                 and not self._data.args.channel_monitor:
+             return [self._data.target_ap_channel]
+-        return map(str, constants.ALL_2G_CHANNELS)
++        return list(map(str, constants.ALL_2G_CHANNELS))
+ 
+     def on_exit(self):
+         """
+
+From 5fab2527927a25b594694414a9c281aae655d22a Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 09:20:22 -0400
+Subject: [PATCH 13/17] chore:make handshakeverfiy 3 compatible
+
+Make handshakeverify module python3 compatible.
+---
+ wifiphisher/extensions/handshakeverify.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/extensions/handshakeverify.py b/wifiphisher/extensions/handshakeverify.py
+index f5540f45..d7281c95 100644
+--- a/wifiphisher/extensions/handshakeverify.py
++++ b/wifiphisher/extensions/handshakeverify.py
+@@ -20,7 +20,7 @@
+ logger = logging.getLogger(__name__)
+ 
+ # define the verification state
+-DONE, FAIL, NOT_YET = range(3)
++DONE, FAIL, NOT_YET = list(range(3))
+ 
+ # backward compatible for scapy EAPOL
+ try:
+
+From 4d7e2b3582d08fd41dc60a26d8f8aa56561b8dec Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 09:22:34 -0400
+Subject: [PATCH 14/17] chore:make roguehostapdinfo 3 compatible
+
+Make roguehostapdinfo python3 compatible.
+---
+ wifiphisher/extensions/roguehostapdinfo.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/wifiphisher/extensions/roguehostapdinfo.py b/wifiphisher/extensions/roguehostapdinfo.py
+index 1d24d445..5313c712 100644
+--- a/wifiphisher/extensions/roguehostapdinfo.py
++++ b/wifiphisher/extensions/roguehostapdinfo.py
+@@ -72,7 +72,7 @@ def send_output(self):
+         info = []
+         ssid_mac_list = self._data.roguehostapd.get_karma_data()
+         try:
+-            mac_list, ssid_list = zip(*ssid_mac_list)
++            mac_list, ssid_list = list(zip(*ssid_mac_list))
+         except ValueError:
+             # incase ssid_mac_list is still empty
+             mac_list = []
+@@ -88,7 +88,7 @@ def send_output(self):
+         for idx, mac in enumerate(mac_list):
+             if mac not in self._mac2ssid_dict:
+                 self._mac2ssid_dict[mac] = ssid_list[idx]
+-        macssid_pairs = self._mac2ssid_dict.items()
++        macssid_pairs = list(self._mac2ssid_dict.items())
+         for mac, ssid in macssid_pairs:
+             if ssid not in self._known_beacon_ssids:
+                 outputstr = "Victim " + mac + " probed for WLAN with ESSID: '" + ssid + "' (KARMA)"
+
+From 596a226b0ba10d32fa6c29a1a0d79663a72adaa4 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 09:23:25 -0400
+Subject: [PATCH 15/17] chore:make wpspbc 3 compatible
+
+Make wpspbc module python3 compatible.
+---
+ wifiphisher/extensions/wpspbc.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher/extensions/wpspbc.py b/wifiphisher/extensions/wpspbc.py
+index dac4b716..6772dcf7 100644
+--- a/wifiphisher/extensions/wpspbc.py
++++ b/wifiphisher/extensions/wpspbc.py
+@@ -21,7 +21,7 @@
+ 
+ logger = logging.getLogger(__name__)
+ 
+-WPS_IDLE, WPS_CONNECTING, WPS_CONNECTED = range(3)
++WPS_IDLE, WPS_CONNECTING, WPS_CONNECTED = list(range(3))
+ # wait 3 seconds to give the wps state to the phishinghttp module
+ WAIT_CNT = 3
+ 
+
+From 0a1f7f2bad17fb02a7801a4bf9fce8dd0252cc73 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 09:28:52 -0400
+Subject: [PATCH 16/17] chore:make pywifiphisher 3 compatible
+
+Make pywifiphisher python3 compatible.
+---
+ wifiphisher/pywifiphisher.py | 77 ++++++++++++++++++------------------
+ 1 file changed, 39 insertions(+), 38 deletions(-)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 17643c28..b5bae9bc 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -27,11 +27,12 @@
+ import wifiphisher.common.accesspoint as accesspoint
+ import wifiphisher.common.tui as tui
+ import wifiphisher.common.opmode as opmode
++import imp
+ 
+ logger = logging.getLogger(__name__)
+ 
+ # Fixes UnicodeDecodeError for ESSIDs
+-reload(sys)
++imp.reload(sys)
+ sys.setdefaultencoding('utf8')
+ 
+ 
+@@ -236,8 +237,8 @@ def kill_interfering_procs():
+             # kill all the processes name equal to interfering_proc
+             if interfering_proc in proc:
+                 pid = int(proc.split(None, 1)[0])
+-                print '[' + G + '+' + W + "] Sending SIGKILL to " +\
+-                    interfering_proc
++                print('[' + G + '+' + W + "] Sending SIGKILL to " +\
++                    interfering_proc)
+                 os.kill(pid, signal.SIGKILL)
+ 
+ 
+@@ -253,13 +254,13 @@ def __init__(self):
+ 
+     def stop(self):
+         if DEV:
+-            print "[" + G + "+" + W + "] Show your support!"
+-            print "[" + G + "+" + W + "] Follow us: https://twitter.com/wifiphisher"
+-            print "[" + G + "+" + W + "] Like us: https://www.facebook.com/Wifiphisher"
+-        print "[" + G + "+" + W + "] Captured credentials:"
++            print("[" + G + "+" + W + "] Show your support!")
++            print("[" + G + "+" + W + "] Follow us: https://twitter.com/wifiphisher")
++            print("[" + G + "+" + W + "] Like us: https://www.facebook.com/Wifiphisher")
++        print("[" + G + "+" + W + "] Captured credentials:")
+         for cred in phishinghttp.creds:
+             logger.info("Creds: %s", cred)
+-            print cred
++            print(cred)
+ 
+         # EM depends on Network Manager.
+         # It has to shutdown first.
+@@ -274,7 +275,7 @@ def stop(self):
+         if os.path.isfile('/tmp/wifiphisher-webserver.tmp'):
+             os.remove('/tmp/wifiphisher-webserver.tmp')
+ 
+-        print '[' + R + '!' + W + '] Closing'
++        print('[' + R + '!' + W + '] Closing')
+         sys.exit(0)
+ 
+     def try_change_mac(self, iface_name, mac_address=None):
+@@ -294,7 +295,7 @@ def try_change_mac(self, iface_name, mac_address=None):
+             else:
+                 self.network_manager.set_interface_mac_random(iface_name)
+         except interfaces.InvalidMacAddressError as err:
+-            print("[{0}!{1}] {2}").format(R, W, err)
++            print(("[{0}!{1}] {2}").format(R, W, err))
+ 
+     def start(self):
+ 
+@@ -356,10 +357,10 @@ def start(self):
+                 logger.info(
+                     "Selecting {} for deauthentication and {} for the rogue Access Point"
+                     .format(mon_iface, ap_iface))
+-                print(
++                print((
+                     "[{0}+{1}] Selecting {0}{2}{1} interface for the deauthentication "
+                     "attack\n[{0}+{1}] Selecting {0}{3}{1} interface for creating the "
+-                    "rogue Access Point").format(G, W, mon_iface, ap_iface)
++                    "rogue Access Point").format(G, W, mon_iface, ap_iface))
+ 
+                 # randomize the mac addresses
+                 if not args.no_mac_randomization:
+@@ -387,9 +388,9 @@ def start(self):
+                     else:
+                         self.try_change_mac(ap_iface)
+ 
+-                print(
++                print((
+                     "[{0}+{1}] Selecting {0}{2}{1} interface for creating the "
+-                    "rogue Access Point").format(G, W, ap_iface)
++                    "rogue Access Point").format(G, W, ap_iface))
+                 logger.info("Selecting {} interface for rogue Access Point"
+                             .format(ap_iface))
+ 
+@@ -404,7 +405,7 @@ def start(self):
+                 interfaces.InterfaceCantBeFoundError,
+                 interfaces.InterfaceManagedByNetworkManagerError) as err:
+             logging.exception("The following error has occurred:")
+-            print("[{0}!{1}] {2}").format(R, W, err)
++            print(("[{0}!{1}] {2}").format(R, W, err))
+ 
+             time.sleep(1)
+             self.stop()
+@@ -417,15 +418,15 @@ def start(self):
+         if not args.no_mac_randomization:
+             logger.info("Changing {} MAC address to {}".format(
+                 ap_iface, rogue_ap_mac))
+-            print "[{0}+{1}] Changing {2} MAC addr (BSSID) to {3}".format(
+-                G, W, ap_iface, rogue_ap_mac)
++            print("[{0}+{1}] Changing {2} MAC addr (BSSID) to {3}".format(
++                G, W, ap_iface, rogue_ap_mac))
+ 
+             if self.opmode.extensions_enabled():
+                 mon_mac = self.network_manager.get_interface_mac(mon_iface)
+                 logger.info("Changing {} MAC address to {}".format(
+                     mon_iface, mon_mac))
+-                print("[{0}+{1}] Changing {2} MAC addr to {3}".format(
+-                    G, W, mon_iface, mon_mac))
++                print(("[{0}+{1}] Changing {2} MAC addr to {3}".format(
++                    G, W, mon_iface, mon_mac)))
+ 
+         if self.opmode.internet_sharing_enabled():
+             self.fw.nat(ap_iface, args.internetinterface)
+@@ -434,7 +435,7 @@ def start(self):
+             self.fw.redirect_requests_localhost()
+         set_route_localnet()
+ 
+-        print '[' + T + '*' + W + '] Cleared leases, started DHCP, set up iptables'
++        print('[' + T + '*' + W + '] Cleared leases, started DHCP, set up iptables')
+         time.sleep(1)
+ 
+         if args.essid:
+@@ -471,8 +472,8 @@ def start(self):
+                                                 self.template_manager)
+         logger.info("Selecting {} template".format(
+             template.get_display_name()))
+-        print("[" + G + "+" + W + "] Selecting " +
+-              template.get_display_name() + " template")
++        print(("[" + G + "+" + W + "] Selecting " +
++              template.get_display_name() + " template"))
+ 
+         # payload selection for browser plugin update
+         if template.has_payload():
+@@ -480,12 +481,12 @@ def start(self):
+             # copy payload to update directory
+             while not payload_path or not os.path.isfile(payload_path):
+                 # get payload path
+-                payload_path = raw_input(
++                payload_path = input(
+                     "[" + G + "+" + W + "] Enter the [" + G + "full path" + W +
+                     "] to the payload you wish to serve: ")
+                 if not os.path.isfile(payload_path):
+-                    print '[' + R + '-' + W + '] Invalid file path!'
+-            print '[' + T + '*' + W + '] Using ' + G + payload_path + W + ' as payload '
++                    print('[' + R + '-' + W + '] Invalid file path!')
++            print('[' + T + '*' + W + '] Using ' + G + payload_path + W + ' as payload ')
+             template.update_payload_path(os.path.basename(payload_path))
+             copyfile(payload_path,
+                      PHISHING_PAGES_DIR + template.get_payload_path())
+@@ -540,9 +541,9 @@ def start(self):
+         self.access_point.channel = channel
+         self.access_point.essid = essid
+         if args.force_hostapd:
+-            print('[' + T + '*' + W + '] Using hostapd instead of roguehostapd.'
++            print(('[' + T + '*' + W + '] Using hostapd instead of roguehostapd.'
+                   " Many significant features will be turned off."
+-                 )
++                 ))
+             self.access_point.force_hostapd = True
+         if args.wpspbc_assoc_interface:
+             wps_mac = self.network_manager.get_interface_mac(
+@@ -552,7 +553,7 @@ def start(self):
+             self.access_point.set_psk = args.presharedkey
+         if self.opmode.internet_sharing_enabled():
+             self.access_point.internet_interface = args.internetinterface
+-        print '[' + T + '*' + W + '] Starting the fake access point...'
++        print('[' + T + '*' + W + '] Starting the fake access point...')
+         try:
+             self.access_point.start()
+             self.access_point.start_dhcp_dns()
+@@ -595,8 +596,8 @@ def start(self):
+         # With configured DHCP, we may now start the web server
+         if not self.opmode.internet_sharing_enabled():
+             # Start HTTP server in a background thread
+-            print '[' + T + '*' + W + '] Starting HTTP/HTTPS server at ports ' + str(
+-                PORT) + ", " + str(SSL_PORT)
++            print('[' + T + '*' + W + '] Starting HTTP/HTTPS server at ports ' + str(
++                PORT) + ", " + str(SSL_PORT))
+             webserver = Thread(
+                 target=phishinghttp.runHTTPServer,
+                 args=(NETWORK_GW_IP, PORT, SSL_PORT, template, self.em))
+@@ -625,18 +626,18 @@ def start(self):
+ def run():
+     try:
+         today = time.strftime("%Y-%m-%d %H:%M")
+-        print ('[' + T + '*' + W + '] Starting Wifiphisher %s ( %s ) at %s' %
+-               (VERSION, WEBSITE, today))
++        print(('[' + T + '*' + W + '] Starting Wifiphisher %s ( %s ) at %s' %
++               (VERSION, WEBSITE, today)))
+         if BIRTHDAY in today:
+-            print '[' + T + '*' + W + \
++            print('[' + T + '*' + W + \
+             '] Wifiphisher was first released on this day in 2015! ' \
+-            'Happy birthday!'
++            'Happy birthday!')
+         if NEW_YEAR in today:
+-            print '[' + T + '*' + W + \
+-            '] Happy new year!'
++            print('[' + T + '*' + W + \
++            '] Happy new year!')
+         engine = WifiphisherEngine()
+         engine.start()
+     except KeyboardInterrupt:
+-        print R + '\n (^C)' + O + ' interrupted\n' + W
++        print(R + '\n (^C)' + O + ' interrupted\n' + W)
+     except EOFError:
+-        print R + '\n (^D)' + O + ' interrupted\n' + W
++        print(R + '\n (^D)' + O + ' interrupted\n' + W)
+
+From 5ff8db33e4db0aaef9e6b71dcd98ab2d51b41096 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Sun, 22 Jul 2018 09:33:32 -0400
+Subject: [PATCH 17/17] fix:byte string instead of unicode
+
+Fix a bug where comparing byte string and unicode was passed.
+---
+ wifiphisher/common/recon.py | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 8afec8aa..70c40572 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -120,7 +120,7 @@ def _process_packets(self, packet):
+                 # to the list
+                 # note \00 used for when ap is hidden and shows only the length
+                 # of the name. see issue #506
+-                if not packet.info or "\00" in packet.info:
++                if not packet.info or b"\00" in packet.info:
+                     if packet.addr3 not in self._hidden_networks:
+                         self._hidden_networks.append(packet.addr3)
+                 # otherwise get it's name and encryption
+@@ -402,11 +402,11 @@ def find_encryption_type(packet):
+ 
+         # check if encryption type is WPA
+         elif (elt_section.ID == 221
+-              and elt_section.info.startswith("\x00P\xf2\x01\x01\x00")):
++              and elt_section.info.startswith(b"\x00P\xf2\x01\x01\x00")):
+             encryption_type = "WPA"
+         # check if WPS IE exists
+         if (elt_section.ID == 221
+-                and elt_section.info.startswith("\x00P\xf2\x04")):
++                and elt_section.info.startswith(b"\x00P\xf2\x04")):
+             found_wps = True
+ 
+         # break down the packet

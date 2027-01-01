@@ -1,0 +1,65 @@
+From a0a17d0ea6afcf33ccd5319676f4c8bc02ef1379 Mon Sep 17 00:00:00 2001
+From: Anakin <anakin1028@gmail.com>
+Date: Sun, 11 Jun 2017 10:29:52 +0800
+Subject: [PATCH] fix: bug where active interface is displayed as valid
+
+Fix a bug where an active interface was displayed as valid when
+it shouldn't have. This was due to the fact that we never
+checked if an interface was active.
+---
+ tests/test_interfaces.py         | 15 +++++++++++++++
+ wifiphisher/common/interfaces.py |  8 +++++++-
+ 2 files changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/tests/test_interfaces.py b/tests/test_interfaces.py
+index d3674c74..21d05792 100644
+--- a/tests/test_interfaces.py
++++ b/tests/test_interfaces.py
+@@ -378,6 +378,21 @@ def test_is_interface_valid_valid_true(self):
+         message = "Failed to validate a valid interface"
+         self.assertTrue(actual, message)
+ 
++    def test_is_interface_valid_invalid_interface_error(self):
++        """
++        Test is_interface_valid method when interface is already been chosen
++        """
++
++        interface_name = "wlan0"
++        interface_object = "Card Object"
++        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
++        self.network_manager._name_to_object[interface_name] = adapter
++        # mimic the card has been chosen
++        self.network_manager._active.add(interface_name)
++
++        with self.assertRaises(interfaces.InvalidInterfaceError):
++            self.network_manager.is_interface_valid(interface_name)
++
+     def test_is_interface_valid_no_interface_error(self):
+         """
+         Tests is_interface_valid method when interface is non existent
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 571d7f39..49d4eb38 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -362,7 +362,8 @@ def is_interface_valid(self, interface_name, mode=None):
+         :type mode: str
+         :return: True if interface is valid
+         :rtype: bool
+-        :raises InvalidInterfaceError: If the interface is invalid
++        :raises InvalidInterfaceError: If the interface is invalid or the interface
++        has been chosen in the set _active
+         :raises InterfaceManagedByNetworkManagerError: If the card is managed and
+                 is being used as deauth/ap mode
+         .. note: The available modes are monitor, AP and internet
+@@ -383,6 +384,11 @@ def is_interface_valid(self, interface_name, mode=None):
+                 raise InvalidInterfaceError(interface_name, mode)
+             elif mode == "AP" and not interface_adapter.has_ap_mode:
+                 raise InvalidInterfaceError(interface_name, mode)
++
++            # raise an error if interface is already in the _active set
++            if interface_name in self._active:
++                raise InvalidInterfaceError(interface_name)
++
+             # add the valid card to _active set
+             self._active.add(interface_name)
+             return True

@@ -79,5 +79,76 @@
     "pinned_comment": null
   },
   "comments": [],
-  "timeline": []
+  "timeline": [
+    {
+      "id": 10053725802,
+      "node_id": "RTE_lADOAXXT5s5t7U8VzwAAAAJXP65q",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/10053725802",
+      "actor": {
+        "login": "Emp5r0R",
+        "id": 141765115,
+        "node_id": "U_kgDOCHMp-w",
+        "avatar_url": "https://avatars.githubusercontent.com/u/141765115?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Emp5r0R",
+        "html_url": "https://github.com/Emp5r0R",
+        "followers_url": "https://api.github.com/users/Emp5r0R/followers",
+        "following_url": "https://api.github.com/users/Emp5r0R/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Emp5r0R/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Emp5r0R/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Emp5r0R/subscriptions",
+        "organizations_url": "https://api.github.com/users/Emp5r0R/orgs",
+        "repos_url": "https://api.github.com/users/Emp5r0R/repos",
+        "events_url": "https://api.github.com/users/Emp5r0R/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Emp5r0R/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "renamed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2023-08-10T01:41:35Z",
+      "rename": {
+        "from": "while i run this cammand \" wifiphisher -i wlan1 \" on my kali linux i get this error",
+        "to": "while i run this command \" wifiphisher -i wlan1 \" on my kali linux i get this error"
+      },
+      "performed_via_github_app": null
+    },
+    {
+      "id": 10053727268,
+      "node_id": "RTE_lADOAXXT5s5t7U8VzwAAAAJXP7Qk",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/10053727268",
+      "actor": {
+        "login": "Emp5r0R",
+        "id": 141765115,
+        "node_id": "U_kgDOCHMp-w",
+        "avatar_url": "https://avatars.githubusercontent.com/u/141765115?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Emp5r0R",
+        "html_url": "https://github.com/Emp5r0R",
+        "followers_url": "https://api.github.com/users/Emp5r0R/followers",
+        "following_url": "https://api.github.com/users/Emp5r0R/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Emp5r0R/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Emp5r0R/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Emp5r0R/subscriptions",
+        "organizations_url": "https://api.github.com/users/Emp5r0R/orgs",
+        "repos_url": "https://api.github.com/users/Emp5r0R/repos",
+        "events_url": "https://api.github.com/users/Emp5r0R/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Emp5r0R/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "renamed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2023-08-10T01:41:58Z",
+      "rename": {
+        "from": "while i run this command \" wifiphisher -i wlan1 \" on my kali linux i get this error",
+        "to": "while i run this command \" wifiphisher -i wlan1 \" on my kali linux i got this error"
+      },
+      "performed_via_github_app": null
+    }
+  ]
 }

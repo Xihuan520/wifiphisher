@@ -1,0 +1,33 @@
+From 3a1008d76ac795e220b220ee6929392c89f90d2b Mon Sep 17 00:00:00 2001
+From: st1064870 <61602820+st1064870@users.noreply.github.com>
+Date: Mon, 13 Mar 2023 22:23:07 +0200
+Subject: [PATCH] Fix bug
+
+Pass the HTTP port command line option to the HTTPS downgrade/redirect handler.
+---
+ wifiphisher/common/phishinghttp.py | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/wifiphisher/common/phishinghttp.py b/wifiphisher/common/phishinghttp.py
+index a42843e5..5319f00d 100644
+--- a/wifiphisher/common/phishinghttp.py
++++ b/wifiphisher/common/phishinghttp.py
+@@ -31,7 +31,8 @@
+ 
+ class DowngradeToHTTP(tornado.web.RequestHandler):
+     def get(self):
+-        self.redirect("http://10.0.0.1:8080/")
++        port = self.application.settings.get('port')
++        self.redirect("http://10.0.0.1:{}/".format(port))
+ 
+ 
+ class BackendHandler(tornado.web.RequestHandler):
+@@ -202,7 +203,7 @@ def runHTTPServer(ip, port, ssl_port, t, em):
+         ui_methods=uimethods)
+     app.listen(port, address=ip)
+ 
+-    ssl_app = tornado.web.Application([(r"/.*", DowngradeToHTTP)])
++    ssl_app = tornado.web.Application([(r"/.*", DowngradeToHTTP)], port=port)
+ 
+     https_server = tornado.httpserver.HTTPServer(
+         ssl_app,

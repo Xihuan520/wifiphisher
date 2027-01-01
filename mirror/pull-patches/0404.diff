@@ -1,0 +1,14 @@
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index a71823f3..380c7720 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -187,7 +187,8 @@ def shutdown(template=None, network_manager=None):
+         template.remove_extra_files()
+ 
+     print '[' + R + '!' + W + '] Closing'
+-    sys.exit(0)
++    for c in phishinghttp.creds:
++        sys.exit('[' + R + '+' + W + '] Captured credentials:' + R + c)
+ 
+ 
+ def set_fw_rules():

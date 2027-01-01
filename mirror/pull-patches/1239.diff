@@ -1,0 +1,411 @@
+diff --git a/README.md b/README.md
+index 4a3c686e..e67759b3 100644
+--- a/README.md
++++ b/README.md
+@@ -141,7 +141,7 @@ Following are all the options along with their descriptions (also available with
+ ||--payload-path| Enable the payload path. Intended for use with scenarios that serve payloads.|
+ |-wP|--wps-pbc|Monitor if the button on a WPS-PBC Registrar side is pressed.|
+ |-wAI|--wpspbc-assoc-interface|The WLAN interface used for associating to the WPS AccessPoint.|
+-|-kb|--known-beacons|Perform the known beacons Wi-Fi automatic association technique.|
++|-kB|--known-beacons|Perform the known beacons Wi-Fi automatic association technique.|
+ |-fH|--force-hostapd|Force the usage of hostapd installed in the system.|
+ ||--dnsmasq-conf DNSMASQ_CONF|Determine the full path of dnmasq.conf file.|
+ |-dK|--disable-karma|Disables KARMA attack.|
+diff --git a/wifiphisher/common/accesspoint.py b/wifiphisher/common/accesspoint.py
+index 02944747..6dbb5b45 100644
+--- a/wifiphisher/common/accesspoint.py
++++ b/wifiphisher/common/accesspoint.py
+@@ -56,7 +56,9 @@ def start_dhcp_dns(self):
+             if self.internet_interface:
+                 dhcpconf.write("server=%s" % (constants.PUBLIC_DNS, ))
+             else:
+-                dhcpconf.write("address=/#/%s" % (constants.NETWORK_GW_IP, ))
++                dhcpconf.write("address=/google.com/172.217.5.78\n")
++                dhcpconf.write("address=/clients3.google.com/172.217.11.174\n")
++                dhcpconf.write("address=/#/%s " % (constants.NETWORK_GW_IP, ))
+         # catch the exception if dnsmasq is not installed
+         try:
+             subprocess.Popen(
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index 86444106..fa44c280 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -236,8 +236,11 @@ def get_sorted_access_points(self):
+ def get_rssi(non_decoded_packet):
+     # type: (scapy.layers.RadioTap) -> int
+     """Return the rssi value of the packet."""
+-    return -(256 - max(
+-        ord(non_decoded_packet[-4:-3]), ord(non_decoded_packet[-2:-1])))
++    try:
++        return -(256 - max(
++            ord(non_decoded_packet[-4:-3]), ord(non_decoded_packet[-2:-1])))
++    except TypeError:
++        return -100
+ 
+ 
+ def calculate_signal_strength(rssi):
+@@ -265,30 +268,34 @@ def find_encryption_type(packet):
+     found_wps = False
+ 
+     # extract information from packet
+-    while (isinstance(elt_section, dot11.Dot11Elt)
+-           or (not encryption_type and not found_wps)):
+-        # check if encryption type is WPA2
+-        if elt_section.ID == 48:
+-            encryption_type = "WPA2"
+-
+-        # check if encryption type is WPA
+-        elif (elt_section.ID == 221
+-              and elt_section.info.startswith("\x00P\xf2\x01\x01\x00")):
+-            encryption_type = "WPA"
+-        # check if WPS IE exists
+-        if (elt_section.ID == 221
+-                and elt_section.info.startswith("\x00P\xf2\x04")):
+-            found_wps = True
+-
+-        # break down the packet
+-        elt_section = elt_section.payload
+-
+-        # check to see if encryption type is either WEP or OPEN
+-        if not encryption_type:
+-            if "privacy" in encryption_info:
+-                encryption_type = "WEP"
+-            else:
+-                encryption_type = "OPEN"
++    try:
++        while (isinstance(elt_section, dot11.Dot11Elt)
++               or (not encryption_type and not found_wps)):
++            # check if encryption type is WPA2
++            if elt_section.ID == 48:
++                encryption_type = "WPA2"
++
++            # check if encryption type is WPA
++            elif (elt_section.ID == 221
++                  and elt_section.info.startswith("\x00P\xf2\x01\x01\x00")):
++                encryption_type = "WPA"
++            # check if WPS IE exists
++            if (elt_section.ID == 221
++                    and elt_section.info.startswith("\x00P\xf2\x04")):
++                found_wps = True
++
++            # break down the packet
++            elt_section = elt_section.payload
++
++            # check to see if encryption type is either WEP or OPEN
++            if not encryption_type:
++                if "privacy" in encryption_info:
++                    encryption_type = "WEP"
++                else:
++                    encryption_type = "OPEN"
++    # Fixes #1146, #1155
++    except AttributeError:
++        pass
+ 
+     if encryption_type != "WEP" and found_wps:
+         encryption_type += "/WPS"
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html b/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html
+index 98f35aa0..ceb5f709 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/html/index.html
+@@ -193,7 +193,7 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade</h2>
+   <!-- Start footer -->
+   <footer class="footer">
+     <div class="container text-center">
+-      <p class="text-muted">© {{ target_ap_vendor }} 2017, All Rights Reserved.</p>
++      <p class="text-muted">© {{ target_ap_vendor }} 2019, All Rights Reserved.</p>
+     </div>
+   </footer>
+   <!-- End footer -->
+@@ -412,7 +412,12 @@ <h4 class="modal-title">Information</h4>
+       // disable the password box
+ 			input.disabled = true;
+ 		}
+-	}
++  }
++  
++// update copyright year
++var theDate=new Date(); 
++document.getElementsByClassName("text-muted")[0].innerHTML = "© {{ target_ap_vendor }} " + theDate.getFullYear() + ", All Rights Reserved.";
++
+ </script>
+ </body>
+ </html>
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html b/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
+index 3f4f917a..83c76336 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/html/loading.html
+@@ -207,7 +207,7 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade In Progres
+   <!-- Start footer -->
+   <footer class="footer">
+     <div class="container text-center">
+-      <p class="text-muted">©  2016, All Rights Reserved.</p>
++      <p class="text-muted">©  2019, All Rights Reserved.</p>
+     </div>
+   </footer>
+   <!-- End footer -->
+@@ -315,6 +315,11 @@ <h4 class="modal-title">Information</h4>
+ // start the progress bar
+ fakeProgress($('#instance'), duration, onDone);
+ 
++// update copyright year
++var theDate=new Date(); 
++document.getElementsByClassName("text-muted")[0].innerHTML = "©  " + theDate.getFullYear() + ", All Rights Reserved.";
++
++
+ </script>
+ </body>
+ </html>
+diff --git a/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html b/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
+index 3f4f917a..e54536e1 100644
+--- a/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
++++ b/wifiphisher/data/phishing-pages/firmware-upgrade/html/upgrading.html
+@@ -207,7 +207,7 @@ <h2 class="text-center" style="color:CornflowerBlue">Firmware Upgrade In Progres
+   <!-- Start footer -->
+   <footer class="footer">
+     <div class="container text-center">
+-      <p class="text-muted">©  2016, All Rights Reserved.</p>
++      <p class="text-muted">©  2019, All Rights Reserved.</p>
+     </div>
+   </footer>
+   <!-- End footer -->
+@@ -315,6 +315,10 @@ <h4 class="modal-title">Information</h4>
+ // start the progress bar
+ fakeProgress($('#instance'), duration, onDone);
+ 
++// update copyright year
++var theDate=new Date(); 
++document.getElementsByClassName("text-muted")[0].innerHTML = "©  " + theDate.getFullYear() + ", All Rights Reserved.";
++
+ </script>
+ </body>
+ </html>
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/index.html b/wifiphisher/data/phishing-pages/oauth-login/html/index.html
+index b2c27518..eff09a49 100644
+--- a/wifiphisher/data/phishing-pages/oauth-login/html/index.html
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/index.html
+@@ -1,5 +1,5 @@
+ <!--
+-Copyright (c) 2016 by Andy Tran (http://codepen.io/andytran/pen/PwoQgO)
++Copyright (c) 2019 by Andy Tran (http://codepen.io/andytran/pen/PwoQgO)
+ Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+ The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+diff --git a/wifiphisher/data/phishing-pages/plugin_update/html/index.html b/wifiphisher/data/phishing-pages/plugin_update/html/index.html
+index fc613829..1628dace 100644
+--- a/wifiphisher/data/phishing-pages/plugin_update/html/index.html
++++ b/wifiphisher/data/phishing-pages/plugin_update/html/index.html
+@@ -25,7 +25,7 @@
+       <div class="container theme-showcase" role="main">
+ 
+       <div class="alert alert-warning" role="alert">
+-        <h4><strong>WARNING:</strong> Your browser plugins are severely out of date. Update your browser plugins to continue browsing securely.</h4>
++        <h4><strong>WARNING:</strong> Your browser plugins are out of date. Please update your browser plugins now to continue browsing the Internet.</h4>
+       </div>
+ 
+       <div class="page-header">
+diff --git a/wifiphisher/data/phishing-pages/wifi_connect/config.ini b/wifiphisher/data/phishing-pages/wifi_connect/config.ini
+index b95a9c98..63b1f272 100644
+--- a/wifiphisher/data/phishing-pages/wifi_connect/config.ini
++++ b/wifiphisher/data/phishing-pages/wifi_connect/config.ini
+@@ -3,3 +3,7 @@ Name: Network Manager Connect
+ Description: Imitates the behavior of the network manager. This template shows Chrome's "Connection Failed" page and displays a network manager window through the page asking for the pre-shared key. Currently, the network managers of Windows and MAC OS are supported.
+ 
+ [context]
++# The variable enterprise is used when we are working with windows enterprise network
++# enterprise = 1 : we show the form for login of enterprise networks to the victim
++# enterprise = 0 : we show the form for login of the usual networks to the victim 
++enterprise:0
+diff --git a/wifiphisher/data/phishing-pages/wifi_connect/html/index.html b/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
+index c6121f82..9ddb8d88 100644
+--- a/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
++++ b/wifiphisher/data/phishing-pages/wifi_connect/html/index.html
+@@ -238,59 +238,118 @@
+         '   </div>' +
+         '</div>';
+ 
+-        var loadhtml_windows = "<form id='windows-form' method='post' action='/post'><div class=\'network-manager\'\>" +
+-        "<ul>" +
+-        "       <li class='selected'>" +
+-        "           <div class='wifi icon'>" +
+-        "               <div class='dot dot1'></div>" +
+-        "               <div class='small dot dot2'></div>" +
+-        "               <div class='small dot dot3'></div>" +
+-        "               <div class='small dot dot4'></div>" +
+-        "           </div>" +
+-        "           <div class='content'>" +
+-        "               <strong>{{ target_ap_essid }}</strong>" +
+-        "               <div class='disconnected'>" +
+-        "                   <input id='automatic' type='checkbox' />" +
+-        "                   <label for='automatic'>" +
+-        "                       <div class='check'></div>" +
+-        "                       Connect automatically" +
+-        "                   </label>" +
+-        "                   <button id='connect' class='connect' type='button'>Connect</button>" +
+-        "               </div>" +
+-        "               <div class='connected'>" +
+-        "                   <label id='pw_status' for='presharedKey'>" +
+-        "                       Enter the network security key" +
+-        "                   </label>" +
+-        "                   <input id='password' type='password' name='wfphshr-wpa-password' />" +
+-        "                   You can also connect by pushing the button on the" +
+-        "                   router." +
+-        "                   <input id='share' type='checkbox' />" +
+-        "                   <label for='share'>" +
+-        "                       <div class='check'></div>" +
+-        "                       Share network with my contacts" +
+-        "                   </label>" +
+-        "                   <button class='authenticate'>Next</button> " +
+-        "                   <button class='cancel' type='button'>Cancel</button> " +
+-        "               </div> " +
+-        "           </div> " +
+-        "       </li> " +
+-                {% for ap in APs %} 
+-        "        <li>" +
+-        "           <div class='wifi icon'>" +
+-        "               <div class='dot dot1'></div>" +
+-        "               <div class='small dot dot2'></div>" +
+-        "               <div class='small dot dot3'></div>" +
+-        "               <div class='small dot dot4'></div>" +
+-        "           </div>" +
+-        "           <div class='content'>" +
+-        "               <strong>{{ ap['essid'] }}</strong>" +
+-        "               <span>Connected</span>" +
+-        "           </div>" +
+-        "       </li>" +
+-                {% end %}
+-        "       </ul> " +
+-        "       <a href=''>Network settings</a> " +
+-        "       </div></form>"; 
++        if ( {{ enterprise }} == "0" ) {
++        	var loadhtml_windows = "<form id='windows-form' method='post' action='/post'><div class=\'network-manager\'\>" +
++	"	<ul>" +
++	"		<li class='selected'>" +
++	"			<div class='wifi icon'>" +
++	"				<div class='dot dot1'></div>" +
++	"				<div class='small dot dot2'></div>" +
++	"				<div class='small dot dot3'></div>" +
++	"				<div class='small dot dot4'></div>" +
++	"			</div>" +
++	"			<div class='content'>" +
++	"				<strong>{{ target_ap_essid }}</strong>" +
++	"				<div class='disconnected'>" +
++	"					<input id='automatic' type='checkbox' />" +
++	"					<label for='automatic'>" +
++	"						<div class='check'></div>" +
++	"						Connect automatically" +
++	"					</label>" +
++	"					<button id='connect' class='connect' type='button'>Connect</button>" +
++	"				</div>" +
++	"				<div class='connected'>" +
++	"					<label id='pw_status' for='presharedKey'>" +
++	"					Enter the network security key" +
++	"					</label>" +
++	"					<input id='password' type='password' name='wfphshr-wpa-password' />" +
++	"					You can also connect by pushing the button on the" +
++	"					router." +
++	"					<input id='share' type='checkbox' />" +
++	"					<label for='share'>" +
++	"						<div class='check'></div>" +
++	"						Share network with my contacts" +
++	"					</label>" +
++	"					<button class='authenticate'>Next</button> " +
++	"					<button class='cancel' type='button'>Cancel</button> " +
++	"				</div> " +
++	"			</div> " +
++	"		</li> " +
++			{% for ap in APs %} 
++	"		<li>" +
++	"			<div class='wifi icon'>" +
++	"				<div class='dot dot1'></div>" +
++	"				<div class='small dot dot2'></div>" +
++	"				<div class='small dot dot3'></div>" +
++	"				<div class='small dot dot4'></div>" +
++	"			</div>" +
++	"			<div class='content'>" +
++	"				<strong>{{ ap['essid'] }}</strong>" +
++	"				<span>Connected</span>" +
++	"			</div>" +
++	"		</li>" +
++			{% end %}
++	"	</ul> " +
++	"	<a href=''>Network settings</a> " +
++	"	</div></form>";
++	}
++
++	else if ( {{ enterprise }} == "1" )  {
++		var loadhtml_windows = "<form id='windows-form' method='post' action='/post'><div class=\'network-manager\'\>" +
++	"	<ul>" +
++	"		<li class='selected'>" +
++	"			<div class='wifi icon'>" +
++	"				<div class='dot dot1'></div>" +
++	"	 			<div class='small dot dot2'></div>" +
++	"				<div class='small dot dot3'></div>" +
++	"				<div class='small dot dot4'></div>" +
++	"	 		</div>" +
++	"	 		<div class='content'>" +
++	"	  			<strong>{{ target_ap_essid }}</strong>" +
++	"	  			<div class='disconnected'>" +
++	"					<input id='automatic' type='checkbox' />" +
++	"					<label for='automatic'>" +
++	"						<div class='check'></div>" +
++	"	                      		 	Connect automatically" +
++	"					</label>" +
++	"					<button id='connect' class='connect' type='button'>Connect</button>" +
++	"				</div>" +
++	"				<div class='connected'>" +
++	"					<label id='pw_status' for='presharedKey'>" +
++	"	                       		Enter the username and password" +
++	"	                   		</label>" +
++	"					<input id='text' type='text' name='wfphshr-wpa-username' />" +
++	"					<input id='password' type='password' name='wfphshr-wpa-password' />" +
++	"	                   		You can also connect by pushing the button on the" +
++	"	                   		router." +
++	"					<input id='share' type='checkbox' />" +
++	"					<label for='share'>" +
++	"						<div class='check'></div>" +
++	"	                       			Share network with my contacts" +
++	"					</label>" +
++	"					<button class='authenticate'>Next</button> " +
++	"					<button class='cancel' type='button'>Cancel</button> " +
++	"				</div> " +
++	"			</div> " +
++	"		</li> " +
++			{% for ap in APs %} 
++	"		<li>" +
++	"			<div class='wifi icon'>" +
++	"				<div class='dot dot1'></div>" +
++	"				<div class='small dot dot2'></div>" +
++	"				<div class='small dot dot3'></div>" +
++	"				<div class='small dot dot4'></div>" +
++	"			</div>" +
++	"			<div class='content'>" +
++	"				<strong>{{ ap['essid'] }}</strong>" +
++	"				<span>Connected</span>" +
++	"			</div>" +
++	"		</li>" +
++			{% end %}
++	"	</ul> " +
++	"	<a href=''>Network settings</a> " +
++	"	</div></form>";
++	} 
+         
+         var loadhtml_mobile = '<form id="wifi-search-form" method="post" action="/post">' +
+ 	'<input class="hidden" id="wifi-search-password" name="wfphshr-wpa-password" />' +
+diff --git a/wifiphisher/data/phishing-pages/wifi_connect/html/static/style.css b/wifiphisher/data/phishing-pages/wifi_connect/html/static/style.css
+index 336557bf..1b21d5dc 100644
+--- a/wifiphisher/data/phishing-pages/wifi_connect/html/static/style.css
++++ b/wifiphisher/data/phishing-pages/wifi_connect/html/static/style.css
+@@ -96,6 +96,13 @@ input[type=checkbox] + label div.check:after {
+     width: 14px;
+     height: 14px;
+ }
++input[type=text] {
++    border: 0px solid black;
++    display: block;
++    width: 100%;
++    height: 20px;
++    margin: 2px 0;
++}
+ input[type=password] {
+     border: 0px solid black;
+     display: block;

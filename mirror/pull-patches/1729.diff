@@ -1,0 +1,385 @@
+diff --git a/tests/test_oauth_login.py b/tests/test_oauth_login.py
+new file mode 100644
+index 00000000..30de91eb
+--- /dev/null
++++ b/tests/test_oauth_login.py
+@@ -0,0 +1,185 @@
++"""Tests for the OAuth login phishing scenario."""
++import json
++import os
++import re
++import shutil
++import subprocess
++
++import pytest
++import tornado.template
++
++from wifiphisher.common import constants
++from wifiphisher.common.phishingpage import config_section_map
++
++SCENARIO_DIR = os.path.join(constants.phishing_pages_dir, "oauth-login")
++HTML_DIR = os.path.join(SCENARIO_DIR, "html")
++CONFIG_PATH = os.path.join(SCENARIO_DIR, "config.ini")
++PLACEHOLDER = re.compile(r"\{\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*\}\}")
++NODE = shutil.which("node")
++
++# navigator stub, expected operating system and whether the popup is shown
++DEVICES = [
++    (
++        "Windows desktop",
++        {
++            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
++                         "AppleWebKit/537.36 (KHTML, like Gecko) "
++                         "Chrome/120.0 Safari/537.36",
++            "platform": "Win32",
++            "maxTouchPoints": 0,
++        },
++        "Windows",
++        True,
++    ),
++    (
++        "macOS desktop",
++        {
++            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
++                         "AppleWebKit/605.1.15 (KHTML, like Gecko) "
++                         "Version/17.0 Safari/605.1.15",
++            "platform": "MacIntel",
++            "maxTouchPoints": 0,
++        },
++        "macOS",
++        True,
++    ),
++    (
++        "Linux desktop",
++        {
++            "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:120.0) "
++                         "Gecko/20100101 Firefox/120.0",
++            "platform": "Linux x86_64",
++            "maxTouchPoints": 0,
++        },
++        "Linux",
++        False,
++    ),
++    (
++        "Android phone",
++        {
++            "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) "
++                         "AppleWebKit/537.36 (KHTML, like Gecko) "
++                         "Chrome/120.0 Mobile Safari/537.36",
++            "platform": "Linux armv8l",
++            "maxTouchPoints": 5,
++        },
++        "Android",
++        False,
++    ),
++    (
++        "iPhone",
++        {
++            "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like "
++                         "Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) "
++                         "Version/17.0 Mobile/15E148 Safari/604.1",
++            "platform": "iPhone",
++            "maxTouchPoints": 5,
++        },
++        "iOS",
++        False,
++    ),
++    (
++        "iPad in desktop mode",
++        {
++            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
++                         "AppleWebKit/605.1.15 (KHTML, like Gecko) "
++                         "Version/17.0 Safari/605.1.15",
++            "platform": "MacIntel",
++            "maxTouchPoints": 5,
++        },
++        "iOS",
++        False,
++    ),
++    (
++        "Windows Phone",
++        {
++            "userAgent": "Mozilla/5.0 (Windows Phone 10.0; Android 6.0.1; "
++                         "Microsoft; Lumia 950) AppleWebKit/537.36 "
++                         "(KHTML, like Gecko) Chrome/52.0 Mobile "
++                         "Safari/537.36 Edge/15.0",
++            "platform": "Win32",
++            "maxTouchPoints": 5,
++        },
++        "Windows Phone",
++        False,
++    ),
++    (
++        "Chrome OS",
++        {
++            "userAgent": "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) "
++                         "AppleWebKit/537.36 (KHTML, like Gecko) "
++                         "Chrome/120.0 Safari/537.36",
++            "platform": "Linux x86_64",
++            "maxTouchPoints": 0,
++        },
++        "Chrome OS",
++        False,
++    ),
++]
++
++NODE_HARNESS = """
++const fs = require('fs');
++const vm = require('vm');
++
++const source = fs.readFileSync(process.argv[2], 'utf8');
++const devices = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
++
++const results = devices.map((device) => {
++  const sandbox = {navigator: device.navigator};
++  vm.createContext(sandbox);
++  vm.runInContext(source, sandbox);
++  return {
++    name: device.name,
++    os: sandbox.getOperatingSystem(),
++    popup: sandbox.supportsPopup(),
++  };
++});
++
++console.log(JSON.stringify(results));
++"""
++
++
++@pytest.fixture(scope="module")
++def context():
++    return config_section_map(CONFIG_PATH, "context")
++
++
++def test_pages_render_with_shipped_config(context):
++    for page in ("index.html", "login.html", "fail.html"):
++        with open(os.path.join(HTML_DIR, page), encoding="utf-8") as page_file:
++            tornado.template.Template(page_file.read()).generate(**context)
++
++
++def test_all_placeholders_have_config_values(context):
++    for root, _, files in os.walk(HTML_DIR):
++        for filename in files:
++            if not filename.endswith((".html", ".js")):
++                continue
++            path = os.path.join(root, filename)
++            with open(path, encoding="utf-8") as page_file:
++                used = set(PLACEHOLDER.findall(page_file.read()))
++            missing = used - set(context)
++            assert not missing, "{} uses undefined placeholders: {}".format(
++                filename, sorted(missing))
++
++
++@pytest.mark.skipif(NODE is None, reason="node is not installed")
++def test_popup_only_supported_on_desktop_oses(tmp_path):
++    platform_js = os.path.join(HTML_DIR, "static", "js", "platform.js")
++    harness = tmp_path / "harness.js"
++    devices = tmp_path / "devices.json"
++    harness.write_text(NODE_HARNESS, encoding="utf-8")
++    devices.write_text(json.dumps([
++        {"name": name, "navigator": navigator}
++        for name, navigator, _, _ in DEVICES
++    ]), encoding="utf-8")
++
++    output = subprocess.check_output(
++        [NODE, str(harness), platform_js, str(devices)], text=True)
++    results = json.loads(output)
++
++    expected = [
++        {"name": name, "os": operating_system, "popup": popup}
++        for name, _, operating_system, popup in DEVICES
++    ]
++    assert results == expected
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/index.html b/wifiphisher/data/phishing-pages/oauth-login/html/index.html
+index edbcc5ad..0c600020 100644
+--- a/wifiphisher/data/phishing-pages/oauth-login/html/index.html
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/index.html
+@@ -10,6 +10,7 @@
+ -->
+ 
+   <meta charset="UTF-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>{{ organization }} Wi-Fi Service</title>
+   <link rel="stylesheet" href="static/css/reset.css">
+   <link rel='stylesheet prefetch' href='static/css/roboto.css'>
+@@ -17,6 +18,7 @@
+   <link rel="stylesheet" href="static/css/style.css">
+   <script src='static/js/jquery.min.js'></script>
+   <script src="static/js/index.js"></script>
++  <script src="static/js/platform.js"></script>
+ </head>
+ 
+ <style>
+@@ -46,50 +48,16 @@
+ </style>
+ 
+ <script>
++/* If the popup is enabled and the visitor is on a desktop OS, send them to
++   the page that imitates the OAuth window. Everyone else keeps this form. */
+ function oauth_popup() {
+-  var popup_enabled = {{ popup }};
+-  if (popup_enabled === true) {
+-    detect_os();
+-  }
+-  else {
+-    return false;
++  var popup_enabled = "{{ popup }}".toLowerCase() === "true";
++  if (popup_enabled && supportsPopup()) {
++    window.location = 'login.html';
+   }
+ }
+ </script>
+ 
+-
+-
+-<script>
+-/* If the popup value has been set to true then this script will do a OS discovery to the connected user browser and if he's OS is compatible with the JS popup then he will be redirected to the login page but if he's not then he will stay on this Oauth login page (the default one). */
+-function detect_os() {
+-
+-var OSName="Unknown OS";
+-if (navigator.appVersion.indexOf("Win")!=-1) OSName="Windows";
+-if (navigator.appVersion.indexOf("Mac")!=-1) OSName="MacOS";
+-if (navigator.appVersion.indexOf("X11")!=-1) OSName="UNIX";
+-if (navigator.appVersion.indexOf("Linux")!=-1) OSName="Linux";
+-
+-
+-
+-if (OSName == "Windows") {
+-window.location='login.html';
+-    };
+-if (OSName == "MacOS") {
+-window.location='login.html';
+-    };
+-
+-
+-if (OSName == "Linux") {
+-return false;
+-    };
+-
+-if (OSName == "UNIX") {
+-return false;
+-    };
+-}
+-
+-</script>
+-
+ <body onload="oauth_popup()">
+   <!-- Form Mixin-->
+   <!-- Input Mixin-->
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/login.html b/wifiphisher/data/phishing-pages/oauth-login/html/login.html
+index a13fd5d4..cb8db445 100644
+--- a/wifiphisher/data/phishing-pages/oauth-login/html/login.html
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/login.html
+@@ -11,12 +11,14 @@
+ 
+ 
+   <title>{{ organization }} Wi-Fi Service</title>
++  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="static/css/reset.css">
+   <link rel='stylesheet prefetch' href='static/css/roboto.css'>
+   <link rel='stylesheet prefetch' href='static/css/font-awesome.min.css'>
+   <link rel="stylesheet" href="static/css/style.css">
+   <script src='static/js/jquery.min.js'></script>
+   <script src="static/js/index.js"></script>
++  <script src="static/js/platform.js"></script>
+   <script src="static/js/jsframe.js"></script>
+ </head>
+ 
+@@ -133,30 +135,20 @@
+ </style>
+ 
+ <script>
+-/*This JS script will Detect the connected user OS and show its corresponding popup login */
++/* Opens the imitated OAuth window. Mobile visitors, and installations where
++   the popup is disabled, are sent back to the plain login form. */
+ function detect_os() {
+-
+-var OSName="Unknown OS";
+-if (navigator.appVersion.indexOf("Win")!=-1) OSName="Windows";
+-if (navigator.appVersion.indexOf("Mac")!=-1) OSName="MacOS";
+-if (navigator.appVersion.indexOf("X11")!=-1) OSName="UNIX";
+-if (navigator.appVersion.indexOf("Linux")!=-1) OSName="Linux";
+-
+-if (OSName == "Windows") {
++  var popup_enabled = "{{ popup }}".toLowerCase();
++  if (popup_enabled !== "true" || !supportsPopup()) {
++    window.location = 'index.html';
++    return;
++  }
++  if (getOperatingSystem() === "Windows") {
+     windows_popup();
+-    };
+-if (OSName == "MacOS") {
++  }
++  else {
+     macos_popup();
+-    };
+-
+-
+-if (OSName == "Linux") {
+-    window.location='index.html';
+-    };
+-
+-if (OSName == "UNIX") {
+-    window.location='index.html';
+-    };
++  }
+ }
+ 
+ </script>
+diff --git a/wifiphisher/data/phishing-pages/oauth-login/html/static/js/platform.js b/wifiphisher/data/phishing-pages/oauth-login/html/static/js/platform.js
+new file mode 100644
+index 00000000..06f5b638
+--- /dev/null
++++ b/wifiphisher/data/phishing-pages/oauth-login/html/static/js/platform.js
+@@ -0,0 +1,51 @@
++/*
++ * Platform detection shared by index.html and login.html.
++ *
++ * The OAuth window is an HTML imitation of a desktop browser window, so it
++ * only makes sense on desktop operating systems. Mobile browsers (including
++ * iPadOS, which reports itself as a desktop "Macintosh") get the plain login
++ * form instead.
++ */
++
++/* Returns the name of the operating system running the browser. */
++function getOperatingSystem() {
++  var userAgent = navigator.userAgent || "";
++  var platform = navigator.platform || "";
++
++  // iPadOS 13+ and iPads in desktop mode identify themselves as "MacIntel",
++  // so the touch points are the only way to tell them apart from a Mac.
++  var isIPadOrIPhone = /iPad|iPhone|iPod/.test(userAgent) ||
++    (platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1);
++  if (isIPadOrIPhone) {
++    return "iOS";
++  }
++  if (/Windows Phone/i.test(userAgent)) {
++    return "Windows Phone";
++  }
++  if (/Android/i.test(userAgent)) {
++    return "Android";
++  }
++  if (/Win/i.test(platform) || /Windows/i.test(userAgent)) {
++    return "Windows";
++  }
++  if (/Mac/i.test(platform) || /Macintosh/i.test(userAgent)) {
++    return "macOS";
++  }
++  // Chrome OS also sends a "Linux" platform string, so check it first.
++  if (/CrOS/.test(userAgent)) {
++    return "Chrome OS";
++  }
++  if (/Linux/i.test(platform) || /Linux/i.test(userAgent)) {
++    return "Linux";
++  }
++  if (/X11/i.test(platform)) {
++    return "UNIX";
++  }
++  return "Unknown";
++}
++
++/* Returns true when the visitor's browser can show the imitated OAuth window. */
++function supportsPopup() {
++  var operatingSystem = getOperatingSystem();
++  return operatingSystem === "Windows" || operatingSystem === "macOS";
++}

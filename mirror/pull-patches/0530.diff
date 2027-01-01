@@ -1,0 +1,17 @@
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index c89cb291..79618a49 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -61,11 +61,7 @@ def parse_args():
+               "Example: -iI ppp0"
+               )
+     )
+-    parser.add_argument(
+-        "-t",
+-        "--timeinterval",
+-        help=("Choose the time interval between DEAUTH packets being sent")
+-    )
++
+     parser.add_argument(
+         "-dP",
+         "--deauthpackets",

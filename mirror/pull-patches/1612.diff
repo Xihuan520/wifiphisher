@@ -1,0 +1,117 @@
+diff --git a/.github/workflows/generator-generic-ossf-slsa3-publish.yml b/.github/workflows/generator-generic-ossf-slsa3-publish.yml
+new file mode 100644
+index 00000000..a36e782c
+--- /dev/null
++++ b/.github/workflows/generator-generic-ossf-slsa3-publish.yml
+@@ -0,0 +1,66 @@
++# This workflow uses actions that are not certified by GitHub.
++# They are provided by a third-party and are governed by
++# separate terms of service, privacy policy, and support
++# documentation.
++
++# This workflow lets you generate SLSA provenance file for your project.
++# The generation satisfies level 3 for the provenance requirements - see https://slsa.dev/spec/v0.1/requirements
++# The project is an initiative of the OpenSSF (openssf.org) and is developed at
++# https://github.com/slsa-framework/slsa-github-generator.
++# The provenance file can be verified using https://github.com/slsa-framework/slsa-verifier.
++# For more information about SLSA and how it improves the supply-chain, visit slsa.dev.
++
++name: SLSA generic generator
++on:
++  workflow_dispatch:
++  release:
++    types: [created]
++
++jobs:
++  build:
++    runs-on: ubuntu-latest
++    outputs:
++      digests: ${{ steps.hash.outputs.digests }}
++
++    steps:
++      - uses: actions/checkout@v3
++
++      # ========================================================
++      #
++      # Step 1: Build your artifacts.
++      #
++      # ========================================================
++      - name: Build artifacts
++        run: |
++            # These are some amazing artifacts.
++            echo "artifact1" > artifact1
++            echo "artifact2" > artifact2
++
++      # ========================================================
++      #
++      # Step 2: Add a step to generate the provenance subjects
++      #         as shown below. Update the sha256 sum arguments
++      #         to include all binaries that you generate
++      #         provenance for.
++      #
++      # ========================================================
++      - name: Generate subject for provenance
++        id: hash
++        run: |
++          set -euo pipefail
++
++          # List the artifacts the provenance will refer to.
++          files=$(ls artifact*)
++          # Generate the subjects (base64 encoded).
++          echo "hashes=$(sha256sum $files | base64 -w0)" >> "${GITHUB_OUTPUT}"
++
++  provenance:
++    needs: [build]
++    permissions:
++      actions: read   # To read the workflow path.
++      id-token: write # To sign the provenance.
++      contents: write # To add assets to a release.
++    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v1.4.0
++    with:
++      base64-subjects: "${{ needs.build.outputs.digests }}"
++      upload-assets: true # Optional: Upload to a new release
+diff --git a/.github/workflows/python-app.yml b/.github/workflows/python-app.yml
+new file mode 100644
+index 00000000..7f453c08
+--- /dev/null
++++ b/.github/workflows/python-app.yml
+@@ -0,0 +1,39 @@
++# This workflow will install Python dependencies, run tests and lint with a single version of Python
++# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
++
++name: Python application
++
++on:
++  push:
++    branches: [ "master" ]
++  pull_request:
++    branches: [ "master" ]
++
++permissions:
++  contents: read
++
++jobs:
++  build:
++
++    runs-on: ubuntu-latest
++
++    steps:
++    - uses: actions/checkout@v3
++    - name: Set up Python 3.10
++      uses: actions/setup-python@v3
++      with:
++        python-version: "3.10"
++    - name: Install dependencies
++      run: |
++        python -m pip install --upgrade pip
++        pip install flake8 pytest
++        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
++    - name: Lint with flake8
++      run: |
++        # stop the build if there are Python syntax errors or undefined names
++        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
++        # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
++        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
++    - name: Test with pytest
++      run: |
++        pytest

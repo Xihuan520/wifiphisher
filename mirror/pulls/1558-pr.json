@@ -74,7 +74,86 @@
     "state_reason": null
   },
   "comments": [],
-  "timeline": [],
+  "timeline": [
+    {
+      "sha": "bb2b81a96aadcd7b04b5b341650b73be1722780c",
+      "node_id": "C_kwDOAXXT5toAKGJiMmI4MWE5NmFhZGNkN2IwNGI1YjM0MTY1MGI3M2JlMTcyMjc4MGM",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/bb2b81a96aadcd7b04b5b341650b73be1722780c",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/bb2b81a96aadcd7b04b5b341650b73be1722780c",
+      "author": {
+        "name": "LGTM Migrator",
+        "email": "lgtm-migrator@users.noreply.github.com",
+        "date": "2022-11-09T00:50:31Z"
+      },
+      "committer": {
+        "name": "LGTM Migrator",
+        "email": "lgtm-migrator@users.noreply.github.com",
+        "date": "2022-11-09T00:50:31Z"
+      },
+      "tree": {
+        "sha": "cb89573abd755f7e0ee299715cefdebea5ac6a3d",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/cb89573abd755f7e0ee299715cefdebea5ac6a3d"
+      },
+      "message": "Add CodeQL workflow for GitHub code scanning",
+      "parents": [
+        {
+          "sha": "b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b20bc7461e3f53a74a38edcd03d71438b5ff5369"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niQIzBAABCgAdFiEEN2hSzacgJKsHkelJuhMEgRiqbXUFAmNq+VcACgkQuhMEgRiq\nbXUJXA//RnL/eUV8yLP7UreZot46N/MqSZZfKjMoNRFgNQ0FWpEtZ1PyfbSaLmU9\nBfy/e6fHXIJLhhFR0rwcqNtTaNfdhC4sbijer9GE7nprWlK6r8id+gsEhXaxIWYP\nxImZel0vMLn34iHJMiC4pXfsFxseRqbd0tLV93ZI6uJbycJJcSZ8VaIjZVUewRZr\nVHl0Vdv7S+6Bg3S9NybC7YD5HZ7rOHeHp/AZesiCCoBU5eBLA/vEdh9Oo41/fdKx\nITkngtPa09a/qHS44jCyXKPszGInyCaQ4eiQc/QKH4U3Q/nHOolVd6sCiF4m+ZT3\nNGO4zgvwjZ4mYhI8DFDt2EH19iJWnvubc/ZnK6rwieuOqt3To2XvYhJrd1LQTYWw\nZi1/cOlRmvp7hQ+IHypNb+fJ1/ZKwLJmv9WGygAmeopJbl2V9nxUxwg0Ax2/+eaa\nejtePtfYm3E0dk2lH2CUYNMxSaSBawMsrnGsoWeCq6bfCi8XdD8GjNZpqltKFRZT\n44VINU+suDwXtE+9Y+SyKl3fj55AP3TuvNXusEnjYGkX/Gd7bIhXBvzqHz92b2gP\njvXeYKolGKGm9vDR1szPMIv3LapcimQAZJvqyECYPyqrsi29tpl7r7lGgtdpUxus\nmn0kdEzkB3RlRG2Bo3+u/Uzf58kHbXZ7w78lRToRrnrJMrPd7gA=\n=IqH9\n-----END PGP SIGNATURE-----",
+        "payload": "tree cb89573abd755f7e0ee299715cefdebea5ac6a3d\nparent b20bc7461e3f53a74a38edcd03d71438b5ff5369\nauthor LGTM Migrator <lgtm-migrator@users.noreply.github.com> 1667955031 +0000\ncommitter LGTM Migrator <lgtm-migrator@users.noreply.github.com> 1667955031 +0000\n\nAdd CodeQL workflow for GitHub code scanning\n",
+        "verified_at": "2024-11-12T17:57:43Z"
+      },
+      "event": "committed"
+    },
+    {
+      "id": 3059539826,
+      "node_id": "PRR_kwDOAXXT5s62XN9y",
+      "user": {
+        "login": "dejefwi",
+        "id": 223096374,
+        "node_id": "U_kgDODUwuNg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/223096374?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/dejefwi",
+        "html_url": "https://github.com/dejefwi",
+        "followers_url": "https://api.github.com/users/dejefwi/followers",
+        "following_url": "https://api.github.com/users/dejefwi/following{/other_user}",
+        "gists_url": "https://api.github.com/users/dejefwi/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/dejefwi/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/dejefwi/subscriptions",
+        "organizations_url": "https://api.github.com/users/dejefwi/orgs",
+        "repos_url": "https://api.github.com/users/dejefwi/repos",
+        "events_url": "https://api.github.com/users/dejefwi/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/dejefwi/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "commit_id": "bb2b81a96aadcd7b04b5b341650b73be1722780c",
+      "state": "approved",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1558#pullrequestreview-3059539826",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1558",
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/1558#pullrequestreview-3059539826"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1558"
+        }
+      },
+      "submitted_at": "2025-07-27T13:39:21Z",
+      "updated_at": "2025-07-27T13:39:21Z",
+      "author_association": "NONE",
+      "event": "reviewed"
+    }
+  ],
   "pull": {
     "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1558",
     "id": 1115256893,
@@ -449,8 +528,134 @@
     "deletions": 0,
     "changed_files": 1
   },
-  "reviews": [],
+  "reviews": [
+    {
+      "id": 3059539826,
+      "node_id": "PRR_kwDOAXXT5s62XN9y",
+      "user": {
+        "login": "dejefwi",
+        "id": 223096374,
+        "node_id": "U_kgDODUwuNg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/223096374?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/dejefwi",
+        "html_url": "https://github.com/dejefwi",
+        "followers_url": "https://api.github.com/users/dejefwi/followers",
+        "following_url": "https://api.github.com/users/dejefwi/following{/other_user}",
+        "gists_url": "https://api.github.com/users/dejefwi/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/dejefwi/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/dejefwi/subscriptions",
+        "organizations_url": "https://api.github.com/users/dejefwi/orgs",
+        "repos_url": "https://api.github.com/users/dejefwi/repos",
+        "events_url": "https://api.github.com/users/dejefwi/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/dejefwi/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "APPROVED",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1558#pullrequestreview-3059539826",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1558",
+      "author_association": "NONE",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/1558#pullrequestreview-3059539826"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1558"
+        }
+      },
+      "submitted_at": "2025-07-27T13:39:21Z",
+      "commit_id": "bb2b81a96aadcd7b04b5b341650b73be1722780c"
+    }
+  ],
   "review_comments": [],
   "files": [],
-  "commits": []
+  "commits": [
+    {
+      "sha": "bb2b81a96aadcd7b04b5b341650b73be1722780c",
+      "node_id": "C_kwDOIZf95NoAKGJiMmI4MWE5NmFhZGNkN2IwNGI1YjM0MTY1MGI3M2JlMTcyMjc4MGM",
+      "commit": {
+        "author": {
+          "name": "LGTM Migrator",
+          "email": "lgtm-migrator@users.noreply.github.com",
+          "date": "2022-11-09T00:50:31Z"
+        },
+        "committer": {
+          "name": "LGTM Migrator",
+          "email": "lgtm-migrator@users.noreply.github.com",
+          "date": "2022-11-09T00:50:31Z"
+        },
+        "message": "Add CodeQL workflow for GitHub code scanning",
+        "tree": {
+          "sha": "cb89573abd755f7e0ee299715cefdebea5ac6a3d",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/cb89573abd755f7e0ee299715cefdebea5ac6a3d"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/bb2b81a96aadcd7b04b5b341650b73be1722780c",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\niQIzBAABCgAdFiEEN2hSzacgJKsHkelJuhMEgRiqbXUFAmNq+VcACgkQuhMEgRiq\nbXUJXA//RnL/eUV8yLP7UreZot46N/MqSZZfKjMoNRFgNQ0FWpEtZ1PyfbSaLmU9\nBfy/e6fHXIJLhhFR0rwcqNtTaNfdhC4sbijer9GE7nprWlK6r8id+gsEhXaxIWYP\nxImZel0vMLn34iHJMiC4pXfsFxseRqbd0tLV93ZI6uJbycJJcSZ8VaIjZVUewRZr\nVHl0Vdv7S+6Bg3S9NybC7YD5HZ7rOHeHp/AZesiCCoBU5eBLA/vEdh9Oo41/fdKx\nITkngtPa09a/qHS44jCyXKPszGInyCaQ4eiQc/QKH4U3Q/nHOolVd6sCiF4m+ZT3\nNGO4zgvwjZ4mYhI8DFDt2EH19iJWnvubc/ZnK6rwieuOqt3To2XvYhJrd1LQTYWw\nZi1/cOlRmvp7hQ+IHypNb+fJ1/ZKwLJmv9WGygAmeopJbl2V9nxUxwg0Ax2/+eaa\nejtePtfYm3E0dk2lH2CUYNMxSaSBawMsrnGsoWeCq6bfCi8XdD8GjNZpqltKFRZT\n44VINU+suDwXtE+9Y+SyKl3fj55AP3TuvNXusEnjYGkX/Gd7bIhXBvzqHz92b2gP\njvXeYKolGKGm9vDR1szPMIv3LapcimQAZJvqyECYPyqrsi29tpl7r7lGgtdpUxus\nmn0kdEzkB3RlRG2Bo3+u/Uzf58kHbXZ7w78lRToRrnrJMrPd7gA=\n=IqH9\n-----END PGP SIGNATURE-----",
+          "payload": "tree cb89573abd755f7e0ee299715cefdebea5ac6a3d\nparent b20bc7461e3f53a74a38edcd03d71438b5ff5369\nauthor LGTM Migrator <lgtm-migrator@users.noreply.github.com> 1667955031 +0000\ncommitter LGTM Migrator <lgtm-migrator@users.noreply.github.com> 1667955031 +0000\n\nAdd CodeQL workflow for GitHub code scanning\n",
+          "verified_at": "2024-11-12T17:57:43Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/bb2b81a96aadcd7b04b5b341650b73be1722780c",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/bb2b81a96aadcd7b04b5b341650b73be1722780c",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/bb2b81a96aadcd7b04b5b341650b73be1722780c/comments",
+      "author": {
+        "login": "lgtm-migrator",
+        "id": 116650770,
+        "node_id": "U_kgDOBvPzEg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/116650770?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/lgtm-migrator",
+        "html_url": "https://github.com/lgtm-migrator",
+        "followers_url": "https://api.github.com/users/lgtm-migrator/followers",
+        "following_url": "https://api.github.com/users/lgtm-migrator/following{/other_user}",
+        "gists_url": "https://api.github.com/users/lgtm-migrator/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/lgtm-migrator/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/lgtm-migrator/subscriptions",
+        "organizations_url": "https://api.github.com/users/lgtm-migrator/orgs",
+        "repos_url": "https://api.github.com/users/lgtm-migrator/repos",
+        "events_url": "https://api.github.com/users/lgtm-migrator/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/lgtm-migrator/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "lgtm-migrator",
+        "id": 116650770,
+        "node_id": "U_kgDOBvPzEg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/116650770?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/lgtm-migrator",
+        "html_url": "https://github.com/lgtm-migrator",
+        "followers_url": "https://api.github.com/users/lgtm-migrator/followers",
+        "following_url": "https://api.github.com/users/lgtm-migrator/following{/other_user}",
+        "gists_url": "https://api.github.com/users/lgtm-migrator/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/lgtm-migrator/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/lgtm-migrator/subscriptions",
+        "organizations_url": "https://api.github.com/users/lgtm-migrator/orgs",
+        "repos_url": "https://api.github.com/users/lgtm-migrator/repos",
+        "events_url": "https://api.github.com/users/lgtm-migrator/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/lgtm-migrator/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b20bc7461e3f53a74a38edcd03d71438b5ff5369",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b20bc7461e3f53a74a38edcd03d71438b5ff5369"
+        }
+      ]
+    }
+  ]
 }

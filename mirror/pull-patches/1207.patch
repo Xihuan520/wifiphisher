@@ -1,0 +1,605 @@
+From 9a0d01eef803318b73b7a7a6af0c5bb3793c8136 Mon Sep 17 00:00:00 2001
+From: cclauss <cclauss@me.com>
+Date: Sun, 10 Nov 2019 08:51:53 +0100
+Subject: [PATCH] Sort the Python imports: isort -rc .
+
+---
+ bin/wifiphisher                            |  6 ++--
+ setup.py                                   |  7 ++--
+ tests/__init__.py                          |  1 -
+ tests/test_deauth.py                       |  5 +--
+ tests/test_extensions.py                   | 13 +++----
+ tests/test_interfaces.py                   |  8 +++--
+ tests/test_lure10.py                       |  7 ++--
+ tests/test_victims.py                      |  6 ++--
+ wifiphisher/common/accesspoint.py          |  8 +++--
+ wifiphisher/common/extensions.py           |  9 ++---
+ wifiphisher/common/firewall.py             |  3 +-
+ wifiphisher/common/interfaces.py           |  7 ++--
+ wifiphisher/common/opmode.py               |  9 ++---
+ wifiphisher/common/phishinghttp.py         | 11 +++---
+ wifiphisher/common/phishingpage.py         |  3 +-
+ wifiphisher/common/recon.py                | 11 +++---
+ wifiphisher/common/tui.py                  |  9 ++---
+ wifiphisher/common/uimethods.py            |  3 +-
+ wifiphisher/common/utilities.py            |  4 ++-
+ wifiphisher/common/victim.py               |  3 +-
+ wifiphisher/extensions/deauth.py           |  1 +
+ wifiphisher/extensions/handshakeverify.py  | 10 +++---
+ wifiphisher/extensions/knownbeacons.py     |  3 +-
+ wifiphisher/extensions/lure10.py           |  3 +-
+ wifiphisher/extensions/roguehostapdinfo.py |  1 +
+ wifiphisher/extensions/wpspbc.py           |  5 +--
+ wifiphisher/pywifiphisher.py               | 40 ++++++++++++----------
+ 27 files changed, 112 insertions(+), 84 deletions(-)
+
+diff --git a/bin/wifiphisher b/bin/wifiphisher
+index ecb85a6f..35f65538 100755
+--- a/bin/wifiphisher
++++ b/bin/wifiphisher
+@@ -1,10 +1,11 @@
+ #!/usr/bin/env python2
+ # -*- coding: utf-8 -*-
+ 
+-import sys
+-import os
+ import logging
++import os
++import sys
+ 
++from wifiphisher.pywifiphisher import run
+ 
+ root_logger = logging.getLogger()
+ root_logger.addHandler(logging.NullHandler())
+@@ -13,5 +14,4 @@ dir_of_executable = os.path.dirname(__file__)
+ path_to_project_root = os.path.abspath(os.path.join(dir_of_executable, '..'))
+ sys.path.insert(0, path_to_project_root)
+ os.chdir(path_to_project_root)
+-from wifiphisher.pywifiphisher import run
+ run()
+diff --git a/setup.py b/setup.py
+index fce6816c..9344dea7 100644
+--- a/setup.py
++++ b/setup.py
+@@ -10,9 +10,12 @@
+ """
+ 
+ from __future__ import print_function
+-import sys
++
+ import os
+-from setuptools import setup, find_packages, Command
++import sys
++
++from setuptools import Command, find_packages, setup
++
+ import wifiphisher.common.constants as constants
+ 
+ try:
+diff --git a/tests/__init__.py b/tests/__init__.py
+index 8d1c8b69..e69de29b 100644
+--- a/tests/__init__.py
++++ b/tests/__init__.py
+@@ -1 +0,0 @@
+- 
+diff --git a/tests/test_deauth.py b/tests/test_deauth.py
+index 59df605d..f7148301 100644
+--- a/tests/test_deauth.py
++++ b/tests/test_deauth.py
+@@ -1,12 +1,13 @@
+ # pylint: skip-file
+ """ This module tests the deauth module in extensions """
+ import collections
+-from collections import defaultdict
+ import unittest
++from collections import defaultdict
++
+ import mock
+ import scapy.layers.dot11 as dot11
+-import wifiphisher.extensions.deauth as deauth
+ import wifiphisher.common.constants as constants
++import wifiphisher.extensions.deauth as deauth
+ 
+ 
+ class TestDeauth(unittest.TestCase):
+diff --git a/tests/test_extensions.py b/tests/test_extensions.py
+index d654a87a..2ed40dd7 100644
+--- a/tests/test_extensions.py
++++ b/tests/test_extensions.py
+@@ -2,21 +2,22 @@
+ Unit tests for Extension Manager
+ """
+ 
+-import sys
+ import os
++import shutil
++import sys
+ import unittest
++
+ import mock
+-import shutil
++import scapy.layers.dot11 as dot11
++import wifiphisher.common.constants as constants
++import wifiphisher.common.extensions as extensions
++import wifiphisher.common.interfaces as interfaces
+ 
+ dir_of_executable = os.path.dirname(__file__)
+ path_to_project_root = os.path.abspath(os.path.join(dir_of_executable, '..'))
+ sys.path.insert(0, path_to_project_root)
+ os.chdir(path_to_project_root)
+ 
+-import wifiphisher.common.interfaces as interfaces
+-import wifiphisher.common.extensions as extensions
+-import wifiphisher.common.constants as constants
+-import scapy.layers.dot11 as dot11
+ 
+ CONTENTS_EXTENSION_1 = """
+ import os
+diff --git a/tests/test_interfaces.py b/tests/test_interfaces.py
+index 708d9ee8..941946eb 100644
+--- a/tests/test_interfaces.py
++++ b/tests/test_interfaces.py
+@@ -2,11 +2,13 @@
+ """ This module tests the interface module """
+ 
+ import unittest
++
++import pytest
++
+ import mock
+-import wifiphisher.common.interfaces as interfaces
+-import wifiphisher.common.constants as constants
+ import pyric
+-import pytest
++import wifiphisher.common.constants as constants
++import wifiphisher.common.interfaces as interfaces
+ 
+ pytestmark = pytest.mark.skip('Skipping for now.')
+ 
+diff --git a/tests/test_lure10.py b/tests/test_lure10.py
+index a86e751e..362b6f42 100644
+--- a/tests/test_lure10.py
++++ b/tests/test_lure10.py
+@@ -1,12 +1,13 @@
+ """ This module tests the interface module """
+ 
+-import io
+ import collections
+-from collections import defaultdict
++import io
+ import unittest
++from collections import defaultdict
++
+ import mock
+-import wifiphisher.extensions.lure10 as lure10
+ import wifiphisher.common.constants as constants
++import wifiphisher.extensions.lure10 as lure10
+ 
+ 
+ class TestLure10(unittest.TestCase):
+diff --git a/tests/test_victims.py b/tests/test_victims.py
+index 58517ec2..eb57cdd4 100644
+--- a/tests/test_victims.py
++++ b/tests/test_victims.py
+@@ -1,13 +1,15 @@
+ """This module tests the victims class."""
+ 
+-import sys
+ import os
++import sys
+ import unittest
++
++import wifiphisher.common.victim as victim
++
+ dir_of_executable = os.path.dirname(__file__)
+ path_to_project_root = os.path.abspath(os.path.join(dir_of_executable, '..'))
+ sys.path.insert(0, path_to_project_root)
+ os.chdir(path_to_project_root)
+-import wifiphisher.common.victim as victim
+ 
+ 
+ class TestVictim(unittest.TestCase):
+diff --git a/wifiphisher/common/accesspoint.py b/wifiphisher/common/accesspoint.py
+index 6dbb5b45..eff490cc 100644
+--- a/wifiphisher/common/accesspoint.py
++++ b/wifiphisher/common/accesspoint.py
+@@ -2,13 +2,15 @@
+ 
+ from __future__ import (absolute_import, division, print_function,
+                         unicode_literals)
++
+ import os
+-import time
+ import subprocess
++import time
+ from subprocess import check_output
+-import wifiphisher.common.constants as constants
+-import roguehostapd.config.hostapdconfig as hostapdconfig
++
+ import roguehostapd.apctrl as apctrl
++import roguehostapd.config.hostapdconfig as hostapdconfig
++import wifiphisher.common.constants as constants
+ import wifiphisher.common.victim as victim
+ 
+ 
+diff --git a/wifiphisher/common/extensions.py b/wifiphisher/common/extensions.py
+index 75e32b55..8e9ed98f 100644
+--- a/wifiphisher/common/extensions.py
++++ b/wifiphisher/common/extensions.py
+@@ -2,14 +2,15 @@
+ All logic regarding extensions management
+ """
+ 
+-import time
++import collections
+ import importlib
+-import threading
+ import logging
+-import collections
++import threading
++import time
+ from collections import defaultdict
+-import scapy.layers.dot11 as dot11
++
+ import scapy.arch.linux as linux
++import scapy.layers.dot11 as dot11
+ import wifiphisher.common.constants as constants
+ import wifiphisher.common.globals as universal
+ import wifiphisher.extensions.deauth as deauth_extension
+diff --git a/wifiphisher/common/firewall.py b/wifiphisher/common/firewall.py
+index 1f039e69..6db9307c 100644
+--- a/wifiphisher/common/firewall.py
++++ b/wifiphisher/common/firewall.py
+@@ -2,7 +2,8 @@
+ 
+ from __future__ import (absolute_import, division, print_function,
+                         unicode_literals)
+-from wifiphisher.common.constants import (NETWORK_GW_IP, SSL_PORT, PORT)
++
++from wifiphisher.common.constants import NETWORK_GW_IP, PORT, SSL_PORT
+ from wifiphisher.common.utilities import execute_commands
+ 
+ 
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 99ebc294..6897bbaa 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -5,12 +5,11 @@
+ the program
+ """
+ 
++import logging
+ import random
+ from collections import defaultdict
+-from subprocess import check_output
+-from subprocess import Popen
+-from subprocess import PIPE
+-import logging
++from subprocess import PIPE, Popen, check_output
++
+ import pyric
+ import pyric.pyw as pyw
+ import wifiphisher.common.constants as constants
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index 71bb765f..eb535df6 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -4,13 +4,14 @@
+ The opmode is defined based on the user's arguments and the available
+ resources of the host system
+ """
+-import sys
+-import os
+-import logging
+ import argparse
++import logging
++import os
++import sys
++
+ import pyric
+-import wifiphisher.common.interfaces as interfaces
+ import wifiphisher.common.constants as constants
++import wifiphisher.common.interfaces as interfaces
+ import wifiphisher.extensions.handshakeverify as handshakeverify
+ 
+ logger = logging.getLogger(__name__)
+diff --git a/wifiphisher/common/phishinghttp.py b/wifiphisher/common/phishinghttp.py
+index 10f66da6..e1255293 100644
+--- a/wifiphisher/common/phishinghttp.py
++++ b/wifiphisher/common/phishinghttp.py
+@@ -1,16 +1,17 @@
+ import datetime
+-import logging
+ import json
++import logging
++import os.path
+ import re
+ import time
+-from tornado.escape import json_decode
++
+ import tornado.ioloop
+ import tornado.web
+-import os.path
+-import wifiphisher.common.uimethods as uimethods
+-import wifiphisher.common.extensions as extensions
+ import wifiphisher.common.constants as constants
++import wifiphisher.common.extensions as extensions
++import wifiphisher.common.uimethods as uimethods
+ import wifiphisher.common.victim as victim
++from tornado.escape import json_decode
+ 
+ hn = logging.NullHandler()
+ hn.setLevel(logging.DEBUG)
+diff --git a/wifiphisher/common/phishingpage.py b/wifiphisher/common/phishingpage.py
+index d901b7de..6834da2c 100644
+--- a/wifiphisher/common/phishingpage.py
++++ b/wifiphisher/common/phishingpage.py
+@@ -4,9 +4,10 @@
+ """
+ from __future__ import print_function
+ 
+-import os
+ import ConfigParser
++import os
+ from shutil import copyfile
++
+ import wifiphisher.common.constants as constants
+ 
+ 
+diff --git a/wifiphisher/common/recon.py b/wifiphisher/common/recon.py
+index fa44c280..0c9d27db 100644
+--- a/wifiphisher/common/recon.py
++++ b/wifiphisher/common/recon.py
+@@ -1,13 +1,14 @@
+ """Handles all reconnaissance operations."""
+ 
+-from __future__ import (absolute_import, division, print_function)
+-from threading import Thread
+-from time import (strftime, sleep)
++from __future__ import absolute_import, division, print_function
++
+ from logging import getLogger
++from threading import Thread
++from time import sleep, strftime
++
+ import scapy.layers.dot11 as dot11
+ import wifiphisher.common.globals as universal
+-from wifiphisher.common.constants import (NON_CLIENT_ADDRESSES,
+-                                          LOCS_DIR)
++from wifiphisher.common.constants import LOCS_DIR, NON_CLIENT_ADDRESSES
+ 
+ LOGGER = getLogger(__name__)
+ 
+diff --git a/wifiphisher/common/tui.py b/wifiphisher/common/tui.py
+index 8110c2ef..61f94d26 100644
+--- a/wifiphisher/common/tui.py
++++ b/wifiphisher/common/tui.py
+@@ -3,17 +3,18 @@
+ template selection and the main window
+ """
+ 
++import curses
+ import os
+-import time
+ import re
++import time
+ from collections import namedtuple
+ from subprocess import check_output
+-import curses
++
++import wifiphisher.common.accesspoint as accesspoint
+ import wifiphisher.common.constants as constants
+-import wifiphisher.common.recon as recon
+ import wifiphisher.common.phishingpage as phishingpage
++import wifiphisher.common.recon as recon
+ import wifiphisher.common.victim as victim
+-import wifiphisher.common.accesspoint as accesspoint
+ 
+ # information for the main terminal
+ MainInfo = namedtuple("MainInfo", constants.MAIN_TUI_ATTRS)
+diff --git a/wifiphisher/common/uimethods.py b/wifiphisher/common/uimethods.py
+index 0df83ef4..a6aa946f 100644
+--- a/wifiphisher/common/uimethods.py
++++ b/wifiphisher/common/uimethods.py
+@@ -1,7 +1,8 @@
+-import constants
+ import importlib
+ from functools import wraps
+ 
++import constants
++
+ 
+ def uimethod(func):
+     def _decorator(data, *args, **kwargs):
+diff --git a/wifiphisher/common/utilities.py b/wifiphisher/common/utilities.py
+index 4ee7d432..7fde6048 100644
+--- a/wifiphisher/common/utilities.py
++++ b/wifiphisher/common/utilities.py
+@@ -7,8 +7,10 @@
+ 
+ from __future__ import (absolute_import, division, print_function,
+                         unicode_literals)
++
+ from logging import getLogger
+-from subprocess import (PIPE, Popen)
++from subprocess import PIPE, Popen
++
+ from wifiphisher.common.constants import DN
+ 
+ # pylint: disable=C0103
+diff --git a/wifiphisher/common/victim.py b/wifiphisher/common/victim.py
+index e7f56139..25bc1e28 100644
+--- a/wifiphisher/common/victim.py
++++ b/wifiphisher/common/victim.py
+@@ -1,8 +1,9 @@
+ """Module to keep track the victims connected to the rogue AP."""
+ 
+ import time
+-from macmatcher import MACMatcher as macmatcher
++
+ import wifiphisher.common.constants as constants
++from macmatcher import MACMatcher as macmatcher
+ 
+ 
+ class Victim(object):
+diff --git a/wifiphisher/extensions/deauth.py b/wifiphisher/extensions/deauth.py
+index 28b53a70..956bd0f2 100644
+--- a/wifiphisher/extensions/deauth.py
++++ b/wifiphisher/extensions/deauth.py
+@@ -7,6 +7,7 @@
+ 
+ import logging
+ from collections import defaultdict
++
+ import scapy.layers.dot11 as dot11
+ import wifiphisher.common.constants as constants
+ import wifiphisher.common.globals as universal
+diff --git a/wifiphisher/extensions/handshakeverify.py b/wifiphisher/extensions/handshakeverify.py
+index 8cda79f9..5be9d3e1 100644
+--- a/wifiphisher/extensions/handshakeverify.py
++++ b/wifiphisher/extensions/handshakeverify.py
+@@ -7,16 +7,16 @@
+ """
+ 
+ import binascii
+-import hmac
+ import hashlib
++import hmac
+ import logging
+-from collections import deque
+-from collections import defaultdict
+-from pbkdf2 import PBKDF2
++from collections import defaultdict, deque
++
+ import scapy.layers.dot11 as dot11
+-from scapy.all import rdpcap
+ import wifiphisher.common.constants as constants
+ import wifiphisher.common.extensions as extensions
++from pbkdf2 import PBKDF2
++from scapy.all import rdpcap
+ 
+ logger = logging.getLogger(__name__)
+ 
+diff --git a/wifiphisher/extensions/knownbeacons.py b/wifiphisher/extensions/knownbeacons.py
+index e83513cb..4d9a9e76 100644
+--- a/wifiphisher/extensions/knownbeacons.py
++++ b/wifiphisher/extensions/knownbeacons.py
+@@ -5,9 +5,10 @@
+ import logging
+ import time
+ from collections import defaultdict
++
++import scapy.layers.dot11 as dot11
+ import wifiphisher.common.constants as constants
+ import wifiphisher.common.globals as universal
+-import scapy.layers.dot11 as dot11
+ 
+ logger = logging.getLogger(__name__)
+ 
+diff --git a/wifiphisher/extensions/lure10.py b/wifiphisher/extensions/lure10.py
+index b7f17cf9..4466a92e 100644
+--- a/wifiphisher/extensions/lure10.py
++++ b/wifiphisher/extensions/lure10.py
+@@ -8,8 +8,9 @@
+ 
+ import logging
+ from collections import defaultdict
+-import wifiphisher.common.constants as constants
++
+ import scapy.layers.dot11 as dot11
++import wifiphisher.common.constants as constants
+ 
+ logger = logging.getLogger(__name__)
+ 
+diff --git a/wifiphisher/extensions/roguehostapdinfo.py b/wifiphisher/extensions/roguehostapdinfo.py
+index 002bd9c9..bfa9d4ba 100644
+--- a/wifiphisher/extensions/roguehostapdinfo.py
++++ b/wifiphisher/extensions/roguehostapdinfo.py
+@@ -4,6 +4,7 @@
+ """
+ 
+ from collections import defaultdict
++
+ import wifiphisher.common.constants as constants
+ 
+ 
+diff --git a/wifiphisher/extensions/wpspbc.py b/wifiphisher/extensions/wpspbc.py
+index dac4b716..a092ee63 100644
+--- a/wifiphisher/extensions/wpspbc.py
++++ b/wifiphisher/extensions/wpspbc.py
+@@ -10,12 +10,13 @@
+ """
+ 
+ import logging
+-import time
+ import os
+ import signal
+ import subprocess
+-from threading import Timer
++import time
+ from collections import defaultdict
++from threading import Timer
++
+ import scapy.layers.dot11 as dot11
+ import wifiphisher.common.extensions as extensions
+ 
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index ca0ef16b..299e0a6a 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -2,34 +2,36 @@
+ # -*- coding: utf-8 -*-
+ # pylint: skip-file
+ from __future__ import print_function
+-import subprocess
+-import os
+-import logging
+-import logging.config
+-import time
+-import sys
++
+ import argparse
+-import fcntl
+ import curses
++import fcntl
++import logging
++import logging.config
++import os
++import signal
+ import socket
+ import struct
+-import signal
+-from threading import Thread
+-from subprocess import Popen, PIPE, check_output
++import subprocess
++import sys
++import time
+ from shutil import copyfile
+-from wifiphisher.common.constants import *
+-import wifiphisher.common.globals as universal
++from subprocess import PIPE, Popen, check_output
++from threading import Thread
++
++import wifiphisher.common.accesspoint as accesspoint
+ import wifiphisher.common.extensions as extensions
+-import wifiphisher.common.recon as recon
+-import wifiphisher.common.phishingpage as phishingpage
+-import wifiphisher.common.phishinghttp as phishinghttp
+-import wifiphisher.common.macmatcher as macmatcher
+-import wifiphisher.common.interfaces as interfaces
+ import wifiphisher.common.firewall as firewall
+-import wifiphisher.common.accesspoint as accesspoint
+-import wifiphisher.common.tui as tui
++import wifiphisher.common.globals as universal
++import wifiphisher.common.interfaces as interfaces
++import wifiphisher.common.macmatcher as macmatcher
+ import wifiphisher.common.opmode as opmode
++import wifiphisher.common.phishinghttp as phishinghttp
++import wifiphisher.common.phishingpage as phishingpage
++import wifiphisher.common.recon as recon
++import wifiphisher.common.tui as tui
+ import wifiphisher.common.victim as victim
++from wifiphisher.common.constants import *
+ 
+ logger = logging.getLogger(__name__)
+ 

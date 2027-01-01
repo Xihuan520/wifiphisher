@@ -1,0 +1,130 @@
+diff --git a/wifiphisher/common/extensions.py b/wifiphisher/common/extensions.py
+index 74457f67..f043938a 100644
+--- a/wifiphisher/common/extensions.py
++++ b/wifiphisher/common/extensions.py
+@@ -143,6 +143,8 @@ def _channel_hop(self):
+         :rtype: None
+         .. note: The channel range is between 1 to 13
+         """
++        if not self._interface:
++            return
+ 
+         # set the current channel to the ap channel
+         self._nm.set_interface_channel(self._interface,
+@@ -182,6 +184,8 @@ def set_interface(self, interface):
+         """
+ 
+         self._interface = interface
++        if not self._interface:
++            return
+         self._socket = linux.L2Socket(iface=self._interface)
+ 
+     def set_extensions(self, extensions):
+@@ -363,7 +367,8 @@ def _listen(self):
+         :return: None
+         :rtype: None
+         """
+-
++        if not self._interface:
++            return
+         # continue to find clients until told otherwise
+         dot11.sniff(
+             iface=self._interface,
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index ff032b9d..5ec7d20a 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -84,10 +84,11 @@ def _check_args(self, args):
+ 
+         if ((args.extensionsinterface and not args.apinterface) or
+                 (not args.extensionsinterface and args.apinterface)) and \
+-                not (args.noextensions and args.apinterface):
++                not (args.noextensions and args.apinterface) and \
++                not args.noextensionsinterface:
+             sys.exit('[' + constants.R + '-' + constants.W +
+                      '] --apinterface (-aI) and --extensionsinterface (-eI)'
+-                     '(or --noextensions (-nE)) are used in conjuction.')
++                     '(or --noextensions (-nE), or --noextensionsinterface (-nEI)) are used in conjuction.')
+ 
+         if args.noextensions and args.extensionsinterface:
+             sys.exit('[' + constants.R + '-' + constants.W +
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index b5e6c80b..3b7238c8 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -64,6 +64,12 @@ def parse_args():
+         "--extensionsinterface",
+         help=("Manually choose an interface that supports monitor mode for " +
+               "deauthenticating the victims. " + "Example: -eI wlan1"))
++    parser.add_argument(
++        "-nEI",
++        "--noextensionsinterface",
++        help=("Bypass required interface that supports monitor mode. " + 
++             "Only use if you only use extensions that does not require an interface with monitor mode !"),
++	action='store_true')
+     parser.add_argument(
+         "-aI",
+         "--apinterface",
+@@ -477,11 +483,14 @@ def start(self):
+                     logger.info("Selecting %s interface for WPS association",
+                                 args.wpspbc_assoc_interface)
+             if self.opmode.extensions_enabled():
+-                if args.extensionsinterface and args.apinterface:
+-                    if self.network_manager.is_interface_valid(
+-                            args.extensionsinterface, "monitor"):
+-                        mon_iface = args.extensionsinterface
++                if (args.extensionsinterface or args.noextensionsinterface) or args.apinterface:
++                    if not args.noextensionsinterface:
++                        if self.network_manager.is_interface_valid(
++                                args.extensionsinterface, "monitor"):
++                            mon_iface = args.extensionsinterface
+                         self.network_manager.unblock_interface(mon_iface)
++                    else:
++                        mon_iface=None
+                     if self.network_manager.is_interface_valid(
+                             args.apinterface, "AP"):
+                         ap_iface = args.apinterface
+@@ -497,7 +506,7 @@ def start(self):
+                     "attack\n[{0}+{1}] Selecting {0}{3}{1} interface for creating the "
+                     "rogue Access Point").format(G, W, mon_iface, ap_iface))
+ 
+-            if not self.opmode.extensions_enabled():
++            if  not self.opmode.extensions_enabled():
+                 if args.apinterface:
+                     if self.network_manager.is_interface_valid(
+                             args.apinterface, "AP"):
+@@ -521,7 +530,7 @@ def start(self):
+                         ap_iface, new_mac))
+                     print("[{0}+{1}] Changing {2} MAC addr (BSSID) to {3}".format(
+                         G, W, ap_iface, new_mac))
+-                    if mon_iface != ap_iface:
++                    if mon_iface and mon_iface != ap_iface:
+                         new_mac = self.network_manager.set_interface_mac(mon_iface,
+                                              args.mac_extensions_interface)
+                         logger.info("Changing {} MAC address to {}".format(
+@@ -534,9 +543,10 @@ def start(self):
+             # make sure interfaces are not blocked
+             logger.info("Unblocking interfaces")
+             self.network_manager.unblock_interface(ap_iface)
+-            self.network_manager.unblock_interface(mon_iface)
++            if mon_iface:
++                self.network_manager.unblock_interface(mon_iface)
+             # set monitor mode only when --essid is not given
+-            if self.opmode.extensions_enabled() or args.essid is None:
++            if (self.opmode.extensions_enabled() or args.essid is None) and mon_iface:
+                 self.network_manager.set_interface_mode(mon_iface, "monitor")
+         except (interfaces.InvalidInterfaceError,
+                 interfaces.InterfaceCantBeFoundError,
+@@ -707,9 +717,9 @@ def start(self):
+                 'APs': APs_context,
+                 'args': args
+             }
+-
+-            self.network_manager.up_interface(mon_iface)
+-            self.em.set_interface(mon_iface)
++            if mon_iface:
++                self.network_manager.up_interface(mon_iface)
++                self.em.set_interface(mon_iface)
+             extensions = DEFAULT_EXTENSIONS
+             if args.lure10_exploit:
+                 extensions.append(LURE10_EXTENSION)

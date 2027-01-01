@@ -1,0 +1,1131 @@
+diff --git a/.travis.yml b/.travis.yml
+index 3b265b32..2539d1b7 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -2,6 +2,8 @@ sudo: required
+ 
+ language: python
+ 
++dist: trusty
++
+ python:
+   - "2.7"
+ 
+diff --git a/README.md b/README.md
+index b08df2ca..55b87f71 100644
+--- a/README.md
++++ b/README.md
+@@ -1,4 +1,5 @@
+ [![Build Status](https://travis-ci.org/wifiphisher/wifiphisher.svg?branch=master)](https://travis-ci.org/wifiphisher/wifiphisher)
++[![Documentation Status](https://readthedocs.org/projects/wifiphisher/badge/?version=latest)](http://wifiphisher.readthedocs.io/en/latest/?badge=latest)
+ ![Python Version](https://img.shields.io/badge/python-2.7-blue.svg)
+ ![License](https://img.shields.io/badge/license-GPL-blue.svg)
+ [![Chat IRC](https://img.shields.io/badge/chat-IRC-ff69b4.svg)](https://webchat.freenode.net/?channels=%23wifiphisher)
+diff --git a/setup.py b/setup.py
+index f452c608..a302d94a 100644
+--- a/setup.py
++++ b/setup.py
+@@ -106,7 +106,7 @@ def get_hostapd():
+                "Intended Audience :: System Administrators",
+                "Intended Audience :: Information Technology"]
+ ENTRY_POINTS = {"console_scripts": ["wifiphisher = wifiphisher.pywifiphisher:run"]}
+-INSTALL_REQUIRES = ["PyRIC", "tornado", "blessings>=1.6"]
++INSTALL_REQUIRES = ["PyRIC", "tornado", "blessings>=1.6", "dbus-python"]
+ 
+ 
+ # run setup
+diff --git a/tests/test_interfaces.py b/tests/test_interfaces.py
+index 8acc2d80..d3674c74 100644
+--- a/tests/test_interfaces.py
++++ b/tests/test_interfaces.py
+@@ -4,7 +4,9 @@
+ import unittest
+ import mock
+ import wifiphisher.common.interfaces as interfaces
++import wifiphisher.common.constants as constants
+ import pyric
++import dbus
+ 
+ 
+ class TestNetworkAdapter(unittest.TestCase):
+@@ -24,6 +26,31 @@ def test_name_value(self):
+         message = "Failed to get correct adapter name!"
+         self.assertEqual(self.adapter.name, self.adapter_name, message)
+ 
++    def test_is_managed_by_nm_false(self):
++        """
++        Test is_managed_by_nm variable when adapter is not managed by NetworkManager
++        """
++
++        message = "Failed to get False for adaptor is not managed by NetworkManager"
++        self.assertFalse(self.adapter.has_ap_mode, message)
++
++    def test_is_managed_by_nm_true(self):
++        """
++        Test is_managed_by_nm variable when adapter is managed by NetworkManager
++        """
++
++        self.adapter.is_managed_by_nm = True
++        message = "Fail to get True when adapter is managed by NetworkManager"
++        self.assertTrue(self.adapter.is_managed_by_nm, message)
++
++    def test_is_managed_by_nm_set_invalid_value_error(self):
++        """
++        Test setting is_managed_by_nm variable with invalid value
++        """
++
++        with self.assertRaises(interfaces.InvalidValueError):
++            self.adapter.is_managed_by_nm = "Invalid Value"
++
+     def test_has_ap_mode_false(self):
+         """
+         Test has_ap_mode variable when no AP mode support is available
+@@ -79,29 +106,6 @@ def test_has_monitor_mode_set_invalid_value_error(self):
+         with self.assertRaises(interfaces.InvalidValueError):
+             self.adapter.has_monitor_mode = "Invalid Value"
+ 
+-    def test_is_wireless_false(self):
+-        """
+-        Test is_wireless variable when interface is not wireless
+-        """
+-
+-        message = "Failed to get False for adapter which is not wireless"
+-        self.assertFalse(self.adapter.is_wireless, message)
+-
+-    def test_is_wireless_true(self):
+-        """ Test is_wireless variable when interface is wireless """
+-
+-        # mark interface as wireless
+-        self.adapter.is_wireless = True
+-
+-        message = "Failed to get True for adapter which is wireless"
+-        self.assertTrue(self.adapter.is_wireless, message)
+-
+-    def test_is_wireless_set_invalid_value_error(self):
+-        """ Test setting is_wireless variable with invalid type"""
+-
+-        with self.assertRaises(interfaces.InvalidValueError):
+-            self.adapter.is_wireless = "Invalid Value"
+-
+     def test_card_value(self):
+         """
+         Test card variable to get the pyric.Card object
+@@ -139,6 +143,148 @@ def test_mac_address_modified(self):
+         self.assertEqual(self.adapter.mac_address, new_mac_address, message)
+ 
+ 
++class TestIsManagedByNetworkManager(unittest.TestCase):
++    """ Test is_managed_by_network_manager function """
++
++    def setUp(self):
++        """ Setup the proxy and objects"""
++
++        # setup proxies
++        self.network_manager_proxy = "NetworkManagerProxy"
++        self.device_proxy_0 = "DeviceProxy_0"
++        self.device_proxy_1 = "DeviceProxy_1"
++
++        # setup network_manager object
++        self.network_manager = mock.MagicMock()
++        self.network_manager.GetDevices.return_value = ['wlan0', 'wlan1']
++
++        # setup device_0 object
++        self.interface_0 = 'wlan0'
++        self.device_0 = mock.MagicMock()
++        self.device_0.Interface = self.interface_0
++        self.device_0.Managed = True
++
++        # setup device_1 object
++        self.interface_1 = 'wlan1'
++        self.device_1 = mock.MagicMock()
++        self.device_1.Interface = self.interface_1
++        self.device_1.Managed = False
++
++        self.bus = mock.MagicMock()
++        self.bus.get_object.side_effect = self.get_object()
++
++    def get_interface(self):
++        """
++        Simulate dbus.Interface
++        """
++
++        def interface_side_effect(proxy, dbus_interface=None):
++            if proxy == self.network_manager_proxy:
++                return self.network_manager
++            elif proxy == self.device_proxy_0:
++                self.device_0.Get.side_effect = self.get_device_property(
++                    self.device_0)
++                return self.device_0
++            elif proxy == self.device_proxy_1:
++                self.device_1.Get.side_effect = self.get_device_property(
++                    self.device_1)
++                return self.device_1
++
++        return interface_side_effect
++
++    def get_device_property(self, device_obj):
++        """
++        Simulate the device.Get method to get the property of
++        the device object
++        """
++        def device_side_effect(object_path, device_property):
++            if device_obj == self.device_0:
++                if device_property == 'Interface':
++                    return self.interface_0
++                elif device_property == 'Managed':
++                    return self.device_0.Managed
++            elif device_obj == self.device_1:
++                if device_property == 'Interface':
++                    return self.interface_1
++                elif device_property == 'Managed':
++                    return self.device_1.Managed
++
++        return device_side_effect
++
++    def get_object(self):
++        """
++        Simulate the get_object method to get the proxy object
++        """
++
++        def bus_side_effect(proxy_object, obj_path):
++            if obj_path == constants.NM_MANAGER_OBJ_PATH:
++                return self.network_manager_proxy
++            elif obj_path == self.interface_0:
++                return self.device_proxy_0
++            elif obj_path == self.interface_1:
++                return self.device_proxy_1
++
++        return bus_side_effect
++
++    @mock.patch('dbus.Interface')
++    @mock.patch('dbus.SystemBus')
++    def test_is_managed_by_networkmanager_is_managed_true(
++            self, fake_bus, fake_interface):
++        """
++        Test is_managed_by_networkmanager with the interface
++        managed by NetworkManager
++        """
++
++        fake_bus.return_value = self.bus
++        fake_interface.side_effect = self.get_interface()
++        is_managed = interfaces.is_managed_by_network_manager(self.interface_0)
++
++        message = "the managed property should be true"
++        self.assertTrue(is_managed, message)
++
++    @mock.patch('dbus.Interface')
++    @mock.patch('dbus.SystemBus')
++    def test_is_managed_by_networkmanager_is_managed_false(
++            self, fake_bus, fake_interface):
++        """
++        Test is_managed_by_networkmanager with the interface
++        is not managed by NetworkManager
++        """
++
++        fake_bus.return_value = self.bus
++        fake_interface.side_effect = self.get_interface()
++        is_managed = interfaces.is_managed_by_network_manager(self.interface_1)
++
++        message = "the managed property should be true"
++        self.assertFalse(is_managed, message)
++
++    @mock.patch("wifiphisher.common.interfaces.dbus.Interface")
++    def test_is_managed_by_network_manager_no_manager_false(self, my_dbus):
++        """
++        Test is_managed_by_network_manager function when there
++        is no network manager
++        """
++
++        my_dbus.side_effect = my_dbus.exceptions.DBusException
++        actual = interfaces.is_managed_by_network_manager("wlan0")
++
++        message = "NetworkManager is not running, the managed property should be false"
++        self.assertFalse(actual, message)
++
++    @mock.patch("wifiphisher.common.interfaces.dbus")
++    def test_is_managed_by_network_manager_unexpected_error_error(self, my_dbus):
++        """
++        Test is_managed_by_network_manager function when an
++        unexpected error happens and checks to see if the
++        error is raised
++        """
++
++        my_dbus.Interface.side_effect = KeyError
++
++        with self.assertRaises(KeyError):
++            interfaces.is_managed_by_network_manager("wlan0")
++
++
+ class TestInterfacePropertyDetector(unittest.TestCase):
+     """ Test interface_property_detector function"""
+ 
+@@ -206,34 +352,6 @@ def test_interface_property_detector_no_ap_mode(self, pyric):
+         message = "Shows interface has AP mode when it does not"
+         self.assertFalse(self.adapter.has_ap_mode, message)
+ 
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_interface_property_detector_is_wireless(self, pyric):
+-        """
+-        Test interface_property_detector function when the interface
+-        is wireless
+-        """
+-
+-        pyric.iswireless.return_value = True
+-
+-        interfaces.interface_property_detector(self.adapter)
+-
+-        message = "Failed to show interface as wireless when it is"
+-        self.assertTrue(self.adapter.is_wireless, message)
+-
+-    @mock.patch("wifiphisher.common.interfaces.pyw")
+-    def test_interface_property_detector_is_not_wireless(self, pyric):
+-        """
+-        Test interface_property_detector function when the interface
+-        is not wireless
+-        """
+-
+-        pyric.iswireless.return_value = False
+-
+-        interfaces.interface_property_detector(self.adapter)
+-
+-        message = "Shows interfaces is wireless when it is not"
+-        self.assertFalse(self.adapter.is_wireless, message)
+-
+ 
+ class TestNetworkManager(unittest.TestCase):
+     """ Tests NetworkManager class """
+@@ -250,8 +368,10 @@ def test_is_interface_valid_valid_true(self):
+         """ Tests is_interface_valid method when interface is valid """
+ 
+         interface_name = "wlan0"
++        interface_object = "Card Object"
++        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+ 
+-        self.network_manager._name_to_object[interface_name] = None
++        self.network_manager._name_to_object[interface_name] = adapter
+ 
+         actual = self.network_manager.is_interface_valid(interface_name)
+ 
+@@ -330,6 +450,82 @@ def test_is_interface_valid_no_monitor_error(self):
+         with self.assertRaises(interfaces.InvalidInterfaceError):
+             self.network_manager.is_interface_valid(interface_name, "monitor")
+ 
++    def test_is_interface_valid_mode_monitor_is_managed_by_nm_error(self):
++        """
++        Tests is_interface_valid when the adapter is required as monitor but
++        is managed by NetworkManager
++        """
++
++        interface_name = "wlan0"
++        adapter = interfaces.NetworkAdapter(interface_name, "CARD", "00:00:00:00:00:00")
++        adapter.is_managed_by_nm = True
++        adapter.has_monitor_mode = True
++        self.network_manager._name_to_object[interface_name] = adapter
++        with self.assertRaises(interfaces.InterfaceManagedByNetworkManagerError):
++            self.network_manager.is_interface_valid(interface_name, "monitor")
++
++    def test_is_interface_valid_mode_monitor_is_managed_by_nm_true(self):
++        """
++        Tests is_interface_valid when the adapter is required as monitor and is not managed by
++        NetworkManager
++        """
++
++        interface_name = "wlan0"
++        adapter = interfaces.NetworkAdapter(interface_name, "CARD", "00:00:00:00:00:00")
++        adapter.is_managed_by_nm = False
++        adapter.has_monitor_mode = True
++        self.network_manager._name_to_object[interface_name] = adapter
++        actual = self.network_manager.is_interface_valid(interface_name, "monitor")
++
++        message = "Failed to validate an interface with monitor mode"
++        self.assertTrue(actual, message)
++
++    def test_is_interface_valid_mode_ap_is_managed_by_nm_error(self):
++        """
++        Tests is_interface_valid when the adapter is required as AP but
++        is managed by NetworkManager
++        """
++
++        interface_name = "wlan0"
++        adapter = interfaces.NetworkAdapter(interface_name, "CARD", "00:00:00:00:00:00")
++        adapter.is_managed_by_nm = True
++        adapter.has_ap_mode = True
++        self.network_manager._name_to_object[interface_name] = adapter
++        self.assertRaises(
++            interfaces.InterfaceManagedByNetworkManagerError,
++            self.network_manager.is_interface_valid, interface_name, "AP")
++
++    def test_is_interface_valid_mode_ap_is_managed_by_nm_true(self):
++        """
++        Tests is_interface_valid when the adapter is required as monitor and is not managed by
++        NetworkManager
++        """
++
++        interface_name = "wlan0"
++        adapter = interfaces.NetworkAdapter(interface_name, "CARD", "00:00:00:00:00:00")
++        adapter.is_managed_by_nm = False
++        adapter.has_ap_mode = True
++        self.network_manager._name_to_object[interface_name] = adapter
++        actual = self.network_manager.is_interface_valid(interface_name, "AP")
++
++        message = "Failed to validate an interface with AP mode"
++        self.assertTrue(actual, message)
++
++    def test_is_interface_valid_mode_internet_is_managed_by_nm_true(self):
++        """
++        Tests is_interface_valid when the adapter is internet mode
++        """
++
++        interface_name = "wlan0"
++        self.network_manager = interfaces.NetworkManager()
++        adapter = interfaces.NetworkAdapter(interface_name, "CARD", "00:00:00:00:00:00")
++        adapter.is_managed_by_nm = True
++        self.network_manager._name_to_object[interface_name] = adapter
++
++        actual = self.network_manager.is_interface_valid(interface_name, "internet")
++        message = "Failed to validate an interface with internet mode"
++        self.assertTrue(actual, message)
++
+     @mock.patch("wifiphisher.common.interfaces.pyw")
+     def test_set_interface_mode_interface_none(self, pyric):
+         """ Test set_interface_mode method under normal conditions """
+@@ -385,6 +581,48 @@ def test_get_interface_no_ap_available_error(self):
+         with self.assertRaises(interfaces.InterfaceCantBeFoundError):
+             self.network_manager.get_interface(True)
+ 
++    def test_get_interface_1_ap_interface(self):
++        """
++        Tests get_interface method when one interface supports AP
++        and monitor and the other supports only AP
++        """
++
++        interface_name_0 = "wlan0"
++        interface_name_1 = "wlan1"
++        interface_object = "Card Object"
++        adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
++        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
++        self.network_manager._name_to_object[interface_name_0] = adapter_0
++        self.network_manager._name_to_object[interface_name_1] = adapter_1
++        adapter_0.has_monitor_mode = True
++        adapter_0.has_ap_mode = True
++        adapter_1.has_ap_mode = True
++
++        expected = interface_name_1
++        actual = self.network_manager.get_interface(True, False)
++        self.assertEqual(expected, actual)
++
++    def test_get_interface_1_mon_interface(self):
++        """
++        Tests get_interface method when one interface supports AP
++        and monitor and the other supports only Monitor
++        """
++
++        interface_name_0 = "wlan0"
++        interface_name_1 = "wlan1"
++        interface_object = "Card Object"
++        adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
++        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
++        self.network_manager._name_to_object[interface_name_0] = adapter_0
++        self.network_manager._name_to_object[interface_name_1] = adapter_1
++        adapter_0.has_monitor_mode = True
++        adapter_0.has_ap_mode = True
++        adapter_1.has_monitor_mode = True
++
++        expected = interface_name_1
++        actual = self.network_manager.get_interface(False, True)
++        self.assertEqual(expected, actual)
++
+     def test_get_interface_1_ap_monitor_interface(self):
+         """
+         Tests get_interface method when interface with both AP and
+@@ -403,6 +641,74 @@ def test_get_interface_1_ap_monitor_interface(self):
+ 
+         self.assertEqual(expected, actual)
+ 
++    def test_get_interface_1_ap_monitor_is_managed_by_nm_error(self):
++        """
++        Tests get_interface method when interface with both AP and
++        monitor mode are given as input but the adapter is managed
++        by NetworkManager
++        """
++
++        interface_name = "wlan0"
++        interface_object = "Card Object"
++        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
++        adapter.has_ap_mode = True
++        adapter.has_monitor_mode = True
++        adapter.is_managed_by_nm = True
++        self.network_manager._name_to_object[interface_name] = adapter
++
++        self.assertRaises(
++            interfaces.InterfaceManagedByNetworkManagerError,
++            self.network_manager.get_interface, True, True)
++
++    def test_get_interface_2_ap_monitor_is_managed_by_nm_error(self):
++        """
++        Tests get_interface method when 2 interfaces with both AP and
++        monitor mode are given as input but the adapters are both managed
++        by NetworkManager
++        """
++
++        interface_name_0 = "wlan0"
++        interface_name_1 = "wlan1"
++        interface_object = "Card Object"
++        adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
++        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
++        self.network_manager._name_to_object[interface_name_0] = adapter_0
++        self.network_manager._name_to_object[interface_name_1] = adapter_1
++        adapter_0.has_monitor_mode = True
++        adapter_1.has_monitor_mode = True
++        adapter_0.has_ap_mode = True
++        adapter_1.has_ap_mode = True
++        adapter_0.is_managed_by_nm = True
++        adapter_1.is_managed_by_nm = True
++
++        self.assertRaises(
++            interfaces.InterfaceManagedByNetworkManagerError,
++            self.network_manager.get_interface, True, True)
++
++    def test_get_interface_2_ap_monitor_is_managed_by_nm_1_ap_mon_interface(self):
++        """
++        Test get_interface method get the correct interface when 1
++        card is managed and the other card is unmanaged by NetworkManager
++        """
++
++        interface_name_0 = "wlan0"
++        interface_name_1 = "wlan1"
++        interface_object = "Card Object"
++        adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
++        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
++        self.network_manager._name_to_object[interface_name_0] = adapter_0
++        self.network_manager._name_to_object[interface_name_1] = adapter_1
++        adapter_0.has_monitor_mode = True
++        adapter_1.has_monitor_mode = True
++        adapter_0.has_ap_mode = True
++        adapter_1.has_ap_mode = True
++        adapter_0.is_managed_by_nm = True
++        adapter_1.is_managed_by_nm = False
++
++        expected = interface_name_1
++        actual = self.network_manager.get_interface(True, True)
++        self.assertEqual(expected, actual)
++
+     def test_get_interface_automatically_no_interface_error(self):
+         """
+         Tests get_interface_automatically method when no interface
+@@ -422,7 +728,7 @@ def test_get_interface_automatically_2_monitor_error(self):
+         interface_name_1 = "wlan1"
+         interface_object = "Card Object"
+         adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
+-        adapter_1 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
++        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+         adapter_0.has_monitor_mode = True
+         adapter_1.has_monitor_mode = True
+         self.network_manager._name_to_object[interface_name_0] = adapter_0
+@@ -441,7 +747,7 @@ def test_get_interface_automatically_2_ap_error(self):
+         interface_name_1 = "wlan1"
+         interface_object = "Card Object"
+         adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
+-        adapter_1 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
++        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+         adapter_0.has_ap_mode = True
+         adapter_1.has_ap_mode = True
+         self.network_manager._name_to_object[interface_name_0] = adapter_0
+@@ -460,7 +766,7 @@ def test_get_interface_automatically_1_ap_1_mon_interfaces(self):
+         interface_name_1 = "wlan1"
+         interface_object = "Card Object"
+         adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
+-        adapter_1 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
++        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+         adapter_0.has_monitor_mode = True
+         adapter_1.has_ap_mode = True
+         self.network_manager._name_to_object[interface_name_0] = adapter_0
+@@ -481,7 +787,7 @@ def test_get_interface_automatically_1_ap_mon_1_mon_interfaces(self):
+         interface_name_1 = "wlan1"
+         interface_object = "Card Object"
+         adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
+-        adapter_1 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
++        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+         adapter_0.has_ap_mode = True
+         adapter_0.has_monitor_mode = True
+         adapter_1.has_ap_mode = True
+@@ -503,7 +809,7 @@ def test_get_interface_automatically_1_ap_1_mon_ap_interfaces(self):
+         interface_name_1 = "wlan1"
+         interface_object = "Card Object"
+         adapter_0 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
+-        adapter_1 = interfaces.NetworkAdapter(interface_name_0, interface_object, self.mac_address)
++        adapter_1 = interfaces.NetworkAdapter(interface_name_1, interface_object, self.mac_address)
+         adapter_0.has_monitor_mode = True
+         adapter_1.has_ap_mode = True
+         adapter_1.has_monitor_mode = True
+@@ -515,45 +821,6 @@ def test_get_interface_automatically_1_ap_1_mon_ap_interfaces(self):
+ 
+         self.assertEqual(expected, actual)
+ 
+-    def test_is_interface_wired_is_wired_true(self):
+-        """
+-        Tests is_interface_wired when interface is wired
+-        """
+-
+-        interface_name = "lan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        adapter.is_wireless = False
+-        self.network_manager._name_to_object[interface_name] = adapter
+-
+-        actual = self.network_manager.is_interface_wired(interface_name)
+-        message = "Failed to identify interface as wired when interface was wired"
+-        self.assertTrue(actual, message)
+-
+-    def test_is_interface_wired_is_wireless_error(self):
+-        """
+-        Tests is_interface_wired when interface is wireless
+-        """
+-
+-        interface_name = "wlan0"
+-        interface_object = "Card Object"
+-        adapter = interfaces.NetworkAdapter(interface_name, interface_object, self.mac_address)
+-        adapter.is_wireless = True
+-        self.network_manager._name_to_object[interface_name] = adapter
+-
+-        with self.assertRaises(interfaces.InvalidInternetInterfaceError):
+-            self.network_manager.is_interface_wired(interface_name)
+-
+-    def test_is_interface_wired_invalid_interface_error(self):
+-        """
+-        Tests is_interface_wired when interface is invalid
+-        """
+-
+-        interface_name = "wlan0"
+-
+-        with self.assertRaises(interfaces.InvalidInterfaceError):
+-            self.network_manager.is_interface_wired(interface_name)
+-
+     @mock.patch("wifiphisher.common.interfaces.pyw")
+     def test_unblock_interface_is_blocked_none(self, pyric):
+         """
+diff --git a/tox.ini b/tox.ini
+index 274b1d2e..f0e270ff 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -14,6 +14,7 @@ deps =
+     mock
+     pyric
+     pytest
++    dbus-python
+ 
+ [testenv:docs]
+ deps =
+diff --git a/wifiphisher/common/constants.py b/wifiphisher/common/constants.py
+index 9db23c52..4529d227 100644
+--- a/wifiphisher/common/constants.py
++++ b/wifiphisher/common/constants.py
+@@ -45,3 +45,9 @@
+ C = '\033[36m'   # cyan
+ GR = '\033[37m'  # gray
+ T = '\033[93m'   # tan
++
++#NM DBus Marcos
++NM_APP_PATH = 'org.freedesktop.NetworkManager'
++NM_MANAGER_OBJ_PATH = '/org/freedesktop/NetworkManager'
++NM_MANAGER_INTERFACE_PATH = 'org.freedesktop.NetworkManager'
++NM_DEV_INTERFACE_PATH = 'org.freedesktop.NetworkManager.Device'
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index 6cdbcfe8..571d7f39 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -6,6 +6,7 @@
+ import random
+ import pyric
+ import pyric.pyw as pyw
++import dbus
+ import wifiphisher.common.constants as constants
+ 
+ 
+@@ -79,28 +80,6 @@ def __init__(self, value, correct_value_type):
+         Exception.__init__(self, message)
+ 
+ 
+-class InvalidInternetInterfaceError(Exception):
+-    """
+-    Exception class to raise in case of a invalid internet interface
+-    is supplied
+-    """
+-
+-    def __init__(self, interface_name):
+-        """
+-        Construct the class
+-
+-        :param self: A InvalidInternetInterfaceError object
+-        :param interface_name: Name of an interface
+-        :type self: InvalidValueError
+-        :type interface_name: str
+-        :return: None
+-        :rtype: None
+-        """
+-
+-        message = "{0} interface is not acceptable as an internet interface".format(interface_name)
+-        Exception.__init__(self, message)
+-
+-
+ class InterfaceCantBeFoundError(Exception):
+     """
+     Exception class to raise in case of a invalid value is supplied
+@@ -136,6 +115,30 @@ def __init__(self, interface_modes):
+         Exception.__init__(self, message)
+ 
+ 
++class InterfaceManagedByNetworkManagerError(Exception):
++    """
++    Exception class to raise in case of NetworkManager controls the AP or deauth interface
++    """
++    def __init__(self, interface_name):
++        """
++        Construct the class.
++        :param self: An InterfaceManagedByNetworkManagerError object
++        :param interface_name: Name of interface
++        :type self: InterfaceManagedByNetworkManagerError
++        :type interface_name: str
++        :return: None
++        :rtype: None
++        """
++
++        message = (
++            "Interface \"{0}\" is controlled by NetworkManager."
++            "You need to manually set the devices that should be ignored by NetworkManager "
++            "using the keyfile plugin (unmanaged-directive). For example, '[keyfile] "
++            "unmanaged-devices=interface-name:\"{0}\"' needs to be added in your "
++            "NetworkManager configuration file.".format(interface_name))
++        Exception.__init__(self, message)
++
++
+ class NetworkAdapter(object):
+     """ This class represents a network interface """
+ 
+@@ -159,7 +162,7 @@ def __init__(self, name, card_obj, mac_address):
+         self._name = name
+         self._has_ap_mode = False
+         self._has_monitor_mode = False
+-        self._is_wireless = False
++        self._is_managed_by_nm = False
+         self._card = card_obj
+         self._original_mac_address = mac_address
+         self._current_mac_address = mac_address
+@@ -178,25 +181,24 @@ def name(self):
+         return self._name
+ 
+     @property
+-    def has_ap_mode(self):
++    def is_managed_by_nm(self):
+         """
+-        Return whether the interface supports AP mode
++        Return whether the interface controlled by NetworkManager
+ 
+         :param self: A NetworkAdapter object
+         :type self: NetworkAdapter
+-        :return: True if interface supports AP mode and False otherwise
++        :return: True if interface is controlled by NetworkManager
+         :rtype: bool
+         """
++        return self._is_managed_by_nm
+ 
+-        return self._has_ap_mode
+-
+-    @has_ap_mode.setter
+-    def has_ap_mode(self, value):
++    @is_managed_by_nm.setter
++    def is_managed_by_nm(self, value):
+         """
+-        Set whether the interface supports AP mode
++        Set whether the interface is controlled by NetworkManager
+ 
+         :param self: A NetworkAdapter object
+-        :param value: A value representing AP mode support
++        :param value: A value representing interface controlled by NetworkManager
+         :type self: NetworkAdapter
+         :type value: bool
+         :return: None
+@@ -205,30 +207,30 @@ def has_ap_mode(self, value):
+         """
+ 
+         if isinstance(value, bool):
+-            self._has_ap_mode = value
++            self._is_managed_by_nm = value
+         else:
+             raise InvalidValueError(value, bool)
+ 
+     @property
+-    def has_monitor_mode(self):
++    def has_ap_mode(self):
+         """
+-        Return whether the interface supports monitor mode
++        Return whether the interface supports AP mode
+ 
+         :param self: A NetworkAdapter object
+         :type self: NetworkAdapter
+-        :return: True if interface supports monitor mode and False otherwise
++        :return: True if interface supports AP mode and False otherwise
+         :rtype: bool
+         """
+ 
+-        return self._has_monitor_mode
++        return self._has_ap_mode
+ 
+-    @has_monitor_mode.setter
+-    def has_monitor_mode(self, value):
++    @has_ap_mode.setter
++    def has_ap_mode(self, value):
+         """
+-        Set whether the interface supports monitor mode
++        Set whether the interface supports AP mode
+ 
+         :param self: A NetworkAdapter object
+-        :param value: A value representing monitor mode support
++        :param value: A value representing AP mode support
+         :type self: NetworkAdapter
+         :type value: bool
+         :return: None
+@@ -237,27 +239,27 @@ def has_monitor_mode(self, value):
+         """
+ 
+         if isinstance(value, bool):
+-            self._has_monitor_mode = value
++            self._has_ap_mode = value
+         else:
+             raise InvalidValueError(value, bool)
+ 
+     @property
+-    def is_wireless(self):
++    def has_monitor_mode(self):
+         """
+-        Return whether the interface is wireless or not
++        Return whether the interface supports monitor mode
+ 
+         :param self: A NetworkAdapter object
+         :type self: NetworkAdapter
+-        :return: True if interface is wireless and False otherwise
++        :return: True if interface supports monitor mode and False otherwise
+         :rtype: bool
+         """
+ 
+-        return self._is_wireless
++        return self._has_monitor_mode
+ 
+-    @is_wireless.setter
+-    def is_wireless(self, value):
++    @has_monitor_mode.setter
++    def has_monitor_mode(self, value):
+         """
+-        Set adapters's wireless mode to True
++        Set whether the interface supports monitor mode
+ 
+         :param self: A NetworkAdapter object
+         :param value: A value representing monitor mode support
+@@ -269,7 +271,7 @@ def is_wireless(self, value):
+         """
+ 
+         if isinstance(value, bool):
+-            self._is_wireless = value
++            self._has_monitor_mode = value
+         else:
+             raise InvalidValueError(value, bool)
+ 
+@@ -346,6 +348,7 @@ def __init__(self):
+ 
+         self._name_to_object = dict()
+         self._active = set()
++        self._exclude_shutdown = set()
+ 
+     def is_interface_valid(self, interface_name, mode=None):
+         """
+@@ -360,19 +363,28 @@ def is_interface_valid(self, interface_name, mode=None):
+         :return: True if interface is valid
+         :rtype: bool
+         :raises InvalidInterfaceError: If the interface is invalid
+-        .. note: The available modes are monitor and AP
++        :raises InterfaceManagedByNetworkManagerError: If the card is managed and
++                is being used as deauth/ap mode
++        .. note: The available modes are monitor, AP and internet
++            The internet adapter should be put in the _exclude_shutdown set
++            so that it will not be shutdown after the program exits.
+         """
+ 
+         # raise an error if interface can't be found
+         try:
+             interface_adapter = self._name_to_object[interface_name]
++            if mode == "internet":
++                self._exclude_shutdown.add(interface_name)
+ 
+             # raise an error if interface doesn't support the mode
++            if mode != "internet" and interface_adapter.is_managed_by_nm:
++                raise InterfaceManagedByNetworkManagerError(interface_name)
+             if mode == "monitor" and not interface_adapter.has_monitor_mode:
+                 raise InvalidInterfaceError(interface_name, mode)
+             elif mode == "AP" and not interface_adapter.has_ap_mode:
+                 raise InvalidInterfaceError(interface_name, mode)
+-
++            # add the valid card to _active set
++            self._active.add(interface_name)
+             return True
+         except KeyError:
+             raise InvalidInterfaceError(interface_name)
+@@ -465,7 +477,7 @@ def set_interface_mode(self, interface_name, mode):
+         pyw.modeset(card, mode)
+         pyw.up(card)
+ 
+-    def get_interface(self, has_ap_mode=None, has_monitor_mode=None):
++    def get_interface(self, has_ap_mode=False, has_monitor_mode=False):
+         """
+         Return the name of a valid interface with modes supplied
+ 
+@@ -479,48 +491,38 @@ def get_interface(self, has_ap_mode=None, has_monitor_mode=None):
+         :rtype: str
+         .. raises InterfaceCantBeFoundError: When an interface with
+             supplied modes can't be found
++        .. raises InterfaceManagedByNetworkManagerError: When the chosen
++        interface is managed by NetworkManager
+         .. note: This method guarantees that an interface with perfect
+             match will be returned if available
+         """
+ 
+-        chosen_interface = None
+-
+-        # find an interface with supplied modes
++        possible_adapters = list()
+         for interface, adapter in self._name_to_object.iteritems():
+-            # check to make sure interface is not active
+-            if interface not in self._active:
+-                # in case we have a perfect match set interface and exit
++            # check to make sure interface is not active and not already in the possible list
++            if (interface not in self._active) and (adapter not in possible_adapters):
++                # in case of perfect match case
+                 if (adapter.has_ap_mode == has_ap_mode and
+                         adapter.has_monitor_mode == has_monitor_mode):
+-                    chosen_interface = interface
+-                    break
++                    possible_adapters.insert(0, adapter)
+ 
+-                # in case of requested AP mode and interface has AP mode
++                # in case of requested AP mode and interface has AP mode (Partial match)
+                 elif has_ap_mode and adapter.has_ap_mode:
+-                    # try to choose an interface that is a perfect match
+-                    if adapter.has_monitor_mode:
+-                        chosen_interface = interface
+-                        continue
+-                    else:
+-                        chosen_interface = interface
+-                        break
+-
+-                # in case of requested monitor mode and interface has monitor mode
++                    possible_adapters.append(adapter)
++                # in case of requested monitor mode and interface has monitor mode (Partial match)
+                 elif has_monitor_mode and adapter.has_monitor_mode:
+-                    # try to choose an interface that is a perfect match
+-                    if adapter.has_ap_mode:
+-                        chosen_interface = interface
+-                        continue
+-                    else:
+-                        chosen_interface = interface
+-                        break
+-
+-        # return interface if found otherwise raise an error
+-        if chosen_interface:
+-            self._active.add(chosen_interface)
+-            return chosen_interface
++                    possible_adapters.append(adapter)
++
++        for adapter in possible_adapters:
++            if not adapter.is_managed_by_nm:
++                chosen_interface = adapter.name
++                self._active.add(chosen_interface)
++                return chosen_interface
++
++        if possible_adapters:
++            raise InterfaceManagedByNetworkManagerError("ALL")
+         else:
+-            raise InterfaceCantBeFoundError((has_ap_mode, has_monitor_mode))
++            raise InterfaceCantBeFoundError((has_monitor_mode, has_ap_mode))
+ 
+     def get_interface_automatically(self):
+         """
+@@ -536,34 +538,6 @@ def get_interface_automatically(self):
+ 
+         return (monitor_interface, ap_interface)
+ 
+-    def is_interface_wired(self, interface_name):
+-        """
+-        Check whether the interface is wired or not
+-
+-        :param self: A NetworkManager object
+-        :param interface_name: Name of an interface
+-        :type self: NetworkManager
+-        :type interface_name: str
+-        :return: True if interface is wireless
+-        :rtype: bool
+-        :raises InvalidInternetInterfaceError: If interface is not
+-            wired
+-        :raises InvalidInterfaceError: If interface provided is not
+-            valid
+-        """
+-
+-        try:
+-            is_wireless = self._name_to_object[interface_name].is_wireless
+-
+-            # check for network type(wired, wireless) and raise an error if is wireless
+-            if is_wireless:
+-                raise InvalidInternetInterfaceError(interface_name)
+-            else:
+-                return True
+-        # raise an error in case of provided interface is invalid
+-        except KeyError:
+-            raise InvalidInterfaceError(interface_name)
+-
+     def unblock_interface(self, interface_name):
+         """
+         Unblock interface if it is blocked
+@@ -633,12 +607,64 @@ def on_exit(self):
+         :type self: NetworkManager
+         :return: None
+         :rtype: None
++        ..note: The cards in _exclude_shutdown will not set to the original mac address
++                since these cards are not changed the mac addresses by the program.
+         """
+ 
+         for interface in self._active:
+-            mac_address = self._name_to_object[interface].original_mac_address
++            if interface not in self._exclude_shutdown:
++                adapter = self._name_to_object[interface]
++                mac_address = adapter.original_mac_address
++                self.set_interface_mac(interface, mac_address)
+ 
+-            self.set_interface_mac(interface, mac_address)
++
++def is_managed_by_network_manager(interface_name):
++    """
++    Check if the interface is managed by NetworkManager
++
++    :param network_adapter: A NetworkAdapter object
++    :type interface_name: NetworkAdapter
++    :return if managed by NetworkManager return True
++    :rtype: bool
++    .. note: When the NetworkManager service is not running, using bus.get_object
++        will raise the exception. It's safe to pass this exception since when
++        NetworkManger doesn't run, the manage property will be unmanaged.
++
++        We first create the network_manager_proxy first, and use it to get the
++        network_manager object that implements the interface NM_MANAGER_INTERFACE_PATH.
++        This network_manager object can then get all the assoicated devices, and we can
++        uses these devices' paths to get the device objects. After finding the target
++        device object we can then check if this device is managed by NetworkManager or not.
++    """
++
++    bus = dbus.SystemBus()
++    is_managed = False
++    try:
++        # get the network manager proxy
++        network_manager_proxy = bus.get_object(
++            constants.NM_APP_PATH, constants.NM_MANAGER_OBJ_PATH)
++        # get the network manager object that implements the NM_MANAGER_INTERFACE
++        network_manager = dbus.Interface(
++            network_manager_proxy,
++            dbus_interface=constants.NM_MANAGER_INTERFACE_PATH)
++
++        # get all the wireless devices
++        devices = network_manager.GetDevices()
++        for dev_obj_path in devices:
++            # get the device proxy object
++            device_proxy = bus.get_object(constants.NM_APP_PATH, dev_obj_path)
++
++            # get the device object that implements the PROPERTIES_IFACE interface
++            device = dbus.Interface(device_proxy, dbus_interface=dbus.PROPERTIES_IFACE)
++
++            # check if the device is the target interface
++            if device.Get(constants.NM_DEV_INTERFACE_PATH, 'Interface') == interface_name:
++                is_managed = device.Get(constants.NM_DEV_INTERFACE_PATH, 'Managed')
++                break
++    except dbus.exceptions.DBusException:
++        # NetworkManager service is not running so the devices must be unmanaged
++        pass
++    return bool(is_managed)
+ 
+ 
+ def interface_property_detector(network_adapter):
+@@ -659,8 +685,9 @@ def interface_property_detector(network_adapter):
+         network_adapter.has_monitor_mode = True
+     if "AP" in supported_modes:
+         network_adapter.has_ap_mode = True
+-    if pyw.iswireless(network_adapter.name):
+-        network_adapter.is_wireless = True
++
++    interface_name = network_adapter.name
++    network_adapter.is_managed_by_nm = is_managed_by_network_manager(interface_name)
+ 
+ 
+ def generate_random_address():
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 1e9c40a7..20a7955e 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -493,7 +493,6 @@ def display_access_points(information, mac_matcher):
+     screen.refresh()
+     box.refresh()
+ 
+-
+ def kill_interfering_procs():
+     # Kill any possible programs that may interfere with the wireless card
+     # For systems with airmon-ng installed
+@@ -563,8 +562,7 @@ def start(self):
+         # to monitor mode. shutdown on any errors
+         try:
+             if args.internetinterface:
+-                if (self.network_manager.is_interface_valid(args.internetinterface) and
+-                        self.network_manager.is_interface_wired(args.internetinterface)):
++                if self.network_manager.is_interface_valid(args.internetinterface, "internet"):
+                     internet_interface = args.internetinterface
+                     self.network_manager.unblock_interface(internet_interface)
+             if not args.nojamming:
+@@ -576,7 +574,6 @@ def start(self):
+                         ap_iface = args.apinterface
+                 else:
+                     mon_iface, ap_iface = self.network_manager.get_interface_automatically()
+-
+                 # display selected interfaces to the user
+                 print ("[{0}+{1}] Selecting {0}{2}{1} interface for the deauthentication "
+                        "attack\n[{0}+{1}] Selecting {0}{3}{1} interface for creating the "
+@@ -616,12 +613,16 @@ def start(self):
+             self.network_manager.unblock_interface(ap_iface)
+             self.network_manager.unblock_interface(mon_iface)
+ 
+-            kill_interfering_procs()
++            if not args.internetinterface:
++                kill_interfering_procs()
++
+             self.network_manager.set_interface_mode(mon_iface, "monitor")
+         except (interfaces.InvalidInterfaceError,
+                 interfaces.InvalidInternetInterfaceError,
+-                interfaces.InterfaceCantBeFoundError) as err:
++                interfaces.InterfaceCantBeFoundError,
++                interfaces.InterfaceManagedByNetworkManagerError) as err:
+             print ("[{0}!{1}] {2}").format(R, W, err)
++
+             time.sleep(1)
+             self.stop()
+ 
+@@ -634,7 +635,7 @@ def start(self):
+                 print ("[{0}+{1}] {2} mac address becomes {3}".format(G, W, mon_iface, mon_mac))
+ 
+         if args.internetinterface:
+-            self.fw.nat(ap_iface.get_name(), args.internetinterface)
++            self.fw.nat(ap_iface, args.internetinterface)
+             set_ip_fwd()
+         else:
+             self.fw.redirect_requests_localhost()
+@@ -721,7 +722,7 @@ def start(self):
+         if args.presharedkey:
+             self.access_point.set_psk(args.presharedkey)
+         if args.internetinterface:
+-            self.access_point.set_internet_interface(args.presharedkey)
++            self.access_point.set_internet_interface(args.internetinterface)
+         print '[' + T + '*' + W + '] Starting the fake access point...'
+         try:
+             self.access_point.start()

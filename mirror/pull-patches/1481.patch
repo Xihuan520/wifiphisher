@@ -1,0 +1,275 @@
+From bb049592c7afccc9870eb1afacc7b1f61d11ee28 Mon Sep 17 00:00:00 2001
+From: Emmanouil Fokas <emmanouil.fokas@cern.ch>
+Date: Sun, 12 Dec 2021 20:13:29 +0100
+Subject: [PATCH 1/4] MITM attack automation
+
+---
+ wifiphisher/common/interfaces.py |  2 +-
+ wifiphisher/pywifiphisher.py     | 20 +++++++++++++++++++-
+ 2 files changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/wifiphisher/common/interfaces.py b/wifiphisher/common/interfaces.py
+index b07cecfd..441a531f 100644
+--- a/wifiphisher/common/interfaces.py
++++ b/wifiphisher/common/interfaces.py
+@@ -365,7 +365,7 @@ def __init__(self):
+     @property
+     def internet_access_enable(self):
+         """
+-        Return whether the -iI option is used
++        Return whether an interface will be used to provide Internet access
+ 
+         :param self: A NetworkManager object
+         :type self: NetworkManager
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index d387a65c..77ef8c05 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -81,6 +81,11 @@ def parse_args():
+         nargs='+',
+         help=("Specify the interface(s) that will have their connection protected (i.e. NetworkManager will be prevented from controlling them). " +
+               "Example: -pI wlan1 wlan2"))
++    parser.add_argument(
++        "-m",
++        "--mitminterface",
++        help=("Choose an interface that is connected on the Internet in order to perform a MITM attack. All other interfaces will be protected." +
++              "Example: -m wlan1"))
+ 
+     # MAC address randomization
+     parser.add_argument(
+@@ -404,6 +409,11 @@ def start(self):
+         if args.credential_log_path:
+             phishinghttp.credential_log_path = args.credential_log_path
+ 
++        # Handle the chosen interface as an internetInterface in order to 
++        # leverage existing functionality. 
++        # In case `--internetinterface` is also used it will be overwritten silently.
++        if args.mitminterface:
++            args.internetinterface = args.mitminterface
+         # Initialize the operation mode manager
+         self.opmode.initialize(args)
+         # Set operation mode
+@@ -420,6 +430,15 @@ def start(self):
+         try:
+             if self.opmode.internet_sharing_enabled():
+                 self.network_manager.internet_access_enable = True
++                # Set up an automatic MITM attack if `-m/--mitminterface` is present. 
++                #
++                # We are already handling the chosen interface as an internetInterface.
++                # Here we are also protecting the rest of the detected interfaces.
++                #  (i.e. prevent NetworkManager from managing them)
++                if args.mitminterface:
++                    restoftheinterfaces=interfaces.NetworkManager._name_to_object.items()
++                    for interface in restoftheinterfaces.remove(args.mitminterface):
++                        self.network_manager.nm_unmanage(interface)
+                 if self.network_manager.is_interface_valid(
+                         args.internetinterface, "internet"):
+                     internet_interface = args.internetinterface
+@@ -434,7 +453,6 @@ def start(self):
+                             # be unblocked automatically. Let the user know with a warning.
+                             logger.warning("Interface {} does not support 'nl80211'. In case it is blocked,\
+                                     you must unblock it manually".format(internet_interface))
+-                            pass
+                 logger.info("Selecting %s interface for accessing internet",
+                             args.internetinterface)
+             # check if the interface for WPS is valid
+
+From a59a933b6102bd1ad8e1eb646b557ceaf957a8e1 Mon Sep 17 00:00:00 2001
+From: Emmanouil Fokas <emmanouil.fokas@cern.ch>
+Date: Tue, 8 Feb 2022 21:57:43 +0100
+Subject: [PATCH 2/4] Syntax fixes and refactoring
+
+---
+ wifiphisher/common/opmode.py |  7 +++++++
+ wifiphisher/pywifiphisher.py | 12 ++++++------
+ 2 files changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index e30919ca..c55383ec 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -154,6 +154,13 @@ def _check_args(self, args):
+                         '] --deauth-channels (-dC) requires channels in range 1-14.'
+                     )
+ 
++        # if both args.mitminterface and args.internetinterface are provided, the
++        # former takes precedence and the latter gets overwritten.
++        if args.mitminterface and args.internetinterface:
++            print(('[' + constants.O + '!' + constants.W +
++                  '] using  both --mitminterface (-mI) and --internetinterface (-iI)'
++                  ' is redundant. Ignoring --internetinterface (-iI).'))
++
+     def set_opmode(self, args, network_manager):
+         """
+         Sets the operation mode.
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 77ef8c05..43e248e7 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -82,10 +82,10 @@ def parse_args():
+         help=("Specify the interface(s) that will have their connection protected (i.e. NetworkManager will be prevented from controlling them). " +
+               "Example: -pI wlan1 wlan2"))
+     parser.add_argument(
+-        "-m",
++        "-mI",
+         "--mitminterface",
+         help=("Choose an interface that is connected on the Internet in order to perform a MITM attack. All other interfaces will be protected." +
+-              "Example: -m wlan1"))
++              "Example: -mI wlan1"))
+ 
+     # MAC address randomization
+     parser.add_argument(
+@@ -430,15 +430,15 @@ def start(self):
+         try:
+             if self.opmode.internet_sharing_enabled():
+                 self.network_manager.internet_access_enable = True
+-                # Set up an automatic MITM attack if `-m/--mitminterface` is present. 
++                # Set up an automatic MITM attack if `-mI/--mitminterface` is present. 
+                 #
+                 # We are already handling the chosen interface as an internetInterface.
+                 # Here we are also protecting the rest of the detected interfaces.
+                 #  (i.e. prevent NetworkManager from managing them)
+                 if args.mitminterface:
+-                    restoftheinterfaces=interfaces.NetworkManager._name_to_object.items()
+-                    for interface in restoftheinterfaces.remove(args.mitminterface):
+-                        self.network_manager.nm_unmanage(interface)
++                    for interface in self.network_manager._name_to_object:
++                        if interface != args.mitminterface:
++                          self.network_manager.nm_unmanage(interface)
+                 if self.network_manager.is_interface_valid(
+                         args.internetinterface, "internet"):
+                     internet_interface = args.internetinterface
+
+From e81e6d86d565012af9a5a7939975e03bad7da8a7 Mon Sep 17 00:00:00 2001
+From: Emmanouil Fokas <emmanouil.fokas@cern.ch>
+Date: Wed, 9 Mar 2022 21:55:25 +0100
+Subject: [PATCH 3/4] Prevent constant warning
+
+---
+ wifiphisher/common/opmode.py |  4 ++--
+ wifiphisher/pywifiphisher.py | 12 +++++++-----
+ 2 files changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index c55383ec..156e376a 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -156,9 +156,9 @@ def _check_args(self, args):
+ 
+         # if both args.mitminterface and args.internetinterface are provided, the
+         # former takes precedence and the latter gets overwritten.
+-        if args.mitminterface and args.internetinterface:
++        if args.internetinterface and args.mitminterface == "handledAsInternetInterface":
+             print(('[' + constants.O + '!' + constants.W +
+-                  '] using  both --mitminterface (-mI) and --internetinterface (-iI)'
++                  '] Using  both --mitminterface (-mI) and --internetinterface (-iI)'
+                   ' is redundant. Ignoring --internetinterface (-iI).'))
+ 
+     def set_opmode(self, args, network_manager):
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 43e248e7..c8270bdc 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -410,10 +410,12 @@ def start(self):
+             phishinghttp.credential_log_path = args.credential_log_path
+ 
+         # Handle the chosen interface as an internetInterface in order to 
+-        # leverage existing functionality. 
+-        # In case `--internetinterface` is also used it will be overwritten silently.
++        # leverage existing functionality.
++        # In case `--internetinterface` is also used it will be overwritten with a warning.
++        # Manually set mitmInterface to a specific string to account for further checks.
+         if args.mitminterface:
+             args.internetinterface = args.mitminterface
++            args.mitminterface = "handledAsInternetInterface"
+         # Initialize the operation mode manager
+         self.opmode.initialize(args)
+         # Set operation mode
+@@ -430,14 +432,14 @@ def start(self):
+         try:
+             if self.opmode.internet_sharing_enabled():
+                 self.network_manager.internet_access_enable = True
+-                # Set up an automatic MITM attack if `-mI/--mitminterface` is present. 
++                # Set up an automatic MITM attack if `-mI/--mitminterface` was already present.
+                 #
+                 # We are already handling the chosen interface as an internetInterface.
+                 # Here we are also protecting the rest of the detected interfaces.
+                 #  (i.e. prevent NetworkManager from managing them)
+-                if args.mitminterface:
++                if args.mitminterface == "handledAsInternetInterface":
+                     for interface in self.network_manager._name_to_object:
+-                        if interface != args.mitminterface:
++                        if interface != args.internetinterface:
+                           self.network_manager.nm_unmanage(interface)
+                 if self.network_manager.is_interface_valid(
+                         args.internetinterface, "internet"):
+
+From 0ea15ee032b0085d6d3791899492fea962328453 Mon Sep 17 00:00:00 2001
+From: Emmanouil Fokas <emmanouil.fokas@cern.ch>
+Date: Fri, 11 Mar 2022 00:11:18 +0100
+Subject: [PATCH 4/4] Fix argument handling
+
+---
+ wifiphisher/common/opmode.py |  7 +++++--
+ wifiphisher/pywifiphisher.py | 21 +++++++++++++++++----
+ 2 files changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/wifiphisher/common/opmode.py b/wifiphisher/common/opmode.py
+index 156e376a..ff032b9d 100644
+--- a/wifiphisher/common/opmode.py
++++ b/wifiphisher/common/opmode.py
+@@ -154,9 +154,12 @@ def _check_args(self, args):
+                         '] --deauth-channels (-dC) requires channels in range 1-14.'
+                     )
+ 
+-        # if both args.mitminterface and args.internetinterface are provided, the
++        # If both args.mitminterface and args.internetinterface are provided, the
+         # former takes precedence and the latter gets overwritten.
+-        if args.internetinterface and args.mitminterface == "handledAsInternetInterface":
++        # We have ensured that if that is the case, then args.mitminterface will be
++        # overwritten with the value of args.internetinterface, whereas if no 
++        # args.internetinterface was provided, args.mitminterface will be set to a specific string.
++        if args.mitminterface and args.mitminterface != "handledAsInternetInterface":
+             print(('[' + constants.O + '!' + constants.W +
+                   '] Using  both --mitminterface (-mI) and --internetinterface (-iI)'
+                   ' is redundant. Ignoring --internetinterface (-iI).'))
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index c8270bdc..b5e6c80b 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -412,10 +412,21 @@ def start(self):
+         # Handle the chosen interface as an internetInterface in order to 
+         # leverage existing functionality.
+         # In case `--internetinterface` is also used it will be overwritten with a warning.
+-        # Manually set mitmInterface to a specific string to account for further checks.
++        #
++        # There are two cases for a provided args.mitminterface:
++        #   - In case args.internetinterface is also provided, swap their values so that we can
++        #     leverage args.internetinterface functionality but at the same time keep the fact that
++        #     it was provided as an argument, in order to be able to warn the user. 
++        #
++        #   - In case no args.internetinterface is provided, manually set args.mitminterface to a 
++        #     specific string to account for further checks.
+         if args.mitminterface:
+-            args.internetinterface = args.mitminterface
+-            args.mitminterface = "handledAsInternetInterface"
++            if args.internetinterface:
++                args.internetinterface, args.mitminterface = args.mitminterface, args.internetinterface
++            else:
++                args.internetinterface = args.mitminterface
++                args.mitminterface = "handledAsInternetInterface"
++
+         # Initialize the operation mode manager
+         self.opmode.initialize(args)
+         # Set operation mode
+@@ -437,7 +448,9 @@ def start(self):
+                 # We are already handling the chosen interface as an internetInterface.
+                 # Here we are also protecting the rest of the detected interfaces.
+                 #  (i.e. prevent NetworkManager from managing them)
+-                if args.mitminterface == "handledAsInternetInterface":
++                # The value of args.mitminterface does not concern us, unless empty. We will be performing
++                # all operations using args.internetinterface instead.
++                if args.mitminterface:
+                     for interface in self.network_manager._name_to_object:
+                         if interface != args.internetinterface:
+                           self.network_manager.nm_unmanage(interface)

@@ -1,0 +1,21 @@
+From f0bd51e47df411ea8db1277230522d22f887ac9f Mon Sep 17 00:00:00 2001
+From: auroraxo <auroraxo@users.noreply.github.com>
+Date: Mon, 12 Oct 2026 09:25:51 +0200
+Subject: [PATCH] README: replace dead travis-ci.org badge (fixes #1727)
+
+travis-ci.org returned 301 -> 404 on the badge URL. Use a static shields
+badge until the project's current CI (if any) is wired back up.
+---
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index f8ac7663..8b9aaaa6 100644
+--- a/README.md
++++ b/README.md
+@@ -1,4 +1,4 @@
+-[![Build Status](https://travis-ci.org/wifiphisher/wifiphisher.svg?branch=master)](https://travis-ci.org/wifiphisher/wifiphisher)
++[![Build Status](https://img.shields.io/badge/build-Travis%20disabled-lightgrey.svg)](https://travis-ci.org/wifiphisher/wifiphisher)
+ [![Documentation Status](https://readthedocs.org/projects/wifiphisher/badge/?version=latest)](http://wifiphisher.readthedocs.io/en/latest/?badge=latest)
+ ![Python Version](https://img.shields.io/badge/python-3.7-blue.svg)
+ ![License](https://img.shields.io/badge/license-GPL-blue.svg)

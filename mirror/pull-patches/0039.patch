@@ -1,0 +1,243 @@
+From 73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=2EYasoob=20Ullah=20Khalid=20=E2=98=BA?=
+ <yasoob.khld@gmail.com>
+Date: Fri, 9 Jan 2015 17:09:07 +0500
+Subject: [PATCH 01/10] removed string import
+
+It is imported but not used
+---
+ wifiphisher.py | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 53de2316..eae74abc 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -12,7 +12,6 @@
+ import httplib
+ import SocketServer
+ import cgi
+-import string
+ import argparse
+ import fcntl
+ from threading import Thread, Lock
+
+From 50522efedfe3335813662a0cf1cc1727ba9e46e9 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=2EYasoob=20Ullah=20Khalid=20=E2=98=BA?=
+ <yasoob.khld@gmail.com>
+Date: Fri, 9 Jan 2015 17:09:54 +0500
+Subject: [PATCH 02/10] removed ConfigParser import
+
+It is also imported but not used anywhere
+---
+ wifiphisher.py | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index eae74abc..a5e8ada1 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -8,7 +8,6 @@
+ import sys
+ import SimpleHTTPServer
+ import BaseHTTPServer
+-import ConfigParser
+ import httplib
+ import SocketServer
+ import cgi
+
+From 690691d89a988ea6971dae7ee12b7938aec17025 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=2EYasoob=20Ullah=20Khalid=20=E2=98=BA?=
+ <yasoob.khld@gmail.com>
+Date: Fri, 9 Jan 2015 17:10:54 +0500
+Subject: [PATCH 03/10] ipprefix is not used in this function
+
+---
+ wifiphisher.py | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index a5e8ada1..e7793f19 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -272,7 +272,6 @@ def get_internet_interface():
+         if 'wlan' in line and 'default via' in line:
+             line = line.split()
+             inet_iface = line[4]
+-            ipprefix = line[2][:2] # Just checking if it's 192, 172, or 10
+             return inet_iface
+     return False
+ 
+
+From a04090a8a4986d7c6bc9512d2ab31c86f8dac51a Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=2EYasoob=20Ullah=20Khalid=20=E2=98=BA?=
+ <yasoob.khld@gmail.com>
+Date: Fri, 9 Jan 2015 17:11:57 +0500
+Subject: [PATCH 04/10] inet_iface variable is not used in this function
+
+---
+ wifiphisher.py | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index e7793f19..6feae887 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -283,7 +283,6 @@ def get_internet_ip_prefix():
+     for line in def_route:
+         if 'wlan' in line and 'default via' in line:
+             line = line.split()
+-            inet_iface = line[4]
+             ipprefix = line[2][:2] # Just checking if it's 192, 172, or 10
+             return ipprefix
+     return False
+
+From 26aac33cda802dfea3bbd9f2913d7415675baef4 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=2EYasoob=20Ullah=20Khalid=20=E2=98=BA?=
+ <yasoob.khld@gmail.com>
+Date: Fri, 9 Jan 2015 17:13:14 +0500
+Subject: [PATCH 05/10] dhcp variable is also not used again
+
+dhcp variable is also not used again so declaring it here is useless
+---
+ wifiphisher.py | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 6feae887..c2b91710 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -399,7 +399,6 @@ def dhcp_conf(interface):
+ 
+ def dhcp(dhcpconf, mon_iface):
+     os.system('echo > /var/lib/misc/dnsmasq.leases')
+-    dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)
+     ipprefix = get_internet_ip_prefix()
+     Popen(['ifconfig', str(mon_iface), 'mtu', '1400'], stdout=DN, stderr=DN)
+     if ipprefix == '19' or ipprefix == '17' or not ipprefix:
+
+From 444eb3d3ae0113e3e22ab8f211b39875b23b3859 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=2EYasoob=20Ullah=20Khalid=20=E2=98=BA?=
+ <yasoob.khld@gmail.com>
+Date: Fri, 9 Jan 2015 17:15:56 +0500
+Subject: [PATCH 06/10] removed useless assigning
+
+---
+ wifiphisher.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index c2b91710..341e2b19 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -602,7 +602,7 @@ def APs_add(clients_APs, APs, pkt, chan_arg):
+             if ap_channel != chan_arg:
+                 return
+ 
+-    except Exception as e:
++    except Exception:
+         return
+ 
+     if len(APs) == 0:
+
+From 7f7d5f3ad541b2d30518bf947b97a41efe3fd124 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=2EYasoob=20Ullah=20Khalid=20=E2=98=BA?=
+ <yasoob.khld@gmail.com>
+Date: Fri, 9 Jan 2015 17:50:36 +0500
+Subject: [PATCH 07/10] DN was declared twice
+
+It is already declared at the beginning
+---
+ wifiphisher.py | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 341e2b19..ee2ba517 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -747,7 +747,6 @@ def get_hostapd():
+ 
+     clients_APs = []
+     APs = []
+-    DN = open(os.devnull, 'w')
+     args = parse_args()
+     args.accesspoint = ap_mac
+     args.channel = channel
+
+From c3575bd15943866991558fabb0cbb72dba0fec06 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=2EYasoob=20Ullah=20Khalid=20=E2=98=BA?=
+ <yasoob.khld@gmail.com>
+Date: Fri, 9 Jan 2015 17:58:23 +0500
+Subject: [PATCH 08/10] why not use PEM directly?
+
+Why are we assigning it to fpem and then using it?
+---
+ wifiphisher.py | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index ee2ba517..b0236afa 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -72,11 +72,10 @@ class SecureHTTPServer(BaseHTTPServer.HTTPServer):
+     """
+     def __init__(self, server_address, HandlerClass):
+         SocketServer.BaseServer.__init__(self, server_address, HandlerClass)
+-        fpem = PEM
+         self.socket = ssl.SSLSocket(
+             socket.socket(self.address_family, self.socket_type),
+-            keyfile=fpem,
+-            certfile=fpem
++            keyfile=PEM,
++            certfile=PEM
+         )
+ 
+         self.server_bind()
+
+From 33377d443db84ab03b82295ef89645749d27a814 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=2EYasoob=20Ullah=20Khalid=20=E2=98=BA?=
+ <yasoob.khld@gmail.com>
+Date: Wed, 14 Jan 2015 04:10:14 +0500
+Subject: [PATCH 09/10] removed comment
+
+---
+ wifiphisher.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index b0236afa..6958c9db 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -266,7 +266,7 @@ def get_internet_interface():
+     '''return the wifi internet connected iface'''
+     inet_iface = None
+     proc = Popen(['/sbin/ip', 'route'], stdout=PIPE, stderr=DN)
+-    def_route = proc.communicate()[0].split('\n')#[0].split()
++    def_route = proc.communicate()[0].split('\n')
+     for line in def_route:
+         if 'wlan' in line and 'default via' in line:
+             line = line.split()
+
+From 9cf51ee40fa093272fc23b07c0d1cffe02f32c79 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=2EYasoob=20Ullah=20Khalid=20=E2=98=BA?=
+ <yasoob.khld@gmail.com>
+Date: Wed, 14 Jan 2015 04:10:31 +0500
+Subject: [PATCH 10/10] Revert "dhcp variable is also not used again"
+
+This reverts commit 26aac33cda802dfea3bbd9f2913d7415675baef4.
+---
+ wifiphisher.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/wifiphisher.py b/wifiphisher.py
+index 6958c9db..af82474d 100644
+--- a/wifiphisher.py
++++ b/wifiphisher.py
+@@ -398,6 +398,7 @@ def dhcp_conf(interface):
+ 
+ def dhcp(dhcpconf, mon_iface):
+     os.system('echo > /var/lib/misc/dnsmasq.leases')
++    dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)
+     ipprefix = get_internet_ip_prefix()
+     Popen(['ifconfig', str(mon_iface), 'mtu', '1400'], stdout=DN, stderr=DN)
+     if ipprefix == '19' or ipprefix == '17' or not ipprefix:

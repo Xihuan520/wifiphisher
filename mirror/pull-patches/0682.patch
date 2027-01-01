@@ -1,0 +1,23 @@
+From 59da3bc63b39bf05266a5c5753953c15645a9958 Mon Sep 17 00:00:00 2001
+From: Anakin <anakin1028@gmail.com>
+Date: Sun, 23 Jul 2017 20:48:35 +0800
+Subject: [PATCH] Initialize the CH number of mon_iface to the CH number of
+ fakeAP
+
+---
+ wifiphisher/pywifiphisher.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/wifiphisher/pywifiphisher.py b/wifiphisher/pywifiphisher.py
+index 8294cb07..71656cc7 100644
+--- a/wifiphisher/pywifiphisher.py
++++ b/wifiphisher/pywifiphisher.py
+@@ -750,6 +750,8 @@ def start(self):
+                 'args': args
+             }
+             self.em.set_interface(mon_iface)
++            self.network_manager.set_interface_channel(mon_iface,
++                                                       int(channel))
+             extensions = DEFAULT_EXTENSIONS
+             if args.lure10_exploit:
+                 extensions.append(LURE10_EXTENSION)

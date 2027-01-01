@@ -94,7 +94,77 @@
     "state_reason": null
   },
   "comments": [],
-  "timeline": [],
+  "timeline": [
+    {
+      "sha": "97a54710449f0ea7548b2f9448e43730e261780d",
+      "node_id": "C_kwDOAXXT5toAKDk3YTU0NzEwNDQ5ZjBlYTc1NDhiMmY5NDQ4ZTQzNzMwZTI2MTc4MGQ",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/97a54710449f0ea7548b2f9448e43730e261780d",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/97a54710449f0ea7548b2f9448e43730e261780d",
+      "author": {
+        "name": "haosenwang1018",
+        "email": "167664334+haosenwang1018@users.noreply.github.com",
+        "date": "2026-02-26T08:13:12Z"
+      },
+      "committer": {
+        "name": "haosenwang1018",
+        "email": "167664334+haosenwang1018@users.noreply.github.com",
+        "date": "2026-02-26T08:13:12Z"
+      },
+      "tree": {
+        "sha": "4cab73655f3a9f9a6caa6ed48fb93cd135dfb7a0",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/4cab73655f3a9f9a6caa6ed48fb93cd135dfb7a0"
+      },
+      "message": "fix: replace 2 bare except clauses with except Exception",
+      "parents": [
+        {
+          "sha": "b11da3566b1c3430a23341a3b007ddcbf9cf61cc",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b11da3566b1c3430a23341a3b007ddcbf9cf61cc",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b11da3566b1c3430a23341a3b007ddcbf9cf61cc"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "id": 25862651992,
+      "node_id": "CE_lADOAXXT5s7uD3sBzwAAAAYFiMBY",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/25862651992",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-05-22T17:35:41Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ],
   "pull": {
     "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1709",
     "id": 3329642209,
@@ -471,6 +541,19 @@
   },
   "reviews": [],
   "review_comments": [],
-  "files": [],
+  "files": [
+    {
+      "sha": "3d280d4e4cbc55b1f47bfeafacf22dc61d4a029f",
+      "filename": "wifiphisher/common/interfaces.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/97a54710449f0ea7548b2f9448e43730e261780d/wifiphisher%2Fcommon%2Finterfaces.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/97a54710449f0ea7548b2f9448e43730e261780d/wifiphisher%2Fcommon%2Finterfaces.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fcommon%2Finterfaces.py?ref=97a54710449f0ea7548b2f9448e43730e261780d",
+      "patch": "@@ -401,7 +401,7 @@ def nm_unmanage(self, interface):\n         try:\n             proc = Popen(['nmcli', 'dev', 'set', interface, 'manage', 'no'], stderr=PIPE)\n             err = proc.communicate()[1]\n-        except:\n+        except Exception:\n             logger.error(\"Failed to make NetworkManager unmanage interface {0}: {1}\".format(interface, err))\n             raise InterfaceManagedByNetworkManagerError(interface)\n         # Ensure that the interface is unmanaged\n@@ -884,7 +884,7 @@ def is_managed_by_network_manager(interface_name):\n     # NetworkManager service is not running so the devices must be unmanaged\n     # (CalledProcessError)\n     # Or nmcli is not installed...\n-    except:\n+    except Exception:\n         pass\n \n     return bool(is_managed)"
+    }
+  ],
   "commits": []
 }

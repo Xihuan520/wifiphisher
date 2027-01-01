@@ -1,0 +1,70 @@
+From fbbae959b1b8aadad0ba572e82f94bd1117bc547 Mon Sep 17 00:00:00 2001
+From: Brian Smith <brian.smith@riseup.net>
+Date: Tue, 19 Feb 2019 10:18:36 -0500
+Subject: [PATCH] Add new issue template
+
+Add a new issue template which includes bug report as well as
+feature requests.
+---
+ .github/ISSUE_TEMPLATE/bug_report.md      | 17 +++++++++++++++++
+ .github/ISSUE_TEMPLATE/feature_request.md |  9 +++++++++
+ ISSUE_TEMPLATE.md                         |  9 ---------
+ 3 files changed, 26 insertions(+), 9 deletions(-)
+ create mode 100644 .github/ISSUE_TEMPLATE/bug_report.md
+ create mode 100644 .github/ISSUE_TEMPLATE/feature_request.md
+ delete mode 100644 ISSUE_TEMPLATE.md
+
+diff --git a/.github/ISSUE_TEMPLATE/bug_report.md b/.github/ISSUE_TEMPLATE/bug_report.md
+new file mode 100644
+index 00000000..3d7234ed
+--- /dev/null
++++ b/.github/ISSUE_TEMPLATE/bug_report.md
+@@ -0,0 +1,17 @@
++---
++name: Bug report
++about: Create a report to help us improve
++---
++
++<!-- Please search existing issues to avoid creating duplicates. -->
++
++<!-- You can find the version using "git show | grep commit" command -->
++- version:
++- OS:
++
++Steps to Reproduce:
++
++1.
++2.
++
++<!-- Please include any outputs you have -->
+\ No newline at end of file
+diff --git a/.github/ISSUE_TEMPLATE/feature_request.md b/.github/ISSUE_TEMPLATE/feature_request.md
+new file mode 100644
+index 00000000..a820760f
+--- /dev/null
++++ b/.github/ISSUE_TEMPLATE/feature_request.md
+@@ -0,0 +1,9 @@
++---
++name: Feature request
++about: Suggest an idea for this project
++
++---
++
++<!-- Please search existing issues to avoid creating duplicates. -->
++
++<!-- Describe the feature you'd like. -->
+diff --git a/ISSUE_TEMPLATE.md b/ISSUE_TEMPLATE.md
+deleted file mode 100644
+index 903aa4b8..00000000
+--- a/ISSUE_TEMPLATE.md
++++ /dev/null
+@@ -1,9 +0,0 @@
+-Before opening a new issue, please make sure that what you are about to report has not been reported already or is not included on the FAQ page. If not, use the following template for reporting.
+-
+-Please keep in mind that our developers will prioritize your issue if you provide a detailed and extensive description.
+-
+-**Version**: Use `git show | grep commit` command and paste here the output.
+-
+-**Description**: Give a more analytical description here. Let us know how we can reproduce the reported issue. Detail the characteristics of your machine (e.g. Linux distribution and wireless card capabilities) and of the victim devices too (e.g. OS or web browser) if possible. The output of the `iw list` and `iwconfig` commands may also be helpful here.
+-
+-**Script output**: Paste the output of the tool, including any stack traces.

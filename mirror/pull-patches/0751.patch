@@ -1,0 +1,34 @@
+From 454c383685195e41c758b85919cc7b33227ef2eb Mon Sep 17 00:00:00 2001
+From: Anakin <anakin1028@gmail.com>
+Date: Sun, 17 Sep 2017 17:14:45 +0800
+Subject: [PATCH] remove the unnecessary route add command
+
+fix the following warning message:
+
+    [*] Starting the fake access point...
+    SIOCADDRT: Network is down
+---
+ wifiphisher/common/accesspoint.py | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/wifiphisher/common/accesspoint.py b/wifiphisher/common/accesspoint.py
+index da3e21dc..c05a153a 100644
+--- a/wifiphisher/common/accesspoint.py
++++ b/wifiphisher/common/accesspoint.py
+@@ -139,15 +139,11 @@ def start_dhcp_dns(self):
+             stderr=constants.DN
+         )
+         # Give it some time to avoid "SIOCADDRT: Network is unreachable"
+-        time.sleep(.5)
++        time.sleep(1)
+         # Make sure that we have set the network properly.
+         proc = subprocess.check_output(['ifconfig', str(self.interface)])
+         if constants.NETWORK_GW_IP not in proc:
+             return False
+-        subprocess.call(('route add -net %s netmask %s gw %s' %
+-                         (constants.NETWORK_IP, constants.NETWORK_MASK,
+-                          constants.NETWORK_GW_IP)),
+-                        shell=True)
+ 
+     def start(self):
+         """

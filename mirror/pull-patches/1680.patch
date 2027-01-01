@@ -1,0 +1,143 @@
+From bc2a0dc277c857d6512773c3341fbd3f7357d767 Mon Sep 17 00:00:00 2001
+From: Vijay Yadav <135238089+vijayleo31@users.noreply.github.com>
+Date: Thu, 20 Feb 2025 14:16:54 +0530
+Subject: [PATCH] wifiscanner
+
+The Wi-Fi Vulnerability Scanner is a simple web-based application developed in PHP that allows users to scan a specified IP address for open ports. This tool is designed for educational purposes, enabling users to understand basic network security concepts and the importance of securing their networks against unauthorized access.
+
+Features
+User Input: The application provides a user-friendly interface where users can input an IP address and a list of ports to scan.
+Port Scanning: The core functionality of the application is to check the specified ports on the given IP address to determine if they are open or closed. This is achieved using PHP's fsockopen() function, which attempts to establish a connection to the specified port.
+Results Display: After the scan is completed, the results are displayed in a tabular format, showing each port and its corresponding status (open or closed).
+Session Management: The application uses PHP sessions to store scan results temporarily, allowing users to view their results after the scan without losing data.
+Technical Details
+Frontend: The user interface is built using HTML and CSS, providing a clean and simple layout for users to interact with the application.
+Backend: The backend logic is implemented in PHP, handling user input, performing the port scanning, and managing session data.
+Security Considerations: While the application is basic, it is essential to implement security measures in a production environment, such as input validation and error handling, to prevent misuse and ensure safe operation.
+Usage
+Access the Application: Users can access the application through a web browser by navigating to the index.php file.
+Input Details: Users enter the target IP address and the ports they wish to scan (comma-separated).
+Initiate Scan: Upon submission, the application processes the input and performs the port scan.
+View Results: The results are displayed on a separate page, showing which ports are open and which are closed.
+Ethical Considerations
+This project is intended for educational purposes only. Users should only scan networks and devices for which they have explicit permission. Unauthorized scanning can lead to legal repercussions and is considered unethical. The application serves as a learning tool to raise awareness about network security and the importance of protecting personal and organizational networks.
+
+Future Enhancements
+User Authentication: Implement user authentication to restrict access to authorized users only.
+Advanced Scanning Options: Add features for more advanced scanning techniques, such as service detection and version detection.
+Reporting: Generate reports based on scan results that can be exported in various formats (e.g., PDF, CSV).
+Improved UI/UX: Enhance the user interface with modern design frameworks (e.g., Bootstrap) for a better user experience.
+Integration with Security Tools: Integrate with existing security tools and libraries to provide more comprehensive vulnerability assessments.
+---
+ wifiscanner | 102 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
+ create mode 100644 wifiscanner
+
+diff --git a/wifiscanner b/wifiscanner
+new file mode 100644
+index 00000000..32f70b1b
+--- /dev/null
++++ b/wifiscanner
+@@ -0,0 +1,102 @@
++index.php
++
++<?php
++session_start();
++?>
++<!DOCTYPE html>
++<html lang="en">
++<head>
++    <meta charset="UTF-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1.0">
++    <link rel="stylesheet" href="css/styles.css">
++    <title>Wi-Fi Vulnerability Scanner</title>
++</head>
++<body>
++    <h1>Wi-Fi Vulnerability Scanner</h1>
++    <form action="scan.php" method="POST">
++        <label for="ip">Enter IP Address:</label>
++        <input type="text" id="ip" name="ip" required>
++        <label for="ports">Enter Ports (comma-separated):</label>
++        <input type="text" id="ports" name="ports" required>
++        <button type="submit">Scan</button>
++    </form>
++</body>
++</html>
++
++scan.php 
++
++<?php
++session_start();
++
++if ($_SERVER['REQUEST_METHOD'] == 'POST') {
++    $ip = $_POST['ip'];
++    $ports = explode(',', $_POST['ports']);
++    $results = [];
++
++    foreach ($ports as $port) {
++        $port = trim($port);
++        $connection = @fsockopen($ip, $port, $errno, $errstr, 1);
++        if (is_resource($connection)) {
++            $results[$port] = 'Open';
++            fclose($connection);
++        } else {
++            $results[$port] = 'Closed';
++        }
++    }
++
++    $_SESSION['results'] = $results;
++    header('Location: results.php');
++    exit();
++}
++
++results.php
++
++<?php
++session_start();
++$results = isset($_SESSION['results']) ? $_SESSION['results'] : [];
++session_destroy();
++?>
++<!DOCTYPE html>
++<html lang="en">
++<head>
++    <meta charset="UTF-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1.0">
++    <link rel="stylesheet" href="css/styles.css">
++    <title>Scan Results</title>
++</head>
++<body>
++    <h1>Scan Results</h1>
++    <table>
++        <tr>
++            <th>Port</th>
++            <th>Status</th>
++        </tr>
++        <?php foreach ($results as $port => $status): ?>
++        <tr>
++            <td><?php echo htmlspecialchars($port); ?></td>
++            <td><?php echo htmlspecialchars($status); ?></td>
++        </tr>
++        <?php endforeach; ?>
++    </table>
++    <a href="index.php">Back</a>
++</body>
++</html>
++
++
++css/styles.css
++ody {
++    font-family: Arial, sans-serif;
++    margin: 20px;
++}
++table {
++    width: 100%;
++    border-collapse: collapse;
++}
++th, td {
++    border: 1px solid #ddd;
++    padding: 8px;
++}
++th {
++    background-color: #f2f2f2;
++}
++

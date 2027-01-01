@@ -99,5 +99,39 @@
     "pinned_comment": null
   },
   "comments": [],
-  "timeline": []
+  "timeline": [
+    {
+      "id": 3563616304,
+      "node_id": "MDExOkNsb3NlZEV2ZW50MzU2MzYxNjMwNA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/3563616304",
+      "actor": {
+        "login": "Mohamed941594",
+        "id": 68523777,
+        "node_id": "MDQ6VXNlcjY4NTIzNzc3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/68523777?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Mohamed941594",
+        "html_url": "https://github.com/Mohamed941594",
+        "followers_url": "https://api.github.com/users/Mohamed941594/followers",
+        "following_url": "https://api.github.com/users/Mohamed941594/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Mohamed941594/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Mohamed941594/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Mohamed941594/subscriptions",
+        "organizations_url": "https://api.github.com/users/Mohamed941594/orgs",
+        "repos_url": "https://api.github.com/users/Mohamed941594/repos",
+        "events_url": "https://api.github.com/users/Mohamed941594/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Mohamed941594/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2020-07-20T02:41:45Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ]
 }

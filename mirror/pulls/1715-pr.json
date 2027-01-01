@@ -94,7 +94,77 @@
     "state_reason": null
   },
   "comments": [],
-  "timeline": [],
+  "timeline": [
+    {
+      "sha": "4cc265c5658f63abcadb22a5fb3d7fd051a4b2dc",
+      "node_id": "C_kwDOAXXT5toAKDRjYzI2NWM1NjU4ZjYzYWJjYWRiMjJhNWZiM2Q3ZmQwNTFhNGIyZGM",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/4cc265c5658f63abcadb22a5fb3d7fd051a4b2dc",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/4cc265c5658f63abcadb22a5fb3d7fd051a4b2dc",
+      "author": {
+        "name": "lucidai2545-sys",
+        "email": "lucidai2545@gmail.com",
+        "date": "2026-05-20T22:29:59Z"
+      },
+      "committer": {
+        "name": "lucidai2545-sys",
+        "email": "lucidai2545@gmail.com",
+        "date": "2026-05-20T22:29:59Z"
+      },
+      "tree": {
+        "sha": "62d17198c9ba40872c054532b8991880ec79e70d",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/62d17198c9ba40872c054532b8991880ec79e70d"
+      },
+      "message": "Update wifiphisher",
+      "parents": [
+        {
+          "sha": "b11da3566b1c3430a23341a3b007ddcbf9cf61cc",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b11da3566b1c3430a23341a3b007ddcbf9cf61cc",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b11da3566b1c3430a23341a3b007ddcbf9cf61cc"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "id": 25862642729,
+      "node_id": "CE_lADOAXXT5s8AAAABC6V_vc8AAAAGBYicKQ",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/25862642729",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-05-22T17:35:26Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ],
   "pull": {
     "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1715",
     "id": 3719888885,
