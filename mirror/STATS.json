@@ -14,9 +14,9 @@
   "external_urls": 103,
   "attachments_downloaded": 10,
   "attachment_failures": 1,
-  "generated_at": "2027-01-01T06:15:23.451173+00:00",
+  "generated_at": "2027-01-01T06:16:04.650619+00:00",
   "release_tag": "mirror-archive-20270101-051938",
   "release_url": "https://github.com/Xihuan520/wifiphisher/releases/tag/mirror-archive-20270101-051938",
   "failures": 1024,
-  "final_target_sha": null
+  "final_target_sha": "ffc13414b69be9836e00ddcb5b4c605d6f425dd1"
 }

@@ -2,7 +2,7 @@
 
 - 上游仓库：https://github.com/wifiphisher/wifiphisher
 - 镜像仓库：https://github.com/Xihuan520/wifiphisher
-- 归档生成时间：2027-01-01 06:15:23 UTC
+- 归档生成时间：2027-01-01 06:16:04 UTC
 - 上游默认分支：`master`
 - 上游 HEAD：`8416364ebcc3282d3b8d144b3419c9c03c4f0bb2`
 - 镜像归档 Release：https://github.com/Xihuan520/wifiphisher/releases/tag/mirror-archive-20270101-051938
@@ -251,3 +251,7 @@ git bundle verify <bundle-file>
 ## 许可证
 
 上游许可证：**GPL-3.0**；源码与历史的版权归属原作者，详见上游 `LICENSE`。
+
+## 最终镜像提交
+
+`ffc13414b69be9836e00ddcb5b4c605d6f425dd1`
