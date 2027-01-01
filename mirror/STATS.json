@@ -18,5 +18,14 @@
   "release_tag": "mirror-archive-20270101-051938",
   "release_url": "https://github.com/Xihuan520/wifiphisher/releases/tag/mirror-archive-20270101-051938",
   "failures": 1024,
-  "final_target_sha": "ffc13414b69be9836e00ddcb5b4c605d6f425dd1"
+  "final_target_sha": "ffc13414b69be9836e00ddcb5b4c605d6f425dd1",
+  "discussions": 13,
+  "discussion_comments_and_replies": 10,
+  "thread_attachment_urls": 222370,
+  "thread_attachments_downloaded": 985,
+  "thread_attachment_failures": 203,
+  "pr_patches_exported": 574,
+  "release_asset_actions": 4,
+  "pypi_asset_actions": 3,
+  "finalization_sha": "b5222b2b2aa3579b4088888e73107f09c5b4e087"
 }

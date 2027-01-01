@@ -255,3 +255,15 @@ git bundle verify <bundle-file>
 ## 最终镜像提交
 
 `ffc13414b69be9836e00ddcb5b4c605d6f425dd1`
+
+<!-- wifiphisher-finalization-v1 -->
+
+## 补充完整性归档（20270101-063456）
+
+- GitHub Discussions：**13** 个，评论与回复共 **10** 条，见 `github/discussions/`。
+- Issue/PR/讨论中的可识别附件：候选 URL **222370** 个，成功下载 **985** 个；失败项见 `attachments/threads/thread-attachments-failures.json`。
+- PR 补丁：导出 **574** 个 `.diff`/`.patch` 文件，见 `pull-patches/`。
+- 上游 Release 附件、每个 tag 源码包和 PyPI 发行包的同步动作见 `github/release-sync-manifest.json`、`github/pypi-manifest.json`。
+- 最终镜像提交：`b5222b2b2aa3579b4088888e73107f09c5b4e087`。
+
+讨论仅做只读归档；未在目标仓库自动创建同名 Issue/PR/Discussion，避免产生重复协作记录或冒充原作者。

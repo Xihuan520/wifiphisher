@@ -1849,3 +1849,15 @@
 - `issue-1443-timeline`: gh: API rate limit exceeded for user ID 85993709. If you reach out to GitHub Support for help, please include the request ID 8948:2FB500:754289D:B9B4751:6B373CED and timestamp 2027-01-01 05:43:09 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (
 - `issue-1446-detail`: gh failed after retries: gh: API rate limit exceeded for user ID 85993709. If you reach out to GitHub Support for help, please include the request ID E3C8:C487A:7589C5A:BA05357:6B373CDF and timestamp 2027-01-01 05:42:55 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)
 - `issue-1445-comments`: paged API failed repos/wifiphisher/wifiphisher/issues/1445/comments page 1: gh: API rate limit exceeded for user ID 85993709. If you reach out to GitHub Support for help, please include the request ID 8954:0EEC:918372:E8B4AD:6B373CED and timestamp 2027-01-01 05:43:09 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)
+
+<!-- wifiphisher-finalization-v1 -->
+
+## 补充完整性归档（20270101-063456）
+
+- GitHub Discussions：**13** 个，评论与回复共 **10** 条，见 `github/discussions/`。
+- Issue/PR/讨论中的可识别附件：候选 URL **222370** 个，成功下载 **985** 个；失败项见 `attachments/threads/thread-attachments-failures.json`。
+- PR 补丁：导出 **574** 个 `.diff`/`.patch` 文件，见 `pull-patches/`。
+- 上游 Release 附件、每个 tag 源码包和 PyPI 发行包的同步动作见 `github/release-sync-manifest.json`、`github/pypi-manifest.json`。
+- 最终镜像提交：`b5222b2b2aa3579b4088888e73107f09c5b4e087`。
+
+讨论仅做只读归档；未在目标仓库自动创建同名 Issue/PR/Discussion，避免产生重复协作记录或冒充原作者。
