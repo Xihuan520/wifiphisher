@@ -1,0 +1,1066 @@
+{
+  "number": 452,
+  "is_pr": true,
+  "issue": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/452",
+    "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+    "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/452/labels{/name}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/452/comments",
+    "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/452/events",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/452",
+    "id": 207879954,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0MTA2MzY1MDY0",
+    "number": 452,
+    "title": "Introduces Pylint",
+    "user": {
+      "login": "blackHatMonkey",
+      "id": 25112506,
+      "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/blackHatMonkey",
+      "html_url": "https://github.com/blackHatMonkey",
+      "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+      "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+      "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+      "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+      "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+      "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "closed",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2017-02-15T17:57:03Z",
+    "updated_at": "2017-02-16T15:07:39Z",
+    "closed_at": "2017-02-16T05:33:49Z",
+    "assignee": null,
+    "author_association": "MEMBER",
+    "issue_field_values": [],
+    "type": null,
+    "active_lock_reason": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/452",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/452",
+      "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/452.diff",
+      "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/452.patch",
+      "merged_at": "2017-02-16T05:33:49Z"
+    },
+    "body": "This patch will add `Pylint` to the project. Currently it skips all modules except `deauth` since they are not up to standard.",
+    "closed_by": {
+      "login": "sophron",
+      "id": 554314,
+      "node_id": "MDQ6VXNlcjU1NDMxNA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/sophron",
+      "html_url": "https://github.com/sophron",
+      "followers_url": "https://api.github.com/users/sophron/followers",
+      "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+      "organizations_url": "https://api.github.com/users/sophron/orgs",
+      "repos_url": "https://api.github.com/users/sophron/repos",
+      "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/sophron/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/452/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/452/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  "comments": [],
+  "timeline": [
+    {
+      "sha": "0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MDY1NWRkODRkZmExYzFlZGIwN2VmYzI3ZWNiYTQwYTQ1ZWYwZDhiOA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8",
+      "author": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2017-02-15T17:16:36Z"
+      },
+      "committer": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2017-02-15T17:16:36Z"
+      },
+      "tree": {
+        "sha": "ff90d441fcb5fa06844a87a237bfec1a5da44ba0",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/ff90d441fcb5fa06844a87a237bfec1a5da44ba0"
+      },
+      "message": ":new: Integrate pylint into the project\nThis patch will integrate pylint in to the project as well as adding\nit to the travis ci.",
+      "parents": [
+        {
+          "sha": "8b399fc6891d29775975cca2f07c227e06a13a80",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/8b399fc6891d29775975cca2f07c227e06a13a80",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8b399fc6891d29775975cca2f07c227e06a13a80"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unknown_key",
+        "signature": "-----BEGIN PGP SIGNATURE-----\nVersion: GnuPG v1\n\niQIcBAABAgAGBQJYpI1eAAoJEPwzdMiJdftk3hYP/3S05fXQweh1BT1tjuPog0sB\nX8W3/4xsFY5mMjA/lApwQRk8N3eFlkVc5RAwblhyPtDXnYhXTtb/BI66RazOtbMa\nSf+MYF3uVwFAQLD71rzMqAVgv2lYWyNREshbZudnViwGGJE8i+OAJK6kDitSak/S\nOeIHGftv4ThMrElIvQU/jZXnhFBOldqOsj0HwGMfMRKDxVRZEB81hwhJpwGZbAAv\nN6GNCkY0ur/dpC4xF7zloYx2+YHMsANwLPREEdqZbdgM9ZJWLkFX1hQrHn1x/4Yt\nQKyywgL0B7FKqKXI/mRcFval71vtsWucSIyCIT9j0B6lwD7+jEJN9KqOsGu/pHR2\neZQEVdwGZw11+oH0fJSV7gv1twrrc5FEzRjJF/jBhgA5PfH1bg4tzYs+wTfOGFV7\n+yk3FOOdVCnjue+625pVd+L/Xpi+5oiaN1fgq9ggaitdaY6DLYdNu/SsKTyiIMkN\nrMEPjaUr+/vMMJ5BEWV3Gfmvcwwaq0vGaw1GZMGpRSHg/KV4DgdaBrvswQGyzo5b\nwY0JL2v7DiW+Kuyps5ksE3NYzoJiTrEvgIDb9r/P02gvUHCmlSG8GyGeuO67+8c2\nooJS86xkTQCXhLbRVmiGxSk0Uj1ptx8JlNuv73CuBJmO4/PyZ7LmkWMXaAD/bSPN\nwXI/V04fDQ0ZGqQy57+b\n=eFSk\n-----END PGP SIGNATURE-----",
+        "payload": "tree ff90d441fcb5fa06844a87a237bfec1a5da44ba0\nparent 8b399fc6891d29775975cca2f07c227e06a13a80\nauthor Brian Smith <brian.smith@riseup.net> 1487178996 -0500\ncommitter Brian Smith <brian.smith@riseup.net> 1487178996 -0500\n\n:new: Integrate pylint into the project\nThis patch will integrate pylint in to the project as well as adding\nit to the travis ci.\n",
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6N2FiNWY0YzQ4YzlkZTBiNmZkZDFmMTA5YWUyNjU3ZjBkYzQwYzMxYQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a",
+      "author": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2017-02-15T17:33:15Z"
+      },
+      "committer": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2017-02-15T17:33:15Z"
+      },
+      "tree": {
+        "sha": "e7bfc95cc9335c9943cf48f2d63639dfa602f706",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/e7bfc95cc9335c9943cf48f2d63639dfa602f706"
+      },
+      "message": ":memo: Install pylint in travis ci files\nThis adds pylint to the install section of the file.",
+      "parents": [
+        {
+          "sha": "0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unknown_key",
+        "signature": "-----BEGIN PGP SIGNATURE-----\nVersion: GnuPG v1\n\niQIcBAABAgAGBQJYpJEPAAoJEPwzdMiJdftkK8IQANgMJloz37gG6W/x6bwZzCbi\naK/c27OcCsC0hmzTVF5vvAKVjjMWt1N0fcQTBiBT0LdOS1hOQ6LQNqY61Dh43RDp\nkBV/vQOmUEeDasHwg6KxZbkbWlK0S4Q/AZI5jROw9hapX1YNgZdFsTe247TeMD3u\nEgtrDYKUyYtDPIUBBQaPzl98VI4OMLOUGmjcd27Q9SuIa8tJR3FzuB5iQRyVfE/I\n/8uAPdOLPR40rIjtOtGbxaodiRBG89ytxOkF32IMf/VTtpS53vPxV6gCZEKfv3iF\nIFLxsFot0oqTTTfsoNGgTZrTstIwbxCc1SI/lOakD1WSWEZ2xnyNDeE0uOQQ2Jrt\nglViayLacHfltIAlkGyggZ3yZ5k62xV9H1U/vs1tSUv1m/a6krZwpxy09uFJtO3d\nQCdU895ZXokJEe+6wEPJsTcK8PgC6e99B8qcm2e8WPETbYWcaaQM8PDSmJQasDFV\nmEqiY0i4Yk8PjcHZjA6gSp3efviLXYKY83EChfhJSPY2omCXbHZZe6FKDhlG5fGV\nVR6YBoKi2Aj+tg48bo3ww0BloLo8h+SEyk9i2HMKNkdKyxToEix7EigBvkubklnk\nlDfLm+kiZ16wfKhH21NIuHTW1e/j8K1UHZjXyKiUeUKtYvYmgTd708ew3U7FitSb\nw1jAFlX1ItkWkdxa3dLM\n=jqJN\n-----END PGP SIGNATURE-----",
+        "payload": "tree e7bfc95cc9335c9943cf48f2d63639dfa602f706\nparent 0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8\nauthor Brian Smith <brian.smith@riseup.net> 1487179995 -0500\ncommitter Brian Smith <brian.smith@riseup.net> 1487179995 -0500\n\n:memo: Install pylint in travis ci files\nThis adds pylint to the install section of the file.\n",
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "dfa0601f196dfc6eb8044ff8d30acd91e3110518",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZGZhMDYwMWYxOTZkZmM2ZWI4MDQ0ZmY4ZDMwYWNkOTFlMzExMDUxOA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/dfa0601f196dfc6eb8044ff8d30acd91e3110518",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/dfa0601f196dfc6eb8044ff8d30acd91e3110518",
+      "author": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2017-02-15T17:38:41Z"
+      },
+      "committer": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2017-02-15T17:38:41Z"
+      },
+      "tree": {
+        "sha": "4abb42001dcead71ca2a40c4ccf56bc6d046acc1",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/4abb42001dcead71ca2a40c4ccf56bc6d046acc1"
+      },
+      "message": ":memo: Fix the pylint command\nThis fixes the pylint command in travis ci file.",
+      "parents": [
+        {
+          "sha": "7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unknown_key",
+        "signature": "-----BEGIN PGP SIGNATURE-----\nVersion: GnuPG v1\n\niQIcBAABAgAGBQJYpJI/AAoJEPwzdMiJdftkeqQQAIsKUpwi/NvdPAbtXS05cc+z\nP0T2N2l3ODlh8hNcFzT9l27/iyFqFGU9Vq6e1KQcVpN3GzLI4+KbwBWXFJgeASQH\nfaXcZ/8HuSVkZHvc3BF3pMmQ55VWah77a3F5fbWhKHPPs87k1jDvJlOsMdRnV29D\nE8bdHCmIu9HUwFxhwh4czfpTPDvZVMeHGDmbUVSlxUx2jJ6BX00wt1PymdNqk0tZ\nAxPFMFED5tOVjvkNGZoW049+hrpKYmBoQZfaR03DYwZ5HMBNfxIunM764PkAWMCh\nAwXubCLE6NmWav9ewenvqsN1nv+hPRh2zh4UROgOiMCMt0XtqYvk9zuIOgW/gaqa\nNPFC8jexi/xb51pEMEitsBJmVDbwXPb1dGdUCj/N8FuATIR+bZm+d4lzXDq2baCZ\nTGOnSGEWOUWCS2VOfOwzKwm8lQY+lCMgeYETHyCHRCpxqYXLOtk04MFRzGZB7tjU\nVkx6LBMtfJu4Sn0hDaq7RKnrDM70TK5v+DTRGBZvHJgzuOi/gDwmMjNsk/n85tQ6\n3/u8Q4gd7X18cT5F+jA5w6pChuPCJoArHx/Zbmvw/fskmcAJuPc4OjNANAY+eJKM\n/BWz/TT0w+VfpEDmzcBrMRK+Iut2t3CddMFIcGQaN/cNjoNckm56cGd/0MIDMi7Y\n9ISA9SoiKXWetWMoMOGz\n=9g6M\n-----END PGP SIGNATURE-----",
+        "payload": "tree 4abb42001dcead71ca2a40c4ccf56bc6d046acc1\nparent 7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a\nauthor Brian Smith <brian.smith@riseup.net> 1487180321 -0500\ncommitter Brian Smith <brian.smith@riseup.net> 1487180321 -0500\n\n:memo: Fix the pylint command\nThis fixes the pylint command in travis ci file.\n",
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6Mzg5NWY0MTZjODhmOWY2NDExZTM4OWUyYTBlNzdhNGUxZWIyYzM2NQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "author": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2017-02-15T17:43:21Z"
+      },
+      "committer": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2017-02-15T17:43:21Z"
+      },
+      "tree": {
+        "sha": "8726d2a8201fba5aa336114446587968f4994d57",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/8726d2a8201fba5aa336114446587968f4994d57"
+      },
+      "message": ":memo: Add --errors-only option\nAdded --errors-only option for pylint so it would only fail if\nthere are errors.",
+      "parents": [
+        {
+          "sha": "dfa0601f196dfc6eb8044ff8d30acd91e3110518",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/dfa0601f196dfc6eb8044ff8d30acd91e3110518",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/dfa0601f196dfc6eb8044ff8d30acd91e3110518"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unknown_key",
+        "signature": "-----BEGIN PGP SIGNATURE-----\nVersion: GnuPG v1\n\niQIcBAABAgAGBQJYpJOMAAoJEPwzdMiJdftkoNIP+gPo0AKb+DwJx+zi5U4nH2nm\nxDIvXLUJVpd8nxo2GkQUUkP2oBI+qvgNCqBjopk5JzzCGE8tA/sZOdoorhM0JvJF\noHLRg0Cz5bI1KxDUOSUDqRxnI0gAOlt6dx7Gn+qNAqpWjWQHt2vJBlEczRe1naZO\nSdUdV1BZmR/2nOEQFvT7Vef8n4+G3KEO1/TayD2iSN/2jBKJgMmWTJFHpL75DX4z\n6/aGJcT9+k5uCgPTtcPpEbG/XC31wW+e9h8ZfNooHCsVJkvZYX/uYL7LpjFEr5ms\nqLfw495E74g1DwRONEz13LYqN0UN0+n/LF04DXicBMHfdguQ8Q8dnUarLlAMz0pt\nN8jMVRatm6yYmcpORrDNHZoXko8qchysp5ldYTCuhywmDs3HltWdIlSOo9mYShoh\nQeT+LTvOdfzY7j4h2da9emwNX9qEKY3/EkStRYAXiW7CTNMv5zdNM0xx96mM3Q8y\n+RteSdys6g38OL5VR+sqgmo/n8NiH2udHAoCZjfGQxchJmU7oDs7pwajy/13f47s\nFa1qcQrTQe50orG1hDE5V9aMZlD6CkACf+YP4ogxCDG4lhBaJekLfxEoqq3bEwII\nEJc4UA8h44NU0Mg9a9NitbddU/h0HquOQMFkk6x1GrIxVthnqf8GsotKqigLQOaS\n8soq9PzF8wv2x+xil74u\n=OGej\n-----END PGP SIGNATURE-----",
+        "payload": "tree 8726d2a8201fba5aa336114446587968f4994d57\nparent dfa0601f196dfc6eb8044ff8d30acd91e3110518\nauthor Brian Smith <brian.smith@riseup.net> 1487180601 -0500\ncommitter Brian Smith <brian.smith@riseup.net> 1487180601 -0500\n\n:memo: Add --errors-only option\nAdded --errors-only option for pylint so it would only fail if\nthere are errors.\n",
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "id": 964390243,
+      "node_id": "MDExOk1lcmdlZEV2ZW50OTY0MzkwMjQz",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/964390243",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "merged",
+      "commit_id": "cb1dad40f164c49a33647187dbe6d2ae4b89a258",
+      "commit_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/cb1dad40f164c49a33647187dbe6d2ae4b89a258",
+      "created_at": "2017-02-16T05:33:49Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 964390246,
+      "node_id": "MDExOkNsb3NlZEV2ZW50OTY0MzkwMjQ2",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/964390246",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2017-02-16T05:33:49Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    },
+    {
+      "id": 965126478,
+      "node_id": "MDE5OkhlYWRSZWZEZWxldGVkRXZlbnQ5NjUxMjY0Nzg=",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/965126478",
+      "actor": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "head_ref_deleted",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2017-02-16T15:07:39Z",
+      "performed_via_github_app": null
+    }
+  ],
+  "pull": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/452",
+    "id": 106365064,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0MTA2MzY1MDY0",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/452",
+    "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/452.diff",
+    "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/452.patch",
+    "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/452",
+    "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/452/commits",
+    "review_comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/452/comments",
+    "review_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/452/comments",
+    "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+    "number": 452,
+    "state": "closed",
+    "locked": false,
+    "title": "Introduces Pylint",
+    "user": {
+      "login": "blackHatMonkey",
+      "id": 25112506,
+      "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/blackHatMonkey",
+      "html_url": "https://github.com/blackHatMonkey",
+      "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+      "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+      "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+      "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+      "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+      "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "This patch will add `Pylint` to the project. Currently it skips all modules except `deauth` since they are not up to standard.",
+    "labels": [],
+    "milestone": null,
+    "active_lock_reason": null,
+    "created_at": "2017-02-15T17:57:03Z",
+    "updated_at": "2017-02-16T15:07:39Z",
+    "closed_at": "2017-02-16T05:33:49Z",
+    "merged_at": "2017-02-16T05:33:49Z",
+    "merge_commit_sha": "cb1dad40f164c49a33647187dbe6d2ae4b89a258",
+    "assignee": null,
+    "assignees": [],
+    "requested_reviewers": [],
+    "requested_teams": [],
+    "head": {
+      "label": "blackHatMonkey:pylint",
+      "ref": "pylint",
+      "repo": null,
+      "sha": "3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "user": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "base": {
+      "label": "wifiphisher:master",
+      "ref": "master",
+      "repo": {
+        "id": 24499174,
+        "node_id": "MDEwOlJlcG9zaXRvcnkyNDQ5OTE3NA==",
+        "name": "wifiphisher",
+        "full_name": "wifiphisher/wifiphisher",
+        "owner": {
+          "login": "wifiphisher",
+          "id": 25661467,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wifiphisher",
+          "html_url": "https://github.com/wifiphisher",
+          "followers_url": "https://api.github.com/users/wifiphisher/followers",
+          "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+          "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+          "repos_url": "https://api.github.com/users/wifiphisher/repos",
+          "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "description": "The Rogue Access Point Framework",
+        "homepage": "https://wifiphisher.org",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [
+          "access-point",
+          "attack",
+          "malware",
+          "phishing",
+          "python",
+          "redteaming",
+          "rogue",
+          "security",
+          "wifi",
+          "wifiphisher"
+        ],
+        "forks_count": 2762,
+        "forks": 2762,
+        "stargazers_count": 15155,
+        "watchers_count": 15155,
+        "watchers": 15155,
+        "open_issues_count": 355,
+        "open_issues": 355,
+        "size": 12891,
+        "default_branch": "master",
+        "has_issues": true,
+        "has_projects": false,
+        "has_wiki": false,
+        "has_pages": true,
+        "has_downloads": false,
+        "has_discussions": true,
+        "has_pull_requests": true,
+        "pushed_at": "2026-12-18T01:50:03Z",
+        "created_at": "2014-09-26T12:47:28Z",
+        "updated_at": "2026-12-31T16:02:30Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "spdx_id": "GPL-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+        "html_url": "https://github.com/wifiphisher/wifiphisher",
+        "archive_url": "https://api.github.com/repos/wifiphisher/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/wifiphisher/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/wifiphisher/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/wifiphisher/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/wifiphisher/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/wifiphisher/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/wifiphisher/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/wifiphisher/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/wifiphisher/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/wifiphisher/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wifiphisher/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/wifiphisher/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:wifiphisher/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/wifiphisher/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/wifiphisher/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/hooks",
+        "svn_url": "https://github.com/wifiphisher/wifiphisher"
+      },
+      "sha": "8b399fc6891d29775975cca2f07c227e06a13a80",
+      "user": {
+        "login": "wifiphisher",
+        "id": 25661467,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/wifiphisher",
+        "html_url": "https://github.com/wifiphisher",
+        "followers_url": "https://api.github.com/users/wifiphisher/followers",
+        "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+        "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+        "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+        "repos_url": "https://api.github.com/users/wifiphisher/repos",
+        "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "_links": {
+      "comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/452/comments"
+      },
+      "commits": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/452/commits"
+      },
+      "statuses": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/3895f416c88f9f6411e389e2a0e77a4e1eb2c365"
+      },
+      "html": {
+        "href": "https://github.com/wifiphisher/wifiphisher/pull/452"
+      },
+      "issue": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/452"
+      },
+      "review_comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/452/comments"
+      },
+      "review_comment": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/452"
+      }
+    },
+    "author_association": "MEMBER",
+    "auto_merge": null,
+    "draft": false,
+    "merged": true,
+    "mergeable": null,
+    "rebaseable": null,
+    "mergeable_state": "unknown",
+    "merged_by": {
+      "login": "sophron",
+      "id": 554314,
+      "node_id": "MDQ6VXNlcjU1NDMxNA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/sophron",
+      "html_url": "https://github.com/sophron",
+      "followers_url": "https://api.github.com/users/sophron/followers",
+      "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+      "organizations_url": "https://api.github.com/users/sophron/orgs",
+      "repos_url": "https://api.github.com/users/sophron/repos",
+      "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/sophron/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "comments": 0,
+    "review_comments": 0,
+    "maintainer_can_modify": false,
+    "commits": 4,
+    "additions": 393,
+    "deletions": 9,
+    "changed_files": 9
+  },
+  "reviews": [],
+  "review_comments": [],
+  "files": [
+    {
+      "sha": "909b41018cbad378b7df58a3689a4507e9464a08",
+      "filename": ".travis.yml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/.travis.yml",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/.travis.yml",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/.travis.yml?ref=3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "patch": "@@ -7,7 +7,8 @@ before_install:\n   - sudo apt-get install -y hostapd dnsmasq\n \n install:\n+  - pip install pylint\n   - python setup.py install\n \n script:\n-  - true  # do nothing for now.\n+  - pylint --errors-only wifiphisher"
+    },
+    {
+      "sha": "8b7e94e80213184fd4a062fe8fd733c8210e7318",
+      "filename": "pylintrc",
+      "status": "added",
+      "additions": 378,
+      "deletions": 0,
+      "changes": 378,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/pylintrc",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/pylintrc",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/pylintrc?ref=3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "patch": "@@ -0,0 +1,378 @@\n+[MASTER]\n+\n+# Specify a configuration file.\n+#rcfile=\n+\n+# Python code to execute, usually for sys.path manipulation such as\n+# pygtk.require().\n+#init-hook=\n+\n+# Add files or directories to the blacklist. They should be base names, not\n+# paths.\n+ignore=CVS\n+\n+# Pickle collected data for later comparisons.\n+persistent=yes\n+\n+# List of plugins (as comma separated values of python modules names) to load,\n+# usually to register additional checkers.\n+load-plugins=\n+\n+# Use multiple processes to speed up Pylint.\n+jobs=1\n+\n+# Allow loading of arbitrary C extensions. Extensions are imported into the\n+# active Python interpreter and may run arbitrary code.\n+unsafe-load-any-extension=no\n+\n+# A comma-separated list of package or module names from where C extensions may\n+# be loaded. Extensions are loading into the active Python interpreter and may\n+# run arbitrary code\n+extension-pkg-whitelist=\n+\n+# Allow optimization of some AST trees. This will activate a peephole AST\n+# optimizer, which will apply various small optimizations. For instance, it can\n+# be used to obtain the result of joining multiple strings with the addition\n+# operator. Joining a lot of strings can lead to a maximum recursion error in\n+# Pylint and this flag can prevent that. It has one side effect, the resulting\n+# AST will be different than the one from reality.\n+optimize-ast=no\n+\n+\n+[MESSAGES CONTROL]\n+\n+# Only show warnings with the listed confidence levels. Leave empty to show\n+# all. Valid levels: HIGH, INFERENCE, INFERENCE_FAILURE, UNDEFINED\n+confidence=\n+\n+# Enable the message, report, category or checker with the given id(s). You can\n+# either give multiple identifier separated by comma (,) or put this option\n+# multiple time. See also the \"--disable\" option for examples.\n+#enable=\n+\n+# Disable the message, report, category or checker with the given id(s). You\n+# can either give multiple identifiers separated by comma (,) or put this\n+# option multiple times (only on the command line, not in the configuration\n+# file where it should appear only once).You can also use \"--disable=all\" to\n+# disable everything first and then reenable specific checks. For example, if\n+# you want to run only the similarities checker, you can use \"--disable=all\n+# --enable=similarities\". If you want to run only the classes checker, but have\n+# no Warning level messages displayed, use\"--disable=all --enable=classes\n+# --disable=W\"\n+disable=import-star-module-level,old-octal-literal,oct-method,print-statement,unpacking-in-except,parameter-unpacking,backtick,old-raise-syntax,old-ne-operator,long-suffix,dict-view-method,dict-iter-method,metaclass-assignment,next-method-called,raising-string,indexing-exception,raw_input-builtin,long-builtin,file-builtin,execfile-builtin,coerce-builtin,cmp-builtin,buffer-builtin,basestring-builtin,apply-builtin,filter-builtin-not-iterating,using-cmp-argument,useless-suppression,range-builtin-not-iterating,suppressed-message,no-absolute-import,old-division,cmp-method,reload-builtin,zip-builtin-not-iterating,intern-builtin,unichr-builtin,reduce-builtin,standarderror-builtin,unicode-builtin,xrange-builtin,coerce-method,delslice-method,getslice-method,setslice-method,input-builtin,round-builtin,hex-method,nonzero-method,map-builtin-not-iterating\n+\n+\n+[REPORTS]\n+\n+# Set the output format. Available formats are text, parseable, colorized, msvs\n+# (visual studio) and html. You can also give a reporter class, eg\n+# mypackage.mymodule.MyReporterClass.\n+output-format=text\n+\n+# Put messages in a separate file for each module / package specified on the\n+# command line instead of printing them on stdout. Reports (if any) will be\n+# written in a file name \"pylint_global.[txt|html]\".\n+files-output=no\n+\n+# Tells whether to display a full report or only the messages\n+reports=yes\n+\n+# Python expression which should return a note less than 10 (10 is the highest\n+# note). You have access to the variables errors warning, statement which\n+# respectively contain the number of errors / warnings messages and the total\n+# number of statements analyzed. This is used by the global evaluation report\n+# (RP0004).\n+evaluation=10.0 - ((float(5 * error + warning + refactor + convention) / statement) * 10)\n+\n+# Template used to display messages. This is a python new-style format string\n+# used to format the message information. See doc for all details\n+#msg-template=\n+\n+\n+[SPELLING]\n+\n+# Spelling dictionary name. Available dictionaries: none. To make it working\n+# install python-enchant package.\n+spelling-dict=\n+\n+# List of comma separated words that should not be checked.\n+spelling-ignore-words=\n+\n+# A path to a file that contains private dictionary; one word per line.\n+spelling-private-dict-file=\n+\n+# Tells whether to store unknown words to indicated private dictionary in\n+# --spelling-private-dict-file option instead of raising a message.\n+spelling-store-unknown-words=no\n+\n+\n+[MISCELLANEOUS]\n+\n+# List of note tags to take in consideration, separated by a comma.\n+notes=FIXME,XXX,TODO\n+\n+\n+[VARIABLES]\n+\n+# Tells whether we should check for unused import in __init__ files.\n+init-import=yes\n+\n+# A regular expression matching the name of dummy variables (i.e. expectedly\n+# not used).\n+dummy-variables-rgx=_$|dummy\n+\n+# List of additional names supposed to be defined in builtins. Remember that\n+# you should avoid to define new builtins when possible.\n+additional-builtins=\n+\n+# List of strings which can identify a callback function by name. A callback\n+# name must start or end with one of those strings.\n+callbacks=cb_,_cb\n+\n+\n+[FORMAT]\n+\n+# Maximum number of characters on a single line.\n+max-line-length=99\n+\n+# Regexp for a line that is allowed to be longer than the limit.\n+#ignore-long-lines=^\\s*(# )?<?https?://\\S+>?$\n+\n+# Allow the body of an if to be on the same line as the test if there is no\n+# else.\n+single-line-if-stmt=no\n+\n+# List of optional constructs for which whitespace checking is disabled. `dict-\n+# separator` is used to allow tabulation in dicts, etc.: {1  : 1,\\n222: 2}.\n+# `trailing-comma` allows a space between comma and closing bracket: (a, ).\n+# `empty-line` allows space-only lines.\n+#no-space-check=trailing-comma,dict-separator\n+\n+# Maximum number of lines in a module\n+max-module-lines=1000\n+\n+# String used as indentation unit. This is usually \"    \" (4 spaces) or \"\\t\" (1\n+# tab).\n+indent-string='    '\n+\n+# Number of spaces of indent required inside a hanging  or continued line.\n+indent-after-paren=4\n+\n+# Expected format of line ending, e.g. empty (any line ending), LF or CRLF.\n+expected-line-ending-format=\n+\n+\n+[TYPECHECK]\n+\n+# Tells whether missing members accessed in mixin class should be ignored. A\n+# mixin class is detected if its name ends with \"mixin\" (case insensitive).\n+ignore-mixin-members=yes\n+\n+# List of module names for which member attributes should not be checked\n+# (useful for modules/projects where namespaces are manipulated during runtime\n+# and thus existing member attributes cannot be deduced by static analysis. It\n+# supports qualified module names, as well as Unix pattern matching.\n+ignored-modules=\n+\n+# List of classes names for which member attributes should not be checked\n+# (useful for classes with attributes dynamically set). This supports can work\n+# with qualified names.\n+ignored-classes=\n+\n+# List of members which are set dynamically and missed by pylint inference\n+# system, and so shouldn't trigger E1101 when accessed. Python regular\n+# expressions are accepted.\n+generated-members=\n+\n+\n+[LOGGING]\n+\n+# Logging modules to check that the string format arguments are in logging\n+# function parameter format\n+logging-modules=logging\n+\n+\n+[SIMILARITIES]\n+\n+# Minimum lines number of a similarity.\n+min-similarity-lines=4\n+\n+# Ignore comments when computing similarities.\n+ignore-comments=yes\n+\n+# Ignore docstrings when computing similarities.\n+ignore-docstrings=yes\n+\n+# Ignore imports when computing similarities.\n+ignore-imports=no\n+\n+\n+[BASIC]\n+\n+# List of builtins function names that should not be used, separated by a comma\n+bad-functions=map,filter,input\n+\n+# Good variable names which should always be accepted, separated by a comma\n+good-names=_\n+\n+# Bad variable names which should always be refused, separated by a comma\n+bad-names=foo,bar,baz,toto,tutu,tata\n+\n+# Colon-delimited sets of names that determine each other's naming style when\n+# the name regexes allow several styles.\n+name-group=\n+\n+# Include a hint for the correct naming format with invalid-name\n+include-naming-hint=yes\n+\n+# Regular expression matching correct function names\n+function-rgx=[a-z_][a-z0-9_]{2,30}$\n+\n+# Naming hint for function names\n+function-name-hint=[a-z_][a-z0-9_]{2,30}$\n+\n+# Regular expression matching correct variable names\n+variable-rgx=[a-z_][a-z0-9_]{2,30}$\n+\n+# Naming hint for variable names\n+variable-name-hint=[a-z_][a-z0-9_]{2,30}$\n+\n+# Regular expression matching correct constant names\n+const-rgx=(([A-Z_][A-Z0-9_]*)|(__.*__))$\n+\n+# Naming hint for constant names\n+const-name-hint=(([A-Z_][A-Z0-9_]*)|(__.*__))$\n+\n+# Regular expression matching correct attribute names\n+attr-rgx=[a-z_][a-z0-9_]{2,30}$\n+\n+# Naming hint for attribute names\n+attr-name-hint=[a-z_][a-z0-9_]{2,30}$\n+\n+# Regular expression matching correct argument names\n+argument-rgx=[a-z_][a-z0-9_]{2,30}$\n+\n+# Naming hint for argument names\n+argument-name-hint=[a-z_][a-z0-9_]{2,30}$\n+\n+# Regular expression matching correct class attribute names\n+class-attribute-rgx=([A-Za-z_][A-Za-z0-9_]{2,30}|(__.*__))$\n+\n+# Naming hint for class attribute names\n+class-attribute-name-hint=([A-Za-z_][A-Za-z0-9_]{2,30}|(__.*__))$\n+\n+# Regular expression matching correct inline iteration names\n+inlinevar-rgx=[A-Za-z_][A-Za-z0-9_]*$\n+\n+# Naming hint for inline iteration names\n+inlinevar-name-hint=[A-Za-z_][A-Za-z0-9_]*$\n+\n+# Regular expression matching correct class names\n+class-rgx=[A-Z_][a-zA-Z0-9]+$\n+\n+# Naming hint for class names\n+class-name-hint=[A-Z_][a-zA-Z0-9]+$\n+\n+# Regular expression matching correct module names\n+module-rgx=(([a-z_][a-z0-9_]*)|([A-Z][a-zA-Z0-9]+))$\n+\n+# Naming hint for module names\n+module-name-hint=(([a-z_][a-z0-9_]*)|([A-Z][a-zA-Z0-9]+))$\n+\n+# Regular expression matching correct method names\n+method-rgx=[a-z_][a-z0-9_]{2,30}$\n+\n+# Naming hint for method names\n+method-name-hint=[a-z_][a-z0-9_]{2,30}$\n+\n+# Regular expression which should only match function or class names that do\n+# not require a docstring.\n+no-docstring-rgx=^_\n+\n+# Minimum line length for functions/classes that require docstrings, shorter\n+# ones are exempt.\n+docstring-min-length=-1\n+\n+\n+[ELIF]\n+\n+# Maximum number of nested blocks for function / method body\n+max-nested-blocks=5\n+\n+\n+[IMPORTS]\n+\n+# Deprecated modules which should not be used, separated by a comma\n+deprecated-modules=regsub,TERMIOS,Bastion,rexec\n+\n+# Create a graph of every (i.e. internal and external) dependencies in the\n+# given file (report RP0402 must not be disabled)\n+import-graph=\n+\n+# Create a graph of external dependencies in the given file (report RP0402 must\n+# not be disabled)\n+ext-import-graph=\n+\n+# Create a graph of internal dependencies in the given file (report RP0402 must\n+# not be disabled)\n+int-import-graph=\n+\n+\n+[DESIGN]\n+\n+# Maximum number of arguments for function / method\n+max-args=5\n+\n+# Argument names that match this expression will be ignored. Default to name\n+# with leading underscore\n+ignored-argument-names=_.*\n+\n+# Maximum number of locals for function / method body\n+max-locals=15\n+\n+# Maximum number of return / yield for function / method body\n+max-returns=6\n+\n+# Maximum number of branch for function / method body\n+max-branches=12\n+\n+# Maximum number of statements in function / method body\n+max-statements=50\n+\n+# Maximum number of parents for a class (see R0901).\n+max-parents=7\n+\n+# Maximum number of attributes for a class (see R0902).\n+max-attributes=7\n+\n+# Minimum number of public methods for a class (see R0903).\n+min-public-methods=2\n+\n+# Maximum number of public methods for a class (see R0904).\n+max-public-methods=20\n+\n+# Maximum number of boolean expressions in a if statement\n+max-bool-expr=5\n+\n+\n+[CLASSES]\n+\n+# List of method names used to declare (i.e. assign) instance attributes.\n+defining-attr-methods=__init__,__new__,setUp\n+\n+# List of valid names for the first argument in a class method.\n+valid-classmethod-first-arg=cls\n+\n+# List of valid names for the first argument in a metaclass class method.\n+valid-metaclass-classmethod-first-arg=mcs\n+\n+# List of member names, which should be excluded from the protected access\n+# warning.\n+exclude-protected=_asdict,_fields,_replace,_source,_make\n+\n+\n+[EXCEPTIONS]\n+\n+# Exceptions that will emit a warning when being caught. Defaults to\n+# \"Exception\"\n+overgeneral-exceptions=Exception"
+    },
+    {
+      "sha": "c810a078d90c6ee1b3a62eb9eb6842a14af6c476",
+      "filename": "wifiphisher/constants.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/wifiphisher%2Fconstants.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/wifiphisher%2Fconstants.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fconstants.py?ref=3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "patch": "@@ -1,6 +1,6 @@\n #!/usr/bin/env python2\n # -*- coding: utf-8 -*-\n-\n+#pylint: skip-file\n import os\n \n dir_of_executable = os.path.dirname(__file__)"
+    },
+    {
+      "sha": "39789f3067d72b947c0cc9300fc02e443cc33474",
+      "filename": "wifiphisher/firewall.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/wifiphisher%2Ffirewall.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/wifiphisher%2Ffirewall.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Ffirewall.py?ref=3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "patch": "@@ -1,3 +1,4 @@\n+#pylint: skip-file\n import subprocess\n from constants import *\n \n@@ -15,7 +16,7 @@ def nat(self, internal_interface, external_interface):\n         subprocess.call(\n             ('iptables -A FORWARD -i %s -o %s -j ACCEPT'\n             % (internal_interface, external_interface)),\n-            shell=True)        \n+            shell=True)\n \n     def clear_rules(self):\n         subprocess.call('iptables -F', shell=True)"
+    },
+    {
+      "sha": "8c3377e2e68fd46a83c764db4d0509899695d4b9",
+      "filename": "wifiphisher/interfaces.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/wifiphisher%2Finterfaces.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/wifiphisher%2Finterfaces.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Finterfaces.py?ref=3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "patch": "@@ -1,3 +1,4 @@\n+#pylint: skip-file\n \"\"\"\n This module was made to handle all the interface related operations for\n Wifiphisher.py\n@@ -193,7 +194,7 @@ def has_monitor_mode(self):\n     def set_channel(self, channel):\n         \"\"\"\n         Set the device channel to the provided channel.\n-        \n+\n         :param self: A NetworkAdapter object\n         :param channel: A channel number\n         :type self: NetworkAdapter"
+    },
+    {
+      "sha": "96e245379a27300cea26c6ad608e94885ef99a27",
+      "filename": "wifiphisher/macmatcher.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/wifiphisher%2Fmacmatcher.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/wifiphisher%2Fmacmatcher.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fmacmatcher.py?ref=3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "patch": "@@ -1,3 +1,4 @@\n+#pylint: skip-file\n \"\"\"\n This module was made to match MAC address with vendors\n \"\"\""
+    },
+    {
+      "sha": "34a0340bdfc366a55289bfb7c9c513982cb316a9",
+      "filename": "wifiphisher/phishinghttp.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/wifiphisher%2Fphishinghttp.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/wifiphisher%2Fphishinghttp.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fphishinghttp.py?ref=3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "patch": "@@ -1,3 +1,4 @@\n+#pylint: skip-file\n import tornado.ioloop\n import tornado.web\n import logging\n@@ -9,7 +10,7 @@\n \n template = False\n terminate = False\n-creds = [] \n+creds = []\n \n \n class DowngradeToHTTP(tornado.web.RequestHandler):"
+    },
+    {
+      "sha": "0befe799ce929896b2b025bf931d7494d8770f67",
+      "filename": "wifiphisher/phishingpage.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 3,
+      "changes": 7,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/wifiphisher%2Fphishingpage.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/wifiphisher%2Fphishingpage.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fphishingpage.py?ref=3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "patch": "@@ -1,3 +1,4 @@\n+#pylint: skip-file\n \"\"\"\n This module handles all the phishing related operations for\n Wifiphisher.py\n@@ -109,7 +110,7 @@ def get_payload_path(self):\n \n         :param self: A PhishingTemplate object\n         :type self: PhishingTemplate\n-        :return: The path of the template \n+        :return: The path of the template\n         :rtype: bool\n         \"\"\"\n \n@@ -121,7 +122,7 @@ def has_payload(self):\n \n         :param self: A PhishingTemplate object\n         :type self: PhishingTemplate\n-        :return: boolean if it needs payload \n+        :return: boolean if it needs payload\n         :rtype: bool\n         \"\"\"\n \n@@ -168,7 +169,7 @@ def get_path_static(self):\n \n     def use_file(self, path):\n         \"\"\"\n-        Copies a file in the filesystem to the path \n+        Copies a file in the filesystem to the path\n         of the template files.\n \n         :param self: A PhishingTemplate object"
+    },
+    {
+      "sha": "36ea0b4a532cadc9d109807d9f057f1f6aaefea8",
+      "filename": "wifiphisher/pywifiphisher.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/wifiphisher%2Fpywifiphisher.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/wifiphisher%2Fpywifiphisher.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fpywifiphisher.py?ref=3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "patch": "@@ -1,6 +1,6 @@\n #!/usr/bin/env python2\n # -*- coding: utf-8 -*-\n-\n+#pylint: skip-file\n import subprocess\n import os\n import string"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MDY1NWRkODRkZmExYzFlZGIwN2VmYzI3ZWNiYTQwYTQ1ZWYwZDhiOA==",
+      "commit": {
+        "author": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2017-02-15T17:16:36Z"
+        },
+        "committer": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2017-02-15T17:16:36Z"
+        },
+        "message": ":new: Integrate pylint into the project\nThis patch will integrate pylint in to the project as well as adding\nit to the travis ci.",
+        "tree": {
+          "sha": "ff90d441fcb5fa06844a87a237bfec1a5da44ba0",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/ff90d441fcb5fa06844a87a237bfec1a5da44ba0"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unknown_key",
+          "signature": "-----BEGIN PGP SIGNATURE-----\nVersion: GnuPG v1\n\niQIcBAABAgAGBQJYpI1eAAoJEPwzdMiJdftk3hYP/3S05fXQweh1BT1tjuPog0sB\nX8W3/4xsFY5mMjA/lApwQRk8N3eFlkVc5RAwblhyPtDXnYhXTtb/BI66RazOtbMa\nSf+MYF3uVwFAQLD71rzMqAVgv2lYWyNREshbZudnViwGGJE8i+OAJK6kDitSak/S\nOeIHGftv4ThMrElIvQU/jZXnhFBOldqOsj0HwGMfMRKDxVRZEB81hwhJpwGZbAAv\nN6GNCkY0ur/dpC4xF7zloYx2+YHMsANwLPREEdqZbdgM9ZJWLkFX1hQrHn1x/4Yt\nQKyywgL0B7FKqKXI/mRcFval71vtsWucSIyCIT9j0B6lwD7+jEJN9KqOsGu/pHR2\neZQEVdwGZw11+oH0fJSV7gv1twrrc5FEzRjJF/jBhgA5PfH1bg4tzYs+wTfOGFV7\n+yk3FOOdVCnjue+625pVd+L/Xpi+5oiaN1fgq9ggaitdaY6DLYdNu/SsKTyiIMkN\nrMEPjaUr+/vMMJ5BEWV3Gfmvcwwaq0vGaw1GZMGpRSHg/KV4DgdaBrvswQGyzo5b\nwY0JL2v7DiW+Kuyps5ksE3NYzoJiTrEvgIDb9r/P02gvUHCmlSG8GyGeuO67+8c2\nooJS86xkTQCXhLbRVmiGxSk0Uj1ptx8JlNuv73CuBJmO4/PyZ7LmkWMXaAD/bSPN\nwXI/V04fDQ0ZGqQy57+b\n=eFSk\n-----END PGP SIGNATURE-----",
+          "payload": "tree ff90d441fcb5fa06844a87a237bfec1a5da44ba0\nparent 8b399fc6891d29775975cca2f07c227e06a13a80\nauthor Brian Smith <brian.smith@riseup.net> 1487178996 -0500\ncommitter Brian Smith <brian.smith@riseup.net> 1487178996 -0500\n\n:new: Integrate pylint into the project\nThis patch will integrate pylint in to the project as well as adding\nit to the travis ci.\n",
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8/comments",
+      "author": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "8b399fc6891d29775975cca2f07c227e06a13a80",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/8b399fc6891d29775975cca2f07c227e06a13a80",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8b399fc6891d29775975cca2f07c227e06a13a80"
+        }
+      ]
+    },
+    {
+      "sha": "7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6N2FiNWY0YzQ4YzlkZTBiNmZkZDFmMTA5YWUyNjU3ZjBkYzQwYzMxYQ==",
+      "commit": {
+        "author": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2017-02-15T17:33:15Z"
+        },
+        "committer": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2017-02-15T17:33:15Z"
+        },
+        "message": ":memo: Install pylint in travis ci files\nThis adds pylint to the install section of the file.",
+        "tree": {
+          "sha": "e7bfc95cc9335c9943cf48f2d63639dfa602f706",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/e7bfc95cc9335c9943cf48f2d63639dfa602f706"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unknown_key",
+          "signature": "-----BEGIN PGP SIGNATURE-----\nVersion: GnuPG v1\n\niQIcBAABAgAGBQJYpJEPAAoJEPwzdMiJdftkK8IQANgMJloz37gG6W/x6bwZzCbi\naK/c27OcCsC0hmzTVF5vvAKVjjMWt1N0fcQTBiBT0LdOS1hOQ6LQNqY61Dh43RDp\nkBV/vQOmUEeDasHwg6KxZbkbWlK0S4Q/AZI5jROw9hapX1YNgZdFsTe247TeMD3u\nEgtrDYKUyYtDPIUBBQaPzl98VI4OMLOUGmjcd27Q9SuIa8tJR3FzuB5iQRyVfE/I\n/8uAPdOLPR40rIjtOtGbxaodiRBG89ytxOkF32IMf/VTtpS53vPxV6gCZEKfv3iF\nIFLxsFot0oqTTTfsoNGgTZrTstIwbxCc1SI/lOakD1WSWEZ2xnyNDeE0uOQQ2Jrt\nglViayLacHfltIAlkGyggZ3yZ5k62xV9H1U/vs1tSUv1m/a6krZwpxy09uFJtO3d\nQCdU895ZXokJEe+6wEPJsTcK8PgC6e99B8qcm2e8WPETbYWcaaQM8PDSmJQasDFV\nmEqiY0i4Yk8PjcHZjA6gSp3efviLXYKY83EChfhJSPY2omCXbHZZe6FKDhlG5fGV\nVR6YBoKi2Aj+tg48bo3ww0BloLo8h+SEyk9i2HMKNkdKyxToEix7EigBvkubklnk\nlDfLm+kiZ16wfKhH21NIuHTW1e/j8K1UHZjXyKiUeUKtYvYmgTd708ew3U7FitSb\nw1jAFlX1ItkWkdxa3dLM\n=jqJN\n-----END PGP SIGNATURE-----",
+          "payload": "tree e7bfc95cc9335c9943cf48f2d63639dfa602f706\nparent 0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8\nauthor Brian Smith <brian.smith@riseup.net> 1487179995 -0500\ncommitter Brian Smith <brian.smith@riseup.net> 1487179995 -0500\n\n:memo: Install pylint in travis ci files\nThis adds pylint to the install section of the file.\n",
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a/comments",
+      "author": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0655dd84dfa1c1edb07efc27ecba40a45ef0d8b8"
+        }
+      ]
+    },
+    {
+      "sha": "dfa0601f196dfc6eb8044ff8d30acd91e3110518",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZGZhMDYwMWYxOTZkZmM2ZWI4MDQ0ZmY4ZDMwYWNkOTFlMzExMDUxOA==",
+      "commit": {
+        "author": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2017-02-15T17:38:41Z"
+        },
+        "committer": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2017-02-15T17:38:41Z"
+        },
+        "message": ":memo: Fix the pylint command\nThis fixes the pylint command in travis ci file.",
+        "tree": {
+          "sha": "4abb42001dcead71ca2a40c4ccf56bc6d046acc1",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/4abb42001dcead71ca2a40c4ccf56bc6d046acc1"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/dfa0601f196dfc6eb8044ff8d30acd91e3110518",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unknown_key",
+          "signature": "-----BEGIN PGP SIGNATURE-----\nVersion: GnuPG v1\n\niQIcBAABAgAGBQJYpJI/AAoJEPwzdMiJdftkeqQQAIsKUpwi/NvdPAbtXS05cc+z\nP0T2N2l3ODlh8hNcFzT9l27/iyFqFGU9Vq6e1KQcVpN3GzLI4+KbwBWXFJgeASQH\nfaXcZ/8HuSVkZHvc3BF3pMmQ55VWah77a3F5fbWhKHPPs87k1jDvJlOsMdRnV29D\nE8bdHCmIu9HUwFxhwh4czfpTPDvZVMeHGDmbUVSlxUx2jJ6BX00wt1PymdNqk0tZ\nAxPFMFED5tOVjvkNGZoW049+hrpKYmBoQZfaR03DYwZ5HMBNfxIunM764PkAWMCh\nAwXubCLE6NmWav9ewenvqsN1nv+hPRh2zh4UROgOiMCMt0XtqYvk9zuIOgW/gaqa\nNPFC8jexi/xb51pEMEitsBJmVDbwXPb1dGdUCj/N8FuATIR+bZm+d4lzXDq2baCZ\nTGOnSGEWOUWCS2VOfOwzKwm8lQY+lCMgeYETHyCHRCpxqYXLOtk04MFRzGZB7tjU\nVkx6LBMtfJu4Sn0hDaq7RKnrDM70TK5v+DTRGBZvHJgzuOi/gDwmMjNsk/n85tQ6\n3/u8Q4gd7X18cT5F+jA5w6pChuPCJoArHx/Zbmvw/fskmcAJuPc4OjNANAY+eJKM\n/BWz/TT0w+VfpEDmzcBrMRK+Iut2t3CddMFIcGQaN/cNjoNckm56cGd/0MIDMi7Y\n9ISA9SoiKXWetWMoMOGz\n=9g6M\n-----END PGP SIGNATURE-----",
+          "payload": "tree 4abb42001dcead71ca2a40c4ccf56bc6d046acc1\nparent 7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a\nauthor Brian Smith <brian.smith@riseup.net> 1487180321 -0500\ncommitter Brian Smith <brian.smith@riseup.net> 1487180321 -0500\n\n:memo: Fix the pylint command\nThis fixes the pylint command in travis ci file.\n",
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/dfa0601f196dfc6eb8044ff8d30acd91e3110518",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/dfa0601f196dfc6eb8044ff8d30acd91e3110518",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/dfa0601f196dfc6eb8044ff8d30acd91e3110518/comments",
+      "author": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/7ab5f4c48c9de0b6fdd1f109ae2657f0dc40c31a"
+        }
+      ]
+    },
+    {
+      "sha": "3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6Mzg5NWY0MTZjODhmOWY2NDExZTM4OWUyYTBlNzdhNGUxZWIyYzM2NQ==",
+      "commit": {
+        "author": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2017-02-15T17:43:21Z"
+        },
+        "committer": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2017-02-15T17:43:21Z"
+        },
+        "message": ":memo: Add --errors-only option\nAdded --errors-only option for pylint so it would only fail if\nthere are errors.",
+        "tree": {
+          "sha": "8726d2a8201fba5aa336114446587968f4994d57",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/8726d2a8201fba5aa336114446587968f4994d57"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unknown_key",
+          "signature": "-----BEGIN PGP SIGNATURE-----\nVersion: GnuPG v1\n\niQIcBAABAgAGBQJYpJOMAAoJEPwzdMiJdftkoNIP+gPo0AKb+DwJx+zi5U4nH2nm\nxDIvXLUJVpd8nxo2GkQUUkP2oBI+qvgNCqBjopk5JzzCGE8tA/sZOdoorhM0JvJF\noHLRg0Cz5bI1KxDUOSUDqRxnI0gAOlt6dx7Gn+qNAqpWjWQHt2vJBlEczRe1naZO\nSdUdV1BZmR/2nOEQFvT7Vef8n4+G3KEO1/TayD2iSN/2jBKJgMmWTJFHpL75DX4z\n6/aGJcT9+k5uCgPTtcPpEbG/XC31wW+e9h8ZfNooHCsVJkvZYX/uYL7LpjFEr5ms\nqLfw495E74g1DwRONEz13LYqN0UN0+n/LF04DXicBMHfdguQ8Q8dnUarLlAMz0pt\nN8jMVRatm6yYmcpORrDNHZoXko8qchysp5ldYTCuhywmDs3HltWdIlSOo9mYShoh\nQeT+LTvOdfzY7j4h2da9emwNX9qEKY3/EkStRYAXiW7CTNMv5zdNM0xx96mM3Q8y\n+RteSdys6g38OL5VR+sqgmo/n8NiH2udHAoCZjfGQxchJmU7oDs7pwajy/13f47s\nFa1qcQrTQe50orG1hDE5V9aMZlD6CkACf+YP4ogxCDG4lhBaJekLfxEoqq3bEwII\nEJc4UA8h44NU0Mg9a9NitbddU/h0HquOQMFkk6x1GrIxVthnqf8GsotKqigLQOaS\n8soq9PzF8wv2x+xil74u\n=OGej\n-----END PGP SIGNATURE-----",
+          "payload": "tree 8726d2a8201fba5aa336114446587968f4994d57\nparent dfa0601f196dfc6eb8044ff8d30acd91e3110518\nauthor Brian Smith <brian.smith@riseup.net> 1487180601 -0500\ncommitter Brian Smith <brian.smith@riseup.net> 1487180601 -0500\n\n:memo: Add --errors-only option\nAdded --errors-only option for pylint so it would only fail if\nthere are errors.\n",
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3895f416c88f9f6411e389e2a0e77a4e1eb2c365",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3895f416c88f9f6411e389e2a0e77a4e1eb2c365/comments",
+      "author": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "dfa0601f196dfc6eb8044ff8d30acd91e3110518",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/dfa0601f196dfc6eb8044ff8d30acd91e3110518",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/dfa0601f196dfc6eb8044ff8d30acd91e3110518"
+        }
+      ]
+    }
+  ]
+}

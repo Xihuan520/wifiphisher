@@ -1,0 +1,42 @@
+[
+  {
+    "name": "v1.4",
+    "zipball_url": "https://api.github.com/repos/wifiphisher/wifiphisher/zipball/refs/tags/v1.4",
+    "tarball_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tarball/refs/tags/v1.4",
+    "commit": {
+      "sha": "191a192f2f7d130c682f70db48ff329735c0c91a",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/191a192f2f7d130c682f70db48ff329735c0c91a"
+    },
+    "node_id": "MDM6UmVmMjQ0OTkxNzQ6cmVmcy90YWdzL3YxLjQ="
+  },
+  {
+    "name": "v1.3",
+    "zipball_url": "https://api.github.com/repos/wifiphisher/wifiphisher/zipball/refs/tags/v1.3",
+    "tarball_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tarball/refs/tags/v1.3",
+    "commit": {
+      "sha": "2477ac693cefa366aeb3f92cd6cdb914ac3059c5",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/2477ac693cefa366aeb3f92cd6cdb914ac3059c5"
+    },
+    "node_id": "MDM6UmVmMjQ0OTkxNzQ6cmVmcy90YWdzL3YxLjM="
+  },
+  {
+    "name": "v1.2",
+    "zipball_url": "https://api.github.com/repos/wifiphisher/wifiphisher/zipball/refs/tags/v1.2",
+    "tarball_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tarball/refs/tags/v1.2",
+    "commit": {
+      "sha": "cf097ccc256bcfe8ad2bebcce04fbe024a115633",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/cf097ccc256bcfe8ad2bebcce04fbe024a115633"
+    },
+    "node_id": "MDM6UmVmMjQ0OTkxNzQ6cmVmcy90YWdzL3YxLjI="
+  },
+  {
+    "name": "v1.1",
+    "zipball_url": "https://api.github.com/repos/wifiphisher/wifiphisher/zipball/refs/tags/v1.1",
+    "tarball_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tarball/refs/tags/v1.1",
+    "commit": {
+      "sha": "eb0037cd91822253f3b1a0064ddfe96633e3b1a1",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/eb0037cd91822253f3b1a0064ddfe96633e3b1a1"
+    },
+    "node_id": "MDM6UmVmMjQ0OTkxNzQ6cmVmcy90YWdzL3YxLjE="
+  }
+]

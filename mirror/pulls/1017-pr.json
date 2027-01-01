@@ -1,0 +1,916 @@
+{
+  "number": 1017,
+  "is_pr": true,
+  "issue": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1017",
+    "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+    "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1017/labels{/name}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1017/comments",
+    "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1017/events",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1017",
+    "id": 369828838,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0MjIyNjY3NTAw",
+    "number": 1017,
+    "title": "New feat",
+    "user": {
+      "login": "blackHatMonkey",
+      "id": 25112506,
+      "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/blackHatMonkey",
+      "html_url": "https://github.com/blackHatMonkey",
+      "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+      "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+      "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+      "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+      "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+      "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "closed",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2018-10-13T18:33:59Z",
+    "updated_at": "2018-10-13T18:35:17Z",
+    "closed_at": "2018-10-13T18:34:26Z",
+    "assignee": null,
+    "author_association": "MEMBER",
+    "issue_field_values": [],
+    "type": null,
+    "active_lock_reason": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1017",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1017",
+      "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/1017.diff",
+      "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/1017.patch",
+      "merged_at": null
+    },
+    "body": "This is my awesome new feature\r\nit includes\r\n* a\r\n* b\r\n* c",
+    "closed_by": {
+      "login": "blackHatMonkey",
+      "id": 25112506,
+      "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/blackHatMonkey",
+      "html_url": "https://github.com/blackHatMonkey",
+      "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+      "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+      "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+      "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+      "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+      "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1017/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1017/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  "comments": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/429565058",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1017#issuecomment-429565058",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1017",
+      "id": 429565058,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDQyOTU2NTA1OA==",
+      "user": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-10-13T18:35:17Z",
+      "updated_at": "2018-10-13T18:35:17Z",
+      "body": "Created this for documentation purposes.",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/429565058/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    }
+  ],
+  "timeline": [
+    {
+      "sha": "97883f921af64344fa3ac822e6492ebfd0507cdb",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6OTc4ODNmOTIxYWY2NDM0NGZhM2FjODIyZTY0OTJlYmZkMDUwN2NkYg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/97883f921af64344fa3ac822e6492ebfd0507cdb",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/97883f921af64344fa3ac822e6492ebfd0507cdb",
+      "author": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2018-10-13T13:29:58Z"
+      },
+      "committer": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2018-10-13T13:29:58Z"
+      },
+      "tree": {
+        "sha": "6219e2434fe9c4dcdacd9e027cc548c9420887f4",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/6219e2434fe9c4dcdacd9e027cc548c9420887f4"
+      },
+      "message": "new stuff",
+      "parents": [
+        {
+          "sha": "9e64ab365411061de78075935666f73159ca7c58",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/9e64ab365411061de78075935666f73159ca7c58",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/9e64ab365411061de78075935666f73159ca7c58"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "94d76cb8976eab9265bba8342890318a7392f383",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6OTRkNzZjYjg5NzZlYWI5MjY1YmJhODM0Mjg5MDMxOGE3MzkyZjM4Mw==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/94d76cb8976eab9265bba8342890318a7392f383",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/94d76cb8976eab9265bba8342890318a7392f383",
+      "author": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2018-10-13T13:45:47Z"
+      },
+      "committer": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2018-10-13T13:45:47Z"
+      },
+      "tree": {
+        "sha": "9dbf3ed35535f918d3de228a94ad79005cc2e4d1",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/9dbf3ed35535f918d3de228a94ad79005cc2e4d1"
+      },
+      "message": "..",
+      "parents": [
+        {
+          "sha": "97883f921af64344fa3ac822e6492ebfd0507cdb",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/97883f921af64344fa3ac822e6492ebfd0507cdb",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/97883f921af64344fa3ac822e6492ebfd0507cdb"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "e8722d25cec9c03991cb30b43fdbbbcd58f66e6b",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZTg3MjJkMjVjZWM5YzAzOTkxY2IzMGI0M2ZkYmJiY2Q1OGY2NmU2Yg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/e8722d25cec9c03991cb30b43fdbbbcd58f66e6b",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/e8722d25cec9c03991cb30b43fdbbbcd58f66e6b",
+      "author": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2018-10-13T13:47:30Z"
+      },
+      "committer": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2018-10-13T13:47:30Z"
+      },
+      "tree": {
+        "sha": "6219e2434fe9c4dcdacd9e027cc548c9420887f4",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/6219e2434fe9c4dcdacd9e027cc548c9420887f4"
+      },
+      "message": "..",
+      "parents": [
+        {
+          "sha": "94d76cb8976eab9265bba8342890318a7392f383",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/94d76cb8976eab9265bba8342890318a7392f383",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/94d76cb8976eab9265bba8342890318a7392f383"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "id": 1902280679,
+      "node_id": "MDExOkNsb3NlZEV2ZW50MTkwMjI4MDY3OQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1902280679",
+      "actor": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-10-13T18:34:26Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    },
+    {
+      "id": 1902280869,
+      "node_id": "MDE5OkhlYWRSZWZEZWxldGVkRXZlbnQxOTAyMjgwODY5",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1902280869",
+      "actor": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "head_ref_deleted",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-10-13T18:34:59Z",
+      "performed_via_github_app": null
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/429565058",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1017#issuecomment-429565058",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1017",
+      "id": 429565058,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDQyOTU2NTA1OA==",
+      "user": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-10-13T18:35:17Z",
+      "updated_at": "2018-10-13T18:35:17Z",
+      "body": "Created this for documentation purposes.",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/429565058/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    }
+  ],
+  "pull": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1017",
+    "id": 222667500,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0MjIyNjY3NTAw",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1017",
+    "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/1017.diff",
+    "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/1017.patch",
+    "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1017",
+    "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1017/commits",
+    "review_comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1017/comments",
+    "review_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1017/comments",
+    "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/e8722d25cec9c03991cb30b43fdbbbcd58f66e6b",
+    "number": 1017,
+    "state": "closed",
+    "locked": false,
+    "title": "New feat",
+    "user": {
+      "login": "blackHatMonkey",
+      "id": 25112506,
+      "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/blackHatMonkey",
+      "html_url": "https://github.com/blackHatMonkey",
+      "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+      "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+      "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+      "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+      "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+      "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "This is my awesome new feature\r\nit includes\r\n* a\r\n* b\r\n* c",
+    "labels": [],
+    "milestone": null,
+    "active_lock_reason": null,
+    "created_at": "2018-10-13T18:33:59Z",
+    "updated_at": "2018-10-13T18:35:17Z",
+    "closed_at": "2018-10-13T18:34:26Z",
+    "merged_at": null,
+    "merge_commit_sha": "b14c10f73b27735f61b9a2f0194c1ad736af3f35",
+    "assignee": null,
+    "assignees": [],
+    "requested_reviewers": [],
+    "requested_teams": [],
+    "head": {
+      "label": "blackHatMonkey:new_feat",
+      "ref": "new_feat",
+      "repo": null,
+      "sha": "e8722d25cec9c03991cb30b43fdbbbcd58f66e6b",
+      "user": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "base": {
+      "label": "wifiphisher:master",
+      "ref": "master",
+      "repo": {
+        "id": 24499174,
+        "node_id": "MDEwOlJlcG9zaXRvcnkyNDQ5OTE3NA==",
+        "name": "wifiphisher",
+        "full_name": "wifiphisher/wifiphisher",
+        "owner": {
+          "login": "wifiphisher",
+          "id": 25661467,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wifiphisher",
+          "html_url": "https://github.com/wifiphisher",
+          "followers_url": "https://api.github.com/users/wifiphisher/followers",
+          "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+          "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+          "repos_url": "https://api.github.com/users/wifiphisher/repos",
+          "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "description": "The Rogue Access Point Framework",
+        "homepage": "https://wifiphisher.org",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [
+          "access-point",
+          "attack",
+          "malware",
+          "phishing",
+          "python",
+          "redteaming",
+          "rogue",
+          "security",
+          "wifi",
+          "wifiphisher"
+        ],
+        "forks_count": 2762,
+        "forks": 2762,
+        "stargazers_count": 15155,
+        "watchers_count": 15155,
+        "watchers": 15155,
+        "open_issues_count": 355,
+        "open_issues": 355,
+        "size": 12891,
+        "default_branch": "master",
+        "has_issues": true,
+        "has_projects": false,
+        "has_wiki": false,
+        "has_pages": true,
+        "has_downloads": false,
+        "has_discussions": true,
+        "has_pull_requests": true,
+        "pushed_at": "2026-12-18T01:50:03Z",
+        "created_at": "2014-09-26T12:47:28Z",
+        "updated_at": "2026-12-31T16:02:30Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "spdx_id": "GPL-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+        "html_url": "https://github.com/wifiphisher/wifiphisher",
+        "archive_url": "https://api.github.com/repos/wifiphisher/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/wifiphisher/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/wifiphisher/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/wifiphisher/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/wifiphisher/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/wifiphisher/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/wifiphisher/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/wifiphisher/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/wifiphisher/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/wifiphisher/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wifiphisher/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/wifiphisher/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:wifiphisher/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/wifiphisher/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/wifiphisher/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/hooks",
+        "svn_url": "https://github.com/wifiphisher/wifiphisher"
+      },
+      "sha": "9e64ab365411061de78075935666f73159ca7c58",
+      "user": {
+        "login": "wifiphisher",
+        "id": 25661467,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/wifiphisher",
+        "html_url": "https://github.com/wifiphisher",
+        "followers_url": "https://api.github.com/users/wifiphisher/followers",
+        "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+        "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+        "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+        "repos_url": "https://api.github.com/users/wifiphisher/repos",
+        "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "_links": {
+      "comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1017/comments"
+      },
+      "commits": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1017/commits"
+      },
+      "statuses": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/e8722d25cec9c03991cb30b43fdbbbcd58f66e6b"
+      },
+      "html": {
+        "href": "https://github.com/wifiphisher/wifiphisher/pull/1017"
+      },
+      "issue": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1017"
+      },
+      "review_comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1017/comments"
+      },
+      "review_comment": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1017"
+      }
+    },
+    "author_association": "MEMBER",
+    "auto_merge": null,
+    "draft": false,
+    "merged": false,
+    "mergeable": true,
+    "rebaseable": true,
+    "mergeable_state": "clean",
+    "merged_by": null,
+    "comments": 1,
+    "review_comments": 0,
+    "maintainer_can_modify": false,
+    "commits": 3,
+    "additions": 1,
+    "deletions": 0,
+    "changed_files": 1
+  },
+  "reviews": [],
+  "review_comments": [],
+  "files": [
+    {
+      "sha": "115580aed64e2edca40f2b4e99431cca1d29e9d5",
+      "filename": "tox.ini",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/e8722d25cec9c03991cb30b43fdbbbcd58f66e6b/tox.ini",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/e8722d25cec9c03991cb30b43fdbbbcd58f66e6b/tox.ini",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/tox.ini?ref=e8722d25cec9c03991cb30b43fdbbbcd58f66e6b",
+      "patch": "@@ -14,6 +14,7 @@ deps =\n     mock\n     pyric\n     pytest\n+    new stuff\n \n [testenv:docs]\n deps ="
+    }
+  ],
+  "commits": [
+    {
+      "sha": "97883f921af64344fa3ac822e6492ebfd0507cdb",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6OTc4ODNmOTIxYWY2NDM0NGZhM2FjODIyZTY0OTJlYmZkMDUwN2NkYg==",
+      "commit": {
+        "author": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2018-10-13T13:29:58Z"
+        },
+        "committer": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2018-10-13T13:29:58Z"
+        },
+        "message": "new stuff",
+        "tree": {
+          "sha": "6219e2434fe9c4dcdacd9e027cc548c9420887f4",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/6219e2434fe9c4dcdacd9e027cc548c9420887f4"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/97883f921af64344fa3ac822e6492ebfd0507cdb",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/97883f921af64344fa3ac822e6492ebfd0507cdb",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/97883f921af64344fa3ac822e6492ebfd0507cdb",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/97883f921af64344fa3ac822e6492ebfd0507cdb/comments",
+      "author": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "9e64ab365411061de78075935666f73159ca7c58",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/9e64ab365411061de78075935666f73159ca7c58",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/9e64ab365411061de78075935666f73159ca7c58"
+        }
+      ]
+    },
+    {
+      "sha": "94d76cb8976eab9265bba8342890318a7392f383",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6OTRkNzZjYjg5NzZlYWI5MjY1YmJhODM0Mjg5MDMxOGE3MzkyZjM4Mw==",
+      "commit": {
+        "author": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2018-10-13T13:45:47Z"
+        },
+        "committer": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2018-10-13T13:45:47Z"
+        },
+        "message": "..",
+        "tree": {
+          "sha": "9dbf3ed35535f918d3de228a94ad79005cc2e4d1",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/9dbf3ed35535f918d3de228a94ad79005cc2e4d1"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/94d76cb8976eab9265bba8342890318a7392f383",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/94d76cb8976eab9265bba8342890318a7392f383",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/94d76cb8976eab9265bba8342890318a7392f383",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/94d76cb8976eab9265bba8342890318a7392f383/comments",
+      "author": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "97883f921af64344fa3ac822e6492ebfd0507cdb",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/97883f921af64344fa3ac822e6492ebfd0507cdb",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/97883f921af64344fa3ac822e6492ebfd0507cdb"
+        }
+      ]
+    },
+    {
+      "sha": "e8722d25cec9c03991cb30b43fdbbbcd58f66e6b",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZTg3MjJkMjVjZWM5YzAzOTkxY2IzMGI0M2ZkYmJiY2Q1OGY2NmU2Yg==",
+      "commit": {
+        "author": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2018-10-13T13:47:30Z"
+        },
+        "committer": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2018-10-13T13:47:30Z"
+        },
+        "message": "..",
+        "tree": {
+          "sha": "6219e2434fe9c4dcdacd9e027cc548c9420887f4",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/6219e2434fe9c4dcdacd9e027cc548c9420887f4"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/e8722d25cec9c03991cb30b43fdbbbcd58f66e6b",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/e8722d25cec9c03991cb30b43fdbbbcd58f66e6b",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/e8722d25cec9c03991cb30b43fdbbbcd58f66e6b",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/e8722d25cec9c03991cb30b43fdbbbcd58f66e6b/comments",
+      "author": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "94d76cb8976eab9265bba8342890318a7392f383",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/94d76cb8976eab9265bba8342890318a7392f383",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/94d76cb8976eab9265bba8342890318a7392f383"
+        }
+      ]
+    }
+  ]
+}

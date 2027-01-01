@@ -1,0 +1,3437 @@
+{
+  "number": 945,
+  "is_pr": true,
+  "issue": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+    "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+    "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945/labels{/name}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945/comments",
+    "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945/events",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945",
+    "id": 330973559,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0MTkzODI5MjU4",
+    "number": 945,
+    "title": "Fix issue #944",
+    "user": {
+      "login": "Dissfall",
+      "id": 28986337,
+      "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Dissfall",
+      "html_url": "https://github.com/Dissfall",
+      "followers_url": "https://api.github.com/users/Dissfall/followers",
+      "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+      "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+      "repos_url": "https://api.github.com/users/Dissfall/repos",
+      "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "closed",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 8,
+    "created_at": "2018-06-10T14:33:10Z",
+    "updated_at": "2018-06-15T06:15:54Z",
+    "closed_at": "2018-06-15T06:15:54Z",
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "active_lock_reason": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945",
+      "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/945.diff",
+      "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/945.patch",
+      "merged_at": null
+    },
+    "body": "Fixed a bug where it was impossible to detect devices controlled by NetworkManager on some Russian-language systems",
+    "closed_by": {
+      "login": "Dissfall",
+      "id": 28986337,
+      "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Dissfall",
+      "html_url": "https://github.com/Dissfall",
+      "followers_url": "https://api.github.com/users/Dissfall/followers",
+      "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+      "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+      "repos_url": "https://api.github.com/users/Dissfall/repos",
+      "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  "comments": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396139314",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#issuecomment-396139314",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+      "id": 396139314,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDM5NjEzOTMxNA==",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-06-11T06:48:37Z",
+      "updated_at": "2018-06-11T06:48:37Z",
+      "body": "Hi @Dissfall and thank you for contributing.\r\n\r\nWe just recently started supporting `nmcli` tool and we expect to have introduced some bugs, like the one that you discovered. While your proposed solution will fix the issue for Russian locales, it won't work for other languages. At the same time, having to support all languages (e.g. by having the \"unamanaged\" string in each language) will be an operational overhead that we want to avoid.\r\n\r\nWhat I recommend is to check the locale like you do and if it is not English, then skip the check `if state_unmanaged not in l` at all. This has the obvious risk that the we may fail to check if the interface was successfully set to unmanaged in systems with a language set other than English but we can potentially catch this exception in a later phase. ",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396139314/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396217315",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#issuecomment-396217315",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+      "id": 396217315,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDM5NjIxNzMxNQ==",
+      "user": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-06-11T11:53:45Z",
+      "updated_at": "2018-06-11T11:53:45Z",
+      "body": "@sophron I agree that this is not a proper fix for the problem. Perhaps in the long run we can internationalize and add more locales with `gettext` module. This will allow for crowd sourcing translation and increase the popularity of the tool.  ",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396217315/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396293245",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#issuecomment-396293245",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+      "id": 396293245,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDM5NjI5MzI0NQ==",
+      "user": {
+        "login": "Dissfall",
+        "id": 28986337,
+        "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Dissfall",
+        "html_url": "https://github.com/Dissfall",
+        "followers_url": "https://api.github.com/users/Dissfall/followers",
+        "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+        "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+        "repos_url": "https://api.github.com/users/Dissfall/repos",
+        "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-06-11T15:55:05Z",
+      "updated_at": "2018-06-11T15:55:05Z",
+      "body": "@sophron @blackHatMonkey I completely agree with you. My solution is not the most effective and does not work with other languages. I like @blackHatMonkey proposal for using the `gettext` module. I'll try to make a more elegant decision ...",
+      "author_association": "CONTRIBUTOR",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396293245/reactions",
+        "total_count": 1,
+        "+1": 1,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396478963",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#issuecomment-396478963",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+      "id": 396478963,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDM5NjQ3ODk2Mw==",
+      "user": {
+        "login": "Dissfall",
+        "id": 28986337,
+        "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Dissfall",
+        "html_url": "https://github.com/Dissfall",
+        "followers_url": "https://api.github.com/users/Dissfall/followers",
+        "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+        "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+        "repos_url": "https://api.github.com/users/Dissfall/repos",
+        "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-06-12T06:24:02Z",
+      "updated_at": "2018-06-12T06:24:02Z",
+      "body": "Hi! This is my new solution. I decided to follow the alternative path and refused to use the 'gettext' module, because the implementation of the 'gettext' could be more cumbersome and there could be problems with the translation. Here I just say the BASH, the language with which it should work before using the command. What do you think about it?",
+      "author_association": "CONTRIBUTOR",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396478963/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396829152",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#issuecomment-396829152",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+      "id": 396829152,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDM5NjgyOTE1Mg==",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-06-13T06:33:00Z",
+      "updated_at": "2018-06-13T06:33:00Z",
+      "body": "@blackHatMonkey \r\n\r\n`gettext` is an internationalization tool that we may use in order to translate the entire application globally. By translating the entire application, we basically mean to translate the *output* of the software, or in other words, what the users see. I'm fine with introducing `gettext` at some point.\r\n\r\nHowever, we should not use `gettext` for translating any input of the application though. We should not depend on a \"translation\" for defining the program's behavior as in this case. ",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396829152/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396923116",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#issuecomment-396923116",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+      "id": 396923116,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDM5NjkyMzExNg==",
+      "user": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-06-13T12:40:53Z",
+      "updated_at": "2018-06-13T12:40:53Z",
+      "body": "@sophron Instead of checking the output to see if an interface is managed or not maybe we can just try to unmange it instead so it would be something like this:\r\n```python\r\nsubprocess.check_call(\r\n            [\"nmcli\", \"dev\", \"set\", interface_name, \"managed\", \"no\"],\r\n            stdout=constants.DN,\r\n            stderr=constants.DN)\r\n```",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396923116/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/397217631",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#issuecomment-397217631",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+      "id": 397217631,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDM5NzIxNzYzMQ==",
+      "user": {
+        "login": "Dissfall",
+        "id": 28986337,
+        "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Dissfall",
+        "html_url": "https://github.com/Dissfall",
+        "followers_url": "https://api.github.com/users/Dissfall/followers",
+        "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+        "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+        "repos_url": "https://api.github.com/users/Dissfall/repos",
+        "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-06-14T08:39:07Z",
+      "updated_at": "2018-06-14T08:39:07Z",
+      "body": "Something strange happened in my copy of the repository and I can not fix it(",
+      "author_association": "CONTRIBUTOR",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/397217631/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/397218833",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#issuecomment-397218833",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+      "id": 397218833,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDM5NzIxODgzMw==",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-06-14T08:43:34Z",
+      "updated_at": "2018-06-14T08:43:34Z",
+      "body": "Hi @Dissfall,\r\n\r\nYou can close this PR and open another.",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/397218833/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    }
+  ],
+  "timeline": [
+    {
+      "sha": "5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NWZkMzBmYTkwNDA2ZGRjYTFiOWJjYTllYjM3ZTRkNGRkMzlkMTdhOA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8",
+      "author": {
+        "name": "Unknown",
+        "email": "dissfalling@gmail.com",
+        "date": "2018-06-10T14:23:52Z"
+      },
+      "committer": {
+        "name": "Unknown",
+        "email": "dissfalling@gmail.com",
+        "date": "2018-06-10T14:23:52Z"
+      },
+      "tree": {
+        "sha": "a3cba1317dce7f3a26c1e721de4f22a7ca1856a2",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/a3cba1317dce7f3a26c1e721de4f22a7ca1856a2"
+      },
+      "message": "Locale checker",
+      "parents": [
+        {
+          "sha": "1a61970e902e3fdb93cec99e55a8b40b0be7fe52",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/1a61970e902e3fdb93cec99e55a8b40b0be7fe52",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1a61970e902e3fdb93cec99e55a8b40b0be7fe52"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "833d4d6e5665a7856d743c8757e9a9019fc97c0b",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ODMzZDRkNmU1NjY1YTc4NTZkNzQzYzg3NTdlOWE5MDE5ZmM5N2MwYg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/833d4d6e5665a7856d743c8757e9a9019fc97c0b",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/833d4d6e5665a7856d743c8757e9a9019fc97c0b",
+      "author": {
+        "name": "Unknown",
+        "email": "dissfalling@gmail.com",
+        "date": "2018-06-10T14:53:16Z"
+      },
+      "committer": {
+        "name": "Unknown",
+        "email": "dissfalling@gmail.com",
+        "date": "2018-06-10T14:53:16Z"
+      },
+      "tree": {
+        "sha": "9828b26e11c780c8c35645dc12dea83f2485abaa",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/9828b26e11c780c8c35645dc12dea83f2485abaa"
+      },
+      "message": "ASCII fix",
+      "parents": [
+        {
+          "sha": "5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "0a03c9246d57fe085957bcbfbc8032b00cb50ef8",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MGEwM2M5MjQ2ZDU3ZmUwODU5NTdiY2JmYmM4MDMyYjAwY2I1MGVmOA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/0a03c9246d57fe085957bcbfbc8032b00cb50ef8",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0a03c9246d57fe085957bcbfbc8032b00cb50ef8",
+      "author": {
+        "name": "Unknown",
+        "email": "dissfalling@gmail.com",
+        "date": "2018-06-10T17:09:15Z"
+      },
+      "committer": {
+        "name": "Unknown",
+        "email": "dissfalling@gmail.com",
+        "date": "2018-06-10T17:09:15Z"
+      },
+      "tree": {
+        "sha": "5977a53158e470349e1e9397989d059b0d7e6fed",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/5977a53158e470349e1e9397989d059b0d7e6fed"
+      },
+      "message": "utf-8 source encoding",
+      "parents": [
+        {
+          "sha": "833d4d6e5665a7856d743c8757e9a9019fc97c0b",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/833d4d6e5665a7856d743c8757e9a9019fc97c0b",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/833d4d6e5665a7856d743c8757e9a9019fc97c0b"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "id": 127405961,
+      "node_id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MTI3NDA1OTYx",
+      "user": {
+        "login": "JetseVerschuren",
+        "id": 22445469,
+        "node_id": "MDQ6VXNlcjIyNDQ1NDY5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/22445469?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/JetseVerschuren",
+        "html_url": "https://github.com/JetseVerschuren",
+        "followers_url": "https://api.github.com/users/JetseVerschuren/followers",
+        "following_url": "https://api.github.com/users/JetseVerschuren/following{/other_user}",
+        "gists_url": "https://api.github.com/users/JetseVerschuren/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/JetseVerschuren/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/JetseVerschuren/subscriptions",
+        "organizations_url": "https://api.github.com/users/JetseVerschuren/orgs",
+        "repos_url": "https://api.github.com/users/JetseVerschuren/repos",
+        "events_url": "https://api.github.com/users/JetseVerschuren/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/JetseVerschuren/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Looks good",
+      "commit_id": "0a03c9246d57fe085957bcbfbc8032b00cb50ef8",
+      "state": "approved",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#pullrequestreview-127405961",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945",
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/945#pullrequestreview-127405961"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945"
+        }
+      },
+      "submitted_at": "2018-06-10T18:43:29Z",
+      "updated_at": "2018-06-10T18:43:29Z",
+      "author_association": "NONE",
+      "event": "reviewed"
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396139314",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#issuecomment-396139314",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+      "id": 396139314,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDM5NjEzOTMxNA==",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-06-11T06:48:37Z",
+      "updated_at": "2018-06-11T06:48:37Z",
+      "body": "Hi @Dissfall and thank you for contributing.\r\n\r\nWe just recently started supporting `nmcli` tool and we expect to have introduced some bugs, like the one that you discovered. While your proposed solution will fix the issue for Russian locales, it won't work for other languages. At the same time, having to support all languages (e.g. by having the \"unamanaged\" string in each language) will be an operational overhead that we want to avoid.\r\n\r\nWhat I recommend is to check the locale like you do and if it is not English, then skip the check `if state_unmanaged not in l` at all. This has the obvious risk that the we may fail to check if the interface was successfully set to unmanaged in systems with a language set other than English but we can potentially catch this exception in a later phase. ",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396139314/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    {
+      "id": 1673113239,
+      "node_id": "MDE0Ok1lbnRpb25lZEV2ZW50MTY3MzExMzIzOQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1673113239",
+      "actor": {
+        "login": "Dissfall",
+        "id": 28986337,
+        "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Dissfall",
+        "html_url": "https://github.com/Dissfall",
+        "followers_url": "https://api.github.com/users/Dissfall/followers",
+        "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+        "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+        "repos_url": "https://api.github.com/users/Dissfall/repos",
+        "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "mentioned",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-06-11T06:48:37Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 1673113240,
+      "node_id": "MDE1OlN1YnNjcmliZWRFdmVudDE2NzMxMTMyNDA=",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1673113240",
+      "actor": {
+        "login": "Dissfall",
+        "id": 28986337,
+        "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Dissfall",
+        "html_url": "https://github.com/Dissfall",
+        "followers_url": "https://api.github.com/users/Dissfall/followers",
+        "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+        "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+        "repos_url": "https://api.github.com/users/Dissfall/repos",
+        "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "subscribed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-06-11T06:48:37Z",
+      "performed_via_github_app": null
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396217315",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#issuecomment-396217315",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+      "id": 396217315,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDM5NjIxNzMxNQ==",
+      "user": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-06-11T11:53:45Z",
+      "updated_at": "2018-06-11T11:53:45Z",
+      "body": "@sophron I agree that this is not a proper fix for the problem. Perhaps in the long run we can internationalize and add more locales with `gettext` module. This will allow for crowd sourcing translation and increase the popularity of the tool.  ",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396217315/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    {
+      "id": 1673680256,
+      "node_id": "MDE0Ok1lbnRpb25lZEV2ZW50MTY3MzY4MDI1Ng==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1673680256",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "mentioned",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-06-11T11:53:45Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 1673680258,
+      "node_id": "MDE1OlN1YnNjcmliZWRFdmVudDE2NzM2ODAyNTg=",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1673680258",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "subscribed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-06-11T11:53:45Z",
+      "performed_via_github_app": null
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396293245",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#issuecomment-396293245",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+      "id": 396293245,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDM5NjI5MzI0NQ==",
+      "user": {
+        "login": "Dissfall",
+        "id": 28986337,
+        "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Dissfall",
+        "html_url": "https://github.com/Dissfall",
+        "followers_url": "https://api.github.com/users/Dissfall/followers",
+        "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+        "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+        "repos_url": "https://api.github.com/users/Dissfall/repos",
+        "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-06-11T15:55:05Z",
+      "updated_at": "2018-06-11T15:55:05Z",
+      "body": "@sophron @blackHatMonkey I completely agree with you. My solution is not the most effective and does not work with other languages. I like @blackHatMonkey proposal for using the `gettext` module. I'll try to make a more elegant decision ...",
+      "author_association": "CONTRIBUTOR",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396293245/reactions",
+        "total_count": 1,
+        "+1": 1,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "Dissfall",
+        "id": 28986337,
+        "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Dissfall",
+        "html_url": "https://github.com/Dissfall",
+        "followers_url": "https://api.github.com/users/Dissfall/followers",
+        "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+        "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+        "repos_url": "https://api.github.com/users/Dissfall/repos",
+        "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    {
+      "id": 1674254980,
+      "node_id": "MDE0Ok1lbnRpb25lZEV2ZW50MTY3NDI1NDk4MA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1674254980",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "mentioned",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-06-11T15:55:05Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 1674254981,
+      "node_id": "MDE1OlN1YnNjcmliZWRFdmVudDE2NzQyNTQ5ODE=",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1674254981",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "subscribed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-06-11T15:55:05Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 1674254982,
+      "node_id": "MDE0Ok1lbnRpb25lZEV2ZW50MTY3NDI1NDk4Mg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1674254982",
+      "actor": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "mentioned",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-06-11T15:55:05Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 1674254983,
+      "node_id": "MDE1OlN1YnNjcmliZWRFdmVudDE2NzQyNTQ5ODM=",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1674254983",
+      "actor": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "subscribed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-06-11T15:55:05Z",
+      "performed_via_github_app": null
+    },
+    {
+      "sha": "47b74422a0b55796aa627e48af1eac28c4b051bd",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NDdiNzQ0MjJhMGI1NTc5NmFhNjI3ZTQ4YWYxZWFjMjhjNGIwNTFiZA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/47b74422a0b55796aa627e48af1eac28c4b051bd",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/47b74422a0b55796aa627e48af1eac28c4b051bd",
+      "author": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2018-06-11T16:02:40Z"
+      },
+      "committer": {
+        "name": "Brian Smith",
+        "email": "brian.smith@riseup.net",
+        "date": "2018-06-11T16:02:40Z"
+      },
+      "tree": {
+        "sha": "13ab4a063a4fdbf82fa90ae53c325082215034b0",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/13ab4a063a4fdbf82fa90ae53c325082215034b0"
+      },
+      "message": "Add python3 branch to travis check\n\nSince python3 branch was added to move the code to python3 the travis\nmust be run on there as well.\nseealso #937",
+      "parents": [
+        {
+          "sha": "1a61970e902e3fdb93cec99e55a8b40b0be7fe52",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/1a61970e902e3fdb93cec99e55a8b40b0be7fe52",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1a61970e902e3fdb93cec99e55a8b40b0be7fe52"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "42b9ede33ace83241bbfd19cdd29803586d7049f",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NDJiOWVkZTMzYWNlODMyNDFiYmZkMTljZGQyOTgwMzU4NmQ3MDQ5Zg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/42b9ede33ace83241bbfd19cdd29803586d7049f",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/42b9ede33ace83241bbfd19cdd29803586d7049f",
+      "author": {
+        "name": "Unknown",
+        "email": "dissfalling@gmail.com",
+        "date": "2018-06-12T06:12:36Z"
+      },
+      "committer": {
+        "name": "Unknown",
+        "email": "dissfalling@gmail.com",
+        "date": "2018-06-12T06:12:36Z"
+      },
+      "tree": {
+        "sha": "0d7d9e8ca2af6c76ca86f1a5738d5612a26b0773",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/0d7d9e8ca2af6c76ca86f1a5738d5612a26b0773"
+      },
+      "message": "Manually changing the language constant of the terminal\n\nPopen required because native BASH methods ('export' etc.) unsupported by functions like 'check_output'",
+      "parents": [
+        {
+          "sha": "0a03c9246d57fe085957bcbfbc8032b00cb50ef8",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/0a03c9246d57fe085957bcbfbc8032b00cb50ef8",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0a03c9246d57fe085957bcbfbc8032b00cb50ef8"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "33b7725f775aa32e6d17356f916b8010eccd7f3d",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MzNiNzcyNWY3NzVhYTMyZTZkMTczNTZmOTE2YjgwMTBlY2NkN2YzZA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/33b7725f775aa32e6d17356f916b8010eccd7f3d",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/33b7725f775aa32e6d17356f916b8010eccd7f3d",
+      "author": {
+        "name": "Unknown",
+        "email": "dissfalling@gmail.com",
+        "date": "2018-06-12T06:20:23Z"
+      },
+      "committer": {
+        "name": "Unknown",
+        "email": "dissfalling@gmail.com",
+        "date": "2018-06-12T06:20:23Z"
+      },
+      "tree": {
+        "sha": "d5ce60459963ea8782d4b0abf24dd509307ab1f5",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/d5ce60459963ea8782d4b0abf24dd509307ab1f5"
+      },
+      "message": "Closing basic process",
+      "parents": [
+        {
+          "sha": "42b9ede33ace83241bbfd19cdd29803586d7049f",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/42b9ede33ace83241bbfd19cdd29803586d7049f",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/42b9ede33ace83241bbfd19cdd29803586d7049f"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396478963",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#issuecomment-396478963",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+      "id": 396478963,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDM5NjQ3ODk2Mw==",
+      "user": {
+        "login": "Dissfall",
+        "id": 28986337,
+        "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Dissfall",
+        "html_url": "https://github.com/Dissfall",
+        "followers_url": "https://api.github.com/users/Dissfall/followers",
+        "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+        "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+        "repos_url": "https://api.github.com/users/Dissfall/repos",
+        "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-06-12T06:24:02Z",
+      "updated_at": "2018-06-12T06:24:02Z",
+      "body": "Hi! This is my new solution. I decided to follow the alternative path and refused to use the 'gettext' module, because the implementation of the 'gettext' could be more cumbersome and there could be problems with the translation. Here I just say the BASH, the language with which it should work before using the command. What do you think about it?",
+      "author_association": "CONTRIBUTOR",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396478963/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "Dissfall",
+        "id": 28986337,
+        "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Dissfall",
+        "html_url": "https://github.com/Dissfall",
+        "followers_url": "https://api.github.com/users/Dissfall/followers",
+        "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+        "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+        "repos_url": "https://api.github.com/users/Dissfall/repos",
+        "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396829152",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#issuecomment-396829152",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+      "id": 396829152,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDM5NjgyOTE1Mg==",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-06-13T06:33:00Z",
+      "updated_at": "2018-06-13T06:33:00Z",
+      "body": "@blackHatMonkey \r\n\r\n`gettext` is an internationalization tool that we may use in order to translate the entire application globally. By translating the entire application, we basically mean to translate the *output* of the software, or in other words, what the users see. I'm fine with introducing `gettext` at some point.\r\n\r\nHowever, we should not use `gettext` for translating any input of the application though. We should not depend on a \"translation\" for defining the program's behavior as in this case. ",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396829152/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    {
+      "id": 1677914805,
+      "node_id": "MDE0Ok1lbnRpb25lZEV2ZW50MTY3NzkxNDgwNQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1677914805",
+      "actor": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "mentioned",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-06-13T06:33:00Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 1677914806,
+      "node_id": "MDE1OlN1YnNjcmliZWRFdmVudDE2Nzc5MTQ4MDY=",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1677914806",
+      "actor": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "subscribed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-06-13T06:33:00Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 128242616,
+      "node_id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MTI4MjQyNjE2",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Thanks again for contributing. Have a look at my comments below.\r\n\r\nWhen you are done, please squash your commits in order to have a clean history. <a href=\"https://github.com/ginatrapani/todo.txt-android/wiki/Squash-All-Commits-Related-to-a-Single-Issue-into-a-Single-Commit\">Here</a> are some good guidelines on how to squash you commits.\r\n\r\nThen I will happily merge this PR. :)",
+      "commit_id": "33b7725f775aa32e6d17356f916b8010eccd7f3d",
+      "state": "commented",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#pullrequestreview-128242616",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945",
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/945#pullrequestreview-128242616"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945"
+        }
+      },
+      "submitted_at": "2018-06-13T07:07:58Z",
+      "updated_at": "2018-06-13T07:07:58Z",
+      "author_association": "MEMBER",
+      "event": "reviewed"
+    },
+    {
+      "sha": "e5b9dafddfc7e4a48ab1f1ece4f82c5b4fa38f1d",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZTViOWRhZmRkZmM3ZTRhNDhhYjFmMWVjZTRmODJjNWI0ZmEzOGYxZA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/e5b9dafddfc7e4a48ab1f1ece4f82c5b4fa38f1d",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/e5b9dafddfc7e4a48ab1f1ece4f82c5b4fa38f1d",
+      "author": {
+        "name": "George Chatzisofroniou",
+        "email": "sophron@latthi.com",
+        "date": "2018-06-13T07:16:42Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2018-06-13T07:16:42Z"
+      },
+      "tree": {
+        "sha": "13ab4a063a4fdbf82fa90ae53c325082215034b0",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/13ab4a063a4fdbf82fa90ae53c325082215034b0"
+      },
+      "message": "Merge pull request #946 from wifiphisher/travis_fix\n\nAdd python3 branch to travis check",
+      "parents": [
+        {
+          "sha": "1a61970e902e3fdb93cec99e55a8b40b0be7fe52",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/1a61970e902e3fdb93cec99e55a8b40b0be7fe52",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1a61970e902e3fdb93cec99e55a8b40b0be7fe52"
+        },
+        {
+          "sha": "47b74422a0b55796aa627e48af1eac28c4b051bd",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/47b74422a0b55796aa627e48af1eac28c4b051bd",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/47b74422a0b55796aa627e48af1eac28c4b051bd"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJbIMTaCRBK7hj4Ov3rIwAAdHIIABRgsfUwf0XQ16bBdaiWOVD1\nawfw9oZwXKPP6x4G4WcYyXBN/80LhS+/54Jyvpy2CxnX8uyZtgidD5bMZv9PKk2U\ndm7TuZMP7aKhI5yX60qkwBEoQ+fPIGuDF+ARnyxVc3NbViTXftuKbDRlwBvaEYnO\nkmVTZ5nlxF0ACluzrucMTJtF+CtUuB1sEhI1YgGltneMhH1l0Pp8wsQhscZtzRj9\nxseXgoB/WEWVp1AjJhArcd2lWGbnkriyMI8+6ujcqbdv8nyeUXSvlqlMWnQKwgRj\nrlSGTtqS//wPEgPIZ8H9iDoxgKjOB/Y3HJg4kwF1COtN/mWgbwfP23MwgcCSU7Y=\n=KFMf\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 13ab4a063a4fdbf82fa90ae53c325082215034b0\nparent 1a61970e902e3fdb93cec99e55a8b40b0be7fe52\nparent 47b74422a0b55796aa627e48af1eac28c4b051bd\nauthor George Chatzisofroniou <sophron@latthi.com> 1528874202 +0300\ncommitter GitHub <noreply@github.com> 1528874202 +0300\n\nMerge pull request #946 from wifiphisher/travis_fix\n\nAdd python3 branch to travis check",
+        "verified_at": "2024-11-13T11:46:22Z"
+      },
+      "event": "committed"
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396923116",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#issuecomment-396923116",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+      "id": 396923116,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDM5NjkyMzExNg==",
+      "user": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2018-06-13T12:40:53Z",
+      "updated_at": "2018-06-13T12:40:53Z",
+      "body": "@sophron Instead of checking the output to see if an interface is managed or not maybe we can just try to unmange it instead so it would be something like this:\r\n```python\r\nsubprocess.check_call(\r\n            [\"nmcli\", \"dev\", \"set\", interface_name, \"managed\", \"no\"],\r\n            stdout=constants.DN,\r\n            stderr=constants.DN)\r\n```",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/396923116/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    {
+      "id": 1678607834,
+      "node_id": "MDE0Ok1lbnRpb25lZEV2ZW50MTY3ODYwNzgzNA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1678607834",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "mentioned",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-06-13T12:40:53Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 1678607835,
+      "node_id": "MDE1OlN1YnNjcmliZWRFdmVudDE2Nzg2MDc4MzU=",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1678607835",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "subscribed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-06-13T12:40:53Z",
+      "performed_via_github_app": null
+    },
+    {
+      "sha": "d6ff3ee85b048b75f367134a73cadbba66d06649",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZDZmZjNlZTg1YjA0OGI3NWYzNjcxMzRhNzNjYWRiYmE2NmQwNjY0OQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/d6ff3ee85b048b75f367134a73cadbba66d06649",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/d6ff3ee85b048b75f367134a73cadbba66d06649",
+      "author": {
+        "name": "Unknown",
+        "email": "dissfalling@gmail.com",
+        "date": "2018-06-14T07:09:32Z"
+      },
+      "committer": {
+        "name": "Unknown",
+        "email": "dissfalling@gmail.com",
+        "date": "2018-06-14T07:09:32Z"
+      },
+      "tree": {
+        "sha": "9b543adfa5973038756257da89fd04b2a4879b7d",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/9b543adfa5973038756257da89fd04b2a4879b7d"
+      },
+      "message": "Fix optimisation",
+      "parents": [
+        {
+          "sha": "33b7725f775aa32e6d17356f916b8010eccd7f3d",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/33b7725f775aa32e6d17356f916b8010eccd7f3d",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/33b7725f775aa32e6d17356f916b8010eccd7f3d"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "0c113eb637154579a50d6565334625bb01b807bd",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MGMxMTNlYjYzNzE1NDU3OWE1MGQ2NTY1MzM0NjI1YmIwMWI4MDdiZA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/0c113eb637154579a50d6565334625bb01b807bd",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0c113eb637154579a50d6565334625bb01b807bd",
+      "author": {
+        "name": "Unknown",
+        "email": "dissfalling@gmail.com",
+        "date": "2018-06-10T14:23:52Z"
+      },
+      "committer": {
+        "name": "unknown",
+        "email": "unknown@example.com",
+        "date": "2018-06-14T07:21:50Z"
+      },
+      "tree": {
+        "sha": "da01dc045c4047100892d3e7ecc759c0d283be9c",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/da01dc045c4047100892d3e7ecc759c0d283be9c"
+      },
+      "message": "Locale checker",
+      "parents": [
+        {
+          "sha": "e5b9dafddfc7e4a48ab1f1ece4f82c5b4fa38f1d",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/e5b9dafddfc7e4a48ab1f1ece4f82c5b4fa38f1d",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/e5b9dafddfc7e4a48ab1f1ece4f82c5b4fa38f1d"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "77dcec5a6ca9927eacd9c7169197bcc687a672e3",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NzdkY2VjNWE2Y2E5OTI3ZWFjZDljNzE2OTE5N2JjYzY4N2E2NzJlMw==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/77dcec5a6ca9927eacd9c7169197bcc687a672e3",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/77dcec5a6ca9927eacd9c7169197bcc687a672e3",
+      "author": {
+        "name": "Unknown",
+        "email": "dissfalling@gmail.com",
+        "date": "2018-06-10T14:53:16Z"
+      },
+      "committer": {
+        "name": "unknown",
+        "email": "unknown@example.com",
+        "date": "2018-06-14T07:21:50Z"
+      },
+      "tree": {
+        "sha": "9f51ba395028f1510e12ae6b5c2a94862a3b42b8",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/9f51ba395028f1510e12ae6b5c2a94862a3b42b8"
+      },
+      "message": "ASCII fix",
+      "parents": [
+        {
+          "sha": "0c113eb637154579a50d6565334625bb01b807bd",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/0c113eb637154579a50d6565334625bb01b807bd",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0c113eb637154579a50d6565334625bb01b807bd"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    }
+  ],
+  "pull": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945",
+    "id": 193829258,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0MTkzODI5MjU4",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945",
+    "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/945.diff",
+    "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/945.patch",
+    "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945",
+    "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945/commits",
+    "review_comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945/comments",
+    "review_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945/comments",
+    "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/f3723e4a4b61e008f101f02c360b16cd713f2287",
+    "number": 945,
+    "state": "closed",
+    "locked": false,
+    "title": "Fix issue #944",
+    "user": {
+      "login": "Dissfall",
+      "id": 28986337,
+      "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Dissfall",
+      "html_url": "https://github.com/Dissfall",
+      "followers_url": "https://api.github.com/users/Dissfall/followers",
+      "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+      "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+      "repos_url": "https://api.github.com/users/Dissfall/repos",
+      "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Fixed a bug where it was impossible to detect devices controlled by NetworkManager on some Russian-language systems",
+    "labels": [],
+    "milestone": null,
+    "active_lock_reason": null,
+    "created_at": "2018-06-10T14:33:10Z",
+    "updated_at": "2018-06-15T06:15:54Z",
+    "closed_at": "2018-06-15T06:15:54Z",
+    "merged_at": null,
+    "merge_commit_sha": "0302378d868ee444dbe797916bac4b29d37887f7",
+    "assignee": null,
+    "assignees": [],
+    "requested_reviewers": [],
+    "requested_teams": [],
+    "head": {
+      "label": "Dissfall:fix-issue-994",
+      "ref": "fix-issue-994",
+      "repo": null,
+      "sha": "f3723e4a4b61e008f101f02c360b16cd713f2287",
+      "user": {
+        "login": "Dissfall",
+        "id": 28986337,
+        "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Dissfall",
+        "html_url": "https://github.com/Dissfall",
+        "followers_url": "https://api.github.com/users/Dissfall/followers",
+        "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+        "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+        "repos_url": "https://api.github.com/users/Dissfall/repos",
+        "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "base": {
+      "label": "wifiphisher:master",
+      "ref": "master",
+      "repo": {
+        "id": 24499174,
+        "node_id": "MDEwOlJlcG9zaXRvcnkyNDQ5OTE3NA==",
+        "name": "wifiphisher",
+        "full_name": "wifiphisher/wifiphisher",
+        "owner": {
+          "login": "wifiphisher",
+          "id": 25661467,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wifiphisher",
+          "html_url": "https://github.com/wifiphisher",
+          "followers_url": "https://api.github.com/users/wifiphisher/followers",
+          "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+          "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+          "repos_url": "https://api.github.com/users/wifiphisher/repos",
+          "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "description": "The Rogue Access Point Framework",
+        "homepage": "https://wifiphisher.org",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [
+          "access-point",
+          "attack",
+          "malware",
+          "phishing",
+          "python",
+          "redteaming",
+          "rogue",
+          "security",
+          "wifi",
+          "wifiphisher"
+        ],
+        "forks_count": 2762,
+        "forks": 2762,
+        "stargazers_count": 15155,
+        "watchers_count": 15155,
+        "watchers": 15155,
+        "open_issues_count": 355,
+        "open_issues": 355,
+        "size": 12891,
+        "default_branch": "master",
+        "has_issues": true,
+        "has_projects": false,
+        "has_wiki": false,
+        "has_pages": true,
+        "has_downloads": false,
+        "has_discussions": true,
+        "has_pull_requests": true,
+        "pushed_at": "2026-12-18T01:50:03Z",
+        "created_at": "2014-09-26T12:47:28Z",
+        "updated_at": "2026-12-31T16:02:30Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "spdx_id": "GPL-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+        "html_url": "https://github.com/wifiphisher/wifiphisher",
+        "archive_url": "https://api.github.com/repos/wifiphisher/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/wifiphisher/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/wifiphisher/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/wifiphisher/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/wifiphisher/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/wifiphisher/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/wifiphisher/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/wifiphisher/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/wifiphisher/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/wifiphisher/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wifiphisher/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/wifiphisher/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:wifiphisher/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/wifiphisher/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/wifiphisher/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/hooks",
+        "svn_url": "https://github.com/wifiphisher/wifiphisher"
+      },
+      "sha": "1a61970e902e3fdb93cec99e55a8b40b0be7fe52",
+      "user": {
+        "login": "wifiphisher",
+        "id": 25661467,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/wifiphisher",
+        "html_url": "https://github.com/wifiphisher",
+        "followers_url": "https://api.github.com/users/wifiphisher/followers",
+        "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+        "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+        "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+        "repos_url": "https://api.github.com/users/wifiphisher/repos",
+        "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "_links": {
+      "comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945/comments"
+      },
+      "commits": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945/commits"
+      },
+      "statuses": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/f3723e4a4b61e008f101f02c360b16cd713f2287"
+      },
+      "html": {
+        "href": "https://github.com/wifiphisher/wifiphisher/pull/945"
+      },
+      "issue": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/945"
+      },
+      "review_comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945/comments"
+      },
+      "review_comment": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945"
+      }
+    },
+    "author_association": "CONTRIBUTOR",
+    "auto_merge": null,
+    "draft": false,
+    "merged": false,
+    "mergeable": true,
+    "rebaseable": false,
+    "mergeable_state": "clean",
+    "merged_by": null,
+    "comments": 8,
+    "review_comments": 6,
+    "maintainer_can_modify": false,
+    "commits": 15,
+    "additions": 23,
+    "deletions": 7,
+    "changed_files": 2
+  },
+  "reviews": [
+    {
+      "id": 127405961,
+      "node_id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MTI3NDA1OTYx",
+      "user": {
+        "login": "JetseVerschuren",
+        "id": 22445469,
+        "node_id": "MDQ6VXNlcjIyNDQ1NDY5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/22445469?u=bda6b064a370be36071b9809080ddc2e4ec27d0e&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/JetseVerschuren",
+        "html_url": "https://github.com/JetseVerschuren",
+        "followers_url": "https://api.github.com/users/JetseVerschuren/followers",
+        "following_url": "https://api.github.com/users/JetseVerschuren/following{/other_user}",
+        "gists_url": "https://api.github.com/users/JetseVerschuren/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/JetseVerschuren/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/JetseVerschuren/subscriptions",
+        "organizations_url": "https://api.github.com/users/JetseVerschuren/orgs",
+        "repos_url": "https://api.github.com/users/JetseVerschuren/repos",
+        "events_url": "https://api.github.com/users/JetseVerschuren/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/JetseVerschuren/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Looks good",
+      "state": "APPROVED",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#pullrequestreview-127405961",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945",
+      "author_association": "NONE",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/945#pullrequestreview-127405961"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945"
+        }
+      },
+      "submitted_at": "2018-06-10T18:43:29Z",
+      "commit_id": "0a03c9246d57fe085957bcbfbc8032b00cb50ef8"
+    },
+    {
+      "id": 128242616,
+      "node_id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MTI4MjQyNjE2",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?u=75c786f911375bc84026138bbb927dc550af2405&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Thanks again for contributing. Have a look at my comments below.\r\n\r\nWhen you are done, please squash your commits in order to have a clean history. <a href=\"https://github.com/ginatrapani/todo.txt-android/wiki/Squash-All-Commits-Related-to-a-Single-Issue-into-a-Single-Commit\">Here</a> are some good guidelines on how to squash you commits.\r\n\r\nThen I will happily merge this PR. :)",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#pullrequestreview-128242616",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945",
+      "author_association": "MEMBER",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/945#pullrequestreview-128242616"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945"
+        }
+      },
+      "submitted_at": "2018-06-13T07:07:58Z",
+      "commit_id": "33b7725f775aa32e6d17356f916b8010eccd7f3d"
+    },
+    {
+      "id": 128257968,
+      "node_id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MTI4MjU3OTY4",
+      "user": {
+        "login": "Dissfall",
+        "id": 28986337,
+        "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/28986337?u=382dcb45be45d66ba2fc22744819c1e9b605fba9&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Dissfall",
+        "html_url": "https://github.com/Dissfall",
+        "followers_url": "https://api.github.com/users/Dissfall/followers",
+        "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+        "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+        "repos_url": "https://api.github.com/users/Dissfall/repos",
+        "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#pullrequestreview-128257968",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/945#pullrequestreview-128257968"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945"
+        }
+      },
+      "submitted_at": "2018-06-13T07:41:29Z",
+      "commit_id": "33b7725f775aa32e6d17356f916b8010eccd7f3d"
+    },
+    {
+      "id": 128261005,
+      "node_id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MTI4MjYxMDA1",
+      "user": {
+        "login": "Dissfall",
+        "id": 28986337,
+        "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/28986337?u=382dcb45be45d66ba2fc22744819c1e9b605fba9&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Dissfall",
+        "html_url": "https://github.com/Dissfall",
+        "followers_url": "https://api.github.com/users/Dissfall/followers",
+        "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+        "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+        "repos_url": "https://api.github.com/users/Dissfall/repos",
+        "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#pullrequestreview-128261005",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945",
+      "author_association": "CONTRIBUTOR",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/945#pullrequestreview-128261005"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945"
+        }
+      },
+      "submitted_at": "2018-06-13T07:51:03Z",
+      "commit_id": "33b7725f775aa32e6d17356f916b8010eccd7f3d"
+    }
+  ],
+  "review_comments": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194969891",
+      "pull_request_review_id": 128242616,
+      "id": 194969891,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDE5NDk2OTg5MQ==",
+      "diff_hunk": "@@ -834,13 +838,26 @@ def is_managed_by_network_manager(interface_name):\n \n     is_managed = False\n     try:\n-        out = check_output([\"nmcli\", \"dev\"])\n-        for l in out.splitlines():\n-            #TODO: If the device is managed and user has nmcli installed, \n-            # we can probably do a \"nmcli dev set wlan0 managed no\"\n-            if interface_name in l and \"unmanaged\" not in l:\n-                is_managed = True\n-    # NetworkManager service is not running so the devices must be unmanaged \n+        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'], stdout=PIPE);\n+        out, err = nmcli_process.communicate();",
+      "path": "wifiphisher/common/interfaces.py",
+      "commit_id": "f3723e4a4b61e008f101f02c360b16cd713f2287",
+      "original_commit_id": "33b7725f775aa32e6d17356f916b8010eccd7f3d",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Why are you using `communicate()` instead of `check_output`?",
+      "created_at": "2018-06-13T06:38:27Z",
+      "updated_at": "2018-06-14T07:26:35Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#discussion_r194969891",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194969891"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/945#discussion_r194969891"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194969891/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": 842,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 27,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194970380",
+      "pull_request_review_id": 128242616,
+      "id": 194970380,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDE5NDk3MDM4MA==",
+      "diff_hunk": "@@ -834,13 +838,26 @@ def is_managed_by_network_manager(interface_name):\n \n     is_managed = False\n     try:\n-        out = check_output([\"nmcli\", \"dev\"])\n-        for l in out.splitlines():\n-            #TODO: If the device is managed and user has nmcli installed, \n-            # we can probably do a \"nmcli dev set wlan0 managed no\"\n-            if interface_name in l and \"unmanaged\" not in l:\n-                is_managed = True\n-    # NetworkManager service is not running so the devices must be unmanaged \n+        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'], stdout=PIPE);\n+        out, err = nmcli_process.communicate();\n+\n+        if err == None:\n+            for l in out.splitlines():\n+                #TODO: If the device is managed and user has nmcli installed,\n+                # we can probably do a \"nmcli dev set wlan0 managed no\"\n+                if interface_name in l:\n+                    if interface_name in l and \"unmanaged\" not in l:",
+      "path": "wifiphisher/common/interfaces.py",
+      "commit_id": "f3723e4a4b61e008f101f02c360b16cd713f2287",
+      "original_commit_id": "33b7725f775aa32e6d17356f916b8010eccd7f3d",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "You are doing the same check (`if interface_name in l`) twice here. ",
+      "created_at": "2018-06-13T06:41:09Z",
+      "updated_at": "2018-06-14T07:26:35Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#discussion_r194970380",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194970380"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/945#discussion_r194970380"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194970380/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": 849,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 34,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194970950",
+      "pull_request_review_id": 128242616,
+      "id": 194970950,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDE5NDk3MDk1MA==",
+      "diff_hunk": "@@ -834,13 +838,26 @@ def is_managed_by_network_manager(interface_name):\n \n     is_managed = False\n     try:\n-        out = check_output([\"nmcli\", \"dev\"])\n-        for l in out.splitlines():\n-            #TODO: If the device is managed and user has nmcli installed, \n-            # we can probably do a \"nmcli dev set wlan0 managed no\"\n-            if interface_name in l and \"unmanaged\" not in l:\n-                is_managed = True\n-    # NetworkManager service is not running so the devices must be unmanaged \n+        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'], stdout=PIPE);\n+        out, err = nmcli_process.communicate();\n+\n+        if err == None:\n+            for l in out.splitlines():\n+                #TODO: If the device is managed and user has nmcli installed,\n+                # we can probably do a \"nmcli dev set wlan0 managed no\"\n+                if interface_name in l:\n+                    if interface_name in l and \"unmanaged\" not in l:\n+                        is_managed = True\n+                else:\n+                    logger.error('Error obtaining base process output')\n+                    logger.error('Ignored checking for managed devices by NM')",
+      "path": "wifiphisher/common/interfaces.py",
+      "commit_id": "f3723e4a4b61e008f101f02c360b16cd713f2287",
+      "original_commit_id": "33b7725f775aa32e6d17356f916b8010eccd7f3d",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Here the error should be \"Failed to make NetworkManager ignore interface %interfacename%\".",
+      "created_at": "2018-06-13T06:44:22Z",
+      "updated_at": "2018-06-14T07:26:35Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#discussion_r194970950",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194970950"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/945#discussion_r194970950"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194970950/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": 853,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 38,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194971044",
+      "pull_request_review_id": 128242616,
+      "id": 194971044,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDE5NDk3MTA0NA==",
+      "diff_hunk": "@@ -834,13 +838,26 @@ def is_managed_by_network_manager(interface_name):\n \n     is_managed = False\n     try:\n-        out = check_output([\"nmcli\", \"dev\"])\n-        for l in out.splitlines():\n-            #TODO: If the device is managed and user has nmcli installed, \n-            # we can probably do a \"nmcli dev set wlan0 managed no\"\n-            if interface_name in l and \"unmanaged\" not in l:\n-                is_managed = True\n-    # NetworkManager service is not running so the devices must be unmanaged \n+        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'], stdout=PIPE);\n+        out, err = nmcli_process.communicate();\n+\n+        if err == None:\n+            for l in out.splitlines():\n+                #TODO: If the device is managed and user has nmcli installed,\n+                # we can probably do a \"nmcli dev set wlan0 managed no\"\n+                if interface_name in l:\n+                    if interface_name in l and \"unmanaged\" not in l:\n+                        is_managed = True\n+                else:\n+                    logger.error('Error obtaining base process output')\n+                    logger.error('Ignored checking for managed devices by NM')\n+        else:\n+            logger.error('Error opening the base process')\n+            logger.error('Ignored checking for managed devices by NM')",
+      "path": "wifiphisher/common/interfaces.py",
+      "commit_id": "f3723e4a4b61e008f101f02c360b16cd713f2287",
+      "original_commit_id": "33b7725f775aa32e6d17356f916b8010eccd7f3d",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Logs should be as concrete as possible. One line \"Failed to check if interface %interfacename% is managed by NetworkManager\" should be sufficient here.",
+      "created_at": "2018-06-13T06:44:53Z",
+      "updated_at": "2018-06-14T07:26:35Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#discussion_r194971044",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194971044"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/945#discussion_r194971044"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194971044/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": 856,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 41,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194982750",
+      "pull_request_review_id": 128257968,
+      "id": 194982750,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDE5NDk4Mjc1MA==",
+      "diff_hunk": "@@ -834,13 +838,26 @@ def is_managed_by_network_manager(interface_name):\n \n     is_managed = False\n     try:\n-        out = check_output([\"nmcli\", \"dev\"])\n-        for l in out.splitlines():\n-            #TODO: If the device is managed and user has nmcli installed, \n-            # we can probably do a \"nmcli dev set wlan0 managed no\"\n-            if interface_name in l and \"unmanaged\" not in l:\n-                is_managed = True\n-    # NetworkManager service is not running so the devices must be unmanaged \n+        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'], stdout=PIPE);\n+        out, err = nmcli_process.communicate();",
+      "path": "wifiphisher/common/interfaces.py",
+      "commit_id": "f3723e4a4b61e008f101f02c360b16cd713f2287",
+      "original_commit_id": "33b7725f775aa32e6d17356f916b8010eccd7f3d",
+      "user": {
+        "login": "Dissfall",
+        "id": 28986337,
+        "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Dissfall",
+        "html_url": "https://github.com/Dissfall",
+        "followers_url": "https://api.github.com/users/Dissfall/followers",
+        "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+        "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+        "repos_url": "https://api.github.com/users/Dissfall/repos",
+        "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "I tried to use that function. `check_output()` not support native BASH methods like `export`",
+      "created_at": "2018-06-13T07:41:28Z",
+      "updated_at": "2018-06-14T07:26:35Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#discussion_r194982750",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194982750"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/945#discussion_r194982750"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194982750/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": 842,
+      "side": "RIGHT",
+      "in_reply_to_id": 194969891,
+      "author_association": "CONTRIBUTOR",
+      "original_position": 27,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194985264",
+      "pull_request_review_id": 128261005,
+      "id": 194985264,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDE5NDk4NTI2NA==",
+      "diff_hunk": "@@ -834,13 +838,26 @@ def is_managed_by_network_manager(interface_name):\n \n     is_managed = False\n     try:\n-        out = check_output([\"nmcli\", \"dev\"])\n-        for l in out.splitlines():\n-            #TODO: If the device is managed and user has nmcli installed, \n-            # we can probably do a \"nmcli dev set wlan0 managed no\"\n-            if interface_name in l and \"unmanaged\" not in l:\n-                is_managed = True\n-    # NetworkManager service is not running so the devices must be unmanaged \n+        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'], stdout=PIPE);\n+        out, err = nmcli_process.communicate();\n+\n+        if err == None:\n+            for l in out.splitlines():\n+                #TODO: If the device is managed and user has nmcli installed,\n+                # we can probably do a \"nmcli dev set wlan0 managed no\"\n+                if interface_name in l:\n+                    if interface_name in l and \"unmanaged\" not in l:",
+      "path": "wifiphisher/common/interfaces.py",
+      "commit_id": "f3723e4a4b61e008f101f02c360b16cd713f2287",
+      "original_commit_id": "33b7725f775aa32e6d17356f916b8010eccd7f3d",
+      "user": {
+        "login": "Dissfall",
+        "id": 28986337,
+        "node_id": "MDQ6VXNlcjI4OTg2MzM3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/28986337?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Dissfall",
+        "html_url": "https://github.com/Dissfall",
+        "followers_url": "https://api.github.com/users/Dissfall/followers",
+        "following_url": "https://api.github.com/users/Dissfall/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Dissfall/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Dissfall/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Dissfall/subscriptions",
+        "organizations_url": "https://api.github.com/users/Dissfall/orgs",
+        "repos_url": "https://api.github.com/users/Dissfall/repos",
+        "events_url": "https://api.github.com/users/Dissfall/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Dissfall/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Yes, I encountered an error when the command returned an empty string. A more correct and risk-free version would look something like this:\r\n```\r\n...\r\nif err == None and out != \"\":\r\n            for l in out.splitlines():\r\n                #TODO: If the device is managed and user has nmcli installed,\r\n                # we can probably do a \"nmcli dev set wlan0 managed no\"\r\n                if interface_name in l:\r\n                    if \"unmanaged\" not in l:\r\n                        is_managed = True\r\n                else:\r\n                    logger.error('Error obtaining base process output')\r\n                    logger.error('Ignored checking for managed devices by NM')\r\n        else:\r\n            logger.error('Error opening the base process')\r\n            logger.error('Ignored checking for managed devices by NM')\r\n...\r\n```",
+      "created_at": "2018-06-13T07:51:03Z",
+      "updated_at": "2018-06-14T07:26:35Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/945#discussion_r194985264",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194985264"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/945#discussion_r194985264"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/945"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/194985264/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": 849,
+      "side": "RIGHT",
+      "in_reply_to_id": 194970380,
+      "author_association": "CONTRIBUTOR",
+      "original_position": 34,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    }
+  ],
+  "files": [
+    {
+      "sha": "4a9679488a606077b99b7ee5cae09ebef47d668b",
+      "filename": ".travis.yml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/f3723e4a4b61e008f101f02c360b16cd713f2287/.travis.yml",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/f3723e4a4b61e008f101f02c360b16cd713f2287/.travis.yml",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/.travis.yml?ref=f3723e4a4b61e008f101f02c360b16cd713f2287",
+      "patch": "@@ -20,6 +20,7 @@ script:\n branches:\n   only:\n   - master\n+  - python3\n \n notifications:\n   email:"
+    },
+    {
+      "sha": "4d08b5b81652817de21120ecd1787fe0ce7241f2",
+      "filename": "wifiphisher/common/interfaces.py",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 7,
+      "changes": 29,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/f3723e4a4b61e008f101f02c360b16cd713f2287/wifiphisher%2Fcommon%2Finterfaces.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/f3723e4a4b61e008f101f02c360b16cd713f2287/wifiphisher%2Fcommon%2Finterfaces.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fcommon%2Finterfaces.py?ref=f3723e4a4b61e008f101f02c360b16cd713f2287",
+      "patch": "@@ -1,3 +1,5 @@\n+# -*- coding: utf-8 -*-\n+\n \"\"\"\n This module was made to handle all the interface related operations of\n the program\n@@ -6,6 +8,8 @@\n import random\n from collections import defaultdict\n from subprocess import check_output\n+from subprocess import Popen\n+from subprocess import PIPE\n import logging\n import pyric\n import pyric.pyw as pyw\n@@ -834,13 +838,24 @@ def is_managed_by_network_manager(interface_name):\n \n     is_managed = False\n     try:\n-        out = check_output([\"nmcli\", \"dev\"])\n-        for l in out.splitlines():\n-            #TODO: If the device is managed and user has nmcli installed, \n-            # we can probably do a \"nmcli dev set wlan0 managed no\"\n-            if interface_name in l and \"unmanaged\" not in l:\n-                is_managed = True\n-    # NetworkManager service is not running so the devices must be unmanaged \n+        nmcli_process = Popen(['/bin/sh', '-c', 'export LC_ALL=C; nmcli dev; unset LC_ALL'], stdout=PIPE)\n+        out, err = nmcli_process.communicate()\n+\n+        if err == None and out != \"\":\n+            for l in out.splitlines():\n+                #TODO: If the device is managed and user has nmcli installed,\n+                # we can probably do a \"nmcli dev set wlan0 managed no\"\n+                if interface_name in l:\n+                    if \"unmanaged\" not in l:\n+                        is_managed = True\n+                else:\n+                    logger.error(\"Failed to make NetworkManager ignore interface %s\", interface_name)\n+        else:\n+            logger.error(\"Failed to check if interface %s is managed by NetworkManager\", interface_name)\n+\n+        nmcli_process.stdout.close();\n+\n+    # NetworkManager service is not running so the devices must be unmanaged\n     # (CalledProcessError)\n     # Or nmcli is not installed...\n     except:"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NWZkMzBmYTkwNDA2ZGRjYTFiOWJjYTllYjM3ZTRkNGRkMzlkMTdhOA==",
+      "commit": {
+        "author": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-10T14:23:52Z"
+        },
+        "committer": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-10T14:23:52Z"
+        },
+        "message": "Locale checker",
+        "tree": {
+          "sha": "a3cba1317dce7f3a26c1e721de4f22a7ca1856a2",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/a3cba1317dce7f3a26c1e721de4f22a7ca1856a2"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "1a61970e902e3fdb93cec99e55a8b40b0be7fe52",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/1a61970e902e3fdb93cec99e55a8b40b0be7fe52",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1a61970e902e3fdb93cec99e55a8b40b0be7fe52"
+        }
+      ]
+    },
+    {
+      "sha": "833d4d6e5665a7856d743c8757e9a9019fc97c0b",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ODMzZDRkNmU1NjY1YTc4NTZkNzQzYzg3NTdlOWE5MDE5ZmM5N2MwYg==",
+      "commit": {
+        "author": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-10T14:53:16Z"
+        },
+        "committer": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-10T14:53:16Z"
+        },
+        "message": "ASCII fix",
+        "tree": {
+          "sha": "9828b26e11c780c8c35645dc12dea83f2485abaa",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/9828b26e11c780c8c35645dc12dea83f2485abaa"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/833d4d6e5665a7856d743c8757e9a9019fc97c0b",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/833d4d6e5665a7856d743c8757e9a9019fc97c0b",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/833d4d6e5665a7856d743c8757e9a9019fc97c0b",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/833d4d6e5665a7856d743c8757e9a9019fc97c0b/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/5fd30fa90406ddca1b9bca9eb37e4d4dd39d17a8"
+        }
+      ]
+    },
+    {
+      "sha": "0a03c9246d57fe085957bcbfbc8032b00cb50ef8",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MGEwM2M5MjQ2ZDU3ZmUwODU5NTdiY2JmYmM4MDMyYjAwY2I1MGVmOA==",
+      "commit": {
+        "author": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-10T17:09:15Z"
+        },
+        "committer": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-10T17:09:15Z"
+        },
+        "message": "utf-8 source encoding",
+        "tree": {
+          "sha": "5977a53158e470349e1e9397989d059b0d7e6fed",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/5977a53158e470349e1e9397989d059b0d7e6fed"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/0a03c9246d57fe085957bcbfbc8032b00cb50ef8",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/0a03c9246d57fe085957bcbfbc8032b00cb50ef8",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0a03c9246d57fe085957bcbfbc8032b00cb50ef8",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/0a03c9246d57fe085957bcbfbc8032b00cb50ef8/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "833d4d6e5665a7856d743c8757e9a9019fc97c0b",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/833d4d6e5665a7856d743c8757e9a9019fc97c0b",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/833d4d6e5665a7856d743c8757e9a9019fc97c0b"
+        }
+      ]
+    },
+    {
+      "sha": "47b74422a0b55796aa627e48af1eac28c4b051bd",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NDdiNzQ0MjJhMGI1NTc5NmFhNjI3ZTQ4YWYxZWFjMjhjNGIwNTFiZA==",
+      "commit": {
+        "author": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2018-06-11T16:02:40Z"
+        },
+        "committer": {
+          "name": "Brian Smith",
+          "email": "brian.smith@riseup.net",
+          "date": "2018-06-11T16:02:40Z"
+        },
+        "message": "Add python3 branch to travis check\n\nSince python3 branch was added to move the code to python3 the travis\nmust be run on there as well.\nseealso #937",
+        "tree": {
+          "sha": "13ab4a063a4fdbf82fa90ae53c325082215034b0",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/13ab4a063a4fdbf82fa90ae53c325082215034b0"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/47b74422a0b55796aa627e48af1eac28c4b051bd",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/47b74422a0b55796aa627e48af1eac28c4b051bd",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/47b74422a0b55796aa627e48af1eac28c4b051bd",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/47b74422a0b55796aa627e48af1eac28c4b051bd/comments",
+      "author": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "1a61970e902e3fdb93cec99e55a8b40b0be7fe52",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/1a61970e902e3fdb93cec99e55a8b40b0be7fe52",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1a61970e902e3fdb93cec99e55a8b40b0be7fe52"
+        }
+      ]
+    },
+    {
+      "sha": "42b9ede33ace83241bbfd19cdd29803586d7049f",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NDJiOWVkZTMzYWNlODMyNDFiYmZkMTljZGQyOTgwMzU4NmQ3MDQ5Zg==",
+      "commit": {
+        "author": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-12T06:12:36Z"
+        },
+        "committer": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-12T06:12:36Z"
+        },
+        "message": "Manually changing the language constant of the terminal\n\nPopen required because native BASH methods ('export' etc.) unsupported by functions like 'check_output'",
+        "tree": {
+          "sha": "0d7d9e8ca2af6c76ca86f1a5738d5612a26b0773",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/0d7d9e8ca2af6c76ca86f1a5738d5612a26b0773"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/42b9ede33ace83241bbfd19cdd29803586d7049f",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/42b9ede33ace83241bbfd19cdd29803586d7049f",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/42b9ede33ace83241bbfd19cdd29803586d7049f",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/42b9ede33ace83241bbfd19cdd29803586d7049f/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "0a03c9246d57fe085957bcbfbc8032b00cb50ef8",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/0a03c9246d57fe085957bcbfbc8032b00cb50ef8",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0a03c9246d57fe085957bcbfbc8032b00cb50ef8"
+        }
+      ]
+    },
+    {
+      "sha": "33b7725f775aa32e6d17356f916b8010eccd7f3d",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MzNiNzcyNWY3NzVhYTMyZTZkMTczNTZmOTE2YjgwMTBlY2NkN2YzZA==",
+      "commit": {
+        "author": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-12T06:20:23Z"
+        },
+        "committer": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-12T06:20:23Z"
+        },
+        "message": "Closing basic process",
+        "tree": {
+          "sha": "d5ce60459963ea8782d4b0abf24dd509307ab1f5",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/d5ce60459963ea8782d4b0abf24dd509307ab1f5"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/33b7725f775aa32e6d17356f916b8010eccd7f3d",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/33b7725f775aa32e6d17356f916b8010eccd7f3d",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/33b7725f775aa32e6d17356f916b8010eccd7f3d",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/33b7725f775aa32e6d17356f916b8010eccd7f3d/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "42b9ede33ace83241bbfd19cdd29803586d7049f",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/42b9ede33ace83241bbfd19cdd29803586d7049f",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/42b9ede33ace83241bbfd19cdd29803586d7049f"
+        }
+      ]
+    },
+    {
+      "sha": "e5b9dafddfc7e4a48ab1f1ece4f82c5b4fa38f1d",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZTViOWRhZmRkZmM3ZTRhNDhhYjFmMWVjZTRmODJjNWI0ZmEzOGYxZA==",
+      "commit": {
+        "author": {
+          "name": "George Chatzisofroniou",
+          "email": "sophron@latthi.com",
+          "date": "2018-06-13T07:16:42Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2018-06-13T07:16:42Z"
+        },
+        "message": "Merge pull request #946 from wifiphisher/travis_fix\n\nAdd python3 branch to travis check",
+        "tree": {
+          "sha": "13ab4a063a4fdbf82fa90ae53c325082215034b0",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/13ab4a063a4fdbf82fa90ae53c325082215034b0"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/e5b9dafddfc7e4a48ab1f1ece4f82c5b4fa38f1d",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJbIMTaCRBK7hj4Ov3rIwAAdHIIABRgsfUwf0XQ16bBdaiWOVD1\nawfw9oZwXKPP6x4G4WcYyXBN/80LhS+/54Jyvpy2CxnX8uyZtgidD5bMZv9PKk2U\ndm7TuZMP7aKhI5yX60qkwBEoQ+fPIGuDF+ARnyxVc3NbViTXftuKbDRlwBvaEYnO\nkmVTZ5nlxF0ACluzrucMTJtF+CtUuB1sEhI1YgGltneMhH1l0Pp8wsQhscZtzRj9\nxseXgoB/WEWVp1AjJhArcd2lWGbnkriyMI8+6ujcqbdv8nyeUXSvlqlMWnQKwgRj\nrlSGTtqS//wPEgPIZ8H9iDoxgKjOB/Y3HJg4kwF1COtN/mWgbwfP23MwgcCSU7Y=\n=KFMf\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 13ab4a063a4fdbf82fa90ae53c325082215034b0\nparent 1a61970e902e3fdb93cec99e55a8b40b0be7fe52\nparent 47b74422a0b55796aa627e48af1eac28c4b051bd\nauthor George Chatzisofroniou <sophron@latthi.com> 1528874202 +0300\ncommitter GitHub <noreply@github.com> 1528874202 +0300\n\nMerge pull request #946 from wifiphisher/travis_fix\n\nAdd python3 branch to travis check",
+          "verified_at": "2024-11-13T11:46:22Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/e5b9dafddfc7e4a48ab1f1ece4f82c5b4fa38f1d",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/e5b9dafddfc7e4a48ab1f1ece4f82c5b4fa38f1d",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/e5b9dafddfc7e4a48ab1f1ece4f82c5b4fa38f1d/comments",
+      "author": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "1a61970e902e3fdb93cec99e55a8b40b0be7fe52",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/1a61970e902e3fdb93cec99e55a8b40b0be7fe52",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1a61970e902e3fdb93cec99e55a8b40b0be7fe52"
+        },
+        {
+          "sha": "47b74422a0b55796aa627e48af1eac28c4b051bd",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/47b74422a0b55796aa627e48af1eac28c4b051bd",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/47b74422a0b55796aa627e48af1eac28c4b051bd"
+        }
+      ]
+    },
+    {
+      "sha": "d6ff3ee85b048b75f367134a73cadbba66d06649",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZDZmZjNlZTg1YjA0OGI3NWYzNjcxMzRhNzNjYWRiYmE2NmQwNjY0OQ==",
+      "commit": {
+        "author": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-14T07:09:32Z"
+        },
+        "committer": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-14T07:09:32Z"
+        },
+        "message": "Fix optimisation",
+        "tree": {
+          "sha": "9b543adfa5973038756257da89fd04b2a4879b7d",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/9b543adfa5973038756257da89fd04b2a4879b7d"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/d6ff3ee85b048b75f367134a73cadbba66d06649",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/d6ff3ee85b048b75f367134a73cadbba66d06649",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/d6ff3ee85b048b75f367134a73cadbba66d06649",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/d6ff3ee85b048b75f367134a73cadbba66d06649/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "33b7725f775aa32e6d17356f916b8010eccd7f3d",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/33b7725f775aa32e6d17356f916b8010eccd7f3d",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/33b7725f775aa32e6d17356f916b8010eccd7f3d"
+        }
+      ]
+    },
+    {
+      "sha": "0c113eb637154579a50d6565334625bb01b807bd",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MGMxMTNlYjYzNzE1NDU3OWE1MGQ2NTY1MzM0NjI1YmIwMWI4MDdiZA==",
+      "commit": {
+        "author": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-10T14:23:52Z"
+        },
+        "committer": {
+          "name": "unknown",
+          "email": "unknown@example.com",
+          "date": "2018-06-14T07:21:50Z"
+        },
+        "message": "Locale checker",
+        "tree": {
+          "sha": "da01dc045c4047100892d3e7ecc759c0d283be9c",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/da01dc045c4047100892d3e7ecc759c0d283be9c"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/0c113eb637154579a50d6565334625bb01b807bd",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/0c113eb637154579a50d6565334625bb01b807bd",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0c113eb637154579a50d6565334625bb01b807bd",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/0c113eb637154579a50d6565334625bb01b807bd/comments",
+      "author": null,
+      "committer": {
+        "login": "RITHVIK8374",
+        "id": 158241445,
+        "node_id": "U_kgDOCW6SpQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/158241445?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RITHVIK8374",
+        "html_url": "https://github.com/RITHVIK8374",
+        "followers_url": "https://api.github.com/users/RITHVIK8374/followers",
+        "following_url": "https://api.github.com/users/RITHVIK8374/following{/other_user}",
+        "gists_url": "https://api.github.com/users/RITHVIK8374/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/RITHVIK8374/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/RITHVIK8374/subscriptions",
+        "organizations_url": "https://api.github.com/users/RITHVIK8374/orgs",
+        "repos_url": "https://api.github.com/users/RITHVIK8374/repos",
+        "events_url": "https://api.github.com/users/RITHVIK8374/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/RITHVIK8374/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "e5b9dafddfc7e4a48ab1f1ece4f82c5b4fa38f1d",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/e5b9dafddfc7e4a48ab1f1ece4f82c5b4fa38f1d",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/e5b9dafddfc7e4a48ab1f1ece4f82c5b4fa38f1d"
+        }
+      ]
+    },
+    {
+      "sha": "77dcec5a6ca9927eacd9c7169197bcc687a672e3",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NzdkY2VjNWE2Y2E5OTI3ZWFjZDljNzE2OTE5N2JjYzY4N2E2NzJlMw==",
+      "commit": {
+        "author": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-10T14:53:16Z"
+        },
+        "committer": {
+          "name": "unknown",
+          "email": "unknown@example.com",
+          "date": "2018-06-14T07:21:50Z"
+        },
+        "message": "ASCII fix",
+        "tree": {
+          "sha": "9f51ba395028f1510e12ae6b5c2a94862a3b42b8",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/9f51ba395028f1510e12ae6b5c2a94862a3b42b8"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/77dcec5a6ca9927eacd9c7169197bcc687a672e3",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/77dcec5a6ca9927eacd9c7169197bcc687a672e3",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/77dcec5a6ca9927eacd9c7169197bcc687a672e3",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/77dcec5a6ca9927eacd9c7169197bcc687a672e3/comments",
+      "author": null,
+      "committer": {
+        "login": "RITHVIK8374",
+        "id": 158241445,
+        "node_id": "U_kgDOCW6SpQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/158241445?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RITHVIK8374",
+        "html_url": "https://github.com/RITHVIK8374",
+        "followers_url": "https://api.github.com/users/RITHVIK8374/followers",
+        "following_url": "https://api.github.com/users/RITHVIK8374/following{/other_user}",
+        "gists_url": "https://api.github.com/users/RITHVIK8374/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/RITHVIK8374/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/RITHVIK8374/subscriptions",
+        "organizations_url": "https://api.github.com/users/RITHVIK8374/orgs",
+        "repos_url": "https://api.github.com/users/RITHVIK8374/repos",
+        "events_url": "https://api.github.com/users/RITHVIK8374/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/RITHVIK8374/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "0c113eb637154579a50d6565334625bb01b807bd",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/0c113eb637154579a50d6565334625bb01b807bd",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0c113eb637154579a50d6565334625bb01b807bd"
+        }
+      ]
+    },
+    {
+      "sha": "dff66f63548c97517959684770a08280ceddbb35",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZGZmNjZmNjM1NDhjOTc1MTc5NTk2ODQ3NzBhMDgyODBjZWRkYmIzNQ==",
+      "commit": {
+        "author": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-10T17:09:15Z"
+        },
+        "committer": {
+          "name": "unknown",
+          "email": "unknown@example.com",
+          "date": "2018-06-14T07:21:50Z"
+        },
+        "message": "utf-8 source encoding",
+        "tree": {
+          "sha": "4ffc8b5a23a5330e64a5608471f035408a71d445",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/4ffc8b5a23a5330e64a5608471f035408a71d445"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/dff66f63548c97517959684770a08280ceddbb35",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/dff66f63548c97517959684770a08280ceddbb35",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/dff66f63548c97517959684770a08280ceddbb35",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/dff66f63548c97517959684770a08280ceddbb35/comments",
+      "author": null,
+      "committer": {
+        "login": "RITHVIK8374",
+        "id": 158241445,
+        "node_id": "U_kgDOCW6SpQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/158241445?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RITHVIK8374",
+        "html_url": "https://github.com/RITHVIK8374",
+        "followers_url": "https://api.github.com/users/RITHVIK8374/followers",
+        "following_url": "https://api.github.com/users/RITHVIK8374/following{/other_user}",
+        "gists_url": "https://api.github.com/users/RITHVIK8374/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/RITHVIK8374/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/RITHVIK8374/subscriptions",
+        "organizations_url": "https://api.github.com/users/RITHVIK8374/orgs",
+        "repos_url": "https://api.github.com/users/RITHVIK8374/repos",
+        "events_url": "https://api.github.com/users/RITHVIK8374/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/RITHVIK8374/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "77dcec5a6ca9927eacd9c7169197bcc687a672e3",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/77dcec5a6ca9927eacd9c7169197bcc687a672e3",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/77dcec5a6ca9927eacd9c7169197bcc687a672e3"
+        }
+      ]
+    },
+    {
+      "sha": "2020ea86c52eaedea6d7c502bb9067192cdc46c4",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MjAyMGVhODZjNTJlYWVkZWE2ZDdjNTAyYmI5MDY3MTkyY2RjNDZjNA==",
+      "commit": {
+        "author": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-12T06:12:36Z"
+        },
+        "committer": {
+          "name": "unknown",
+          "email": "unknown@example.com",
+          "date": "2018-06-14T07:21:50Z"
+        },
+        "message": "Manually changing the language constant of the terminal\n\nPopen required because native BASH methods ('export' etc.) unsupported by functions like 'check_output'",
+        "tree": {
+          "sha": "2bea927b6c095281ee3ddff9cf06e7187565e02f",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/2bea927b6c095281ee3ddff9cf06e7187565e02f"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/2020ea86c52eaedea6d7c502bb9067192cdc46c4",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/2020ea86c52eaedea6d7c502bb9067192cdc46c4",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/2020ea86c52eaedea6d7c502bb9067192cdc46c4",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/2020ea86c52eaedea6d7c502bb9067192cdc46c4/comments",
+      "author": null,
+      "committer": {
+        "login": "RITHVIK8374",
+        "id": 158241445,
+        "node_id": "U_kgDOCW6SpQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/158241445?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RITHVIK8374",
+        "html_url": "https://github.com/RITHVIK8374",
+        "followers_url": "https://api.github.com/users/RITHVIK8374/followers",
+        "following_url": "https://api.github.com/users/RITHVIK8374/following{/other_user}",
+        "gists_url": "https://api.github.com/users/RITHVIK8374/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/RITHVIK8374/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/RITHVIK8374/subscriptions",
+        "organizations_url": "https://api.github.com/users/RITHVIK8374/orgs",
+        "repos_url": "https://api.github.com/users/RITHVIK8374/repos",
+        "events_url": "https://api.github.com/users/RITHVIK8374/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/RITHVIK8374/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "dff66f63548c97517959684770a08280ceddbb35",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/dff66f63548c97517959684770a08280ceddbb35",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/dff66f63548c97517959684770a08280ceddbb35"
+        }
+      ]
+    },
+    {
+      "sha": "3a30064dad92da860690073c387c83574ffe09e9",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6M2EzMDA2NGRhZDkyZGE4NjA2OTAwNzNjMzg3YzgzNTc0ZmZlMDllOQ==",
+      "commit": {
+        "author": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-12T06:20:23Z"
+        },
+        "committer": {
+          "name": "unknown",
+          "email": "unknown@example.com",
+          "date": "2018-06-14T07:21:50Z"
+        },
+        "message": "Closing basic process",
+        "tree": {
+          "sha": "a69fbf28c40bdc9de3815e19dfa4c375ecc96b56",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/a69fbf28c40bdc9de3815e19dfa4c375ecc96b56"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/3a30064dad92da860690073c387c83574ffe09e9",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3a30064dad92da860690073c387c83574ffe09e9",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3a30064dad92da860690073c387c83574ffe09e9",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3a30064dad92da860690073c387c83574ffe09e9/comments",
+      "author": null,
+      "committer": {
+        "login": "RITHVIK8374",
+        "id": 158241445,
+        "node_id": "U_kgDOCW6SpQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/158241445?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RITHVIK8374",
+        "html_url": "https://github.com/RITHVIK8374",
+        "followers_url": "https://api.github.com/users/RITHVIK8374/followers",
+        "following_url": "https://api.github.com/users/RITHVIK8374/following{/other_user}",
+        "gists_url": "https://api.github.com/users/RITHVIK8374/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/RITHVIK8374/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/RITHVIK8374/subscriptions",
+        "organizations_url": "https://api.github.com/users/RITHVIK8374/orgs",
+        "repos_url": "https://api.github.com/users/RITHVIK8374/repos",
+        "events_url": "https://api.github.com/users/RITHVIK8374/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/RITHVIK8374/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "2020ea86c52eaedea6d7c502bb9067192cdc46c4",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/2020ea86c52eaedea6d7c502bb9067192cdc46c4",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/2020ea86c52eaedea6d7c502bb9067192cdc46c4"
+        }
+      ]
+    },
+    {
+      "sha": "791ba6779c96507d6fa8a0ec0f90300c4aecd446",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NzkxYmE2Nzc5Yzk2NTA3ZDZmYThhMGVjMGY5MDMwMGM0YWVjZDQ0Ng==",
+      "commit": {
+        "author": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-14T07:09:32Z"
+        },
+        "committer": {
+          "name": "unknown",
+          "email": "unknown@example.com",
+          "date": "2018-06-14T07:21:50Z"
+        },
+        "message": "Fix optimisation",
+        "tree": {
+          "sha": "3b98291c74bc4e5314872c924df63639bdd976a2",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/3b98291c74bc4e5314872c924df63639bdd976a2"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/791ba6779c96507d6fa8a0ec0f90300c4aecd446",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/791ba6779c96507d6fa8a0ec0f90300c4aecd446",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/791ba6779c96507d6fa8a0ec0f90300c4aecd446",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/791ba6779c96507d6fa8a0ec0f90300c4aecd446/comments",
+      "author": null,
+      "committer": {
+        "login": "RITHVIK8374",
+        "id": 158241445,
+        "node_id": "U_kgDOCW6SpQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/158241445?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/RITHVIK8374",
+        "html_url": "https://github.com/RITHVIK8374",
+        "followers_url": "https://api.github.com/users/RITHVIK8374/followers",
+        "following_url": "https://api.github.com/users/RITHVIK8374/following{/other_user}",
+        "gists_url": "https://api.github.com/users/RITHVIK8374/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/RITHVIK8374/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/RITHVIK8374/subscriptions",
+        "organizations_url": "https://api.github.com/users/RITHVIK8374/orgs",
+        "repos_url": "https://api.github.com/users/RITHVIK8374/repos",
+        "events_url": "https://api.github.com/users/RITHVIK8374/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/RITHVIK8374/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "3a30064dad92da860690073c387c83574ffe09e9",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3a30064dad92da860690073c387c83574ffe09e9",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3a30064dad92da860690073c387c83574ffe09e9"
+        }
+      ]
+    },
+    {
+      "sha": "f3723e4a4b61e008f101f02c360b16cd713f2287",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZjM3MjNlNGE0YjYxZTAwOGYxMDFmMDJjMzYwYjE2Y2Q3MTNmMjI4Nw==",
+      "commit": {
+        "author": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-14T07:26:27Z"
+        },
+        "committer": {
+          "name": "Unknown",
+          "email": "dissfalling@gmail.com",
+          "date": "2018-06-14T07:26:27Z"
+        },
+        "message": "Merge remote-tracking branch 'origin/fix-issue-994' into fix-issue-994",
+        "tree": {
+          "sha": "3b98291c74bc4e5314872c924df63639bdd976a2",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/3b98291c74bc4e5314872c924df63639bdd976a2"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/f3723e4a4b61e008f101f02c360b16cd713f2287",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/f3723e4a4b61e008f101f02c360b16cd713f2287",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/f3723e4a4b61e008f101f02c360b16cd713f2287",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/f3723e4a4b61e008f101f02c360b16cd713f2287/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "791ba6779c96507d6fa8a0ec0f90300c4aecd446",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/791ba6779c96507d6fa8a0ec0f90300c4aecd446",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/791ba6779c96507d6fa8a0ec0f90300c4aecd446"
+        },
+        {
+          "sha": "d6ff3ee85b048b75f367134a73cadbba66d06649",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/d6ff3ee85b048b75f367134a73cadbba66d06649",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/d6ff3ee85b048b75f367134a73cadbba66d06649"
+        }
+      ]
+    }
+  ]
+}

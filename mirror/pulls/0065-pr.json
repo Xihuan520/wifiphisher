@@ -1,0 +1,1366 @@
+{
+  "number": 65,
+  "is_pr": true,
+  "issue": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/65",
+    "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+    "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/65/labels{/name}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/65/comments",
+    "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/65/events",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/65",
+    "id": 54695864,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0Mjc1NzA5ODE=",
+    "number": 65,
+    "title": "New minimal page template",
+    "user": {
+      "login": "niranjrajasekaran",
+      "id": 6571935,
+      "node_id": "MDQ6VXNlcjY1NzE5MzU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/6571935?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/niranjrajasekaran",
+      "html_url": "https://github.com/niranjrajasekaran",
+      "followers_url": "https://api.github.com/users/niranjrajasekaran/followers",
+      "following_url": "https://api.github.com/users/niranjrajasekaran/following{/other_user}",
+      "gists_url": "https://api.github.com/users/niranjrajasekaran/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/niranjrajasekaran/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/niranjrajasekaran/subscriptions",
+      "organizations_url": "https://api.github.com/users/niranjrajasekaran/orgs",
+      "repos_url": "https://api.github.com/users/niranjrajasekaran/repos",
+      "events_url": "https://api.github.com/users/niranjrajasekaran/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/niranjrajasekaran/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "closed",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2015-01-18T13:04:40Z",
+    "updated_at": "2015-01-30T23:18:31Z",
+    "closed_at": "2015-01-30T23:18:31Z",
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "active_lock_reason": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/65",
+      "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/65.diff",
+      "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/65.patch",
+      "merged_at": null
+    },
+    "body": "",
+    "closed_by": {
+      "login": "sophron",
+      "id": 554314,
+      "node_id": "MDQ6VXNlcjU1NDMxNA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/sophron",
+      "html_url": "https://github.com/sophron",
+      "followers_url": "https://api.github.com/users/sophron/followers",
+      "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+      "organizations_url": "https://api.github.com/users/sophron/orgs",
+      "repos_url": "https://api.github.com/users/sophron/repos",
+      "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/sophron/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/65/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/65/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  "comments": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/71270974",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/65#issuecomment-71270974",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/65",
+      "id": 71270974,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDcxMjcwOTc0",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2015-01-23T21:42:21Z",
+      "updated_at": "2015-01-23T21:42:21Z",
+      "body": "Hi @niranjfantain,\n\nWe don't really want to change our current minimal template. Of'course you can propose an additional template but please check #4 for this. Specifically, we want each template to serve a single purpose. \n",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/71270974/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    }
+  ],
+  "timeline": [
+    {
+      "sha": "4e3e81c6aad468f71406892d7bf90a5f8d5be98f",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NGUzZTgxYzZhYWQ0NjhmNzE0MDY4OTJkN2JmOTBhNWY4ZDViZTk4Zg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/4e3e81c6aad468f71406892d7bf90a5f8d5be98f",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/4e3e81c6aad468f71406892d7bf90a5f8d5be98f",
+      "author": {
+        "name": "Niranj Rajasekaran",
+        "email": "niranj@fantain.com",
+        "date": "2015-01-18T08:50:10Z"
+      },
+      "committer": {
+        "name": "Niranj Rajasekaran",
+        "email": "niranj@fantain.com",
+        "date": "2015-01-18T08:50:10Z"
+      },
+      "tree": {
+        "sha": "e4d299175c7ef24541e31099db910dcc08f3dfbd",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/e4d299175c7ef24541e31099db910dcc08f3dfbd"
+      },
+      "message": "Boostrap-Startup",
+      "parents": [
+        {
+          "sha": "844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "f931815bec013c95509526837f179cd50a3c7630",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZjkzMTgxNWJlYzAxM2M5NTUwOTUyNjgzN2YxNzljZDUwYTNjNzYzMA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/f931815bec013c95509526837f179cd50a3c7630",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/f931815bec013c95509526837f179cd50a3c7630",
+      "author": {
+        "name": "Niranj Rajasekaran",
+        "email": "niranj@fantain.com",
+        "date": "2015-01-18T12:35:27Z"
+      },
+      "committer": {
+        "name": "Niranj Rajasekaran",
+        "email": "niranj@fantain.com",
+        "date": "2015-01-18T12:35:27Z"
+      },
+      "tree": {
+        "sha": "d80b2e3fd69e7463742cf0bcae54c4523b6cc5c0",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/d80b2e3fd69e7463742cf0bcae54c4523b6cc5c0"
+      },
+      "message": "Main page completed",
+      "parents": [
+        {
+          "sha": "4e3e81c6aad468f71406892d7bf90a5f8d5be98f",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/4e3e81c6aad468f71406892d7bf90a5f8d5be98f",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/4e3e81c6aad468f71406892d7bf90a5f8d5be98f"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "3e10520998ec89644a218b86645bc4da7d6ad4dc",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6M2UxMDUyMDk5OGVjODk2NDRhMjE4Yjg2NjQ1YmM0ZGE3ZDZhZDRkYw==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/3e10520998ec89644a218b86645bc4da7d6ad4dc",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3e10520998ec89644a218b86645bc4da7d6ad4dc",
+      "author": {
+        "name": "Niranj Rajasekaran",
+        "email": "niranj@fantain.com",
+        "date": "2015-01-18T12:39:26Z"
+      },
+      "committer": {
+        "name": "Niranj Rajasekaran",
+        "email": "niranj@fantain.com",
+        "date": "2015-01-18T12:39:26Z"
+      },
+      "tree": {
+        "sha": "6e9798880ffae5eb5c64e50a9d0c07754955a512",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/6e9798880ffae5eb5c64e50a9d0c07754955a512"
+      },
+      "message": "Few Corrections",
+      "parents": [
+        {
+          "sha": "f931815bec013c95509526837f179cd50a3c7630",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/f931815bec013c95509526837f179cd50a3c7630",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/f931815bec013c95509526837f179cd50a3c7630"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "fe70d391933817e1df1b88ca95ea29dec0cf6532",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZmU3MGQzOTE5MzM4MTdlMWRmMWI4OGNhOTVlYTI5ZGVjMGNmNjUzMg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/fe70d391933817e1df1b88ca95ea29dec0cf6532",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/fe70d391933817e1df1b88ca95ea29dec0cf6532",
+      "author": {
+        "name": "Niranj Rajasekaran",
+        "email": "niranj@fantain.com",
+        "date": "2015-01-18T12:58:06Z"
+      },
+      "committer": {
+        "name": "Niranj Rajasekaran",
+        "email": "niranj@fantain.com",
+        "date": "2015-01-18T12:58:06Z"
+      },
+      "tree": {
+        "sha": "e03c7f778ec0934f72bdcdf2ce37b7dc1ace14be",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/e03c7f778ec0934f72bdcdf2ce37b7dc1ace14be"
+      },
+      "message": "Updated password field",
+      "parents": [
+        {
+          "sha": "3e10520998ec89644a218b86645bc4da7d6ad4dc",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/3e10520998ec89644a218b86645bc4da7d6ad4dc",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3e10520998ec89644a218b86645bc4da7d6ad4dc"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "node_id": "MDIzOlB1bGxSZXF1ZXN0UmV2aWV3VGhyZWFkMTg4NDE4Mjg6djI=",
+      "comments": [
+        {
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/23482329",
+          "pull_request_review_id": null,
+          "id": 23482329,
+          "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIzNDgyMzI5",
+          "diff_hunk": "@@ -1,47 +1,53 @@\n-<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n-<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n-    <head>\n-        <meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8;\" />\n-        <link rel=\"stylesheet\" type=\"text/css\" href=\"style.css\" />\n-    </head>\n-    <body>\n-        <div id=\"top-header\">\n-            <span class=\"top-left\">&nbsp;Product: DSL-2640R </span>\n-            <span class=\"top-right\">Firmware Version: EU_1.06 &nbsp; Hardware Version: B1&nbsp;</span>\n-        </div>\n-        \n-        <div id=\"header\">\n-            <img id=\"img\" src=\"./masthead.jpg\" width=\"800px\">\n-            <div id=\"header-left\">\n-                <img id=\"logo\" src=\"./logo.png\" width=\"100px\">\n-            </div>\n-            <div id=\"header-right\">\n-                Web Administration\n-            </div>\n-        </div>\n-        \n-        <div id=\"content\">\n-            <table id=\"warning\">\n-            <th>FIRMWARE UPGRADE:</th>\n-             \n-            <tr><td>A new firmware is available to improve\n-            functionality and performance.</td></tr>\n-            </table>\n-\n-            <table>\n-\n-            <th>DOWNLOAD AND UPGRADE:</th>\n-            <tr><td><b>Current Firmware Version: </b> 1.04</td></tr>\n-             \n-            <tr><td><form action=\"index.html\" method=\"post\">\n-            WPA Password: <input type=\"password\" name=\"wpa-password\"><br>\n-            <input type=\"submit\" value=\"Submit\"> </td>\n-            </tr>\n-            </table>\n-\n-        </div>\n-\n-        <div id=\"bottom\"></div>\n-\t\t<div id=\"copyright\">Copyright © 2004-2015</div>\n-    </body>\n+<!DOCTYPE html>\n+<html>\n+\t<head>\n+\t\t<meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8;\" />\n+\t\t<link href=\"//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css\" rel=\"stylesheet\">",
+          "path": "access-point-pages/minimal/index.html",
+          "commit_id": "fe70d391933817e1df1b88ca95ea29dec0cf6532",
+          "original_commit_id": "fe70d391933817e1df1b88ca95ea29dec0cf6532",
+          "user": {
+            "login": "sophron",
+            "id": 554314,
+            "node_id": "MDQ6VXNlcjU1NDMxNA==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/sophron",
+            "html_url": "https://github.com/sophron",
+            "followers_url": "https://api.github.com/users/sophron/followers",
+            "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+            "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+            "organizations_url": "https://api.github.com/users/sophron/orgs",
+            "repos_url": "https://api.github.com/users/sophron/repos",
+            "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/sophron/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "That path won't work for us.\n",
+          "created_at": "2015-01-23T21:38:33Z",
+          "updated_at": "2015-01-23T21:38:33Z",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/pull/65#discussion_r23482329",
+          "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/23482329"
+            },
+            "html": {
+              "href": "https://github.com/wifiphisher/wifiphisher/pull/65#discussion_r23482329"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65"
+            }
+          },
+          "reactions": {
+            "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/23482329/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "start_line": null,
+          "original_start_line": null,
+          "start_side": null,
+          "line": 5,
+          "original_line": null,
+          "side": "RIGHT",
+          "author_association": "MEMBER",
+          "original_position": 51,
+          "position": 51,
+          "subject_type": "line"
+        }
+      ],
+      "event": "line-commented"
+    },
+    {
+      "node_id": "MDIzOlB1bGxSZXF1ZXN0UmV2aWV3VGhyZWFkMTg4NDE4MzI6djI=",
+      "comments": [
+        {
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/23482372",
+          "pull_request_review_id": null,
+          "id": 23482372,
+          "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIzNDgyMzcy",
+          "diff_hunk": "@@ -0,0 +1,47 @@\n+<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n+<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n+    <head>\n+        <meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8;\" />\n+        <link rel=\"stylesheet\" type=\"text/css\" href=\"style.css\" />\n+    </head>\n+    <body>\n+        <div id=\"top-header\">\n+            <span class=\"top-left\">&nbsp;Product: DSL-2640R </span>\n+            <span class=\"top-right\">Firmware Version: EU_1.06 &nbsp; Hardware Version: B1&nbsp;</span>\n+        </div>\n+        \n+        <div id=\"header\">\n+            <img id=\"img\" src=\"./masthead.jpg\" width=\"800px\">\n+            <div id=\"header-left\">\n+                <img id=\"logo\" src=\"./logo.png\" width=\"100px\">\n+            </div>\n+            <div id=\"header-right\">\n+                Web Administration\n+            </div>\n+        </div>\n+        \n+        <div id=\"content\">\n+            <table id=\"warning\">\n+            <th>FIRMWARE UPGRADE:</th>\n+             \n+            <tr><td>A new firmware is available to improve\n+            functionality and performance.</td></tr>\n+            </table>\n+\n+            <table>\n+\n+            <th>DOWNLOAD AND UPGRADE:</th>\n+            <tr><td><b>Current Firmware Version: </b> 1.04</td></tr>\n+             \n+            <tr><td><form action=\"index.html\" method=\"post\">\n+            WPA Password: <input type=\"password\" name=\"wpa-password\"><br>\n+            <input type=\"submit\" value=\"Submit\"> </td>\n+            </tr>\n+            </table>\n+\n+        </div>\n+\n+        <div id=\"bottom\"></div>\n+\t\t<div id=\"copyright\">Copyright © 2004-2015</div>\n+    </body>\n+</html>",
+          "path": "access-point-pages/minimal/index1.html",
+          "commit_id": "fe70d391933817e1df1b88ca95ea29dec0cf6532",
+          "original_commit_id": "fe70d391933817e1df1b88ca95ea29dec0cf6532",
+          "user": {
+            "login": "sophron",
+            "id": 554314,
+            "node_id": "MDQ6VXNlcjU1NDMxNA==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/sophron",
+            "html_url": "https://github.com/sophron",
+            "followers_url": "https://api.github.com/users/sophron/followers",
+            "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+            "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+            "organizations_url": "https://api.github.com/users/sophron/orgs",
+            "repos_url": "https://api.github.com/users/sophron/repos",
+            "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/sophron/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "What is the purpose of this file? Isn't it the same as index.html?\n",
+          "created_at": "2015-01-23T21:39:22Z",
+          "updated_at": "2015-01-23T21:39:22Z",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/pull/65#discussion_r23482372",
+          "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/23482372"
+            },
+            "html": {
+              "href": "https://github.com/wifiphisher/wifiphisher/pull/65#discussion_r23482372"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65"
+            }
+          },
+          "reactions": {
+            "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/23482372/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "start_line": null,
+          "original_start_line": null,
+          "start_side": null,
+          "line": 47,
+          "original_line": null,
+          "side": "RIGHT",
+          "author_association": "MEMBER",
+          "original_position": 47,
+          "position": 47,
+          "subject_type": "line"
+        }
+      ],
+      "event": "line-commented"
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/71270974",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/65#issuecomment-71270974",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/65",
+      "id": 71270974,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDcxMjcwOTc0",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2015-01-23T21:42:21Z",
+      "updated_at": "2015-01-23T21:42:21Z",
+      "body": "Hi @niranjfantain,\n\nWe don't really want to change our current minimal template. Of'course you can propose an additional template but please check #4 for this. Specifically, we want each template to serve a single purpose. \n",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/71270974/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    {
+      "id": 223990791,
+      "node_id": "MDE0Ok1lbnRpb25lZEV2ZW50MjIzOTkwNzkx",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/223990791",
+      "actor": {
+        "login": "niranjrajasekaran",
+        "id": 6571935,
+        "node_id": "MDQ6VXNlcjY1NzE5MzU=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6571935?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/niranjrajasekaran",
+        "html_url": "https://github.com/niranjrajasekaran",
+        "followers_url": "https://api.github.com/users/niranjrajasekaran/followers",
+        "following_url": "https://api.github.com/users/niranjrajasekaran/following{/other_user}",
+        "gists_url": "https://api.github.com/users/niranjrajasekaran/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/niranjrajasekaran/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/niranjrajasekaran/subscriptions",
+        "organizations_url": "https://api.github.com/users/niranjrajasekaran/orgs",
+        "repos_url": "https://api.github.com/users/niranjrajasekaran/repos",
+        "events_url": "https://api.github.com/users/niranjrajasekaran/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/niranjrajasekaran/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "mentioned",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2015-01-23T21:42:21Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 223990792,
+      "node_id": "MDE1OlN1YnNjcmliZWRFdmVudDIyMzk5MDc5Mg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/223990792",
+      "actor": {
+        "login": "niranjrajasekaran",
+        "id": 6571935,
+        "node_id": "MDQ6VXNlcjY1NzE5MzU=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6571935?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/niranjrajasekaran",
+        "html_url": "https://github.com/niranjrajasekaran",
+        "followers_url": "https://api.github.com/users/niranjrajasekaran/followers",
+        "following_url": "https://api.github.com/users/niranjrajasekaran/following{/other_user}",
+        "gists_url": "https://api.github.com/users/niranjrajasekaran/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/niranjrajasekaran/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/niranjrajasekaran/subscriptions",
+        "organizations_url": "https://api.github.com/users/niranjrajasekaran/orgs",
+        "repos_url": "https://api.github.com/users/niranjrajasekaran/repos",
+        "events_url": "https://api.github.com/users/niranjrajasekaran/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/niranjrajasekaran/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "subscribed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2015-01-23T21:42:21Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 227871412,
+      "node_id": "MDExOkNsb3NlZEV2ZW50MjI3ODcxNDEy",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/227871412",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2015-01-30T23:18:31Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ],
+  "pull": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65",
+    "id": 27570981,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0Mjc1NzA5ODE=",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/65",
+    "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/65.diff",
+    "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/65.patch",
+    "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/65",
+    "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65/commits",
+    "review_comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65/comments",
+    "review_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/65/comments",
+    "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/fe70d391933817e1df1b88ca95ea29dec0cf6532",
+    "number": 65,
+    "state": "closed",
+    "locked": false,
+    "title": "New minimal page template",
+    "user": {
+      "login": "niranjrajasekaran",
+      "id": 6571935,
+      "node_id": "MDQ6VXNlcjY1NzE5MzU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/6571935?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/niranjrajasekaran",
+      "html_url": "https://github.com/niranjrajasekaran",
+      "followers_url": "https://api.github.com/users/niranjrajasekaran/followers",
+      "following_url": "https://api.github.com/users/niranjrajasekaran/following{/other_user}",
+      "gists_url": "https://api.github.com/users/niranjrajasekaran/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/niranjrajasekaran/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/niranjrajasekaran/subscriptions",
+      "organizations_url": "https://api.github.com/users/niranjrajasekaran/orgs",
+      "repos_url": "https://api.github.com/users/niranjrajasekaran/repos",
+      "events_url": "https://api.github.com/users/niranjrajasekaran/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/niranjrajasekaran/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "",
+    "labels": [],
+    "milestone": null,
+    "active_lock_reason": null,
+    "created_at": "2015-01-18T13:04:40Z",
+    "updated_at": "2015-01-30T23:18:31Z",
+    "closed_at": "2015-01-30T23:18:31Z",
+    "merged_at": null,
+    "merge_commit_sha": "739d20c2686991f89491bb68ae5879928720e68d",
+    "assignee": null,
+    "assignees": [],
+    "requested_reviewers": [],
+    "requested_teams": [],
+    "head": {
+      "label": "niranjrajasekaran:master",
+      "ref": "master",
+      "repo": {
+        "id": 29418886,
+        "node_id": "MDEwOlJlcG9zaXRvcnkyOTQxODg4Ng==",
+        "name": "wifiphisher",
+        "full_name": "niranjrajasekaran/wifiphisher",
+        "owner": {
+          "login": "niranjrajasekaran",
+          "id": 6571935,
+          "node_id": "MDQ6VXNlcjY1NzE5MzU=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/6571935?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/niranjrajasekaran",
+          "html_url": "https://github.com/niranjrajasekaran",
+          "followers_url": "https://api.github.com/users/niranjrajasekaran/followers",
+          "following_url": "https://api.github.com/users/niranjrajasekaran/following{/other_user}",
+          "gists_url": "https://api.github.com/users/niranjrajasekaran/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/niranjrajasekaran/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/niranjrajasekaran/subscriptions",
+          "organizations_url": "https://api.github.com/users/niranjrajasekaran/orgs",
+          "repos_url": "https://api.github.com/users/niranjrajasekaran/repos",
+          "events_url": "https://api.github.com/users/niranjrajasekaran/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/niranjrajasekaran/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": true,
+        "archived": false,
+        "disabled": false,
+        "description": "Fast automated phishing attacks against WiFi networks",
+        "homepage": "",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [],
+        "forks_count": 0,
+        "forks": 0,
+        "stargazers_count": 0,
+        "watchers_count": 0,
+        "watchers": 0,
+        "open_issues_count": 0,
+        "open_issues": 0,
+        "size": 740,
+        "default_branch": "master",
+        "has_issues": false,
+        "has_projects": true,
+        "has_wiki": true,
+        "has_pages": false,
+        "has_downloads": false,
+        "has_discussions": false,
+        "has_pull_requests": true,
+        "pushed_at": "2015-01-18T12:58:16Z",
+        "created_at": "2015-01-18T07:17:03Z",
+        "updated_at": "2017-02-17T21:52:55Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "url": "https://api.github.com/licenses/mit",
+          "spdx_id": "MIT",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher",
+        "html_url": "https://github.com/niranjrajasekaran/wifiphisher",
+        "archive_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/niranjrajasekaran/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:niranjrajasekaran/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/niranjrajasekaran/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/niranjrajasekaran/wifiphisher/hooks",
+        "svn_url": "https://github.com/niranjrajasekaran/wifiphisher"
+      },
+      "sha": "fe70d391933817e1df1b88ca95ea29dec0cf6532",
+      "user": {
+        "login": "niranjrajasekaran",
+        "id": 6571935,
+        "node_id": "MDQ6VXNlcjY1NzE5MzU=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/6571935?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/niranjrajasekaran",
+        "html_url": "https://github.com/niranjrajasekaran",
+        "followers_url": "https://api.github.com/users/niranjrajasekaran/followers",
+        "following_url": "https://api.github.com/users/niranjrajasekaran/following{/other_user}",
+        "gists_url": "https://api.github.com/users/niranjrajasekaran/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/niranjrajasekaran/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/niranjrajasekaran/subscriptions",
+        "organizations_url": "https://api.github.com/users/niranjrajasekaran/orgs",
+        "repos_url": "https://api.github.com/users/niranjrajasekaran/repos",
+        "events_url": "https://api.github.com/users/niranjrajasekaran/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/niranjrajasekaran/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "base": {
+      "label": "wifiphisher:master",
+      "ref": "master",
+      "repo": {
+        "id": 24499174,
+        "node_id": "MDEwOlJlcG9zaXRvcnkyNDQ5OTE3NA==",
+        "name": "wifiphisher",
+        "full_name": "wifiphisher/wifiphisher",
+        "owner": {
+          "login": "wifiphisher",
+          "id": 25661467,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wifiphisher",
+          "html_url": "https://github.com/wifiphisher",
+          "followers_url": "https://api.github.com/users/wifiphisher/followers",
+          "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+          "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+          "repos_url": "https://api.github.com/users/wifiphisher/repos",
+          "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "description": "The Rogue Access Point Framework",
+        "homepage": "https://wifiphisher.org",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [
+          "access-point",
+          "attack",
+          "malware",
+          "phishing",
+          "python",
+          "redteaming",
+          "rogue",
+          "security",
+          "wifi",
+          "wifiphisher"
+        ],
+        "forks_count": 2762,
+        "forks": 2762,
+        "stargazers_count": 15155,
+        "watchers_count": 15155,
+        "watchers": 15155,
+        "open_issues_count": 355,
+        "open_issues": 355,
+        "size": 12891,
+        "default_branch": "master",
+        "has_issues": true,
+        "has_projects": false,
+        "has_wiki": false,
+        "has_pages": true,
+        "has_downloads": false,
+        "has_discussions": true,
+        "has_pull_requests": true,
+        "pushed_at": "2026-12-18T01:50:03Z",
+        "created_at": "2014-09-26T12:47:28Z",
+        "updated_at": "2026-12-31T16:02:30Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "spdx_id": "GPL-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+        "html_url": "https://github.com/wifiphisher/wifiphisher",
+        "archive_url": "https://api.github.com/repos/wifiphisher/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/wifiphisher/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/wifiphisher/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/wifiphisher/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/wifiphisher/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/wifiphisher/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/wifiphisher/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/wifiphisher/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/wifiphisher/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/wifiphisher/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wifiphisher/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/wifiphisher/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:wifiphisher/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/wifiphisher/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/wifiphisher/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/hooks",
+        "svn_url": "https://github.com/wifiphisher/wifiphisher"
+      },
+      "sha": "844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3",
+      "user": {
+        "login": "wifiphisher",
+        "id": 25661467,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/wifiphisher",
+        "html_url": "https://github.com/wifiphisher",
+        "followers_url": "https://api.github.com/users/wifiphisher/followers",
+        "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+        "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+        "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+        "repos_url": "https://api.github.com/users/wifiphisher/repos",
+        "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "_links": {
+      "comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/65/comments"
+      },
+      "commits": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65/commits"
+      },
+      "statuses": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/fe70d391933817e1df1b88ca95ea29dec0cf6532"
+      },
+      "html": {
+        "href": "https://github.com/wifiphisher/wifiphisher/pull/65"
+      },
+      "issue": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/65"
+      },
+      "review_comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65/comments"
+      },
+      "review_comment": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65"
+      }
+    },
+    "author_association": "NONE",
+    "auto_merge": null,
+    "draft": false,
+    "merged": false,
+    "mergeable": false,
+    "rebaseable": false,
+    "mergeable_state": "dirty",
+    "merged_by": null,
+    "comments": 1,
+    "review_comments": 2,
+    "maintainer_can_modify": false,
+    "commits": 4,
+    "additions": 109,
+    "deletions": 169,
+    "changed_files": 6
+  },
+  "reviews": [],
+  "review_comments": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/23482329",
+      "pull_request_review_id": null,
+      "id": 23482329,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIzNDgyMzI5",
+      "diff_hunk": "@@ -1,47 +1,53 @@\n-<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n-<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n-    <head>\n-        <meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8;\" />\n-        <link rel=\"stylesheet\" type=\"text/css\" href=\"style.css\" />\n-    </head>\n-    <body>\n-        <div id=\"top-header\">\n-            <span class=\"top-left\">&nbsp;Product: DSL-2640R </span>\n-            <span class=\"top-right\">Firmware Version: EU_1.06 &nbsp; Hardware Version: B1&nbsp;</span>\n-        </div>\n-        \n-        <div id=\"header\">\n-            <img id=\"img\" src=\"./masthead.jpg\" width=\"800px\">\n-            <div id=\"header-left\">\n-                <img id=\"logo\" src=\"./logo.png\" width=\"100px\">\n-            </div>\n-            <div id=\"header-right\">\n-                Web Administration\n-            </div>\n-        </div>\n-        \n-        <div id=\"content\">\n-            <table id=\"warning\">\n-            <th>FIRMWARE UPGRADE:</th>\n-             \n-            <tr><td>A new firmware is available to improve\n-            functionality and performance.</td></tr>\n-            </table>\n-\n-            <table>\n-\n-            <th>DOWNLOAD AND UPGRADE:</th>\n-            <tr><td><b>Current Firmware Version: </b> 1.04</td></tr>\n-             \n-            <tr><td><form action=\"index.html\" method=\"post\">\n-            WPA Password: <input type=\"password\" name=\"wpa-password\"><br>\n-            <input type=\"submit\" value=\"Submit\"> </td>\n-            </tr>\n-            </table>\n-\n-        </div>\n-\n-        <div id=\"bottom\"></div>\n-\t\t<div id=\"copyright\">Copyright © 2004-2015</div>\n-    </body>\n+<!DOCTYPE html>\n+<html>\n+\t<head>\n+\t\t<meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8;\" />\n+\t\t<link href=\"//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css\" rel=\"stylesheet\">",
+      "path": "access-point-pages/minimal/index.html",
+      "commit_id": "fe70d391933817e1df1b88ca95ea29dec0cf6532",
+      "original_commit_id": "fe70d391933817e1df1b88ca95ea29dec0cf6532",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "That path won't work for us.\n",
+      "created_at": "2015-01-23T21:38:33Z",
+      "updated_at": "2015-01-23T21:38:33Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/65#discussion_r23482329",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/23482329"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/65#discussion_r23482329"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/23482329/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 5,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 51,
+      "position": 51,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/23482372",
+      "pull_request_review_id": null,
+      "id": 23482372,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIzNDgyMzcy",
+      "diff_hunk": "@@ -0,0 +1,47 @@\n+<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n+<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n+    <head>\n+        <meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8;\" />\n+        <link rel=\"stylesheet\" type=\"text/css\" href=\"style.css\" />\n+    </head>\n+    <body>\n+        <div id=\"top-header\">\n+            <span class=\"top-left\">&nbsp;Product: DSL-2640R </span>\n+            <span class=\"top-right\">Firmware Version: EU_1.06 &nbsp; Hardware Version: B1&nbsp;</span>\n+        </div>\n+        \n+        <div id=\"header\">\n+            <img id=\"img\" src=\"./masthead.jpg\" width=\"800px\">\n+            <div id=\"header-left\">\n+                <img id=\"logo\" src=\"./logo.png\" width=\"100px\">\n+            </div>\n+            <div id=\"header-right\">\n+                Web Administration\n+            </div>\n+        </div>\n+        \n+        <div id=\"content\">\n+            <table id=\"warning\">\n+            <th>FIRMWARE UPGRADE:</th>\n+             \n+            <tr><td>A new firmware is available to improve\n+            functionality and performance.</td></tr>\n+            </table>\n+\n+            <table>\n+\n+            <th>DOWNLOAD AND UPGRADE:</th>\n+            <tr><td><b>Current Firmware Version: </b> 1.04</td></tr>\n+             \n+            <tr><td><form action=\"index.html\" method=\"post\">\n+            WPA Password: <input type=\"password\" name=\"wpa-password\"><br>\n+            <input type=\"submit\" value=\"Submit\"> </td>\n+            </tr>\n+            </table>\n+\n+        </div>\n+\n+        <div id=\"bottom\"></div>\n+\t\t<div id=\"copyright\">Copyright © 2004-2015</div>\n+    </body>\n+</html>",
+      "path": "access-point-pages/minimal/index1.html",
+      "commit_id": "fe70d391933817e1df1b88ca95ea29dec0cf6532",
+      "original_commit_id": "fe70d391933817e1df1b88ca95ea29dec0cf6532",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "What is the purpose of this file? Isn't it the same as index.html?\n",
+      "created_at": "2015-01-23T21:39:22Z",
+      "updated_at": "2015-01-23T21:39:22Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/65#discussion_r23482372",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/23482372"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/65#discussion_r23482372"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/65"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/23482372/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 47,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 47,
+      "position": 47,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    }
+  ],
+  "files": [
+    {
+      "sha": "d0c513c01cc915a6df7b8fc611ab96d62125bc1a",
+      "filename": "access-point-pages/minimal/bg.jpg",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3/access-point-pages%2Fminimal%2Fbg.jpg",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3/access-point-pages%2Fminimal%2Fbg.jpg",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fminimal%2Fbg.jpg?ref=844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3"
+    },
+    {
+      "sha": "d7a438a6992547f6e0fb487ee6ed026a63df3c59",
+      "filename": "access-point-pages/minimal/css/style.css",
+      "status": "added",
+      "additions": 10,
+      "deletions": 0,
+      "changes": 10,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/fe70d391933817e1df1b88ca95ea29dec0cf6532/access-point-pages%2Fminimal%2Fcss%2Fstyle.css",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/fe70d391933817e1df1b88ca95ea29dec0cf6532/access-point-pages%2Fminimal%2Fcss%2Fstyle.css",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fminimal%2Fcss%2Fstyle.css?ref=fe70d391933817e1df1b88ca95ea29dec0cf6532",
+      "patch": "@@ -0,0 +1,10 @@\n+.shadow {\n+\tbackground-color: white; \n+\tbox-shadow: 0 0 5px rgba(0, 0, 0, 0.3);\n+\t-moz-box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);\n+\t-webkit-box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);\n+\t-o-box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);\n+}\n+body {\n+\tpadding-top: 70px;\n+}"
+    },
+    {
+      "sha": "5246b0bdb04289e10fb85bd3ffe3b561c8c3594b",
+      "filename": "access-point-pages/minimal/index.html",
+      "status": "modified",
+      "additions": 52,
+      "deletions": 46,
+      "changes": 98,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/fe70d391933817e1df1b88ca95ea29dec0cf6532/access-point-pages%2Fminimal%2Findex.html",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/fe70d391933817e1df1b88ca95ea29dec0cf6532/access-point-pages%2Fminimal%2Findex.html",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fminimal%2Findex.html?ref=fe70d391933817e1df1b88ca95ea29dec0cf6532",
+      "patch": "@@ -1,47 +1,53 @@\n-<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n-<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n-    <head>\n-        <meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8;\" />\n-        <link rel=\"stylesheet\" type=\"text/css\" href=\"style.css\" />\n-    </head>\n-    <body>\n-        <div id=\"top-header\">\n-            <span class=\"top-left\">&nbsp;Product: DSL-2640R </span>\n-            <span class=\"top-right\">Firmware Version: EU_1.06 &nbsp; Hardware Version: B1&nbsp;</span>\n-        </div>\n-        \n-        <div id=\"header\">\n-            <img id=\"img\" src=\"./masthead.jpg\" width=\"800px\">\n-            <div id=\"header-left\">\n-                <img id=\"logo\" src=\"./logo.png\" width=\"100px\">\n-            </div>\n-            <div id=\"header-right\">\n-                Web Administration\n-            </div>\n-        </div>\n-        \n-        <div id=\"content\">\n-            <table id=\"warning\">\n-            <th>FIRMWARE UPGRADE:</th>\n-             \n-            <tr><td>A new firmware is available to improve\n-            functionality and performance.</td></tr>\n-            </table>\n-\n-            <table>\n-\n-            <th>DOWNLOAD AND UPGRADE:</th>\n-            <tr><td><b>Current Firmware Version: </b> 1.04</td></tr>\n-             \n-            <tr><td><form action=\"index.html\" method=\"post\">\n-            WPA Password: <input type=\"password\" name=\"wpa-password\"><br>\n-            <input type=\"submit\" value=\"Submit\"> </td>\n-            </tr>\n-            </table>\n-\n-        </div>\n-\n-        <div id=\"bottom\"></div>\n-\t\t<div id=\"copyright\">Copyright © 2004-2015</div>\n-    </body>\n+<!DOCTYPE html>\n+<html>\n+\t<head>\n+\t\t<meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8;\" />\n+\t\t<link href=\"//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css\" rel=\"stylesheet\">\n+\t\t<link href=\"css/style.css\" rel=\"stylesheet\">\n+\t</head>\n+\t<body style=\"padding-top: 70px\">\n+\t\t<nav class=\"navbar navbar-default navbar-fixed-top\">\n+\t\t\t<div class=\"container\">\n+\t\t\t\t<h3><small><span class=\"navbar-left\">Product: DSL-2640R </span></small></h3>\n+\t\t\t\t<h3><small><span class=\"navbar-right\">Firmware Version: EU_1.06 Hardware Version: B1</span></small></h3>\n+\t\t\t</div>\n+\t\t</nav>\n+\t\t<div class=\"row\">\n+\t\t\t<div class=\"col-lg-8 col-lg-offset-2\">\n+\t\t\t\t<div class=\"jumbotron col-lg-12 shadow\">\n+\t\t\t\t\t<span class=\"col-lg-2\"><img src=\"./logo.png\" width=\"120px\" height=\"100px\" class=\"img-responsive\"></span>\n+\t\t\t\t\t<span class=\"col-lg-10\"><h1><small>Web Administration</small></h1></span>\n+\t\t\t\t\t<div class=\"panel panel-danger col-lg-12\">\n+\t\t\t\t\t\t<div class=\"panel-heading col-lg-12\"><b>FIRMWARE UPGRADE:</b></div>\n+\t\t\t\t\t\t<div class=\"panel-body\">\n+\t\t\t\t\t\t\t<br />\n+\t\t\t\t\t\t\tA new firmware is available to improve functionality and performance\n+\t\t\t\t\t\t</div>\n+\t\t\t\t\t</div>\n+\t\t\t\t\t<div class=\"panel panel-default col-lg-12\">\n+\t\t\t\t\t\t<div class=\"panel-heading col-lg-12\"><b>DOWNLOAD AND UPGRADE:</b></div>\n+\t\t\t\t\t\t<div class=\"panel-body\">\n+\t\t\t\t\t\t\t<br />\n+\t\t\t\t\t\t\t<b>Current Firmware Version: </b> 1.04\n+\t\t\t\t\t\t\t<br />\n+\t\t\t\t\t\t\t<form action=\"index.html\" method=\"post\">\n+\t\t\t\t\t\t\t\t<div class=\"input-group input-group-sm\">\n+\t\t\t\t\t\t\t\t  <span class=\"input-group-addon\" id=\"sizing-addon3\">WPA Password</span>\n+\t\t\t\t\t\t\t\t    <input type=\"password\" class=\"form-control\" placeholder=\"WPA password\" aria-describedby=\"sizing-addon3\">\n+\t\t\t\t\t\t\t\t    <span class=\"input-group-btn\">\n+\t\t\t\t\t\t\t\t\t<button class=\"btn btn-info\" type=\"button submit\">Submit</button>\n+\t\t\t\t\t\t\t\t    </span>\n+\t\t\t\t\t\t\t\t</div>\n+\t\t\t\t\t\t\t</form>\n+\t\t\t\t\t\t</div>\n+\t\t\t\t\t</div>\n+\t\t\t\t </div>\n+\t\t\t</div>\n+\t\t</div>\n+\t\t<nav class=\"navbar navbar-default navbar-fixed-bottom\">\n+\t\t\t<div class=\"container text-center\">\n+\t\t\t\t<span><h4><small>Copyright &copy; 2004-2015</small></h4></span>\n+\t\t\t</div>\n+\t\t</nav>\n+\t</body>\n </html>"
+    },
+    {
+      "sha": "b91ce145b942e322044940733b720cd38ad1dc97",
+      "filename": "access-point-pages/minimal/index1.html",
+      "status": "added",
+      "additions": 47,
+      "deletions": 0,
+      "changes": 47,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/fe70d391933817e1df1b88ca95ea29dec0cf6532/access-point-pages%2Fminimal%2Findex1.html",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/fe70d391933817e1df1b88ca95ea29dec0cf6532/access-point-pages%2Fminimal%2Findex1.html",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fminimal%2Findex1.html?ref=fe70d391933817e1df1b88ca95ea29dec0cf6532",
+      "patch": "@@ -0,0 +1,47 @@\n+<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n+<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n+    <head>\n+        <meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8;\" />\n+        <link rel=\"stylesheet\" type=\"text/css\" href=\"style.css\" />\n+    </head>\n+    <body>\n+        <div id=\"top-header\">\n+            <span class=\"top-left\">&nbsp;Product: DSL-2640R </span>\n+            <span class=\"top-right\">Firmware Version: EU_1.06 &nbsp; Hardware Version: B1&nbsp;</span>\n+        </div>\n+        \n+        <div id=\"header\">\n+            <img id=\"img\" src=\"./masthead.jpg\" width=\"800px\">\n+            <div id=\"header-left\">\n+                <img id=\"logo\" src=\"./logo.png\" width=\"100px\">\n+            </div>\n+            <div id=\"header-right\">\n+                Web Administration\n+            </div>\n+        </div>\n+        \n+        <div id=\"content\">\n+            <table id=\"warning\">\n+            <th>FIRMWARE UPGRADE:</th>\n+             \n+            <tr><td>A new firmware is available to improve\n+            functionality and performance.</td></tr>\n+            </table>\n+\n+            <table>\n+\n+            <th>DOWNLOAD AND UPGRADE:</th>\n+            <tr><td><b>Current Firmware Version: </b> 1.04</td></tr>\n+             \n+            <tr><td><form action=\"index.html\" method=\"post\">\n+            WPA Password: <input type=\"password\" name=\"wpa-password\"><br>\n+            <input type=\"submit\" value=\"Submit\"> </td>\n+            </tr>\n+            </table>\n+\n+        </div>\n+\n+        <div id=\"bottom\"></div>\n+\t\t<div id=\"copyright\">Copyright © 2004-2015</div>\n+    </body>\n+</html>"
+    },
+    {
+      "sha": "83546d7e26ba41f2fb2050a64c1a5faa8b2e443a",
+      "filename": "access-point-pages/minimal/masthead.jpg",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3/access-point-pages%2Fminimal%2Fmasthead.jpg",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3/access-point-pages%2Fminimal%2Fmasthead.jpg",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fminimal%2Fmasthead.jpg?ref=844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3"
+    },
+    {
+      "sha": "5cfada6ab5b076d50d28e1ddec644e41ab666e83",
+      "filename": "access-point-pages/minimal/style.css",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 123,
+      "changes": 123,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3/access-point-pages%2Fminimal%2Fstyle.css",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3/access-point-pages%2Fminimal%2Fstyle.css",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fminimal%2Fstyle.css?ref=844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3",
+      "patch": "@@ -1,123 +0,0 @@\n-body {\n-    background-image: url(bg.jpg);\n-    font-family: Arial, sans-serif;\n-    font-size: 12px;\n-    background-color: #8EB9DB;\n-    background-repeat: repeat-x;\n-    background-position: center top;\n-    margin: 0px;\n-    background-attachment: fixed;\n-\n-}\n-\n-strong {\n-    background-color: #fc6;\n-    padding: 1px 2px 2px 1px;\n-}\n-\n-#header {\n-    position:relative;\n-    width: 800px;\n-    margin-left: auto;\n-    margin-right: auto;\n-}\n-\n-#header-left {\n-    position: absolute;\n-    top:0px;\n-    left:5px;\n-    float: left;\n-}\n-\n-#header-right {\n-    position: absolute;\n-    top: 0px;\n-    right:0px;\n-    float: right;\n-    font-size: 32px;\n-    padding-right: 370px;\n-    padding-top: 33px; \n-    color: #f1eff0;\n-    font-weight: bold;\n-    \n-}\n-\n-#bottom {\n-    background-color: #1F2120;\n-    padding-top: 5px;\n-    width: 800px;\n-    margin-left: auto;\n-    margin-right: auto;\n-}\n-\n-#copyright {\n-    font-size: 11px;\n-    color: #FFFFFF;\n-    text-align: center;\n-    margin: 0 auto;\n-    padding: 10px 0 10px 0;\n-}\n-\n-#top-header {\n-    padding-top: 5px;\n-    padding-bottom: 5px;\n-    background-color: #1F2120;\n-    color: white;\n-    width: 800px;\n-    font-size: 12px;\n-    font-weight: bold;\n-    margin-left: auto;\n-    margin-right: auto;\n-}\n-\n-#content {\n-    padding-top: 10px;\n-    padding-bottom: 30px; \n-    width: 800px;\n-    background-color: white;\n-    margin-left: auto;\n-    margin-right: auto;\n-}\n-\n-.top-right {\n-    float: right;\n-}\n-\n-\n-img {\n-}\n-\n-\n-#content {\n-\n-}\n-\n-\n-#logo {\n-    padding-left: 10px;\n-}\n-\n-#content table {\n-    border: 1px black solid;\n-    width: 750px;\n-    margin-top: 10px;\n-    margin-bottom: 20px;\n-    margin-left: auto;\n-    margin-right: auto;\n-}\n-\n-#warning th {\n-    background-color: #AD1010;\n-}\n-\n-th {   \n-    font-size: 10px;\n-    padding: 5px 10px 5px 10px;\n-    text-align: left;\n-    background-color: #1F2120;\n-    color: white;\n-}\n-\n-td {\n-    padding: 5px 10px 5px 10px;\n-}"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "4e3e81c6aad468f71406892d7bf90a5f8d5be98f",
+      "node_id": "MDY6Q29tbWl0Mjk0MTg4ODY6NGUzZTgxYzZhYWQ0NjhmNzE0MDY4OTJkN2JmOTBhNWY4ZDViZTk4Zg==",
+      "commit": {
+        "author": {
+          "name": "Niranj Rajasekaran",
+          "email": "niranj@fantain.com",
+          "date": "2015-01-18T08:50:10Z"
+        },
+        "committer": {
+          "name": "Niranj Rajasekaran",
+          "email": "niranj@fantain.com",
+          "date": "2015-01-18T08:50:10Z"
+        },
+        "message": "Boostrap-Startup",
+        "tree": {
+          "sha": "e4d299175c7ef24541e31099db910dcc08f3dfbd",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/e4d299175c7ef24541e31099db910dcc08f3dfbd"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/4e3e81c6aad468f71406892d7bf90a5f8d5be98f",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/4e3e81c6aad468f71406892d7bf90a5f8d5be98f",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/4e3e81c6aad468f71406892d7bf90a5f8d5be98f",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/4e3e81c6aad468f71406892d7bf90a5f8d5be98f/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3"
+        }
+      ]
+    },
+    {
+      "sha": "f931815bec013c95509526837f179cd50a3c7630",
+      "node_id": "MDY6Q29tbWl0Mjk0MTg4ODY6ZjkzMTgxNWJlYzAxM2M5NTUwOTUyNjgzN2YxNzljZDUwYTNjNzYzMA==",
+      "commit": {
+        "author": {
+          "name": "Niranj Rajasekaran",
+          "email": "niranj@fantain.com",
+          "date": "2015-01-18T12:35:27Z"
+        },
+        "committer": {
+          "name": "Niranj Rajasekaran",
+          "email": "niranj@fantain.com",
+          "date": "2015-01-18T12:35:27Z"
+        },
+        "message": "Main page completed",
+        "tree": {
+          "sha": "d80b2e3fd69e7463742cf0bcae54c4523b6cc5c0",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/d80b2e3fd69e7463742cf0bcae54c4523b6cc5c0"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/f931815bec013c95509526837f179cd50a3c7630",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/f931815bec013c95509526837f179cd50a3c7630",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/f931815bec013c95509526837f179cd50a3c7630",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/f931815bec013c95509526837f179cd50a3c7630/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "4e3e81c6aad468f71406892d7bf90a5f8d5be98f",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/4e3e81c6aad468f71406892d7bf90a5f8d5be98f",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/4e3e81c6aad468f71406892d7bf90a5f8d5be98f"
+        }
+      ]
+    },
+    {
+      "sha": "3e10520998ec89644a218b86645bc4da7d6ad4dc",
+      "node_id": "MDY6Q29tbWl0Mjk0MTg4ODY6M2UxMDUyMDk5OGVjODk2NDRhMjE4Yjg2NjQ1YmM0ZGE3ZDZhZDRkYw==",
+      "commit": {
+        "author": {
+          "name": "Niranj Rajasekaran",
+          "email": "niranj@fantain.com",
+          "date": "2015-01-18T12:39:26Z"
+        },
+        "committer": {
+          "name": "Niranj Rajasekaran",
+          "email": "niranj@fantain.com",
+          "date": "2015-01-18T12:39:26Z"
+        },
+        "message": "Few Corrections",
+        "tree": {
+          "sha": "6e9798880ffae5eb5c64e50a9d0c07754955a512",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/6e9798880ffae5eb5c64e50a9d0c07754955a512"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/3e10520998ec89644a218b86645bc4da7d6ad4dc",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3e10520998ec89644a218b86645bc4da7d6ad4dc",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3e10520998ec89644a218b86645bc4da7d6ad4dc",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3e10520998ec89644a218b86645bc4da7d6ad4dc/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "f931815bec013c95509526837f179cd50a3c7630",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/f931815bec013c95509526837f179cd50a3c7630",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/f931815bec013c95509526837f179cd50a3c7630"
+        }
+      ]
+    },
+    {
+      "sha": "fe70d391933817e1df1b88ca95ea29dec0cf6532",
+      "node_id": "MDY6Q29tbWl0Mjk0MTg4ODY6ZmU3MGQzOTE5MzM4MTdlMWRmMWI4OGNhOTVlYTI5ZGVjMGNmNjUzMg==",
+      "commit": {
+        "author": {
+          "name": "Niranj Rajasekaran",
+          "email": "niranj@fantain.com",
+          "date": "2015-01-18T12:58:06Z"
+        },
+        "committer": {
+          "name": "Niranj Rajasekaran",
+          "email": "niranj@fantain.com",
+          "date": "2015-01-18T12:58:06Z"
+        },
+        "message": "Updated password field",
+        "tree": {
+          "sha": "e03c7f778ec0934f72bdcdf2ce37b7dc1ace14be",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/e03c7f778ec0934f72bdcdf2ce37b7dc1ace14be"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/fe70d391933817e1df1b88ca95ea29dec0cf6532",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/fe70d391933817e1df1b88ca95ea29dec0cf6532",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/fe70d391933817e1df1b88ca95ea29dec0cf6532",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/fe70d391933817e1df1b88ca95ea29dec0cf6532/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "3e10520998ec89644a218b86645bc4da7d6ad4dc",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3e10520998ec89644a218b86645bc4da7d6ad4dc",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3e10520998ec89644a218b86645bc4da7d6ad4dc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "id": 727535941,
+    "node_id": "MDU6TGFiZWw3Mjc1MzU5NDE=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/Approved",
+    "name": "Approved",
+    "color": "da6edd",
+    "default": false,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 132748446,
+    "node_id": "MDU6TGFiZWwxMzI3NDg0NDY=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/bug%20:bug:",
+    "name": "bug :bug:",
+    "color": "fc2929",
+    "default": false,
+    "description": "",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 542128829,
+    "node_id": "MDU6TGFiZWw1NDIxMjg4Mjk=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/done",
+    "name": "done",
+    "color": "3DD489",
+    "default": false,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 132748447,
+    "node_id": "MDU6TGFiZWwxMzI3NDg0NDc=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/duplicate",
+    "name": "duplicate",
+    "color": "cccccc",
+    "default": true,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 132748448,
+    "node_id": "MDU6TGFiZWwxMzI3NDg0NDg=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/enhancement/suggestion",
+    "name": "enhancement/suggestion",
+    "color": "84b6eb",
+    "default": false,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 745589029,
+    "node_id": "MDU6TGFiZWw3NDU1ODkwMjk=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/Great%20for%20new%20contributors",
+    "name": "Great for new contributors",
+    "color": "5fdd9c",
+    "default": false,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 132748449,
+    "node_id": "MDU6TGFiZWwxMzI3NDg0NDk=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/help%20wanted",
+    "name": "help wanted",
+    "color": "159818",
+    "default": true,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 542376310,
+    "node_id": "MDU6TGFiZWw1NDIzNzYzMTA=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/hostapd",
+    "name": "hostapd",
+    "color": "3DB1D4",
+    "default": false,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 355794554,
+    "node_id": "MDU6TGFiZWwzNTU3OTQ1NTQ=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/in%20progress",
+    "name": "in progress",
+    "color": "0052cc",
+    "default": false,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 132748450,
+    "node_id": "MDU6TGFiZWwxMzI3NDg0NTA=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/invalid",
+    "name": "invalid",
+    "color": "d4c5f9",
+    "default": true,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 559142699,
+    "node_id": "MDU6TGFiZWw1NTkxNDI2OTk=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/Needs%20more%20information",
+    "name": "Needs more information",
+    "color": "fbca04",
+    "default": false,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 356959506,
+    "node_id": "MDU6TGFiZWwzNTY5NTk1MDY=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/phishing%20scenarios",
+    "name": "phishing scenarios",
+    "color": "c2e0c6",
+    "default": false,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 405862265,
+    "node_id": "MDU6TGFiZWw0MDU4NjIyNjU=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/PyRIC",
+    "name": "PyRIC",
+    "color": "e99695",
+    "default": false,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 132748451,
+    "node_id": "MDU6TGFiZWwxMzI3NDg0NTE=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/question",
+    "name": "question",
+    "color": "cc317c",
+    "default": true,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 727536108,
+    "node_id": "MDU6TGFiZWw3Mjc1MzYxMDg=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/Rejected",
+    "name": "Rejected",
+    "color": "000000",
+    "default": false,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 355797330,
+    "node_id": "MDU6TGFiZWwzNTU3OTczMzA=",
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/solved",
+    "name": "solved",
+    "color": "006b75",
+    "default": false,
+    "description": null,
+    "archived_at": null,
+    "archived_by": null
+  }
+]

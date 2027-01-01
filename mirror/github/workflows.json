@@ -1,0 +1,17 @@
+{
+  "total_count": 1,
+  "workflows": [
+    {
+      "id": 281723018,
+      "node_id": "W_kwDOAXXT5s4QysCK",
+      "name": "Dependency Graph",
+      "path": "dynamic/dependabot/update-graph",
+      "state": "active",
+      "created_at": "2026-05-23T01:37:33.000+08:00",
+      "updated_at": "2026-05-23T01:37:33.000+08:00",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/actions/workflows/281723018",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/actions/workflows/dependabot/update-graph",
+      "badge_url": "https://github.com/wifiphisher/wifiphisher/actions/workflows/dependabot/update-graph/badge.svg"
+    }
+  ]
+}

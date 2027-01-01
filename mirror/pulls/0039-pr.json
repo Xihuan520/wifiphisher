@@ -1,0 +1,2216 @@
+{
+  "number": 39,
+  "is_pr": true,
+  "issue": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/39",
+    "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+    "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/39/labels{/name}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/39/comments",
+    "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/39/events",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/39",
+    "id": 53862727,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0MjcwOTY3MTE=",
+    "number": 39,
+    "title": "Removed some useless imports",
+    "user": {
+      "login": "yasoob",
+      "id": 3696393,
+      "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/yasoob",
+      "html_url": "https://github.com/yasoob",
+      "followers_url": "https://api.github.com/users/yasoob/followers",
+      "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+      "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+      "organizations_url": "https://api.github.com/users/yasoob/orgs",
+      "repos_url": "https://api.github.com/users/yasoob/repos",
+      "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/yasoob/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "closed",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2015-01-09T12:23:34Z",
+    "updated_at": "2015-01-16T13:13:57Z",
+    "closed_at": "2015-01-16T13:13:57Z",
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "active_lock_reason": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/39",
+      "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/39.diff",
+      "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/39.patch",
+      "merged_at": "2015-01-16T13:13:57Z"
+    },
+    "body": "Ok I would also like to know why are we declaring `error` variable [here](https://github.com/yasoob/wifiphisher/blob/master/wifiphisher.py#L304-306) and [here](https://github.com/yasoob/wifiphisher/blob/master/wifiphisher.py#L468) if we are not going to use them? Perhaps I am mistaken or perhaps you want to use them but forgot? Just tell me the case and I will edit it :+1: \n",
+    "closed_by": {
+      "login": "sophron",
+      "id": 554314,
+      "node_id": "MDQ6VXNlcjU1NDMxNA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/sophron",
+      "html_url": "https://github.com/sophron",
+      "followers_url": "https://api.github.com/users/sophron/followers",
+      "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+      "organizations_url": "https://api.github.com/users/sophron/orgs",
+      "repos_url": "https://api.github.com/users/sophron/repos",
+      "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/sophron/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/39/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/39/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  "comments": [],
+  "timeline": [
+    {
+      "sha": "73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NzNlMDU2Y2Y0ZWEzNWE5NWJmMmU2NWQ5MDE0ZjY1ZDZmN2RmYzEwZA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d",
+      "author": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:09:07Z"
+      },
+      "committer": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:09:07Z"
+      },
+      "tree": {
+        "sha": "792b23402f37f7eff375f0a1cf43a61767a2ddc9",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/792b23402f37f7eff375f0a1cf43a61767a2ddc9"
+      },
+      "message": "removed string import\n\nIt is imported but not used",
+      "parents": [
+        {
+          "sha": "eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/eb1371b6cb9149388e29f8e75b95ef83326f67ad"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "50522efedfe3335813662a0cf1cc1727ba9e46e9",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NTA1MjJlZmVkZmUzMzM1ODEzNjYyYTBjZjFjYzE3MjdiYTllNDZlOQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/50522efedfe3335813662a0cf1cc1727ba9e46e9",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/50522efedfe3335813662a0cf1cc1727ba9e46e9",
+      "author": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:09:54Z"
+      },
+      "committer": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:09:54Z"
+      },
+      "tree": {
+        "sha": "0d388e95bb5b2f407d3d5eb65c8b932aea5709d0",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/0d388e95bb5b2f407d3d5eb65c8b932aea5709d0"
+      },
+      "message": "removed ConfigParser import\n\nIt is also imported but not used anywhere",
+      "parents": [
+        {
+          "sha": "73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "690691d89a988ea6971dae7ee12b7938aec17025",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NjkwNjkxZDg5YTk4OGVhNjk3MWRhZTdlZTEyYjc5MzhhZWMxNzAyNQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/690691d89a988ea6971dae7ee12b7938aec17025",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/690691d89a988ea6971dae7ee12b7938aec17025",
+      "author": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:10:54Z"
+      },
+      "committer": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:10:54Z"
+      },
+      "tree": {
+        "sha": "cf2a94c4a8a9a33ed9a995c66b1fd4d0dded26d0",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/cf2a94c4a8a9a33ed9a995c66b1fd4d0dded26d0"
+      },
+      "message": "ipprefix is not used in this function",
+      "parents": [
+        {
+          "sha": "50522efedfe3335813662a0cf1cc1727ba9e46e9",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/50522efedfe3335813662a0cf1cc1727ba9e46e9",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/50522efedfe3335813662a0cf1cc1727ba9e46e9"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "a04090a8a4986d7c6bc9512d2ab31c86f8dac51a",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6YTA0MDkwYThhNDk4NmQ3YzZiYzk1MTJkMmFiMzFjODZmOGRhYzUxYQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/a04090a8a4986d7c6bc9512d2ab31c86f8dac51a",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/a04090a8a4986d7c6bc9512d2ab31c86f8dac51a",
+      "author": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:11:57Z"
+      },
+      "committer": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:11:57Z"
+      },
+      "tree": {
+        "sha": "46153e44bcb07662da803187c5d966f7587ba869",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/46153e44bcb07662da803187c5d966f7587ba869"
+      },
+      "message": "inet_iface variable is not used in this function",
+      "parents": [
+        {
+          "sha": "690691d89a988ea6971dae7ee12b7938aec17025",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/690691d89a988ea6971dae7ee12b7938aec17025",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/690691d89a988ea6971dae7ee12b7938aec17025"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "26aac33cda802dfea3bbd9f2913d7415675baef4",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MjZhYWMzM2NkYTgwMmRmZWEzYmJkOWYyOTEzZDc0MTU2NzViYWVmNA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/26aac33cda802dfea3bbd9f2913d7415675baef4",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/26aac33cda802dfea3bbd9f2913d7415675baef4",
+      "author": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:13:14Z"
+      },
+      "committer": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:13:14Z"
+      },
+      "tree": {
+        "sha": "a4caab6c8e69e24b5c563b9d19b82318262658cf",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/a4caab6c8e69e24b5c563b9d19b82318262658cf"
+      },
+      "message": "dhcp variable is also not used again\n\ndhcp variable is also not used again so declaring it here is useless",
+      "parents": [
+        {
+          "sha": "a04090a8a4986d7c6bc9512d2ab31c86f8dac51a",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/a04090a8a4986d7c6bc9512d2ab31c86f8dac51a",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/a04090a8a4986d7c6bc9512d2ab31c86f8dac51a"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "444eb3d3ae0113e3e22ab8f211b39875b23b3859",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NDQ0ZWIzZDNhZTAxMTNlM2UyMmFiOGYyMTFiMzk4NzViMjNiMzg1OQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/444eb3d3ae0113e3e22ab8f211b39875b23b3859",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/444eb3d3ae0113e3e22ab8f211b39875b23b3859",
+      "author": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:15:56Z"
+      },
+      "committer": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:15:56Z"
+      },
+      "tree": {
+        "sha": "981f768480cc74dd02a3c6a9bed1841a2da23897",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/981f768480cc74dd02a3c6a9bed1841a2da23897"
+      },
+      "message": "removed useless assigning",
+      "parents": [
+        {
+          "sha": "26aac33cda802dfea3bbd9f2913d7415675baef4",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/26aac33cda802dfea3bbd9f2913d7415675baef4",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/26aac33cda802dfea3bbd9f2913d7415675baef4"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "7f7d5f3ad541b2d30518bf947b97a41efe3fd124",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6N2Y3ZDVmM2FkNTQxYjJkMzA1MThiZjk0N2I5N2E0MWVmZTNmZDEyNA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/7f7d5f3ad541b2d30518bf947b97a41efe3fd124",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/7f7d5f3ad541b2d30518bf947b97a41efe3fd124",
+      "author": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:50:36Z"
+      },
+      "committer": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:50:36Z"
+      },
+      "tree": {
+        "sha": "675c127ca612cd9b98d17d9692f5b7e93c94d2f3",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/675c127ca612cd9b98d17d9692f5b7e93c94d2f3"
+      },
+      "message": "DN was declared twice\n\nIt is already declared at the beginning",
+      "parents": [
+        {
+          "sha": "444eb3d3ae0113e3e22ab8f211b39875b23b3859",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/444eb3d3ae0113e3e22ab8f211b39875b23b3859",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/444eb3d3ae0113e3e22ab8f211b39875b23b3859"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "c3575bd15943866991558fabb0cbb72dba0fec06",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6YzM1NzViZDE1OTQzODY2OTkxNTU4ZmFiYjBjYmI3MmRiYTBmZWMwNg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/c3575bd15943866991558fabb0cbb72dba0fec06",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c3575bd15943866991558fabb0cbb72dba0fec06",
+      "author": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:58:23Z"
+      },
+      "committer": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-09T12:58:23Z"
+      },
+      "tree": {
+        "sha": "e80516b4bd0c5e813016e0c1f417785efb28067f",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/e80516b4bd0c5e813016e0c1f417785efb28067f"
+      },
+      "message": "why not use PEM directly?\n\nWhy are we assigning it to fpem and then using it?",
+      "parents": [
+        {
+          "sha": "7f7d5f3ad541b2d30518bf947b97a41efe3fd124",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/7f7d5f3ad541b2d30518bf947b97a41efe3fd124",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/7f7d5f3ad541b2d30518bf947b97a41efe3fd124"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "node_id": "MDIzOlB1bGxSZXF1ZXN0UmV2aWV3VGhyZWFkMTg2MDc2MTk6djI=",
+      "comments": [
+        {
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22798892",
+          "pull_request_review_id": null,
+          "id": 22798892,
+          "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyNzk4ODky",
+          "diff_hunk": "@@ -403,7 +398,6 @@ def dhcp_conf(interface):\n \n def dhcp(dhcpconf, mon_iface):\n     os.system('echo > /var/lib/misc/dnsmasq.leases')\n-    dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)",
+          "path": "wifiphisher.py",
+          "commit_id": "9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+          "original_commit_id": "c3575bd15943866991558fabb0cbb72dba0fec06",
+          "user": {
+            "login": "sophron",
+            "id": 554314,
+            "node_id": "MDQ6VXNlcjU1NDMxNA==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/sophron",
+            "html_url": "https://github.com/sophron",
+            "followers_url": "https://api.github.com/users/sophron/followers",
+            "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+            "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+            "organizations_url": "https://api.github.com/users/sophron/orgs",
+            "repos_url": "https://api.github.com/users/sophron/repos",
+            "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/sophron/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "This actually starts dnsmasq responsible for the DHCP / DNS settings. You may remove the variable assignment if you want to.\n",
+          "created_at": "2015-01-12T15:57:46Z",
+          "updated_at": "2015-01-13T23:12:22Z",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/pull/39#discussion_r22798892",
+          "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22798892"
+            },
+            "html": {
+              "href": "https://github.com/wifiphisher/wifiphisher/pull/39#discussion_r22798892"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39"
+            }
+          },
+          "reactions": {
+            "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22798892/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "start_line": null,
+          "original_start_line": null,
+          "start_side": null,
+          "line": 406,
+          "original_line": null,
+          "side": "RIGHT",
+          "author_association": "MEMBER",
+          "original_position": 46,
+          "position": 1,
+          "subject_type": "line"
+        },
+        {
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22801417",
+          "pull_request_review_id": null,
+          "id": 22801417,
+          "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyODAxNDE3",
+          "diff_hunk": "@@ -403,7 +398,6 @@ def dhcp_conf(interface):\n \n def dhcp(dhcpconf, mon_iface):\n     os.system('echo > /var/lib/misc/dnsmasq.leases')\n-    dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)",
+          "path": "wifiphisher.py",
+          "commit_id": "9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+          "original_commit_id": "c3575bd15943866991558fabb0cbb72dba0fec06",
+          "user": {
+            "login": "yasoob",
+            "id": 3696393,
+            "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/yasoob",
+            "html_url": "https://github.com/yasoob",
+            "followers_url": "https://api.github.com/users/yasoob/followers",
+            "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+            "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+            "organizations_url": "https://api.github.com/users/yasoob/orgs",
+            "repos_url": "https://api.github.com/users/yasoob/repos",
+            "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/yasoob/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Ok. What about the error variables?\n",
+          "created_at": "2015-01-12T16:30:50Z",
+          "updated_at": "2015-01-13T23:12:22Z",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/pull/39#discussion_r22801417",
+          "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22801417"
+            },
+            "html": {
+              "href": "https://github.com/wifiphisher/wifiphisher/pull/39#discussion_r22801417"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39"
+            }
+          },
+          "reactions": {
+            "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22801417/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "start_line": null,
+          "original_start_line": null,
+          "start_side": null,
+          "line": 406,
+          "original_line": null,
+          "side": "RIGHT",
+          "author_association": "CONTRIBUTOR",
+          "original_position": 46,
+          "position": 1,
+          "subject_type": "line"
+        },
+        {
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22860304",
+          "pull_request_review_id": null,
+          "id": 22860304,
+          "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyODYwMzA0",
+          "diff_hunk": "@@ -403,7 +398,6 @@ def dhcp_conf(interface):\n \n def dhcp(dhcpconf, mon_iface):\n     os.system('echo > /var/lib/misc/dnsmasq.leases')\n-    dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)",
+          "path": "wifiphisher.py",
+          "commit_id": "9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+          "original_commit_id": "c3575bd15943866991558fabb0cbb72dba0fec06",
+          "user": {
+            "login": "sophron",
+            "id": 554314,
+            "node_id": "MDQ6VXNlcjU1NDMxNA==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/sophron",
+            "html_url": "https://github.com/sophron",
+            "followers_url": "https://api.github.com/users/sophron/followers",
+            "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+            "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+            "organizations_url": "https://api.github.com/users/sophron/orgs",
+            "repos_url": "https://api.github.com/users/sophron/repos",
+            "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/sophron/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "The other commits look good. Just revert this one.\n",
+          "created_at": "2015-01-13T13:09:58Z",
+          "updated_at": "2015-01-13T23:12:22Z",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/pull/39#discussion_r22860304",
+          "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22860304"
+            },
+            "html": {
+              "href": "https://github.com/wifiphisher/wifiphisher/pull/39#discussion_r22860304"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39"
+            }
+          },
+          "reactions": {
+            "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22860304/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "start_line": null,
+          "original_start_line": null,
+          "start_side": null,
+          "line": 406,
+          "original_line": null,
+          "side": "RIGHT",
+          "author_association": "MEMBER",
+          "original_position": 46,
+          "position": 1,
+          "subject_type": "line"
+        }
+      ],
+      "event": "line-commented"
+    },
+    {
+      "sha": "33377d443db84ab03b82295ef89645749d27a814",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MzMzNzdkNDQzZGI4NGFiMDNiODIyOTVlZjg5NjQ1NzQ5ZDI3YTgxNA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/33377d443db84ab03b82295ef89645749d27a814",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/33377d443db84ab03b82295ef89645749d27a814",
+      "author": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-13T23:10:14Z"
+      },
+      "committer": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-13T23:10:14Z"
+      },
+      "tree": {
+        "sha": "453f822006f04871852b43a46379b88480e6ad7d",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/453f822006f04871852b43a46379b88480e6ad7d"
+      },
+      "message": "removed comment",
+      "parents": [
+        {
+          "sha": "c3575bd15943866991558fabb0cbb72dba0fec06",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/c3575bd15943866991558fabb0cbb72dba0fec06",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c3575bd15943866991558fabb0cbb72dba0fec06"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6OWNmNTFlZTQwZmEwOTMyNzJmYzIzYjA3YzBkMWNmZmUwMmYzMmM3OQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+      "author": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-13T23:10:31Z"
+      },
+      "committer": {
+        "name": "M.Yasoob Ullah Khalid ☺",
+        "email": "yasoob.khld@gmail.com",
+        "date": "2015-01-13T23:10:31Z"
+      },
+      "tree": {
+        "sha": "deced26d8f773f0056ec5c10569190540e4b90c9",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/deced26d8f773f0056ec5c10569190540e4b90c9"
+      },
+      "message": "Revert \"dhcp variable is also not used again\"\n\nThis reverts commit 26aac33cda802dfea3bbd9f2913d7415675baef4.",
+      "parents": [
+        {
+          "sha": "33377d443db84ab03b82295ef89645749d27a814",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/33377d443db84ab03b82295ef89645749d27a814",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/33377d443db84ab03b82295ef89645749d27a814"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "id": 220059432,
+      "node_id": "MDE1OlJlZmVyZW5jZWRFdmVudDIyMDA1OTQzMg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/220059432",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "referenced",
+      "commit_id": "49590dbd0a86343a7ab08531d5139e0e8c3a71dc",
+      "commit_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/49590dbd0a86343a7ab08531d5139e0e8c3a71dc",
+      "created_at": "2015-01-16T13:13:57Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 220059433,
+      "node_id": "MDExOk1lcmdlZEV2ZW50MjIwMDU5NDMz",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/220059433",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "merged",
+      "commit_id": "49590dbd0a86343a7ab08531d5139e0e8c3a71dc",
+      "commit_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/49590dbd0a86343a7ab08531d5139e0e8c3a71dc",
+      "created_at": "2015-01-16T13:13:57Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 220059434,
+      "node_id": "MDExOkNsb3NlZEV2ZW50MjIwMDU5NDM0",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/220059434",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2015-01-16T13:13:57Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ],
+  "pull": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39",
+    "id": 27096711,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0MjcwOTY3MTE=",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/39",
+    "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/39.diff",
+    "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/39.patch",
+    "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/39",
+    "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39/commits",
+    "review_comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39/comments",
+    "review_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/39/comments",
+    "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+    "number": 39,
+    "state": "closed",
+    "locked": false,
+    "title": "Removed some useless imports",
+    "user": {
+      "login": "yasoob",
+      "id": 3696393,
+      "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/yasoob",
+      "html_url": "https://github.com/yasoob",
+      "followers_url": "https://api.github.com/users/yasoob/followers",
+      "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+      "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+      "organizations_url": "https://api.github.com/users/yasoob/orgs",
+      "repos_url": "https://api.github.com/users/yasoob/repos",
+      "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/yasoob/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Ok I would also like to know why are we declaring `error` variable [here](https://github.com/yasoob/wifiphisher/blob/master/wifiphisher.py#L304-306) and [here](https://github.com/yasoob/wifiphisher/blob/master/wifiphisher.py#L468) if we are not going to use them? Perhaps I am mistaken or perhaps you want to use them but forgot? Just tell me the case and I will edit it :+1: \n",
+    "labels": [],
+    "milestone": null,
+    "active_lock_reason": null,
+    "created_at": "2015-01-09T12:23:34Z",
+    "updated_at": "2015-01-16T13:13:57Z",
+    "closed_at": "2015-01-16T13:13:57Z",
+    "merged_at": "2015-01-16T13:13:57Z",
+    "merge_commit_sha": "3f5c54347d9176d46d71965add9d9bf774a7b530",
+    "assignee": null,
+    "assignees": [],
+    "requested_reviewers": [],
+    "requested_teams": [],
+    "head": {
+      "label": "yasoob:master",
+      "ref": "master",
+      "repo": {
+        "id": 29013692,
+        "node_id": "MDEwOlJlcG9zaXRvcnkyOTAxMzY5Mg==",
+        "name": "wifiphisher",
+        "full_name": "yasoob/wifiphisher",
+        "owner": {
+          "login": "yasoob",
+          "id": 3696393,
+          "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/yasoob",
+          "html_url": "https://github.com/yasoob",
+          "followers_url": "https://api.github.com/users/yasoob/followers",
+          "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+          "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+          "organizations_url": "https://api.github.com/users/yasoob/orgs",
+          "repos_url": "https://api.github.com/users/yasoob/repos",
+          "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/yasoob/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": true,
+        "archived": false,
+        "disabled": false,
+        "description": "Fast automated phishing attacks against WiFi networks",
+        "homepage": "",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [],
+        "forks_count": 0,
+        "forks": 0,
+        "stargazers_count": 1,
+        "watchers_count": 1,
+        "watchers": 1,
+        "open_issues_count": 0,
+        "open_issues": 0,
+        "size": 784,
+        "default_branch": "master",
+        "has_issues": false,
+        "has_projects": true,
+        "has_wiki": true,
+        "has_pages": false,
+        "has_downloads": false,
+        "has_discussions": false,
+        "has_pull_requests": true,
+        "pushed_at": "2015-03-26T19:38:24Z",
+        "created_at": "2015-01-09T11:25:41Z",
+        "updated_at": "2020-10-07T02:12:59Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "url": "https://api.github.com/licenses/mit",
+          "spdx_id": "MIT",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "url": "https://api.github.com/repos/yasoob/wifiphisher",
+        "html_url": "https://github.com/yasoob/wifiphisher",
+        "archive_url": "https://api.github.com/repos/yasoob/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/yasoob/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/yasoob/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/yasoob/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/yasoob/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/yasoob/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/yasoob/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/yasoob/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/yasoob/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/yasoob/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/yasoob/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/yasoob/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/yasoob/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/yasoob/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/yasoob/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/yasoob/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/yasoob/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/yasoob/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/yasoob/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/yasoob/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/yasoob/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/yasoob/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/yasoob/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/yasoob/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/yasoob/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/yasoob/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/yasoob/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/yasoob/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/yasoob/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:yasoob/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/yasoob/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/yasoob/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/yasoob/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/yasoob/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/yasoob/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/yasoob/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/yasoob/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/yasoob/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/yasoob/wifiphisher/hooks",
+        "svn_url": "https://github.com/yasoob/wifiphisher"
+      },
+      "sha": "9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+      "user": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "base": {
+      "label": "wifiphisher:master",
+      "ref": "master",
+      "repo": {
+        "id": 24499174,
+        "node_id": "MDEwOlJlcG9zaXRvcnkyNDQ5OTE3NA==",
+        "name": "wifiphisher",
+        "full_name": "wifiphisher/wifiphisher",
+        "owner": {
+          "login": "wifiphisher",
+          "id": 25661467,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wifiphisher",
+          "html_url": "https://github.com/wifiphisher",
+          "followers_url": "https://api.github.com/users/wifiphisher/followers",
+          "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+          "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+          "repos_url": "https://api.github.com/users/wifiphisher/repos",
+          "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "description": "The Rogue Access Point Framework",
+        "homepage": "https://wifiphisher.org",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [
+          "access-point",
+          "attack",
+          "malware",
+          "phishing",
+          "python",
+          "redteaming",
+          "rogue",
+          "security",
+          "wifi",
+          "wifiphisher"
+        ],
+        "forks_count": 2762,
+        "forks": 2762,
+        "stargazers_count": 15155,
+        "watchers_count": 15155,
+        "watchers": 15155,
+        "open_issues_count": 355,
+        "open_issues": 355,
+        "size": 12891,
+        "default_branch": "master",
+        "has_issues": true,
+        "has_projects": false,
+        "has_wiki": false,
+        "has_pages": true,
+        "has_downloads": false,
+        "has_discussions": true,
+        "has_pull_requests": true,
+        "pushed_at": "2026-12-18T01:50:03Z",
+        "created_at": "2014-09-26T12:47:28Z",
+        "updated_at": "2026-12-31T16:02:30Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "spdx_id": "GPL-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+        "html_url": "https://github.com/wifiphisher/wifiphisher",
+        "archive_url": "https://api.github.com/repos/wifiphisher/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/wifiphisher/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/wifiphisher/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/wifiphisher/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/wifiphisher/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/wifiphisher/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/wifiphisher/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/wifiphisher/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/wifiphisher/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/wifiphisher/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wifiphisher/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/wifiphisher/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:wifiphisher/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/wifiphisher/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/wifiphisher/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/hooks",
+        "svn_url": "https://github.com/wifiphisher/wifiphisher"
+      },
+      "sha": "eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+      "user": {
+        "login": "wifiphisher",
+        "id": 25661467,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/wifiphisher",
+        "html_url": "https://github.com/wifiphisher",
+        "followers_url": "https://api.github.com/users/wifiphisher/followers",
+        "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+        "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+        "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+        "repos_url": "https://api.github.com/users/wifiphisher/repos",
+        "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "_links": {
+      "comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/39/comments"
+      },
+      "commits": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39/commits"
+      },
+      "statuses": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/9cf51ee40fa093272fc23b07c0d1cffe02f32c79"
+      },
+      "html": {
+        "href": "https://github.com/wifiphisher/wifiphisher/pull/39"
+      },
+      "issue": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/39"
+      },
+      "review_comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39/comments"
+      },
+      "review_comment": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39"
+      }
+    },
+    "author_association": "CONTRIBUTOR",
+    "auto_merge": null,
+    "draft": false,
+    "merged": true,
+    "mergeable": null,
+    "rebaseable": null,
+    "mergeable_state": "unknown",
+    "merged_by": {
+      "login": "sophron",
+      "id": 554314,
+      "node_id": "MDQ6VXNlcjU1NDMxNA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/sophron",
+      "html_url": "https://github.com/sophron",
+      "followers_url": "https://api.github.com/users/sophron/followers",
+      "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+      "organizations_url": "https://api.github.com/users/sophron/orgs",
+      "repos_url": "https://api.github.com/users/sophron/repos",
+      "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/sophron/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "comments": 0,
+    "review_comments": 3,
+    "maintainer_can_modify": false,
+    "commits": 10,
+    "additions": 4,
+    "deletions": 10,
+    "changed_files": 1
+  },
+  "reviews": [],
+  "review_comments": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22798892",
+      "pull_request_review_id": null,
+      "id": 22798892,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyNzk4ODky",
+      "diff_hunk": "@@ -403,7 +398,6 @@ def dhcp_conf(interface):\n \n def dhcp(dhcpconf, mon_iface):\n     os.system('echo > /var/lib/misc/dnsmasq.leases')\n-    dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)",
+      "path": "wifiphisher.py",
+      "commit_id": "9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+      "original_commit_id": "c3575bd15943866991558fabb0cbb72dba0fec06",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "This actually starts dnsmasq responsible for the DHCP / DNS settings. You may remove the variable assignment if you want to.\n",
+      "created_at": "2015-01-12T15:57:46Z",
+      "updated_at": "2015-01-13T23:12:22Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/39#discussion_r22798892",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22798892"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/39#discussion_r22798892"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22798892/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 406,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 46,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22801417",
+      "pull_request_review_id": null,
+      "id": 22801417,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyODAxNDE3",
+      "diff_hunk": "@@ -403,7 +398,6 @@ def dhcp_conf(interface):\n \n def dhcp(dhcpconf, mon_iface):\n     os.system('echo > /var/lib/misc/dnsmasq.leases')\n-    dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)",
+      "path": "wifiphisher.py",
+      "commit_id": "9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+      "original_commit_id": "c3575bd15943866991558fabb0cbb72dba0fec06",
+      "user": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Ok. What about the error variables?\n",
+      "created_at": "2015-01-12T16:30:50Z",
+      "updated_at": "2015-01-13T23:12:22Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/39#discussion_r22801417",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22801417"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/39#discussion_r22801417"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22801417/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 406,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "CONTRIBUTOR",
+      "original_position": 46,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22860304",
+      "pull_request_review_id": null,
+      "id": 22860304,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyODYwMzA0",
+      "diff_hunk": "@@ -403,7 +398,6 @@ def dhcp_conf(interface):\n \n def dhcp(dhcpconf, mon_iface):\n     os.system('echo > /var/lib/misc/dnsmasq.leases')\n-    dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)",
+      "path": "wifiphisher.py",
+      "commit_id": "9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+      "original_commit_id": "c3575bd15943866991558fabb0cbb72dba0fec06",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "The other commits look good. Just revert this one.\n",
+      "created_at": "2015-01-13T13:09:58Z",
+      "updated_at": "2015-01-13T23:12:22Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/39#discussion_r22860304",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22860304"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/39#discussion_r22860304"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/39"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22860304/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 406,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 46,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    }
+  ],
+  "files": [
+    {
+      "sha": "af82474d3c96f1b36dcb0921ab031344761048b2",
+      "filename": "wifiphisher.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 10,
+      "changes": 14,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/9cf51ee40fa093272fc23b07c0d1cffe02f32c79/wifiphisher.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/9cf51ee40fa093272fc23b07c0d1cffe02f32c79/wifiphisher.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher.py?ref=9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+      "patch": "@@ -8,11 +8,9 @@\n import sys\n import SimpleHTTPServer\n import BaseHTTPServer\n-import ConfigParser\n import httplib\n import SocketServer\n import cgi\n-import string\n import argparse\n import fcntl\n from threading import Thread, Lock\n@@ -74,11 +72,10 @@ class SecureHTTPServer(BaseHTTPServer.HTTPServer):\n     \"\"\"\n     def __init__(self, server_address, HandlerClass):\n         SocketServer.BaseServer.__init__(self, server_address, HandlerClass)\n-        fpem = PEM\n         self.socket = ssl.SSLSocket(\n             socket.socket(self.address_family, self.socket_type),\n-            keyfile=fpem,\n-            certfile=fpem\n+            keyfile=PEM,\n+            certfile=PEM\n         )\n \n         self.server_bind()\n@@ -269,12 +266,11 @@ def get_internet_interface():\n     '''return the wifi internet connected iface'''\n     inet_iface = None\n     proc = Popen(['/sbin/ip', 'route'], stdout=PIPE, stderr=DN)\n-    def_route = proc.communicate()[0].split('\\n')#[0].split()\n+    def_route = proc.communicate()[0].split('\\n')\n     for line in def_route:\n         if 'wlan' in line and 'default via' in line:\n             line = line.split()\n             inet_iface = line[4]\n-            ipprefix = line[2][:2] # Just checking if it's 192, 172, or 10\n             return inet_iface\n     return False\n \n@@ -286,7 +282,6 @@ def get_internet_ip_prefix():\n     for line in def_route:\n         if 'wlan' in line and 'default via' in line:\n             line = line.split()\n-            inet_iface = line[4]\n             ipprefix = line[2][:2] # Just checking if it's 192, 172, or 10\n             return ipprefix\n     return False\n@@ -607,7 +602,7 @@ def APs_add(clients_APs, APs, pkt, chan_arg):\n             if ap_channel != chan_arg:\n                 return\n \n-    except Exception as e:\n+    except Exception:\n         return\n \n     if len(APs) == 0:\n@@ -752,7 +747,6 @@ def get_hostapd():\n \n     clients_APs = []\n     APs = []\n-    DN = open(os.devnull, 'w')\n     args = parse_args()\n     args.accesspoint = ap_mac\n     args.channel = channel"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d",
+      "node_id": "MDY6Q29tbWl0MjkwMTM2OTI6NzNlMDU2Y2Y0ZWEzNWE5NWJmMmU2NWQ5MDE0ZjY1ZDZmN2RmYzEwZA==",
+      "commit": {
+        "author": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:09:07Z"
+        },
+        "committer": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:09:07Z"
+        },
+        "message": "removed string import\n\nIt is imported but not used",
+        "tree": {
+          "sha": "792b23402f37f7eff375f0a1cf43a61767a2ddc9",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/792b23402f37f7eff375f0a1cf43a61767a2ddc9"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d/comments",
+      "author": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/eb1371b6cb9149388e29f8e75b95ef83326f67ad"
+        }
+      ]
+    },
+    {
+      "sha": "50522efedfe3335813662a0cf1cc1727ba9e46e9",
+      "node_id": "MDY6Q29tbWl0MjkwMTM2OTI6NTA1MjJlZmVkZmUzMzM1ODEzNjYyYTBjZjFjYzE3MjdiYTllNDZlOQ==",
+      "commit": {
+        "author": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:09:54Z"
+        },
+        "committer": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:09:54Z"
+        },
+        "message": "removed ConfigParser import\n\nIt is also imported but not used anywhere",
+        "tree": {
+          "sha": "0d388e95bb5b2f407d3d5eb65c8b932aea5709d0",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/0d388e95bb5b2f407d3d5eb65c8b932aea5709d0"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/50522efedfe3335813662a0cf1cc1727ba9e46e9",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/50522efedfe3335813662a0cf1cc1727ba9e46e9",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/50522efedfe3335813662a0cf1cc1727ba9e46e9",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/50522efedfe3335813662a0cf1cc1727ba9e46e9/comments",
+      "author": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/73e056cf4ea35a95bf2e65d9014f65d6f7dfc10d"
+        }
+      ]
+    },
+    {
+      "sha": "690691d89a988ea6971dae7ee12b7938aec17025",
+      "node_id": "MDY6Q29tbWl0MjkwMTM2OTI6NjkwNjkxZDg5YTk4OGVhNjk3MWRhZTdlZTEyYjc5MzhhZWMxNzAyNQ==",
+      "commit": {
+        "author": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:10:54Z"
+        },
+        "committer": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:10:54Z"
+        },
+        "message": "ipprefix is not used in this function",
+        "tree": {
+          "sha": "cf2a94c4a8a9a33ed9a995c66b1fd4d0dded26d0",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/cf2a94c4a8a9a33ed9a995c66b1fd4d0dded26d0"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/690691d89a988ea6971dae7ee12b7938aec17025",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/690691d89a988ea6971dae7ee12b7938aec17025",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/690691d89a988ea6971dae7ee12b7938aec17025",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/690691d89a988ea6971dae7ee12b7938aec17025/comments",
+      "author": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "50522efedfe3335813662a0cf1cc1727ba9e46e9",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/50522efedfe3335813662a0cf1cc1727ba9e46e9",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/50522efedfe3335813662a0cf1cc1727ba9e46e9"
+        }
+      ]
+    },
+    {
+      "sha": "a04090a8a4986d7c6bc9512d2ab31c86f8dac51a",
+      "node_id": "MDY6Q29tbWl0MjkwMTM2OTI6YTA0MDkwYThhNDk4NmQ3YzZiYzk1MTJkMmFiMzFjODZmOGRhYzUxYQ==",
+      "commit": {
+        "author": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:11:57Z"
+        },
+        "committer": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:11:57Z"
+        },
+        "message": "inet_iface variable is not used in this function",
+        "tree": {
+          "sha": "46153e44bcb07662da803187c5d966f7587ba869",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/46153e44bcb07662da803187c5d966f7587ba869"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/a04090a8a4986d7c6bc9512d2ab31c86f8dac51a",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/a04090a8a4986d7c6bc9512d2ab31c86f8dac51a",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/a04090a8a4986d7c6bc9512d2ab31c86f8dac51a",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/a04090a8a4986d7c6bc9512d2ab31c86f8dac51a/comments",
+      "author": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "690691d89a988ea6971dae7ee12b7938aec17025",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/690691d89a988ea6971dae7ee12b7938aec17025",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/690691d89a988ea6971dae7ee12b7938aec17025"
+        }
+      ]
+    },
+    {
+      "sha": "26aac33cda802dfea3bbd9f2913d7415675baef4",
+      "node_id": "MDY6Q29tbWl0MjkwMTM2OTI6MjZhYWMzM2NkYTgwMmRmZWEzYmJkOWYyOTEzZDc0MTU2NzViYWVmNA==",
+      "commit": {
+        "author": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:13:14Z"
+        },
+        "committer": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:13:14Z"
+        },
+        "message": "dhcp variable is also not used again\n\ndhcp variable is also not used again so declaring it here is useless",
+        "tree": {
+          "sha": "a4caab6c8e69e24b5c563b9d19b82318262658cf",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/a4caab6c8e69e24b5c563b9d19b82318262658cf"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/26aac33cda802dfea3bbd9f2913d7415675baef4",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/26aac33cda802dfea3bbd9f2913d7415675baef4",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/26aac33cda802dfea3bbd9f2913d7415675baef4",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/26aac33cda802dfea3bbd9f2913d7415675baef4/comments",
+      "author": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "a04090a8a4986d7c6bc9512d2ab31c86f8dac51a",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/a04090a8a4986d7c6bc9512d2ab31c86f8dac51a",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/a04090a8a4986d7c6bc9512d2ab31c86f8dac51a"
+        }
+      ]
+    },
+    {
+      "sha": "444eb3d3ae0113e3e22ab8f211b39875b23b3859",
+      "node_id": "MDY6Q29tbWl0MjkwMTM2OTI6NDQ0ZWIzZDNhZTAxMTNlM2UyMmFiOGYyMTFiMzk4NzViMjNiMzg1OQ==",
+      "commit": {
+        "author": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:15:56Z"
+        },
+        "committer": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:15:56Z"
+        },
+        "message": "removed useless assigning",
+        "tree": {
+          "sha": "981f768480cc74dd02a3c6a9bed1841a2da23897",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/981f768480cc74dd02a3c6a9bed1841a2da23897"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/444eb3d3ae0113e3e22ab8f211b39875b23b3859",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/444eb3d3ae0113e3e22ab8f211b39875b23b3859",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/444eb3d3ae0113e3e22ab8f211b39875b23b3859",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/444eb3d3ae0113e3e22ab8f211b39875b23b3859/comments",
+      "author": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "26aac33cda802dfea3bbd9f2913d7415675baef4",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/26aac33cda802dfea3bbd9f2913d7415675baef4",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/26aac33cda802dfea3bbd9f2913d7415675baef4"
+        }
+      ]
+    },
+    {
+      "sha": "7f7d5f3ad541b2d30518bf947b97a41efe3fd124",
+      "node_id": "MDY6Q29tbWl0MjkwMTM2OTI6N2Y3ZDVmM2FkNTQxYjJkMzA1MThiZjk0N2I5N2E0MWVmZTNmZDEyNA==",
+      "commit": {
+        "author": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:50:36Z"
+        },
+        "committer": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:50:36Z"
+        },
+        "message": "DN was declared twice\n\nIt is already declared at the beginning",
+        "tree": {
+          "sha": "675c127ca612cd9b98d17d9692f5b7e93c94d2f3",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/675c127ca612cd9b98d17d9692f5b7e93c94d2f3"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/7f7d5f3ad541b2d30518bf947b97a41efe3fd124",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/7f7d5f3ad541b2d30518bf947b97a41efe3fd124",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/7f7d5f3ad541b2d30518bf947b97a41efe3fd124",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/7f7d5f3ad541b2d30518bf947b97a41efe3fd124/comments",
+      "author": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "444eb3d3ae0113e3e22ab8f211b39875b23b3859",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/444eb3d3ae0113e3e22ab8f211b39875b23b3859",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/444eb3d3ae0113e3e22ab8f211b39875b23b3859"
+        }
+      ]
+    },
+    {
+      "sha": "c3575bd15943866991558fabb0cbb72dba0fec06",
+      "node_id": "MDY6Q29tbWl0MjkwMTM2OTI6YzM1NzViZDE1OTQzODY2OTkxNTU4ZmFiYjBjYmI3MmRiYTBmZWMwNg==",
+      "commit": {
+        "author": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:58:23Z"
+        },
+        "committer": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-09T12:58:23Z"
+        },
+        "message": "why not use PEM directly?\n\nWhy are we assigning it to fpem and then using it?",
+        "tree": {
+          "sha": "e80516b4bd0c5e813016e0c1f417785efb28067f",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/e80516b4bd0c5e813016e0c1f417785efb28067f"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/c3575bd15943866991558fabb0cbb72dba0fec06",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/c3575bd15943866991558fabb0cbb72dba0fec06",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c3575bd15943866991558fabb0cbb72dba0fec06",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/c3575bd15943866991558fabb0cbb72dba0fec06/comments",
+      "author": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "7f7d5f3ad541b2d30518bf947b97a41efe3fd124",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/7f7d5f3ad541b2d30518bf947b97a41efe3fd124",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/7f7d5f3ad541b2d30518bf947b97a41efe3fd124"
+        }
+      ]
+    },
+    {
+      "sha": "33377d443db84ab03b82295ef89645749d27a814",
+      "node_id": "MDY6Q29tbWl0MjkwMTM2OTI6MzMzNzdkNDQzZGI4NGFiMDNiODIyOTVlZjg5NjQ1NzQ5ZDI3YTgxNA==",
+      "commit": {
+        "author": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-13T23:10:14Z"
+        },
+        "committer": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-13T23:10:14Z"
+        },
+        "message": "removed comment",
+        "tree": {
+          "sha": "453f822006f04871852b43a46379b88480e6ad7d",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/453f822006f04871852b43a46379b88480e6ad7d"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/33377d443db84ab03b82295ef89645749d27a814",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/33377d443db84ab03b82295ef89645749d27a814",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/33377d443db84ab03b82295ef89645749d27a814",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/33377d443db84ab03b82295ef89645749d27a814/comments",
+      "author": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "c3575bd15943866991558fabb0cbb72dba0fec06",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/c3575bd15943866991558fabb0cbb72dba0fec06",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c3575bd15943866991558fabb0cbb72dba0fec06"
+        }
+      ]
+    },
+    {
+      "sha": "9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+      "node_id": "MDY6Q29tbWl0MjkwMTM2OTI6OWNmNTFlZTQwZmEwOTMyNzJmYzIzYjA3YzBkMWNmZmUwMmYzMmM3OQ==",
+      "commit": {
+        "author": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-13T23:10:31Z"
+        },
+        "committer": {
+          "name": "M.Yasoob Ullah Khalid ☺",
+          "email": "yasoob.khld@gmail.com",
+          "date": "2015-01-13T23:10:31Z"
+        },
+        "message": "Revert \"dhcp variable is also not used again\"\n\nThis reverts commit 26aac33cda802dfea3bbd9f2913d7415675baef4.",
+        "tree": {
+          "sha": "deced26d8f773f0056ec5c10569190540e4b90c9",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/deced26d8f773f0056ec5c10569190540e4b90c9"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/9cf51ee40fa093272fc23b07c0d1cffe02f32c79",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/9cf51ee40fa093272fc23b07c0d1cffe02f32c79/comments",
+      "author": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "yasoob",
+        "id": 3696393,
+        "node_id": "MDQ6VXNlcjM2OTYzOTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3696393?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yasoob",
+        "html_url": "https://github.com/yasoob",
+        "followers_url": "https://api.github.com/users/yasoob/followers",
+        "following_url": "https://api.github.com/users/yasoob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yasoob/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yasoob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yasoob/subscriptions",
+        "organizations_url": "https://api.github.com/users/yasoob/orgs",
+        "repos_url": "https://api.github.com/users/yasoob/repos",
+        "events_url": "https://api.github.com/users/yasoob/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yasoob/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "33377d443db84ab03b82295ef89645749d27a814",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/33377d443db84ab03b82295ef89645749d27a814",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/33377d443db84ab03b82295ef89645749d27a814"
+        }
+      ]
+    }
+  ]
+}

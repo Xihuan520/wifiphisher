@@ -1,0 +1,2829 @@
+{
+  "number": 388,
+  "is_pr": true,
+  "issue": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/388",
+    "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+    "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/388/labels{/name}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/388/comments",
+    "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/388/events",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388",
+    "id": 198242494,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0OTk4MTAwOTE=",
+    "number": 388,
+    "title": "Show power",
+    "user": {
+      "login": "cristianoramon",
+      "id": 19366686,
+      "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/cristianoramon",
+      "html_url": "https://github.com/cristianoramon",
+      "followers_url": "https://api.github.com/users/cristianoramon/followers",
+      "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+      "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+      "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+      "repos_url": "https://api.github.com/users/cristianoramon/repos",
+      "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "closed",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2016-12-31T18:33:40Z",
+    "updated_at": "2017-03-01T20:43:44Z",
+    "closed_at": "2017-03-01T20:43:44Z",
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "active_lock_reason": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388",
+      "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/388.diff",
+      "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/388.patch",
+      "merged_at": null
+    },
+    "body": "",
+    "closed_by": {
+      "login": "blackHatMonkey",
+      "id": 25112506,
+      "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/blackHatMonkey",
+      "html_url": "https://github.com/blackHatMonkey",
+      "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+      "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+      "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+      "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+      "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+      "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/388/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/388/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  "comments": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/283463863",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#issuecomment-283463863",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/388",
+      "id": 283463863,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDI4MzQ2Mzg2Mw==",
+      "user": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2017-03-01T20:43:44Z",
+      "updated_at": "2017-03-01T20:43:44Z",
+      "body": "With the implementation of #470 this PR no longer applies.",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/283463863/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    }
+  ],
+  "timeline": [
+    {
+      "sha": "8394bdb368724e018d1cb6eb0171fa5c417d4835",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ODM5NGJkYjM2ODcyNGUwMThkMWNiNmViMDE3MWZhNWM0MTdkNDgzNQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/8394bdb368724e018d1cb6eb0171fa5c417d4835",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8394bdb368724e018d1cb6eb0171fa5c417d4835",
+      "author": {
+        "name": "root",
+        "email": "cristianoramon@yahoo.com.br",
+        "date": "2016-12-31T18:28:35Z"
+      },
+      "committer": {
+        "name": "root",
+        "email": "cristianoramon@yahoo.com.br",
+        "date": "2016-12-31T18:28:35Z"
+      },
+      "tree": {
+        "sha": "7392434b1257dd5c6dce85bec7fbfcbf1a3f5faf",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/7392434b1257dd5c6dce85bec7fbfcbf1a3f5faf"
+      },
+      "message": "Was added to show the signal strength of the app",
+      "parents": [
+        {
+          "sha": "662db91b2f4806d7cf2f71727b13ff66f1e7b115",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/662db91b2f4806d7cf2f71727b13ff66f1e7b115",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/662db91b2f4806d7cf2f71727b13ff66f1e7b115"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6OTdhODE0NWQ3ZGFkZjAzMTY2ZmZiODUyZjBmN2VlODQ4YTYyZTNmNA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "author": {
+        "name": "root",
+        "email": "cristianoramon@yahoo.com.br",
+        "date": "2016-12-31T18:31:12Z"
+      },
+      "committer": {
+        "name": "root",
+        "email": "cristianoramon@yahoo.com.br",
+        "date": "2016-12-31T18:31:12Z"
+      },
+      "tree": {
+        "sha": "4f21de862cb2ac5d27313e8e5ebe3fc7fb21ee82",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/4f21de862cb2ac5d27313e8e5ebe3fc7fb21ee82"
+      },
+      "message": "Was added to show the signal strength of the app2",
+      "parents": [
+        {
+          "sha": "8394bdb368724e018d1cb6eb0171fa5c417d4835",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/8394bdb368724e018d1cb6eb0171fa5c417d4835",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8394bdb368724e018d1cb6eb0171fa5c417d4835"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "id": 14816090,
+      "node_id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MTQ4MTYwOTA=",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Hi and thanks for contributing. This is a feature that we definitely want.\r\n\r\nCan you please address the comments and then \"squash\" your commits? Check here on how to \"git squash\": https://davidwalsh.name/squash-commits-git",
+      "commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "state": "changes_requested",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-14816090",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-14816090"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "submitted_at": "2017-01-01T18:09:26Z",
+      "updated_at": "2017-01-01T18:09:26Z",
+      "author_association": "MEMBER",
+      "event": "reviewed"
+    },
+    {
+      "sha": "b0930080f65914620dfedd3a969e605f78cc2b5b",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6YjA5MzAwODBmNjU5MTQ2MjBkZmVkZDNhOTY5ZTYwNWY3OGNjMmI1Yg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b0930080f65914620dfedd3a969e605f78cc2b5b",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b0930080f65914620dfedd3a969e605f78cc2b5b",
+      "author": {
+        "name": "root",
+        "email": "cristianoramon@yahoo.com.br",
+        "date": "2016-12-31T18:28:35Z"
+      },
+      "committer": {
+        "name": "Ramon Tavares",
+        "email": "ramontavares@smilesaude.local",
+        "date": "2017-01-04T20:17:58Z"
+      },
+      "tree": {
+        "sha": "4f21de862cb2ac5d27313e8e5ebe3fc7fb21ee82",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/4f21de862cb2ac5d27313e8e5ebe3fc7fb21ee82"
+      },
+      "message": " Author:    root <cristianoramon@yahoo.com.br>\n Date:      Sat Dec 31 15:28:35 2016 -0300\n Committer: Ramon Tavares <ramontavares@smilesaude.local>\n    pick 1c6a2c5 Rebase\n    drop eb54e19 teste rebase\n\tmodified:   wifiphisher/pywifiphisher.py",
+      "parents": [
+        {
+          "sha": "72bc14f2fea0fb8c62ffc09fa18fe96ecfa00833",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/72bc14f2fea0fb8c62ffc09fa18fe96ecfa00833",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/72bc14f2fea0fb8c62ffc09fa18fe96ecfa00833"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "46071f30a9c586506e5ed68a4b73f6178d961af9",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NDYwNzFmMzBhOWM1ODY1MDZlNWVkNjhhNGI3M2Y2MTc4ZDk2MWFmOQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/46071f30a9c586506e5ed68a4b73f6178d961af9",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/46071f30a9c586506e5ed68a4b73f6178d961af9",
+      "author": {
+        "name": "Ramon Tavares",
+        "email": "ramontavares@smilesaude.local",
+        "date": "2017-01-04T19:48:22Z"
+      },
+      "committer": {
+        "name": "Ramon Tavares",
+        "email": "ramontavares@smilesaude.local",
+        "date": "2017-01-04T20:20:20Z"
+      },
+      "tree": {
+        "sha": "b8c55277947442ad83cde37c0b2308360ac27a76",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/b8c55277947442ad83cde37c0b2308360ac27a76"
+      },
+      "message": " Rebase",
+      "parents": [
+        {
+          "sha": "b0930080f65914620dfedd3a969e605f78cc2b5b",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b0930080f65914620dfedd3a969e605f78cc2b5b",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b0930080f65914620dfedd3a969e605f78cc2b5b"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "0fa812500b5ca3b6cd04312f5c279331ce2f4116",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MGZhODEyNTAwYjVjYTNiNmNkMDQzMTJmNWMyNzkzMzFjZTJmNDExNg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/0fa812500b5ca3b6cd04312f5c279331ce2f4116",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0fa812500b5ca3b6cd04312f5c279331ce2f4116",
+      "author": {
+        "name": "Ramon Tavares",
+        "email": "ramontavares@smilesaude.local",
+        "date": "2017-01-04T20:56:46Z"
+      },
+      "committer": {
+        "name": "Ramon Tavares",
+        "email": "ramontavares@smilesaude.local",
+        "date": "2017-01-04T20:56:46Z"
+      },
+      "tree": {
+        "sha": "871b0dc86d8fb271bfb5ef6e4ae413fe2204826a",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/871b0dc86d8fb271bfb5ef6e4ae413fe2204826a"
+      },
+      "message": "Merge branch 'master' of https://github.com/cristianoramon/wifiphisher",
+      "parents": [
+        {
+          "sha": "46071f30a9c586506e5ed68a4b73f6178d961af9",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/46071f30a9c586506e5ed68a4b73f6178d961af9",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/46071f30a9c586506e5ed68a4b73f6178d961af9"
+        },
+        {
+          "sha": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/97a8145d7dadf03166ffb852f0f7ee848a62e3f4"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "fe94b8ede9b7d0d319418d0ce2244d6913896e1a",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZmU5NGI4ZWRlOWI3ZDBkMzE5NDE4ZDBjZTIyNDRkNjkxMzg5NmUxYQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/fe94b8ede9b7d0d319418d0ce2244d6913896e1a",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/fe94b8ede9b7d0d319418d0ce2244d6913896e1a",
+      "author": {
+        "name": "cristianoramon",
+        "email": "cristianoramon@yahoo.com.br",
+        "date": "2017-01-04T23:45:12Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2017-01-04T23:45:12Z"
+      },
+      "tree": {
+        "sha": "6ea7eaf91e023912edf926138a551c32ad285969",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/6ea7eaf91e023912edf926138a551c32ad285969"
+      },
+      "message": "Update pywifiphisher.py",
+      "parents": [
+        {
+          "sha": "0fa812500b5ca3b6cd04312f5c279331ce2f4116",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/0fa812500b5ca3b6cd04312f5c279331ce2f4116",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0fa812500b5ca3b6cd04312f5c279331ce2f4116"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "701ed44fb1a848743981d11250d4af37ed8f802a",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NzAxZWQ0NGZiMWE4NDg3NDM5ODFkMTEyNTBkNGFmMzdlZDhmODAyYQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/701ed44fb1a848743981d11250d4af37ed8f802a",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/701ed44fb1a848743981d11250d4af37ed8f802a",
+      "author": {
+        "name": "root",
+        "email": "cristianoramon@yahoo.com.br",
+        "date": "2017-01-05T00:23:30Z"
+      },
+      "committer": {
+        "name": "root",
+        "email": "cristianoramon@yahoo.com.br",
+        "date": "2017-01-05T00:23:30Z"
+      },
+      "tree": {
+        "sha": "9fa07be8f747dfd603c79d20aa495379e7d4aa12",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/9fa07be8f747dfd603c79d20aa495379e7d4aa12"
+      },
+      "message": "Show signal strength (power) - adjustment",
+      "parents": [
+        {
+          "sha": "fe94b8ede9b7d0d319418d0ce2244d6913896e1a",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/fe94b8ede9b7d0d319418d0ce2244d6913896e1a",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/fe94b8ede9b7d0d319418d0ce2244d6913896e1a"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "4b4dad4906f87829db4b84eb1dcd43d261635ab7",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NGI0ZGFkNDkwNmY4NzgyOWRiNGI4NGViMWRjZDQzZDI2MTYzNWFiNw==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/4b4dad4906f87829db4b84eb1dcd43d261635ab7",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/4b4dad4906f87829db4b84eb1dcd43d261635ab7",
+      "author": {
+        "name": "cristianoramon",
+        "email": "cristianoramon@yahoo.com.br",
+        "date": "2017-01-05T01:34:57Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2017-01-05T01:34:57Z"
+      },
+      "tree": {
+        "sha": "1604668c7526ebe1b76528ce9a029f977a90e8be",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/1604668c7526ebe1b76528ce9a029f977a90e8be"
+      },
+      "message": "Merge branch 'master' into master",
+      "parents": [
+        {
+          "sha": "701ed44fb1a848743981d11250d4af37ed8f802a",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/701ed44fb1a848743981d11250d4af37ed8f802a",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/701ed44fb1a848743981d11250d4af37ed8f802a"
+        },
+        {
+          "sha": "601fa0c1b49712ddc64f6fd6f9cd5fe47a95da50",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/601fa0c1b49712ddc64f6fd6f9cd5fe47a95da50",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/601fa0c1b49712ddc64f6fd6f9cd5fe47a95da50"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZDIyYTg2NDQyYWM3YmQ5MmNhZmVlMzdjY2I5YjNmNjU2ZDc5ZTAzZA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "author": {
+        "name": "cristianoramon",
+        "email": "cristianoramon@yahoo.com.br",
+        "date": "2017-01-05T11:16:21Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2017-01-05T11:16:21Z"
+      },
+      "tree": {
+        "sha": "dad7e45e9455746d4a56418c539caf60040b72eb",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/dad7e45e9455746d4a56418c539caf60040b72eb"
+      },
+      "message": "Adjustment",
+      "parents": [
+        {
+          "sha": "4b4dad4906f87829db4b84eb1dcd43d261635ab7",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/4b4dad4906f87829db4b84eb1dcd43d261635ab7",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/4b4dad4906f87829db4b84eb1dcd43d261635ab7"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/283463863",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#issuecomment-283463863",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/388",
+      "id": 283463863,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDI4MzQ2Mzg2Mw==",
+      "user": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2017-03-01T20:43:44Z",
+      "updated_at": "2017-03-01T20:43:44Z",
+      "body": "With the implementation of #470 this PR no longer applies.",
+      "author_association": "MEMBER",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/283463863/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    {
+      "id": 982566132,
+      "node_id": "MDExOkNsb3NlZEV2ZW50OTgyNTY2MTMy",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/982566132",
+      "actor": {
+        "login": "blackHatMonkey",
+        "id": 25112506,
+        "node_id": "MDQ6VXNlcjI1MTEyNTA2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25112506?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blackHatMonkey",
+        "html_url": "https://github.com/blackHatMonkey",
+        "followers_url": "https://api.github.com/users/blackHatMonkey/followers",
+        "following_url": "https://api.github.com/users/blackHatMonkey/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blackHatMonkey/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blackHatMonkey/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blackHatMonkey/subscriptions",
+        "organizations_url": "https://api.github.com/users/blackHatMonkey/orgs",
+        "repos_url": "https://api.github.com/users/blackHatMonkey/repos",
+        "events_url": "https://api.github.com/users/blackHatMonkey/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blackHatMonkey/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2017-03-01T20:43:44Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ],
+  "pull": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+    "id": 99810091,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0OTk4MTAwOTE=",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388",
+    "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/388.diff",
+    "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/388.patch",
+    "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/388",
+    "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388/commits",
+    "review_comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388/comments",
+    "review_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/388/comments",
+    "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+    "number": 388,
+    "state": "closed",
+    "locked": false,
+    "title": "Show power",
+    "user": {
+      "login": "cristianoramon",
+      "id": 19366686,
+      "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/cristianoramon",
+      "html_url": "https://github.com/cristianoramon",
+      "followers_url": "https://api.github.com/users/cristianoramon/followers",
+      "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+      "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+      "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+      "repos_url": "https://api.github.com/users/cristianoramon/repos",
+      "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "",
+    "labels": [],
+    "milestone": null,
+    "active_lock_reason": null,
+    "created_at": "2016-12-31T18:33:40Z",
+    "updated_at": "2017-03-01T20:43:44Z",
+    "closed_at": "2017-03-01T20:43:44Z",
+    "merged_at": null,
+    "merge_commit_sha": "d657052e4cf5fbf2c73b4a3c2765fbbcc642eb90",
+    "assignee": null,
+    "assignees": [],
+    "requested_reviewers": [],
+    "requested_teams": [],
+    "head": {
+      "label": "cristianoramon:master",
+      "ref": "master",
+      "repo": {
+        "id": 77489610,
+        "node_id": "MDEwOlJlcG9zaXRvcnk3NzQ4OTYxMA==",
+        "name": "wifiphisher",
+        "full_name": "cristianoramon/wifiphisher",
+        "owner": {
+          "login": "cristianoramon",
+          "id": 19366686,
+          "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+          "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/cristianoramon",
+          "html_url": "https://github.com/cristianoramon",
+          "followers_url": "https://api.github.com/users/cristianoramon/followers",
+          "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+          "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+          "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+          "repos_url": "https://api.github.com/users/cristianoramon/repos",
+          "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": true,
+        "archived": false,
+        "disabled": false,
+        "description": "Automated victim-customized phishing attacks against Wi-Fi clients",
+        "homepage": "https://wifiphisher.org",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [],
+        "forks_count": 0,
+        "forks": 0,
+        "stargazers_count": 0,
+        "watchers_count": 0,
+        "watchers": 0,
+        "open_issues_count": 0,
+        "open_issues": 0,
+        "size": 2728,
+        "default_branch": "master",
+        "has_issues": false,
+        "has_projects": true,
+        "has_wiki": true,
+        "has_pages": false,
+        "has_downloads": false,
+        "has_discussions": false,
+        "has_pull_requests": true,
+        "pushed_at": "2021-05-09T03:04:12Z",
+        "created_at": "2016-12-27T23:57:46Z",
+        "updated_at": "2016-12-27T23:57:49Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "spdx_id": "GPL-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "url": "https://api.github.com/repos/cristianoramon/wifiphisher",
+        "html_url": "https://github.com/cristianoramon/wifiphisher",
+        "archive_url": "https://api.github.com/repos/cristianoramon/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/cristianoramon/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/cristianoramon/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/cristianoramon/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/cristianoramon/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/cristianoramon/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/cristianoramon/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/cristianoramon/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/cristianoramon/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/cristianoramon/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/cristianoramon/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/cristianoramon/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/cristianoramon/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/cristianoramon/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/cristianoramon/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/cristianoramon/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/cristianoramon/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/cristianoramon/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/cristianoramon/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/cristianoramon/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/cristianoramon/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/cristianoramon/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/cristianoramon/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/cristianoramon/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/cristianoramon/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/cristianoramon/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/cristianoramon/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/cristianoramon/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/cristianoramon/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:cristianoramon/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/cristianoramon/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/cristianoramon/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/cristianoramon/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/cristianoramon/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/cristianoramon/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/cristianoramon/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/cristianoramon/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/cristianoramon/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/cristianoramon/wifiphisher/hooks",
+        "svn_url": "https://github.com/cristianoramon/wifiphisher"
+      },
+      "sha": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "user": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "base": {
+      "label": "wifiphisher:master",
+      "ref": "master",
+      "repo": {
+        "id": 24499174,
+        "node_id": "MDEwOlJlcG9zaXRvcnkyNDQ5OTE3NA==",
+        "name": "wifiphisher",
+        "full_name": "wifiphisher/wifiphisher",
+        "owner": {
+          "login": "wifiphisher",
+          "id": 25661467,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wifiphisher",
+          "html_url": "https://github.com/wifiphisher",
+          "followers_url": "https://api.github.com/users/wifiphisher/followers",
+          "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+          "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+          "repos_url": "https://api.github.com/users/wifiphisher/repos",
+          "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "description": "The Rogue Access Point Framework",
+        "homepage": "https://wifiphisher.org",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [
+          "access-point",
+          "attack",
+          "malware",
+          "phishing",
+          "python",
+          "redteaming",
+          "rogue",
+          "security",
+          "wifi",
+          "wifiphisher"
+        ],
+        "forks_count": 2762,
+        "forks": 2762,
+        "stargazers_count": 15155,
+        "watchers_count": 15155,
+        "watchers": 15155,
+        "open_issues_count": 355,
+        "open_issues": 355,
+        "size": 12891,
+        "default_branch": "master",
+        "has_issues": true,
+        "has_projects": false,
+        "has_wiki": false,
+        "has_pages": true,
+        "has_downloads": false,
+        "has_discussions": true,
+        "has_pull_requests": true,
+        "pushed_at": "2026-12-18T01:50:03Z",
+        "created_at": "2014-09-26T12:47:28Z",
+        "updated_at": "2026-12-31T16:02:30Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "spdx_id": "GPL-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+        "html_url": "https://github.com/wifiphisher/wifiphisher",
+        "archive_url": "https://api.github.com/repos/wifiphisher/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/wifiphisher/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/wifiphisher/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/wifiphisher/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/wifiphisher/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/wifiphisher/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/wifiphisher/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/wifiphisher/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/wifiphisher/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/wifiphisher/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wifiphisher/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/wifiphisher/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:wifiphisher/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/wifiphisher/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/wifiphisher/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/hooks",
+        "svn_url": "https://github.com/wifiphisher/wifiphisher"
+      },
+      "sha": "601fa0c1b49712ddc64f6fd6f9cd5fe47a95da50",
+      "user": {
+        "login": "wifiphisher",
+        "id": 25661467,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/wifiphisher",
+        "html_url": "https://github.com/wifiphisher",
+        "followers_url": "https://api.github.com/users/wifiphisher/followers",
+        "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+        "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+        "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+        "repos_url": "https://api.github.com/users/wifiphisher/repos",
+        "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "_links": {
+      "comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/388/comments"
+      },
+      "commits": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388/commits"
+      },
+      "statuses": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/d22a86442ac7bd92cafee37ccb9b3f656d79e03d"
+      },
+      "html": {
+        "href": "https://github.com/wifiphisher/wifiphisher/pull/388"
+      },
+      "issue": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/388"
+      },
+      "review_comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388/comments"
+      },
+      "review_comment": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+      }
+    },
+    "author_association": "NONE",
+    "auto_merge": null,
+    "draft": false,
+    "merged": false,
+    "mergeable": false,
+    "rebaseable": false,
+    "mergeable_state": "dirty",
+    "merged_by": null,
+    "comments": 1,
+    "review_comments": 12,
+    "maintainer_can_modify": false,
+    "commits": 9,
+    "additions": 25,
+    "deletions": 9,
+    "changed_files": 1
+  },
+  "reviews": [
+    {
+      "id": 14816090,
+      "node_id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MTQ4MTYwOTA=",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?u=75c786f911375bc84026138bbb927dc550af2405&v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Hi and thanks for contributing. This is a feature that we definitely want.\r\n\r\nCan you please address the comments and then \"squash\" your commits? Check here on how to \"git squash\": https://davidwalsh.name/squash-commits-git",
+      "state": "CHANGES_REQUESTED",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-14816090",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "author_association": "MEMBER",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-14816090"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "submitted_at": "2017-01-01T18:09:26Z",
+      "commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4"
+    },
+    {
+      "id": 15230906,
+      "node_id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MTUyMzA5MDY=",
+      "user": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-15230906",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "author_association": "NONE",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-15230906"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "submitted_at": "2017-01-05T00:58:06Z",
+      "commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4"
+    },
+    {
+      "id": 15230931,
+      "node_id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MTUyMzA5MzE=",
+      "user": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-15230931",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "author_association": "NONE",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-15230931"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "submitted_at": "2017-01-05T00:58:23Z",
+      "commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4"
+    },
+    {
+      "id": 15230953,
+      "node_id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MTUyMzA5NTM=",
+      "user": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-15230953",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "author_association": "NONE",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-15230953"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "submitted_at": "2017-01-05T00:58:34Z",
+      "commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4"
+    },
+    {
+      "id": 15230974,
+      "node_id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MTUyMzA5NzQ=",
+      "user": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-15230974",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "author_association": "NONE",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-15230974"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "submitted_at": "2017-01-05T00:58:55Z",
+      "commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4"
+    },
+    {
+      "id": 15230988,
+      "node_id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MTUyMzA5ODg=",
+      "user": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-15230988",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "author_association": "NONE",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-15230988"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "submitted_at": "2017-01-05T00:59:02Z",
+      "commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4"
+    },
+    {
+      "id": 15230998,
+      "node_id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MTUyMzA5OTg=",
+      "user": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "",
+      "state": "COMMENTED",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-15230998",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "author_association": "NONE",
+      "is_copilot_code_review": false,
+      "copilot_code_review_effort": null,
+      "_links": {
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#pullrequestreview-15230998"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "submitted_at": "2017-01-05T00:59:10Z",
+      "commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4"
+    }
+  ],
+  "review_comments": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287137",
+      "pull_request_review_id": 14816090,
+      "id": 94287137,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDk0Mjg3MTM3",
+      "diff_hunk": "@@ -104,9 +104,18 @@ def parse_args():\n     parser.add_argument(\n         \"-pK\",\n         \"--presharedkey\",\n-        help=(\"Add WPA/WPA2 protection on the rogue Access Point. \" + \n+        help=(\"Add WPA/WPA2 protection on the rogue Access Point. \" +\n               \"Example: -pK s3cr3tp4ssw0rd\"))\n \n+    parser.add_argument(\n+          \"-nD\",\n+          \"--noDmasq\",\n+          help=(\"To use dmasq itself for dhcp. \" +\n+                \"Example : -nD\"\n+                ),\n+          action='store_true')\n+\n+",
+      "path": "wifiphisher/pywifiphisher.py",
+      "commit_id": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "original_commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "This is not relevant to this PR's purpose. Please remove it.",
+      "created_at": "2017-01-01T18:03:19Z",
+      "updated_at": "2017-01-05T11:16:23Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94287137",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287137"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94287137"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287137/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 118,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 16,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287141",
+      "pull_request_review_id": 14816090,
+      "id": 94287141,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDk0Mjg3MTQx",
+      "diff_hunk": "@@ -237,6 +246,18 @@ def targeting_cb(pkt):\n     global APs, count\n \n     bssid = pkt[Dot11].addr3\n+    rssi  = -100\n+    # Show signal power\n+    if pkt.type == 0 and pkt.subtype == 8:\n+        if pkt.haslayer(Dot11Beacon) or pkt.haslayer(Dot11ProbeResp):\n+            try:\n+                extra = pkt.notdecoded\n+                rssi = -(256 - ord(extra[-4:-3]))\n+",
+      "path": "wifiphisher/pywifiphisher.py",
+      "commit_id": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "original_commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "There's a blank line here.",
+      "created_at": "2017-01-01T18:04:03Z",
+      "updated_at": "2017-01-05T11:16:23Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94287141",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287141"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94287141"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287141/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 49,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287147",
+      "pull_request_review_id": 14816090,
+      "id": 94287147,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDk0Mjg3MTQ3",
+      "diff_hunk": "@@ -237,6 +246,18 @@ def targeting_cb(pkt):\n     global APs, count\n \n     bssid = pkt[Dot11].addr3\n+    rssi  = -100\n+    # Show signal power\n+    if pkt.type == 0 and pkt.subtype == 8:\n+        if pkt.haslayer(Dot11Beacon) or pkt.haslayer(Dot11ProbeResp):\n+            try:\n+                extra = pkt.notdecoded\n+                rssi = -(256 - ord(extra[-4:-3]))\n+\n+            except:\n+                rssi = -500\n+    ######",
+      "path": "wifiphisher/pywifiphisher.py",
+      "commit_id": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "original_commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Please remove the \"######\".",
+      "created_at": "2017-01-01T18:04:44Z",
+      "updated_at": "2017-01-05T11:16:23Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94287147",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287147"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94287147"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287147/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 52,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287156",
+      "pull_request_review_id": 14816090,
+      "id": 94287156,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDk0Mjg3MTU2",
+      "diff_hunk": "@@ -237,6 +246,18 @@ def targeting_cb(pkt):\n     global APs, count\n \n     bssid = pkt[Dot11].addr3\n+    rssi  = -100\n+    # Show signal power\n+    if pkt.type == 0 and pkt.subtype == 8:\n+        if pkt.haslayer(Dot11Beacon) or pkt.haslayer(Dot11ProbeResp):\n+            try:\n+                extra = pkt.notdecoded\n+                rssi = -(256 - ord(extra[-4:-3]))\n+\n+            except:\n+                rssi = -500",
+      "path": "wifiphisher/pywifiphisher.py",
+      "commit_id": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "original_commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Can you tell us a few more things about this? What is this exception is handling exactly?",
+      "created_at": "2017-01-01T18:05:28Z",
+      "updated_at": "2017-01-05T11:16:23Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94287156",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287156"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94287156"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287156/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 51,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287165",
+      "pull_request_review_id": 14816090,
+      "id": 94287165,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDk0Mjg3MTY1",
+      "diff_hunk": "@@ -281,8 +302,8 @@ def target_APs():\n \n     max_name_size = max(map(lambda ap: len(ap[1]), APs.itervalues()))\n \n-    header = ('{0:3}  {1:3}  {2:{width}}   {3:19}  {4:14}  {5:}'\n-        .format('num', 'ch', 'ESSID', 'BSSID', 'encr', 'vendor', width=max_name_size + 1))\n+    header = ('{0:3}  {1:3}  {2:4}  {3:{width}}   {4:19}  {5:14}  {6:}'\n+        .format('num', 'ch','power','ESSID', 'BSSID', 'encr', 'vendor', width=max_name_size + 1))",
+      "path": "wifiphisher/pywifiphisher.py",
+      "commit_id": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "original_commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "I think it's better if we put the \"power\" column at the end (after the \"vendor\" column).",
+      "created_at": "2017-01-01T18:06:27Z",
+      "updated_at": "2017-01-05T11:16:23Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94287165",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287165"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94287165"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287165/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 73,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287175",
+      "pull_request_review_id": 14816090,
+      "id": 94287175,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDk0Mjg3MTc1",
+      "diff_hunk": "@@ -458,8 +481,10 @@ def dhcp_conf(interface):\n     return '/tmp/dhcpd.conf'\n \n \n-def dhcp(dhcpconf, mon_iface):\n-    dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)\n+def dhcp(dhcpconf, mon_iface,args):\n+\n+    if not args.noDmasq:\n+        dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)",
+      "path": "wifiphisher/pywifiphisher.py",
+      "commit_id": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "original_commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "This is not relevant to this PR's purpose. Please remove it.",
+      "created_at": "2017-01-01T18:07:15Z",
+      "updated_at": "2017-01-05T11:16:23Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94287175",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287175"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94287175"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94287175/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 103,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697275",
+      "pull_request_review_id": 15230906,
+      "id": 94697275,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDk0Njk3Mjc1",
+      "diff_hunk": "@@ -104,9 +104,18 @@ def parse_args():\n     parser.add_argument(\n         \"-pK\",\n         \"--presharedkey\",\n-        help=(\"Add WPA/WPA2 protection on the rogue Access Point. \" + \n+        help=(\"Add WPA/WPA2 protection on the rogue Access Point. \" +\n               \"Example: -pK s3cr3tp4ssw0rd\"))\n \n+    parser.add_argument(\n+          \"-nD\",\n+          \"--noDmasq\",\n+          help=(\"To use dmasq itself for dhcp. \" +\n+                \"Example : -nD\"\n+                ),\n+          action='store_true')\n+\n+",
+      "path": "wifiphisher/pywifiphisher.py",
+      "commit_id": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "original_commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "user": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Commit : Show signal strength (power) - adjustment ",
+      "created_at": "2017-01-05T00:58:06Z",
+      "updated_at": "2017-01-05T11:16:23Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94697275",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697275"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94697275"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697275/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 118,
+      "original_line": null,
+      "side": "RIGHT",
+      "in_reply_to_id": 94287137,
+      "author_association": "NONE",
+      "original_position": 16,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697299",
+      "pull_request_review_id": 15230931,
+      "id": 94697299,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDk0Njk3Mjk5",
+      "diff_hunk": "@@ -237,6 +246,18 @@ def targeting_cb(pkt):\n     global APs, count\n \n     bssid = pkt[Dot11].addr3\n+    rssi  = -100\n+    # Show signal power\n+    if pkt.type == 0 and pkt.subtype == 8:\n+        if pkt.haslayer(Dot11Beacon) or pkt.haslayer(Dot11ProbeResp):\n+            try:\n+                extra = pkt.notdecoded\n+                rssi = -(256 - ord(extra[-4:-3]))\n+",
+      "path": "wifiphisher/pywifiphisher.py",
+      "commit_id": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "original_commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "user": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Commit : Show signal strength (power) - adjustment \r\n",
+      "created_at": "2017-01-05T00:58:23Z",
+      "updated_at": "2017-01-05T11:16:23Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94697299",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697299"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94697299"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697299/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": null,
+      "side": "RIGHT",
+      "in_reply_to_id": 94287141,
+      "author_association": "NONE",
+      "original_position": 49,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697313",
+      "pull_request_review_id": 15230953,
+      "id": 94697313,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDk0Njk3MzEz",
+      "diff_hunk": "@@ -237,6 +246,18 @@ def targeting_cb(pkt):\n     global APs, count\n \n     bssid = pkt[Dot11].addr3\n+    rssi  = -100\n+    # Show signal power\n+    if pkt.type == 0 and pkt.subtype == 8:\n+        if pkt.haslayer(Dot11Beacon) or pkt.haslayer(Dot11ProbeResp):\n+            try:\n+                extra = pkt.notdecoded\n+                rssi = -(256 - ord(extra[-4:-3]))\n+\n+            except:\n+                rssi = -500",
+      "path": "wifiphisher/pywifiphisher.py",
+      "commit_id": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "original_commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "user": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Commit : Show signal strength (power) - adjustment ",
+      "created_at": "2017-01-05T00:58:34Z",
+      "updated_at": "2017-01-05T11:16:23Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94697313",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697313"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94697313"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697313/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": null,
+      "side": "RIGHT",
+      "in_reply_to_id": 94287156,
+      "author_association": "NONE",
+      "original_position": 51,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697343",
+      "pull_request_review_id": 15230974,
+      "id": 94697343,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDk0Njk3MzQz",
+      "diff_hunk": "@@ -237,6 +246,18 @@ def targeting_cb(pkt):\n     global APs, count\n \n     bssid = pkt[Dot11].addr3\n+    rssi  = -100\n+    # Show signal power\n+    if pkt.type == 0 and pkt.subtype == 8:\n+        if pkt.haslayer(Dot11Beacon) or pkt.haslayer(Dot11ProbeResp):\n+            try:\n+                extra = pkt.notdecoded\n+                rssi = -(256 - ord(extra[-4:-3]))\n+\n+            except:\n+                rssi = -500\n+    ######",
+      "path": "wifiphisher/pywifiphisher.py",
+      "commit_id": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "original_commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "user": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Commit : Show signal strength (power) - adjustment ",
+      "created_at": "2017-01-05T00:58:55Z",
+      "updated_at": "2017-01-05T11:16:23Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94697343",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697343"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94697343"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697343/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": null,
+      "side": "RIGHT",
+      "in_reply_to_id": 94287147,
+      "author_association": "NONE",
+      "original_position": 52,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697355",
+      "pull_request_review_id": 15230988,
+      "id": 94697355,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDk0Njk3MzU1",
+      "diff_hunk": "@@ -281,8 +302,8 @@ def target_APs():\n \n     max_name_size = max(map(lambda ap: len(ap[1]), APs.itervalues()))\n \n-    header = ('{0:3}  {1:3}  {2:{width}}   {3:19}  {4:14}  {5:}'\n-        .format('num', 'ch', 'ESSID', 'BSSID', 'encr', 'vendor', width=max_name_size + 1))\n+    header = ('{0:3}  {1:3}  {2:4}  {3:{width}}   {4:19}  {5:14}  {6:}'\n+        .format('num', 'ch','power','ESSID', 'BSSID', 'encr', 'vendor', width=max_name_size + 1))",
+      "path": "wifiphisher/pywifiphisher.py",
+      "commit_id": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "original_commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "user": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Commit : Show signal strength (power) - adjustment ",
+      "created_at": "2017-01-05T00:59:02Z",
+      "updated_at": "2017-01-05T11:16:23Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94697355",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697355"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94697355"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697355/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": null,
+      "side": "RIGHT",
+      "in_reply_to_id": 94287165,
+      "author_association": "NONE",
+      "original_position": 73,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697362",
+      "pull_request_review_id": 15230998,
+      "id": 94697362,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDk0Njk3MzYy",
+      "diff_hunk": "@@ -458,8 +481,10 @@ def dhcp_conf(interface):\n     return '/tmp/dhcpd.conf'\n \n \n-def dhcp(dhcpconf, mon_iface):\n-    dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)\n+def dhcp(dhcpconf, mon_iface,args):\n+\n+    if not args.noDmasq:\n+        dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)",
+      "path": "wifiphisher/pywifiphisher.py",
+      "commit_id": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "original_commit_id": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "user": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Commit : Show signal strength (power) - adjustment ",
+      "created_at": "2017-01-05T00:59:10Z",
+      "updated_at": "2017-01-05T11:16:23Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94697362",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697362"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/388#discussion_r94697362"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/388"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/94697362/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": null,
+      "original_line": null,
+      "side": "RIGHT",
+      "in_reply_to_id": 94287175,
+      "author_association": "NONE",
+      "original_position": 103,
+      "position": 1,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    }
+  ],
+  "files": [
+    {
+      "sha": "a401511ecf2a9c029459a26efaabf898053b7b66",
+      "filename": "wifiphisher/pywifiphisher.py",
+      "status": "modified",
+      "additions": 25,
+      "deletions": 9,
+      "changes": 34,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/d22a86442ac7bd92cafee37ccb9b3f656d79e03d/wifiphisher%2Fpywifiphisher.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/d22a86442ac7bd92cafee37ccb9b3f656d79e03d/wifiphisher%2Fpywifiphisher.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fpywifiphisher.py?ref=d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "patch": "@@ -136,8 +136,8 @@ def check_args(args):\n         sys.exit('[' + R + '-' + W + '] --apinterface (-aI) and --jamminginterface (-jI) (or --nojamming (-nJ)) are used in conjuction.')\n \n     if args.nojamming and args.jamminginterface:\n-        sys.exit(\n-            '[' + R + '-' + W + '] --nojamming (-nJ) and --jamminginterface (-jI) cannot work together.')\n+        sys.exit('[' + R + '-' + W + '] --nojamming (-nJ) and --jamminginterface (-jI) cannot work together.')\n+\n \n \n def stopfilter(x):\n@@ -254,6 +254,18 @@ def targeting_cb(pkt):\n     global APs, count\n \n     bssid = pkt[Dot11].addr3\n+    rssi  = -100\n+    # Show signal power\n+    if pkt.type == 0 and pkt.subtype == 8:\n+        if pkt.haslayer(Dot11Beacon) or pkt.haslayer(Dot11ProbeResp):\n+            try:\n+                extra = pkt.notdecoded\n+                rssi = -(256 - ord(extra[-4:-3]))\n+            except:\n+                rssi = -100\n+\n+\n+\n     p = pkt[Dot11Elt]\n     cap = pkt.sprintf(\"{Dot11Beacon:%Dot11Beacon.cap%}\"\n                       \"{Dot11ProbeResp:%Dot11ProbeResp.cap%}\").split('+')\n@@ -290,7 +302,7 @@ def targeting_cb(pkt):\n             if essid in APs[num][1]:\n                 return\n     count += 1\n-    APs[count] = [channel, essid, bssid, '/'.join(list(crypto))]\n+    APs[count] = [channel, essid, bssid, '/'.join(list(crypto)), rssi]\n     target_APs()\n \n \n@@ -302,8 +314,10 @@ def target_APs():\n \n     max_name_size = max(map(lambda ap: len(ap[1]), APs.itervalues()))\n \n-    header = ('{0:3}  {1:3}  {2:{width}}   {3:19}  {4:14}  {5:}'\n-              .format('num', 'ch', 'ESSID', 'BSSID', 'encr', 'vendor', width=max_name_size + 1))\n+\n+    header = ('{0:3}  {1:3}  {2:{width}}   {3:19}  {4:14}  {5:20} {6:3}'\n+        .format('num', 'ch','ESSID', 'BSSID', 'encr', 'vendor', 'power',width=max_name_size + 1))\n+\n \n     print header\n     print '-' * len(header)\n@@ -316,14 +330,15 @@ def target_APs():\n \n         print ((G + '{0:2}' + W + ' - {1:2}  - ' +\n                 T + '{2:{width}} ' + W + ' - ' +\n-                B + '{3:17}' + W + ' - {4:12} - ' +\n-                R + ' {5:}' + W\n+                B + '{3:17}' +  W  + ' - {4:12} - ' +\n+                R + ' {5:20}' + B +  ' - {6:3} '\n                 ).format(ap,\n                          APs[ap][0],\n                          APs[ap][1],\n                          mac,\n                          crypto,\n                          vendor,\n+                         APs[ap][4],\n                          width=max_name_size))\n \n \n@@ -480,7 +495,8 @@ def dhcp_conf(interface):\n     return '/tmp/dhcpd.conf'\n \n \n-def dhcp(dhcpconf, mon_iface):\n+def dhcp(dhcpconf, mon_iface,args):\n+\n     dhcp = Popen(['dnsmasq', '-C', dhcpconf], stdout=PIPE, stderr=DN)\n     Popen(['ifconfig', str(mon_iface), 'mtu', '1400'], stdout=DN, stderr=DN)\n     Popen(\n@@ -926,7 +942,7 @@ def run():\n     # Start AP\n     start_ap(ap_iface.get_name(), channel, essid, args)\n     dhcpconf = dhcp_conf(ap_iface.get_name())\n-    if not dhcp(dhcpconf, ap_iface.get_name()):\n+    if not dhcp(dhcpconf, ap_iface.get_name(),args):\n         print('[' + G + '+' + W +\n               '] Could not set IP address on %s!' % ap_iface.get_name()\n               )"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "8394bdb368724e018d1cb6eb0171fa5c417d4835",
+      "node_id": "MDY6Q29tbWl0Nzc0ODk2MTA6ODM5NGJkYjM2ODcyNGUwMThkMWNiNmViMDE3MWZhNWM0MTdkNDgzNQ==",
+      "commit": {
+        "author": {
+          "name": "root",
+          "email": "cristianoramon@yahoo.com.br",
+          "date": "2016-12-31T18:28:35Z"
+        },
+        "committer": {
+          "name": "root",
+          "email": "cristianoramon@yahoo.com.br",
+          "date": "2016-12-31T18:28:35Z"
+        },
+        "message": "Was added to show the signal strength of the app",
+        "tree": {
+          "sha": "7392434b1257dd5c6dce85bec7fbfcbf1a3f5faf",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/7392434b1257dd5c6dce85bec7fbfcbf1a3f5faf"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/8394bdb368724e018d1cb6eb0171fa5c417d4835",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/8394bdb368724e018d1cb6eb0171fa5c417d4835",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8394bdb368724e018d1cb6eb0171fa5c417d4835",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/8394bdb368724e018d1cb6eb0171fa5c417d4835/comments",
+      "author": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "662db91b2f4806d7cf2f71727b13ff66f1e7b115",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/662db91b2f4806d7cf2f71727b13ff66f1e7b115",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/662db91b2f4806d7cf2f71727b13ff66f1e7b115"
+        }
+      ]
+    },
+    {
+      "sha": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "node_id": "MDY6Q29tbWl0Nzc0ODk2MTA6OTdhODE0NWQ3ZGFkZjAzMTY2ZmZiODUyZjBmN2VlODQ4YTYyZTNmNA==",
+      "commit": {
+        "author": {
+          "name": "root",
+          "email": "cristianoramon@yahoo.com.br",
+          "date": "2016-12-31T18:31:12Z"
+        },
+        "committer": {
+          "name": "root",
+          "email": "cristianoramon@yahoo.com.br",
+          "date": "2016-12-31T18:31:12Z"
+        },
+        "message": "Was added to show the signal strength of the app2",
+        "tree": {
+          "sha": "4f21de862cb2ac5d27313e8e5ebe3fc7fb21ee82",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/4f21de862cb2ac5d27313e8e5ebe3fc7fb21ee82"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/97a8145d7dadf03166ffb852f0f7ee848a62e3f4/comments",
+      "author": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "8394bdb368724e018d1cb6eb0171fa5c417d4835",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/8394bdb368724e018d1cb6eb0171fa5c417d4835",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8394bdb368724e018d1cb6eb0171fa5c417d4835"
+        }
+      ]
+    },
+    {
+      "sha": "b0930080f65914620dfedd3a969e605f78cc2b5b",
+      "node_id": "MDY6Q29tbWl0Nzc0ODk2MTA6YjA5MzAwODBmNjU5MTQ2MjBkZmVkZDNhOTY5ZTYwNWY3OGNjMmI1Yg==",
+      "commit": {
+        "author": {
+          "name": "root",
+          "email": "cristianoramon@yahoo.com.br",
+          "date": "2016-12-31T18:28:35Z"
+        },
+        "committer": {
+          "name": "Ramon Tavares",
+          "email": "ramontavares@smilesaude.local",
+          "date": "2017-01-04T20:17:58Z"
+        },
+        "message": " Author:    root <cristianoramon@yahoo.com.br>\n Date:      Sat Dec 31 15:28:35 2016 -0300\n Committer: Ramon Tavares <ramontavares@smilesaude.local>\n    pick 1c6a2c5 Rebase\n    drop eb54e19 teste rebase\n\tmodified:   wifiphisher/pywifiphisher.py",
+        "tree": {
+          "sha": "4f21de862cb2ac5d27313e8e5ebe3fc7fb21ee82",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/4f21de862cb2ac5d27313e8e5ebe3fc7fb21ee82"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b0930080f65914620dfedd3a969e605f78cc2b5b",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b0930080f65914620dfedd3a969e605f78cc2b5b",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b0930080f65914620dfedd3a969e605f78cc2b5b",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b0930080f65914620dfedd3a969e605f78cc2b5b/comments",
+      "author": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": null,
+      "parents": [
+        {
+          "sha": "72bc14f2fea0fb8c62ffc09fa18fe96ecfa00833",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/72bc14f2fea0fb8c62ffc09fa18fe96ecfa00833",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/72bc14f2fea0fb8c62ffc09fa18fe96ecfa00833"
+        }
+      ]
+    },
+    {
+      "sha": "46071f30a9c586506e5ed68a4b73f6178d961af9",
+      "node_id": "MDY6Q29tbWl0Nzc0ODk2MTA6NDYwNzFmMzBhOWM1ODY1MDZlNWVkNjhhNGI3M2Y2MTc4ZDk2MWFmOQ==",
+      "commit": {
+        "author": {
+          "name": "Ramon Tavares",
+          "email": "ramontavares@smilesaude.local",
+          "date": "2017-01-04T19:48:22Z"
+        },
+        "committer": {
+          "name": "Ramon Tavares",
+          "email": "ramontavares@smilesaude.local",
+          "date": "2017-01-04T20:20:20Z"
+        },
+        "message": " Rebase",
+        "tree": {
+          "sha": "b8c55277947442ad83cde37c0b2308360ac27a76",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/b8c55277947442ad83cde37c0b2308360ac27a76"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/46071f30a9c586506e5ed68a4b73f6178d961af9",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/46071f30a9c586506e5ed68a4b73f6178d961af9",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/46071f30a9c586506e5ed68a4b73f6178d961af9",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/46071f30a9c586506e5ed68a4b73f6178d961af9/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "b0930080f65914620dfedd3a969e605f78cc2b5b",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b0930080f65914620dfedd3a969e605f78cc2b5b",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b0930080f65914620dfedd3a969e605f78cc2b5b"
+        }
+      ]
+    },
+    {
+      "sha": "0fa812500b5ca3b6cd04312f5c279331ce2f4116",
+      "node_id": "MDY6Q29tbWl0Nzc0ODk2MTA6MGZhODEyNTAwYjVjYTNiNmNkMDQzMTJmNWMyNzkzMzFjZTJmNDExNg==",
+      "commit": {
+        "author": {
+          "name": "Ramon Tavares",
+          "email": "ramontavares@smilesaude.local",
+          "date": "2017-01-04T20:56:46Z"
+        },
+        "committer": {
+          "name": "Ramon Tavares",
+          "email": "ramontavares@smilesaude.local",
+          "date": "2017-01-04T20:56:46Z"
+        },
+        "message": "Merge branch 'master' of https://github.com/cristianoramon/wifiphisher",
+        "tree": {
+          "sha": "871b0dc86d8fb271bfb5ef6e4ae413fe2204826a",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/871b0dc86d8fb271bfb5ef6e4ae413fe2204826a"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/0fa812500b5ca3b6cd04312f5c279331ce2f4116",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/0fa812500b5ca3b6cd04312f5c279331ce2f4116",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0fa812500b5ca3b6cd04312f5c279331ce2f4116",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/0fa812500b5ca3b6cd04312f5c279331ce2f4116/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "46071f30a9c586506e5ed68a4b73f6178d961af9",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/46071f30a9c586506e5ed68a4b73f6178d961af9",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/46071f30a9c586506e5ed68a4b73f6178d961af9"
+        },
+        {
+          "sha": "97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/97a8145d7dadf03166ffb852f0f7ee848a62e3f4",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/97a8145d7dadf03166ffb852f0f7ee848a62e3f4"
+        }
+      ]
+    },
+    {
+      "sha": "fe94b8ede9b7d0d319418d0ce2244d6913896e1a",
+      "node_id": "MDY6Q29tbWl0Nzc0ODk2MTA6ZmU5NGI4ZWRlOWI3ZDBkMzE5NDE4ZDBjZTIyNDRkNjkxMzg5NmUxYQ==",
+      "commit": {
+        "author": {
+          "name": "cristianoramon",
+          "email": "cristianoramon@yahoo.com.br",
+          "date": "2017-01-04T23:45:12Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2017-01-04T23:45:12Z"
+        },
+        "message": "Update pywifiphisher.py",
+        "tree": {
+          "sha": "6ea7eaf91e023912edf926138a551c32ad285969",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/6ea7eaf91e023912edf926138a551c32ad285969"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/fe94b8ede9b7d0d319418d0ce2244d6913896e1a",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/fe94b8ede9b7d0d319418d0ce2244d6913896e1a",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/fe94b8ede9b7d0d319418d0ce2244d6913896e1a",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/fe94b8ede9b7d0d319418d0ce2244d6913896e1a/comments",
+      "author": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "0fa812500b5ca3b6cd04312f5c279331ce2f4116",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/0fa812500b5ca3b6cd04312f5c279331ce2f4116",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/0fa812500b5ca3b6cd04312f5c279331ce2f4116"
+        }
+      ]
+    },
+    {
+      "sha": "701ed44fb1a848743981d11250d4af37ed8f802a",
+      "node_id": "MDY6Q29tbWl0Nzc0ODk2MTA6NzAxZWQ0NGZiMWE4NDg3NDM5ODFkMTEyNTBkNGFmMzdlZDhmODAyYQ==",
+      "commit": {
+        "author": {
+          "name": "root",
+          "email": "cristianoramon@yahoo.com.br",
+          "date": "2017-01-05T00:23:30Z"
+        },
+        "committer": {
+          "name": "root",
+          "email": "cristianoramon@yahoo.com.br",
+          "date": "2017-01-05T00:23:30Z"
+        },
+        "message": "Show signal strength (power) - adjustment",
+        "tree": {
+          "sha": "9fa07be8f747dfd603c79d20aa495379e7d4aa12",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/9fa07be8f747dfd603c79d20aa495379e7d4aa12"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/701ed44fb1a848743981d11250d4af37ed8f802a",
+        "comment_count": 1,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/701ed44fb1a848743981d11250d4af37ed8f802a",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/701ed44fb1a848743981d11250d4af37ed8f802a",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/701ed44fb1a848743981d11250d4af37ed8f802a/comments",
+      "author": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "fe94b8ede9b7d0d319418d0ce2244d6913896e1a",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/fe94b8ede9b7d0d319418d0ce2244d6913896e1a",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/fe94b8ede9b7d0d319418d0ce2244d6913896e1a"
+        }
+      ]
+    },
+    {
+      "sha": "4b4dad4906f87829db4b84eb1dcd43d261635ab7",
+      "node_id": "MDY6Q29tbWl0Nzc0ODk2MTA6NGI0ZGFkNDkwNmY4NzgyOWRiNGI4NGViMWRjZDQzZDI2MTYzNWFiNw==",
+      "commit": {
+        "author": {
+          "name": "cristianoramon",
+          "email": "cristianoramon@yahoo.com.br",
+          "date": "2017-01-05T01:34:57Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2017-01-05T01:34:57Z"
+        },
+        "message": "Merge branch 'master' into master",
+        "tree": {
+          "sha": "1604668c7526ebe1b76528ce9a029f977a90e8be",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/1604668c7526ebe1b76528ce9a029f977a90e8be"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/4b4dad4906f87829db4b84eb1dcd43d261635ab7",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/4b4dad4906f87829db4b84eb1dcd43d261635ab7",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/4b4dad4906f87829db4b84eb1dcd43d261635ab7",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/4b4dad4906f87829db4b84eb1dcd43d261635ab7/comments",
+      "author": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "701ed44fb1a848743981d11250d4af37ed8f802a",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/701ed44fb1a848743981d11250d4af37ed8f802a",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/701ed44fb1a848743981d11250d4af37ed8f802a"
+        },
+        {
+          "sha": "601fa0c1b49712ddc64f6fd6f9cd5fe47a95da50",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/601fa0c1b49712ddc64f6fd6f9cd5fe47a95da50",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/601fa0c1b49712ddc64f6fd6f9cd5fe47a95da50"
+        }
+      ]
+    },
+    {
+      "sha": "d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "node_id": "MDY6Q29tbWl0Nzc0ODk2MTA6ZDIyYTg2NDQyYWM3YmQ5MmNhZmVlMzdjY2I5YjNmNjU2ZDc5ZTAzZA==",
+      "commit": {
+        "author": {
+          "name": "cristianoramon",
+          "email": "cristianoramon@yahoo.com.br",
+          "date": "2017-01-05T11:16:21Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2017-01-05T11:16:21Z"
+        },
+        "message": "Adjustment",
+        "tree": {
+          "sha": "dad7e45e9455746d4a56418c539caf60040b72eb",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/dad7e45e9455746d4a56418c539caf60040b72eb"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/d22a86442ac7bd92cafee37ccb9b3f656d79e03d",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/d22a86442ac7bd92cafee37ccb9b3f656d79e03d/comments",
+      "author": {
+        "login": "cristianoramon",
+        "id": 19366686,
+        "node_id": "MDQ6VXNlcjE5MzY2Njg2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19366686?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/cristianoramon",
+        "html_url": "https://github.com/cristianoramon",
+        "followers_url": "https://api.github.com/users/cristianoramon/followers",
+        "following_url": "https://api.github.com/users/cristianoramon/following{/other_user}",
+        "gists_url": "https://api.github.com/users/cristianoramon/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/cristianoramon/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/cristianoramon/subscriptions",
+        "organizations_url": "https://api.github.com/users/cristianoramon/orgs",
+        "repos_url": "https://api.github.com/users/cristianoramon/repos",
+        "events_url": "https://api.github.com/users/cristianoramon/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/cristianoramon/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "4b4dad4906f87829db4b84eb1dcd43d261635ab7",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/4b4dad4906f87829db4b84eb1dcd43d261635ab7",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/4b4dad4906f87829db4b84eb1dcd43d261635ab7"
+        }
+      ]
+    }
+  ]
+}

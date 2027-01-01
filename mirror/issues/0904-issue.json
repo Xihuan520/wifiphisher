@@ -1,0 +1,132 @@
+{
+  "number": 904,
+  "is_pr": false,
+  "issue": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/904",
+    "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+    "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/904/labels{/name}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/904/comments",
+    "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/904/events",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/issues/904",
+    "id": 312309800,
+    "node_id": "MDU6SXNzdWUzMTIzMDk4MDA=",
+    "number": 904,
+    "title": "Skip AP selection phase if needed",
+    "user": {
+      "login": "sophron",
+      "id": 554314,
+      "node_id": "MDQ6VXNlcjU1NDMxNA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/sophron",
+      "html_url": "https://github.com/sophron",
+      "followers_url": "https://api.github.com/users/sophron/followers",
+      "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+      "organizations_url": "https://api.github.com/users/sophron/orgs",
+      "repos_url": "https://api.github.com/users/sophron/repos",
+      "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/sophron/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 132748448,
+        "node_id": "MDU6TGFiZWwxMzI3NDg0NDg=",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/enhancement/suggestion",
+        "name": "enhancement/suggestion",
+        "color": "84b6eb",
+        "default": false,
+        "description": null,
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2018-04-08T14:22:45Z",
+    "updated_at": "2018-04-08T14:22:49Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "MEMBER",
+    "issue_field_values": [],
+    "type": null,
+    "status": null,
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "Sometimes users want to run Wifiphisher without targeting a specific AP. At the same time, they don't want to use the \"--essid\" option because they don't want to spawn a rogue Access Point with an ESSID either. For example, a user may want to run only KARMA or Known Beacons attack.\r\n\r\nI think there should be an option in the AP selection phase, \"Proceed without targeting a specific AP\". When this happens our AP will be \"hidden\" and we will only perform KARMA by default and Known Beacons if the user has asked for it.",
+    "closed_by": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/904/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/904/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null
+  },
+  "comments": [],
+  "timeline": [
+    {
+      "id": 1562621364,
+      "node_id": "MDEyOkxhYmVsZWRFdmVudDE1NjI2MjEzNjQ=",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1562621364",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "labeled",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-04-08T14:22:49Z",
+      "label": {
+        "name": "enhancement/suggestion",
+        "color": "84b6eb"
+      },
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ]
+}

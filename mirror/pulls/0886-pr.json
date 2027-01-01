@@ -1,0 +1,1404 @@
+{
+  "number": 886,
+  "is_pr": true,
+  "issue": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/886",
+    "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+    "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/886/labels{/name}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/886/comments",
+    "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/886/events",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/886",
+    "id": 306231063,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0MTc1NzQ1Njc2",
+    "number": 886,
+    "title": "Update .travis.yml",
+    "user": {
+      "login": "sophron",
+      "id": 554314,
+      "node_id": "MDQ6VXNlcjU1NDMxNA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/sophron",
+      "html_url": "https://github.com/sophron",
+      "followers_url": "https://api.github.com/users/sophron/followers",
+      "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+      "organizations_url": "https://api.github.com/users/sophron/orgs",
+      "repos_url": "https://api.github.com/users/sophron/repos",
+      "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/sophron/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "closed",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2018-03-18T11:08:23Z",
+    "updated_at": "2018-03-18T12:37:50Z",
+    "closed_at": "2018-03-18T12:37:45Z",
+    "assignee": null,
+    "author_association": "MEMBER",
+    "issue_field_values": [],
+    "type": null,
+    "active_lock_reason": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/886",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/886",
+      "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/886.diff",
+      "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/886.patch",
+      "merged_at": null
+    },
+    "body": "",
+    "closed_by": {
+      "login": "sophron",
+      "id": 554314,
+      "node_id": "MDQ6VXNlcjU1NDMxNA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/sophron",
+      "html_url": "https://github.com/sophron",
+      "followers_url": "https://api.github.com/users/sophron/followers",
+      "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+      "organizations_url": "https://api.github.com/users/sophron/orgs",
+      "repos_url": "https://api.github.com/users/sophron/repos",
+      "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/sophron/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/886/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/886/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  "comments": [],
+  "timeline": [
+    {
+      "sha": "1fb15402a3002196eac2e4c7a220858fe176b787",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MWZiMTU0MDJhMzAwMjE5NmVhYzJlNGM3YTIyMDg1OGZlMTc2Yjc4Nw==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/1fb15402a3002196eac2e4c7a220858fe176b787",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1fb15402a3002196eac2e4c7a220858fe176b787",
+      "author": {
+        "name": "George Chatzisofroniou",
+        "email": "sophron@latthi.com",
+        "date": "2018-03-18T10:59:37Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2018-03-18T10:59:37Z"
+      },
+      "tree": {
+        "sha": "28e036a761ee1f23e66f173c637aa43bb658746a",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/28e036a761ee1f23e66f173c637aa43bb658746a"
+      },
+      "message": "Update .travis.yml",
+      "parents": [
+        {
+          "sha": "8c530b421be914b5204681cf82cb2ccbe8cece00",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/8c530b421be914b5204681cf82cb2ccbe8cece00",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8c530b421be914b5204681cf82cb2ccbe8cece00"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJarkaZCRBK7hj4Ov3rIwAAdHIIADbcmZXu11faMTCcetoPw999\nVrLdXZtTYD0GmRzyDOha51o+VRxy3U1QLVGRGWcJsB33rQnVLz2h7bGf1TcAIuZl\nh7DTpDB9JpJUrlk6Jpa6imDpP9FGLN+Lq7Xc7TbbH5urDwrVO0te0TxtMwDt35Af\n7VLUOqqVyO8j4tmFNlj09qKk3nY6P33/TagtDKP8NP/va/BAOK/89Krc+RopZ2en\nLya6/vUKICDonjXY+4klwrraTAU0U1BaKIKMe27+4Lv5eMna9ptQawZhBfWtfYKs\nGMb7fIC1MT3CiPSBlySp07srLW4L5fUMdq4GsbwaGp/MDnXQ/NGF6pa/nbPwZ6I=\n=bPRS\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 28e036a761ee1f23e66f173c637aa43bb658746a\nparent 8c530b421be914b5204681cf82cb2ccbe8cece00\nauthor George Chatzisofroniou <sophron@latthi.com> 1521370777 +0200\ncommitter GitHub <noreply@github.com> 1521370777 +0200\n\nUpdate .travis.yml",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "35fc01d399af0b05c09aa87c5095dd6b41b28de9",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MzVmYzAxZDM5OWFmMGIwNWMwOWFhODdjNTA5NWRkNmI0MWIyOGRlOQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/35fc01d399af0b05c09aa87c5095dd6b41b28de9",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/35fc01d399af0b05c09aa87c5095dd6b41b28de9",
+      "author": {
+        "name": "George Chatzisofroniou",
+        "email": "sophron@latthi.com",
+        "date": "2018-03-18T11:11:50Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2018-03-18T11:11:50Z"
+      },
+      "tree": {
+        "sha": "d6512274d802a48031681d6c67348b2fa2e0a7da",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/d6512274d802a48031681d6c67348b2fa2e0a7da"
+      },
+      "message": "Update .travis.yml",
+      "parents": [
+        {
+          "sha": "1fb15402a3002196eac2e4c7a220858fe176b787",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/1fb15402a3002196eac2e4c7a220858fe176b787",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1fb15402a3002196eac2e4c7a220858fe176b787"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJarkl2CRBK7hj4Ov3rIwAAdHIIAF3UeS39cdLCQsvSgOS5Jtaj\ncrH+bv2yzeOtQbZbTKgI9De7XEMjZUOyu8QzpV5c586E5+t1Obnm3MFXz+Xw4EFS\nQBIPOYyv1XP36k57fUvU1jFBB9oz9JCTxPAuqyNG3ouR3dO9zNBArgc3q7gbudfa\niBXmWriPwveDWCDGjDUpCo6fKIf7AD69SzFQ0+1vp0zq7MfBLr1mOhxK3VZ3xE2w\nHJ5h56MkrMEXRa0jNWH2CohYWbslU49eBf/uqog6WVmPX6Vl0CBF81VdSO6qv5A6\ngUXrSh5ju6XUgmnzQClY34rFB4gAaVRXJ9GnrmJeyRHgdLHHWFvI2T/0Lr9uWGU=\n=T3Dc\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree d6512274d802a48031681d6c67348b2fa2e0a7da\nparent 1fb15402a3002196eac2e4c7a220858fe176b787\nauthor George Chatzisofroniou <sophron@latthi.com> 1521371510 +0200\ncommitter GitHub <noreply@github.com> 1521371510 +0200\n\nUpdate .travis.yml",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "3944af470e7ddf3271751e163e2230a4d3f6b949",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6Mzk0NGFmNDcwZTdkZGYzMjcxNzUxZTE2M2UyMjMwYTRkM2Y2Yjk0OQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/3944af470e7ddf3271751e163e2230a4d3f6b949",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3944af470e7ddf3271751e163e2230a4d3f6b949",
+      "author": {
+        "name": "George Chatzisofroniou",
+        "email": "sophron@latthi.com",
+        "date": "2018-03-18T11:22:15Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2018-03-18T11:22:15Z"
+      },
+      "tree": {
+        "sha": "5c4f9cc870c6f762dcf2b0bcc7e613c42634c5ac",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/5c4f9cc870c6f762dcf2b0bcc7e613c42634c5ac"
+      },
+      "message": "Update .travis.yml",
+      "parents": [
+        {
+          "sha": "35fc01d399af0b05c09aa87c5095dd6b41b28de9",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/35fc01d399af0b05c09aa87c5095dd6b41b28de9",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/35fc01d399af0b05c09aa87c5095dd6b41b28de9"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJarkvnCRBK7hj4Ov3rIwAAdHIIAGdfjuFn/O44bLCsrbP//3+O\n1eiBQBwQz5FEhPZhyvEEFh+knPsfh4WF4mMoiogr5OST1Y2XczHSMBhGAtMR3dny\nxABPUbHuFrDrsMzexMCcyclfc4MY47BAxfW7mPUJhiG3jmB47w60aSAcOnJwyGms\nEOOlFtLgrRkij3vex8eAMVXnOD9jTrXBYv6Mdkgab3/4WpJ8jaWrjEwoUT7n5X8g\nc4XD1we/ga1jqHJ3zFL5JArNz9WYNcL+pVZdAmBigl0sVfNhtTt0GAo7H8pWEGeS\nb3kexPfzaKGH3Mq1zxsny71OiNdSr2bCzZr/sWgnpUwqllg1bBFFW1yfsK2rI9c=\n=jVdR\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 5c4f9cc870c6f762dcf2b0bcc7e613c42634c5ac\nparent 35fc01d399af0b05c09aa87c5095dd6b41b28de9\nauthor George Chatzisofroniou <sophron@latthi.com> 1521372135 +0200\ncommitter GitHub <noreply@github.com> 1521372135 +0200\n\nUpdate .travis.yml",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "addf9c6f61cffe60f1c3540c404cefe6b5dd52e7",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6YWRkZjljNmY2MWNmZmU2MGYxYzM1NDBjNDA0Y2VmZTZiNWRkNTJlNw==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/addf9c6f61cffe60f1c3540c404cefe6b5dd52e7",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/addf9c6f61cffe60f1c3540c404cefe6b5dd52e7",
+      "author": {
+        "name": "George Chatzisofroniou",
+        "email": "sophron@latthi.com",
+        "date": "2018-03-18T11:31:03Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2018-03-18T11:31:03Z"
+      },
+      "tree": {
+        "sha": "63e1e682f982f967e9d0032d86fd17295add8b09",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/63e1e682f982f967e9d0032d86fd17295add8b09"
+      },
+      "message": "Update .travis.yml",
+      "parents": [
+        {
+          "sha": "3944af470e7ddf3271751e163e2230a4d3f6b949",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/3944af470e7ddf3271751e163e2230a4d3f6b949",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3944af470e7ddf3271751e163e2230a4d3f6b949"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJark33CRBK7hj4Ov3rIwAAdHIIACvK2nTPk+LOZgMOsCo0dBqr\nfarcKUGR7fpC4z0Z9prgxtQAQvPUtWwxP07YiAXWZNLTjA8GEMeezVTBO+HLSNdb\n1PZIqn+nI6zZ080pEE249Z9yluvq2fRiZBIk/4x3aS1bMU9qAVOVDp46wmKSpB2u\nc8NeU7Iz1xNDQ9XrjO+Sx/cV3VPQ+04ZvrVRTP1v1BFD7GTk4nDtTRoacsBfUGcR\ni5/vNW2/pR7gvhh4dtOJYymP3WDweeO+O30aMqIQF7G7Q4YOfF6rMMHHg1iZXWxq\nl2aJC7XWSW5iMXh1kwfhW7XVhxeUYxY6HTmfX+pJRisEy9Ejg2R5KmKGL1Gyz1M=\n=b8wd\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 63e1e682f982f967e9d0032d86fd17295add8b09\nparent 3944af470e7ddf3271751e163e2230a4d3f6b949\nauthor George Chatzisofroniou <sophron@latthi.com> 1521372663 +0200\ncommitter GitHub <noreply@github.com> 1521372663 +0200\n\nUpdate .travis.yml",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "184da41d5a1b4cd24ea010229bce8c7c7376e400",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MTg0ZGE0MWQ1YTFiNGNkMjRlYTAxMDIyOWJjZThjN2M3Mzc2ZTQwMA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/184da41d5a1b4cd24ea010229bce8c7c7376e400",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/184da41d5a1b4cd24ea010229bce8c7c7376e400",
+      "author": {
+        "name": "George Chatzisofroniou",
+        "email": "sophron@latthi.com",
+        "date": "2018-03-18T11:44:26Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2018-03-18T11:44:26Z"
+      },
+      "tree": {
+        "sha": "19099410f3baa0994af8bf5d950c44cddd144f69",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/19099410f3baa0994af8bf5d950c44cddd144f69"
+      },
+      "message": "Update .travis.yml",
+      "parents": [
+        {
+          "sha": "addf9c6f61cffe60f1c3540c404cefe6b5dd52e7",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/addf9c6f61cffe60f1c3540c404cefe6b5dd52e7",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/addf9c6f61cffe60f1c3540c404cefe6b5dd52e7"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJarlEaCRBK7hj4Ov3rIwAAdHIIAG0VeBPvRTHmg8+2d3qhamjX\nMW7kaeNJuUZ5xGe5YL7ti1Uq5zwJTfXqUVtoUGlcv6eJIeylT3OZneTLyxskLEg9\no8KWGkGKrUKxN1tNhszmDPTOebXmP6lWoyLdRrd2VFHYiwysotuaAP3aLtDhWepx\n0iMXdO5aFBGTLH+qWrcaJhxTjVbjXTA5P9QOnnPXvX32cBBAnz0PsnCl0bRP0vTp\nojMxoH/sI3/hJU7F/cySn6Nw8yIUI3Zr/mXUDtCK1r1+SRtZmGIrcjTdPJh06ymX\nSrBji0kYi5vWGpNR0qMOmnK5kI5mWO/0/aNnFGYgcdrbyNHQGYqNv1IQ3JshvKo=\n=Hhvx\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 19099410f3baa0994af8bf5d950c44cddd144f69\nparent addf9c6f61cffe60f1c3540c404cefe6b5dd52e7\nauthor George Chatzisofroniou <sophron@latthi.com> 1521373466 +0200\ncommitter GitHub <noreply@github.com> 1521373466 +0200\n\nUpdate .travis.yml",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "d9ce3be1383e09248e7aac776156b711bf5912f2",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZDljZTNiZTEzODNlMDkyNDhlN2FhYzc3NjE1NmI3MTFiZjU5MTJmMg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/d9ce3be1383e09248e7aac776156b711bf5912f2",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/d9ce3be1383e09248e7aac776156b711bf5912f2",
+      "author": {
+        "name": "George Chatzisofroniou",
+        "email": "sophron@latthi.com",
+        "date": "2018-03-18T11:48:15Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2018-03-18T11:48:15Z"
+      },
+      "tree": {
+        "sha": "3d374ceee6bb4a21fbb877018299d245e6910838",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/3d374ceee6bb4a21fbb877018299d245e6910838"
+      },
+      "message": "Update .travis.yml",
+      "parents": [
+        {
+          "sha": "184da41d5a1b4cd24ea010229bce8c7c7376e400",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/184da41d5a1b4cd24ea010229bce8c7c7376e400",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/184da41d5a1b4cd24ea010229bce8c7c7376e400"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJarlH/CRBK7hj4Ov3rIwAAdHIIAAaN2RfdVwS9aQCqISI+/DUr\n6qVVRov4Qk5nG4exJzBOPAHBFP18/lqED6T9joFcGTo+SpiRfngWeSqDayxBfq51\npHbvIT+9oelHloCASfgo1C1FoAVKQAzyUjG8QuntpPYkA7GKc5qJ2ZKXM2SQt2DH\nWAS63m0KpjwM23nOBO6rkx72ecPir4u/RDbqlyR06mNAXaUQr6iZ8sZOIOT3BtPb\nOhpFtKBudEy+i/VcHTyApxS/sfdg6VGD1lksjE6GHnJO9fautXXJy6ZXZNqqz1j1\nKZetGrobC54parfx+XzaY6jkqzXv1A1X+bS/4NG4lsL7GgwkaBDTwJ4vE302+74=\n=r4p/\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 3d374ceee6bb4a21fbb877018299d245e6910838\nparent 184da41d5a1b4cd24ea010229bce8c7c7376e400\nauthor George Chatzisofroniou <sophron@latthi.com> 1521373695 +0200\ncommitter GitHub <noreply@github.com> 1521373695 +0200\n\nUpdate .travis.yml",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "6bf8d068d173c8b8ca7e693b68b9840a703af9f5",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NmJmOGQwNjhkMTczYzhiOGNhN2U2OTNiNjhiOTg0MGE3MDNhZjlmNQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/6bf8d068d173c8b8ca7e693b68b9840a703af9f5",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/6bf8d068d173c8b8ca7e693b68b9840a703af9f5",
+      "author": {
+        "name": "George Chatzisofroniou",
+        "email": "sophron@latthi.com",
+        "date": "2018-03-18T12:01:15Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2018-03-18T12:01:15Z"
+      },
+      "tree": {
+        "sha": "e258c51bf92a02e45fb8c166bc20cb92bbea14f9",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/e258c51bf92a02e45fb8c166bc20cb92bbea14f9"
+      },
+      "message": "Update setup.py",
+      "parents": [
+        {
+          "sha": "d9ce3be1383e09248e7aac776156b711bf5912f2",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/d9ce3be1383e09248e7aac776156b711bf5912f2",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/d9ce3be1383e09248e7aac776156b711bf5912f2"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJarlULCRBK7hj4Ov3rIwAAdHIIAIlB5OLpuUdN1DpHgehyq1bY\nPqWzpflIhSCzCJDMItFdTDB644o8vaLXmTA8SsY7mn4x42Dsji4y2wDmd4vJ0ZNZ\n/inyondW18BLJITP2mbLVPzKrYx6i3ds+O9T1E8WR638J2cFi6OtSS1d2RWnoDXC\nD6GP5JyyCQBGHBbkPOPOw2tWBXXWOoWqs/MUnOO//vfGwBYvk+KbJfeO0pGqVNH8\ng0cIxBmpQmwifi8+JHSZuDdOWC9Jfog8pOZQXVsn2YWp47Ysa9H2w8YDDFylNCZk\neCoVOSLv1CDCbQRpFIwYHSfcBxUhWI28I+MMThtURftNdwl4J5XRaPwFmMXipPM=\n=LQeQ\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree e258c51bf92a02e45fb8c166bc20cb92bbea14f9\nparent d9ce3be1383e09248e7aac776156b711bf5912f2\nauthor George Chatzisofroniou <sophron@latthi.com> 1521374475 +0200\ncommitter GitHub <noreply@github.com> 1521374475 +0200\n\nUpdate setup.py",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "id": 1527214606,
+      "node_id": "MDExOkNsb3NlZEV2ZW50MTUyNzIxNDYwNg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1527214606",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-03-18T12:37:45Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    },
+    {
+      "id": 1527214641,
+      "node_id": "MDE5OkhlYWRSZWZEZWxldGVkRXZlbnQxNTI3MjE0NjQx",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1527214641",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "head_ref_deleted",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-03-18T12:37:50Z",
+      "performed_via_github_app": null
+    }
+  ],
+  "pull": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/886",
+    "id": 175745676,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0MTc1NzQ1Njc2",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/886",
+    "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/886.diff",
+    "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/886.patch",
+    "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/886",
+    "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/886/commits",
+    "review_comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/886/comments",
+    "review_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/886/comments",
+    "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/6bf8d068d173c8b8ca7e693b68b9840a703af9f5",
+    "number": 886,
+    "state": "closed",
+    "locked": false,
+    "title": "Update .travis.yml",
+    "user": {
+      "login": "sophron",
+      "id": 554314,
+      "node_id": "MDQ6VXNlcjU1NDMxNA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/sophron",
+      "html_url": "https://github.com/sophron",
+      "followers_url": "https://api.github.com/users/sophron/followers",
+      "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+      "organizations_url": "https://api.github.com/users/sophron/orgs",
+      "repos_url": "https://api.github.com/users/sophron/repos",
+      "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/sophron/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "",
+    "labels": [],
+    "milestone": null,
+    "active_lock_reason": null,
+    "created_at": "2018-03-18T11:08:23Z",
+    "updated_at": "2018-03-18T12:37:50Z",
+    "closed_at": "2018-03-18T12:37:45Z",
+    "merged_at": null,
+    "merge_commit_sha": "d587dc3f6529064e7d26b6d58049cc060c047eff",
+    "assignee": null,
+    "assignees": [],
+    "requested_reviewers": [],
+    "requested_teams": [],
+    "head": {
+      "label": "wifiphisher:fix_travis_python_version",
+      "ref": "fix_travis_python_version",
+      "repo": {
+        "id": 24499174,
+        "node_id": "MDEwOlJlcG9zaXRvcnkyNDQ5OTE3NA==",
+        "name": "wifiphisher",
+        "full_name": "wifiphisher/wifiphisher",
+        "owner": {
+          "login": "wifiphisher",
+          "id": 25661467,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wifiphisher",
+          "html_url": "https://github.com/wifiphisher",
+          "followers_url": "https://api.github.com/users/wifiphisher/followers",
+          "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+          "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+          "repos_url": "https://api.github.com/users/wifiphisher/repos",
+          "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "description": "The Rogue Access Point Framework",
+        "homepage": "https://wifiphisher.org",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [
+          "access-point",
+          "attack",
+          "malware",
+          "phishing",
+          "python",
+          "redteaming",
+          "rogue",
+          "security",
+          "wifi",
+          "wifiphisher"
+        ],
+        "forks_count": 2762,
+        "forks": 2762,
+        "stargazers_count": 15155,
+        "watchers_count": 15155,
+        "watchers": 15155,
+        "open_issues_count": 355,
+        "open_issues": 355,
+        "size": 12891,
+        "default_branch": "master",
+        "has_issues": true,
+        "has_projects": false,
+        "has_wiki": false,
+        "has_pages": true,
+        "has_downloads": false,
+        "has_discussions": true,
+        "has_pull_requests": true,
+        "pushed_at": "2026-12-18T01:50:03Z",
+        "created_at": "2014-09-26T12:47:28Z",
+        "updated_at": "2026-12-31T16:02:30Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "spdx_id": "GPL-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+        "html_url": "https://github.com/wifiphisher/wifiphisher",
+        "archive_url": "https://api.github.com/repos/wifiphisher/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/wifiphisher/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/wifiphisher/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/wifiphisher/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/wifiphisher/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/wifiphisher/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/wifiphisher/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/wifiphisher/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/wifiphisher/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/wifiphisher/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wifiphisher/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/wifiphisher/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:wifiphisher/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/wifiphisher/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/wifiphisher/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/hooks",
+        "svn_url": "https://github.com/wifiphisher/wifiphisher"
+      },
+      "sha": "6bf8d068d173c8b8ca7e693b68b9840a703af9f5",
+      "user": {
+        "login": "wifiphisher",
+        "id": 25661467,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/wifiphisher",
+        "html_url": "https://github.com/wifiphisher",
+        "followers_url": "https://api.github.com/users/wifiphisher/followers",
+        "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+        "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+        "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+        "repos_url": "https://api.github.com/users/wifiphisher/repos",
+        "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "base": {
+      "label": "wifiphisher:master",
+      "ref": "master",
+      "repo": {
+        "id": 24499174,
+        "node_id": "MDEwOlJlcG9zaXRvcnkyNDQ5OTE3NA==",
+        "name": "wifiphisher",
+        "full_name": "wifiphisher/wifiphisher",
+        "owner": {
+          "login": "wifiphisher",
+          "id": 25661467,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wifiphisher",
+          "html_url": "https://github.com/wifiphisher",
+          "followers_url": "https://api.github.com/users/wifiphisher/followers",
+          "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+          "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+          "repos_url": "https://api.github.com/users/wifiphisher/repos",
+          "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "description": "The Rogue Access Point Framework",
+        "homepage": "https://wifiphisher.org",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [
+          "access-point",
+          "attack",
+          "malware",
+          "phishing",
+          "python",
+          "redteaming",
+          "rogue",
+          "security",
+          "wifi",
+          "wifiphisher"
+        ],
+        "forks_count": 2762,
+        "forks": 2762,
+        "stargazers_count": 15155,
+        "watchers_count": 15155,
+        "watchers": 15155,
+        "open_issues_count": 355,
+        "open_issues": 355,
+        "size": 12891,
+        "default_branch": "master",
+        "has_issues": true,
+        "has_projects": false,
+        "has_wiki": false,
+        "has_pages": true,
+        "has_downloads": false,
+        "has_discussions": true,
+        "has_pull_requests": true,
+        "pushed_at": "2026-12-18T01:50:03Z",
+        "created_at": "2014-09-26T12:47:28Z",
+        "updated_at": "2026-12-31T16:02:30Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "spdx_id": "GPL-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+        "html_url": "https://github.com/wifiphisher/wifiphisher",
+        "archive_url": "https://api.github.com/repos/wifiphisher/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/wifiphisher/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/wifiphisher/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/wifiphisher/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/wifiphisher/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/wifiphisher/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/wifiphisher/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/wifiphisher/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/wifiphisher/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/wifiphisher/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wifiphisher/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/wifiphisher/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:wifiphisher/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/wifiphisher/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/wifiphisher/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/hooks",
+        "svn_url": "https://github.com/wifiphisher/wifiphisher"
+      },
+      "sha": "fbc2148532e6af3c19e5c5f4ed2da3eba310ea47",
+      "user": {
+        "login": "wifiphisher",
+        "id": 25661467,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/wifiphisher",
+        "html_url": "https://github.com/wifiphisher",
+        "followers_url": "https://api.github.com/users/wifiphisher/followers",
+        "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+        "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+        "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+        "repos_url": "https://api.github.com/users/wifiphisher/repos",
+        "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "_links": {
+      "comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/886/comments"
+      },
+      "commits": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/886/commits"
+      },
+      "statuses": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/6bf8d068d173c8b8ca7e693b68b9840a703af9f5"
+      },
+      "html": {
+        "href": "https://github.com/wifiphisher/wifiphisher/pull/886"
+      },
+      "issue": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/886"
+      },
+      "review_comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/886/comments"
+      },
+      "review_comment": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/886"
+      }
+    },
+    "author_association": "MEMBER",
+    "auto_merge": null,
+    "draft": false,
+    "merged": false,
+    "mergeable": false,
+    "rebaseable": false,
+    "mergeable_state": "dirty",
+    "merged_by": null,
+    "comments": 0,
+    "review_comments": 0,
+    "maintainer_can_modify": false,
+    "commits": 7,
+    "additions": 3,
+    "deletions": 2,
+    "changed_files": 2
+  },
+  "reviews": [],
+  "review_comments": [],
+  "files": [
+    {
+      "sha": "5f424b3bffbd82d463faf438b0393276d8ad52ac",
+      "filename": ".travis.yml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/6bf8d068d173c8b8ca7e693b68b9840a703af9f5/.travis.yml",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/6bf8d068d173c8b8ca7e693b68b9840a703af9f5/.travis.yml",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/.travis.yml?ref=6bf8d068d173c8b8ca7e693b68b9840a703af9f5",
+      "patch": "@@ -9,7 +9,8 @@ python:\n   - \"2.7\"\n \n install:\n-  - pip install pylint tox tornado scapy\n+  - pip install pylint tox scapy\n+  - pip install tornado==4.5.3\n   - python setup.py install\n \n # We need system's site_packages for python-dbus."
+    },
+    {
+      "sha": "ab4b9066c10c8823216c00d58283ba43bd301386",
+      "filename": "setup.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/6bf8d068d173c8b8ca7e693b68b9840a703af9f5/setup.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/6bf8d068d173c8b8ca7e693b68b9840a703af9f5/setup.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/setup.py?ref=6bf8d068d173c8b8ca7e693b68b9840a703af9f5",
+      "patch": "@@ -116,7 +116,7 @@ def get_hostapd():\n                \"Intended Audience :: System Administrators\",\n                \"Intended Audience :: Information Technology\"]\n ENTRY_POINTS = {\"console_scripts\": [\"wifiphisher = wifiphisher.pywifiphisher:run\"]}\n-INSTALL_REQUIRES = [\"PyRIC\", \"tornado\", \"dbus-python\",\n+INSTALL_REQUIRES = [\"PyRIC\", \"tornado==4.5.3\", \"dbus-python\",\n                     \"pbkdf2\", \"roguehostapd\", \"scapy\"]\n CMDCLASS = {\"clean\": CleanCommand,}\n "
+    }
+  ],
+  "commits": [
+    {
+      "sha": "1fb15402a3002196eac2e4c7a220858fe176b787",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MWZiMTU0MDJhMzAwMjE5NmVhYzJlNGM3YTIyMDg1OGZlMTc2Yjc4Nw==",
+      "commit": {
+        "author": {
+          "name": "George Chatzisofroniou",
+          "email": "sophron@latthi.com",
+          "date": "2018-03-18T10:59:37Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2018-03-18T10:59:37Z"
+        },
+        "message": "Update .travis.yml",
+        "tree": {
+          "sha": "28e036a761ee1f23e66f173c637aa43bb658746a",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/28e036a761ee1f23e66f173c637aa43bb658746a"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/1fb15402a3002196eac2e4c7a220858fe176b787",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJarkaZCRBK7hj4Ov3rIwAAdHIIADbcmZXu11faMTCcetoPw999\nVrLdXZtTYD0GmRzyDOha51o+VRxy3U1QLVGRGWcJsB33rQnVLz2h7bGf1TcAIuZl\nh7DTpDB9JpJUrlk6Jpa6imDpP9FGLN+Lq7Xc7TbbH5urDwrVO0te0TxtMwDt35Af\n7VLUOqqVyO8j4tmFNlj09qKk3nY6P33/TagtDKP8NP/va/BAOK/89Krc+RopZ2en\nLya6/vUKICDonjXY+4klwrraTAU0U1BaKIKMe27+4Lv5eMna9ptQawZhBfWtfYKs\nGMb7fIC1MT3CiPSBlySp07srLW4L5fUMdq4GsbwaGp/MDnXQ/NGF6pa/nbPwZ6I=\n=bPRS\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 28e036a761ee1f23e66f173c637aa43bb658746a\nparent 8c530b421be914b5204681cf82cb2ccbe8cece00\nauthor George Chatzisofroniou <sophron@latthi.com> 1521370777 +0200\ncommitter GitHub <noreply@github.com> 1521370777 +0200\n\nUpdate .travis.yml",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/1fb15402a3002196eac2e4c7a220858fe176b787",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1fb15402a3002196eac2e4c7a220858fe176b787",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/1fb15402a3002196eac2e4c7a220858fe176b787/comments",
+      "author": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "8c530b421be914b5204681cf82cb2ccbe8cece00",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/8c530b421be914b5204681cf82cb2ccbe8cece00",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8c530b421be914b5204681cf82cb2ccbe8cece00"
+        }
+      ]
+    },
+    {
+      "sha": "35fc01d399af0b05c09aa87c5095dd6b41b28de9",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MzVmYzAxZDM5OWFmMGIwNWMwOWFhODdjNTA5NWRkNmI0MWIyOGRlOQ==",
+      "commit": {
+        "author": {
+          "name": "George Chatzisofroniou",
+          "email": "sophron@latthi.com",
+          "date": "2018-03-18T11:11:50Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2018-03-18T11:11:50Z"
+        },
+        "message": "Update .travis.yml",
+        "tree": {
+          "sha": "d6512274d802a48031681d6c67348b2fa2e0a7da",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/d6512274d802a48031681d6c67348b2fa2e0a7da"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/35fc01d399af0b05c09aa87c5095dd6b41b28de9",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJarkl2CRBK7hj4Ov3rIwAAdHIIAF3UeS39cdLCQsvSgOS5Jtaj\ncrH+bv2yzeOtQbZbTKgI9De7XEMjZUOyu8QzpV5c586E5+t1Obnm3MFXz+Xw4EFS\nQBIPOYyv1XP36k57fUvU1jFBB9oz9JCTxPAuqyNG3ouR3dO9zNBArgc3q7gbudfa\niBXmWriPwveDWCDGjDUpCo6fKIf7AD69SzFQ0+1vp0zq7MfBLr1mOhxK3VZ3xE2w\nHJ5h56MkrMEXRa0jNWH2CohYWbslU49eBf/uqog6WVmPX6Vl0CBF81VdSO6qv5A6\ngUXrSh5ju6XUgmnzQClY34rFB4gAaVRXJ9GnrmJeyRHgdLHHWFvI2T/0Lr9uWGU=\n=T3Dc\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree d6512274d802a48031681d6c67348b2fa2e0a7da\nparent 1fb15402a3002196eac2e4c7a220858fe176b787\nauthor George Chatzisofroniou <sophron@latthi.com> 1521371510 +0200\ncommitter GitHub <noreply@github.com> 1521371510 +0200\n\nUpdate .travis.yml",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/35fc01d399af0b05c09aa87c5095dd6b41b28de9",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/35fc01d399af0b05c09aa87c5095dd6b41b28de9",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/35fc01d399af0b05c09aa87c5095dd6b41b28de9/comments",
+      "author": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "1fb15402a3002196eac2e4c7a220858fe176b787",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/1fb15402a3002196eac2e4c7a220858fe176b787",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1fb15402a3002196eac2e4c7a220858fe176b787"
+        }
+      ]
+    },
+    {
+      "sha": "3944af470e7ddf3271751e163e2230a4d3f6b949",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6Mzk0NGFmNDcwZTdkZGYzMjcxNzUxZTE2M2UyMjMwYTRkM2Y2Yjk0OQ==",
+      "commit": {
+        "author": {
+          "name": "George Chatzisofroniou",
+          "email": "sophron@latthi.com",
+          "date": "2018-03-18T11:22:15Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2018-03-18T11:22:15Z"
+        },
+        "message": "Update .travis.yml",
+        "tree": {
+          "sha": "5c4f9cc870c6f762dcf2b0bcc7e613c42634c5ac",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/5c4f9cc870c6f762dcf2b0bcc7e613c42634c5ac"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/3944af470e7ddf3271751e163e2230a4d3f6b949",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJarkvnCRBK7hj4Ov3rIwAAdHIIAGdfjuFn/O44bLCsrbP//3+O\n1eiBQBwQz5FEhPZhyvEEFh+knPsfh4WF4mMoiogr5OST1Y2XczHSMBhGAtMR3dny\nxABPUbHuFrDrsMzexMCcyclfc4MY47BAxfW7mPUJhiG3jmB47w60aSAcOnJwyGms\nEOOlFtLgrRkij3vex8eAMVXnOD9jTrXBYv6Mdkgab3/4WpJ8jaWrjEwoUT7n5X8g\nc4XD1we/ga1jqHJ3zFL5JArNz9WYNcL+pVZdAmBigl0sVfNhtTt0GAo7H8pWEGeS\nb3kexPfzaKGH3Mq1zxsny71OiNdSr2bCzZr/sWgnpUwqllg1bBFFW1yfsK2rI9c=\n=jVdR\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 5c4f9cc870c6f762dcf2b0bcc7e613c42634c5ac\nparent 35fc01d399af0b05c09aa87c5095dd6b41b28de9\nauthor George Chatzisofroniou <sophron@latthi.com> 1521372135 +0200\ncommitter GitHub <noreply@github.com> 1521372135 +0200\n\nUpdate .travis.yml",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3944af470e7ddf3271751e163e2230a4d3f6b949",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3944af470e7ddf3271751e163e2230a4d3f6b949",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3944af470e7ddf3271751e163e2230a4d3f6b949/comments",
+      "author": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "35fc01d399af0b05c09aa87c5095dd6b41b28de9",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/35fc01d399af0b05c09aa87c5095dd6b41b28de9",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/35fc01d399af0b05c09aa87c5095dd6b41b28de9"
+        }
+      ]
+    },
+    {
+      "sha": "addf9c6f61cffe60f1c3540c404cefe6b5dd52e7",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6YWRkZjljNmY2MWNmZmU2MGYxYzM1NDBjNDA0Y2VmZTZiNWRkNTJlNw==",
+      "commit": {
+        "author": {
+          "name": "George Chatzisofroniou",
+          "email": "sophron@latthi.com",
+          "date": "2018-03-18T11:31:03Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2018-03-18T11:31:03Z"
+        },
+        "message": "Update .travis.yml",
+        "tree": {
+          "sha": "63e1e682f982f967e9d0032d86fd17295add8b09",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/63e1e682f982f967e9d0032d86fd17295add8b09"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/addf9c6f61cffe60f1c3540c404cefe6b5dd52e7",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJark33CRBK7hj4Ov3rIwAAdHIIACvK2nTPk+LOZgMOsCo0dBqr\nfarcKUGR7fpC4z0Z9prgxtQAQvPUtWwxP07YiAXWZNLTjA8GEMeezVTBO+HLSNdb\n1PZIqn+nI6zZ080pEE249Z9yluvq2fRiZBIk/4x3aS1bMU9qAVOVDp46wmKSpB2u\nc8NeU7Iz1xNDQ9XrjO+Sx/cV3VPQ+04ZvrVRTP1v1BFD7GTk4nDtTRoacsBfUGcR\ni5/vNW2/pR7gvhh4dtOJYymP3WDweeO+O30aMqIQF7G7Q4YOfF6rMMHHg1iZXWxq\nl2aJC7XWSW5iMXh1kwfhW7XVhxeUYxY6HTmfX+pJRisEy9Ejg2R5KmKGL1Gyz1M=\n=b8wd\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 63e1e682f982f967e9d0032d86fd17295add8b09\nparent 3944af470e7ddf3271751e163e2230a4d3f6b949\nauthor George Chatzisofroniou <sophron@latthi.com> 1521372663 +0200\ncommitter GitHub <noreply@github.com> 1521372663 +0200\n\nUpdate .travis.yml",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/addf9c6f61cffe60f1c3540c404cefe6b5dd52e7",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/addf9c6f61cffe60f1c3540c404cefe6b5dd52e7",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/addf9c6f61cffe60f1c3540c404cefe6b5dd52e7/comments",
+      "author": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "3944af470e7ddf3271751e163e2230a4d3f6b949",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3944af470e7ddf3271751e163e2230a4d3f6b949",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3944af470e7ddf3271751e163e2230a4d3f6b949"
+        }
+      ]
+    },
+    {
+      "sha": "184da41d5a1b4cd24ea010229bce8c7c7376e400",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MTg0ZGE0MWQ1YTFiNGNkMjRlYTAxMDIyOWJjZThjN2M3Mzc2ZTQwMA==",
+      "commit": {
+        "author": {
+          "name": "George Chatzisofroniou",
+          "email": "sophron@latthi.com",
+          "date": "2018-03-18T11:44:26Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2018-03-18T11:44:26Z"
+        },
+        "message": "Update .travis.yml",
+        "tree": {
+          "sha": "19099410f3baa0994af8bf5d950c44cddd144f69",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/19099410f3baa0994af8bf5d950c44cddd144f69"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/184da41d5a1b4cd24ea010229bce8c7c7376e400",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJarlEaCRBK7hj4Ov3rIwAAdHIIAG0VeBPvRTHmg8+2d3qhamjX\nMW7kaeNJuUZ5xGe5YL7ti1Uq5zwJTfXqUVtoUGlcv6eJIeylT3OZneTLyxskLEg9\no8KWGkGKrUKxN1tNhszmDPTOebXmP6lWoyLdRrd2VFHYiwysotuaAP3aLtDhWepx\n0iMXdO5aFBGTLH+qWrcaJhxTjVbjXTA5P9QOnnPXvX32cBBAnz0PsnCl0bRP0vTp\nojMxoH/sI3/hJU7F/cySn6Nw8yIUI3Zr/mXUDtCK1r1+SRtZmGIrcjTdPJh06ymX\nSrBji0kYi5vWGpNR0qMOmnK5kI5mWO/0/aNnFGYgcdrbyNHQGYqNv1IQ3JshvKo=\n=Hhvx\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 19099410f3baa0994af8bf5d950c44cddd144f69\nparent addf9c6f61cffe60f1c3540c404cefe6b5dd52e7\nauthor George Chatzisofroniou <sophron@latthi.com> 1521373466 +0200\ncommitter GitHub <noreply@github.com> 1521373466 +0200\n\nUpdate .travis.yml",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/184da41d5a1b4cd24ea010229bce8c7c7376e400",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/184da41d5a1b4cd24ea010229bce8c7c7376e400",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/184da41d5a1b4cd24ea010229bce8c7c7376e400/comments",
+      "author": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "addf9c6f61cffe60f1c3540c404cefe6b5dd52e7",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/addf9c6f61cffe60f1c3540c404cefe6b5dd52e7",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/addf9c6f61cffe60f1c3540c404cefe6b5dd52e7"
+        }
+      ]
+    },
+    {
+      "sha": "d9ce3be1383e09248e7aac776156b711bf5912f2",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ZDljZTNiZTEzODNlMDkyNDhlN2FhYzc3NjE1NmI3MTFiZjU5MTJmMg==",
+      "commit": {
+        "author": {
+          "name": "George Chatzisofroniou",
+          "email": "sophron@latthi.com",
+          "date": "2018-03-18T11:48:15Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2018-03-18T11:48:15Z"
+        },
+        "message": "Update .travis.yml",
+        "tree": {
+          "sha": "3d374ceee6bb4a21fbb877018299d245e6910838",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/3d374ceee6bb4a21fbb877018299d245e6910838"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/d9ce3be1383e09248e7aac776156b711bf5912f2",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJarlH/CRBK7hj4Ov3rIwAAdHIIAAaN2RfdVwS9aQCqISI+/DUr\n6qVVRov4Qk5nG4exJzBOPAHBFP18/lqED6T9joFcGTo+SpiRfngWeSqDayxBfq51\npHbvIT+9oelHloCASfgo1C1FoAVKQAzyUjG8QuntpPYkA7GKc5qJ2ZKXM2SQt2DH\nWAS63m0KpjwM23nOBO6rkx72ecPir4u/RDbqlyR06mNAXaUQr6iZ8sZOIOT3BtPb\nOhpFtKBudEy+i/VcHTyApxS/sfdg6VGD1lksjE6GHnJO9fautXXJy6ZXZNqqz1j1\nKZetGrobC54parfx+XzaY6jkqzXv1A1X+bS/4NG4lsL7GgwkaBDTwJ4vE302+74=\n=r4p/\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 3d374ceee6bb4a21fbb877018299d245e6910838\nparent 184da41d5a1b4cd24ea010229bce8c7c7376e400\nauthor George Chatzisofroniou <sophron@latthi.com> 1521373695 +0200\ncommitter GitHub <noreply@github.com> 1521373695 +0200\n\nUpdate .travis.yml",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/d9ce3be1383e09248e7aac776156b711bf5912f2",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/d9ce3be1383e09248e7aac776156b711bf5912f2",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/d9ce3be1383e09248e7aac776156b711bf5912f2/comments",
+      "author": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "184da41d5a1b4cd24ea010229bce8c7c7376e400",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/184da41d5a1b4cd24ea010229bce8c7c7376e400",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/184da41d5a1b4cd24ea010229bce8c7c7376e400"
+        }
+      ]
+    },
+    {
+      "sha": "6bf8d068d173c8b8ca7e693b68b9840a703af9f5",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NmJmOGQwNjhkMTczYzhiOGNhN2U2OTNiNjhiOTg0MGE3MDNhZjlmNQ==",
+      "commit": {
+        "author": {
+          "name": "George Chatzisofroniou",
+          "email": "sophron@latthi.com",
+          "date": "2018-03-18T12:01:15Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2018-03-18T12:01:15Z"
+        },
+        "message": "Update setup.py",
+        "tree": {
+          "sha": "e258c51bf92a02e45fb8c166bc20cb92bbea14f9",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/e258c51bf92a02e45fb8c166bc20cb92bbea14f9"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/6bf8d068d173c8b8ca7e693b68b9840a703af9f5",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJarlULCRBK7hj4Ov3rIwAAdHIIAIlB5OLpuUdN1DpHgehyq1bY\nPqWzpflIhSCzCJDMItFdTDB644o8vaLXmTA8SsY7mn4x42Dsji4y2wDmd4vJ0ZNZ\n/inyondW18BLJITP2mbLVPzKrYx6i3ds+O9T1E8WR638J2cFi6OtSS1d2RWnoDXC\nD6GP5JyyCQBGHBbkPOPOw2tWBXXWOoWqs/MUnOO//vfGwBYvk+KbJfeO0pGqVNH8\ng0cIxBmpQmwifi8+JHSZuDdOWC9Jfog8pOZQXVsn2YWp47Ysa9H2w8YDDFylNCZk\neCoVOSLv1CDCbQRpFIwYHSfcBxUhWI28I+MMThtURftNdwl4J5XRaPwFmMXipPM=\n=LQeQ\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree e258c51bf92a02e45fb8c166bc20cb92bbea14f9\nparent d9ce3be1383e09248e7aac776156b711bf5912f2\nauthor George Chatzisofroniou <sophron@latthi.com> 1521374475 +0200\ncommitter GitHub <noreply@github.com> 1521374475 +0200\n\nUpdate setup.py",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/6bf8d068d173c8b8ca7e693b68b9840a703af9f5",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/6bf8d068d173c8b8ca7e693b68b9840a703af9f5",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/6bf8d068d173c8b8ca7e693b68b9840a703af9f5/comments",
+      "author": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "d9ce3be1383e09248e7aac776156b711bf5912f2",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/d9ce3be1383e09248e7aac776156b711bf5912f2",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/d9ce3be1383e09248e7aac776156b711bf5912f2"
+        }
+      ]
+    }
+  ]
+}

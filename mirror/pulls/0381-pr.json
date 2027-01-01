@@ -1,0 +1,1090 @@
+{
+  "number": 381,
+  "is_pr": true,
+  "issue": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/381",
+    "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+    "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/381/labels{/name}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/381/comments",
+    "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/381/events",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/381",
+    "id": 197842155,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0OTk1NDA5OTA=",
+    "number": 381,
+    "title": "Add Travis CI",
+    "user": {
+      "login": "d33tah",
+      "id": 295322,
+      "node_id": "MDQ6VXNlcjI5NTMyMg==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/295322?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/d33tah",
+      "html_url": "https://github.com/d33tah",
+      "followers_url": "https://api.github.com/users/d33tah/followers",
+      "following_url": "https://api.github.com/users/d33tah/following{/other_user}",
+      "gists_url": "https://api.github.com/users/d33tah/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/d33tah/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/d33tah/subscriptions",
+      "organizations_url": "https://api.github.com/users/d33tah/orgs",
+      "repos_url": "https://api.github.com/users/d33tah/repos",
+      "events_url": "https://api.github.com/users/d33tah/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/d33tah/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "closed",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2016-12-28T11:57:56Z",
+    "updated_at": "2016-12-28T16:57:59Z",
+    "closed_at": "2016-12-28T16:57:59Z",
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "active_lock_reason": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/381",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/381",
+      "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/381.diff",
+      "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/381.patch",
+      "merged_at": "2016-12-28T16:57:59Z"
+    },
+    "body": "",
+    "closed_by": {
+      "login": "sophron",
+      "id": 554314,
+      "node_id": "MDQ6VXNlcjU1NDMxNA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/sophron",
+      "html_url": "https://github.com/sophron",
+      "followers_url": "https://api.github.com/users/sophron/followers",
+      "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+      "organizations_url": "https://api.github.com/users/sophron/orgs",
+      "repos_url": "https://api.github.com/users/sophron/repos",
+      "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/sophron/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/381/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/381/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  "comments": [],
+  "timeline": [
+    {
+      "sha": "59c3a904ae87b7067313f024624b2b1272c48e49",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NTljM2E5MDRhZTg3YjcwNjczMTNmMDI0NjI0YjJiMTI3MmM0OGU0OQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/59c3a904ae87b7067313f024624b2b1272c48e49",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/59c3a904ae87b7067313f024624b2b1272c48e49",
+      "author": {
+        "name": "Jacek Wielemborek",
+        "email": "d33tah@gmail.com",
+        "date": "2016-12-28T11:38:25Z"
+      },
+      "committer": {
+        "name": "Jacek Wielemborek",
+        "email": "d33tah@gmail.com",
+        "date": "2016-12-28T11:43:16Z"
+      },
+      "tree": {
+        "sha": "e612d50d6aa7853203e3dd856f004ba0047c2309",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/e612d50d6aa7853203e3dd856f004ba0047c2309"
+      },
+      "message": "Add the first version of .travis.yml.",
+      "parents": [
+        {
+          "sha": "72bc14f2fea0fb8c62ffc09fa18fe96ecfa00833",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/72bc14f2fea0fb8c62ffc09fa18fe96ecfa00833",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/72bc14f2fea0fb8c62ffc09fa18fe96ecfa00833"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "b4b55e385d0c1ef858e725d16487f025ee007fc3",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6YjRiNTVlMzg1ZDBjMWVmODU4ZTcyNWQxNjQ4N2YwMjVlZTAwN2ZjMw==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b4b55e385d0c1ef858e725d16487f025ee007fc3",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b4b55e385d0c1ef858e725d16487f025ee007fc3",
+      "author": {
+        "name": "Jacek Wielemborek",
+        "email": "d33tah@gmail.com",
+        "date": "2016-12-28T11:45:17Z"
+      },
+      "committer": {
+        "name": "Jacek Wielemborek",
+        "email": "d33tah@gmail.com",
+        "date": "2016-12-28T11:50:41Z"
+      },
+      "tree": {
+        "sha": "b1ccbb74e01d08bcc1e70ebb5c611a977a38df43",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/b1ccbb74e01d08bcc1e70ebb5c611a977a38df43"
+      },
+      "message": "Install dnsmasq and hostapd so that setup.py build doesn't lock.",
+      "parents": [
+        {
+          "sha": "59c3a904ae87b7067313f024624b2b1272c48e49",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/59c3a904ae87b7067313f024624b2b1272c48e49",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/59c3a904ae87b7067313f024624b2b1272c48e49"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "260819c40e6a41673853cb75064a39df819d27ee",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MjYwODE5YzQwZTZhNDE2NzM4NTNjYjc1MDY0YTM5ZGY4MTlkMjdlZQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/260819c40e6a41673853cb75064a39df819d27ee",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/260819c40e6a41673853cb75064a39df819d27ee",
+      "author": {
+        "name": "Jacek Wielemborek",
+        "email": "d33tah@gmail.com",
+        "date": "2016-12-28T11:53:25Z"
+      },
+      "committer": {
+        "name": "Jacek Wielemborek",
+        "email": "d33tah@gmail.com",
+        "date": "2016-12-28T11:53:25Z"
+      },
+      "tree": {
+        "sha": "a8d3cf31156344878ae2d3688d845750d068440e",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/a8d3cf31156344878ae2d3688d845750d068440e"
+      },
+      "message": "Add a link to build status to README.md.",
+      "parents": [
+        {
+          "sha": "b4b55e385d0c1ef858e725d16487f025ee007fc3",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b4b55e385d0c1ef858e725d16487f025ee007fc3",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b4b55e385d0c1ef858e725d16487f025ee007fc3"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "18b8cc3a7f8c099fc30164cc85962927672a6f9d",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MThiOGNjM2E3ZjhjMDk5ZmMzMDE2NGNjODU5NjI5Mjc2NzJhNmY5ZA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/18b8cc3a7f8c099fc30164cc85962927672a6f9d",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/18b8cc3a7f8c099fc30164cc85962927672a6f9d",
+      "author": {
+        "name": "Jacek Wielemborek",
+        "email": "d33tah@gmail.com",
+        "date": "2016-12-28T11:55:39Z"
+      },
+      "committer": {
+        "name": "Jacek Wielemborek",
+        "email": "d33tah@gmail.com",
+        "date": "2016-12-28T11:55:39Z"
+      },
+      "tree": {
+        "sha": "8b0a03f2fd3e951f45ec858c64664ae21147cdec",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/8b0a03f2fd3e951f45ec858c64664ae21147cdec"
+      },
+      "message": "Add the \"script\" section.",
+      "parents": [
+        {
+          "sha": "260819c40e6a41673853cb75064a39df819d27ee",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/260819c40e6a41673853cb75064a39df819d27ee",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/260819c40e6a41673853cb75064a39df819d27ee"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "id": 906500870,
+      "node_id": "MDIzOkhlYWRSZWZGb3JjZVB1c2hlZEV2ZW50OTA2NTAwODcw",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/906500870",
+      "actor": {
+        "login": "d33tah",
+        "id": 295322,
+        "node_id": "MDQ6VXNlcjI5NTMyMg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/295322?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/d33tah",
+        "html_url": "https://github.com/d33tah",
+        "followers_url": "https://api.github.com/users/d33tah/followers",
+        "following_url": "https://api.github.com/users/d33tah/following{/other_user}",
+        "gists_url": "https://api.github.com/users/d33tah/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/d33tah/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/d33tah/subscriptions",
+        "organizations_url": "https://api.github.com/users/d33tah/orgs",
+        "repos_url": "https://api.github.com/users/d33tah/repos",
+        "events_url": "https://api.github.com/users/d33tah/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/d33tah/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "head_ref_force_pushed",
+      "commit_id": "18b8cc3a7f8c099fc30164cc85962927672a6f9d",
+      "commit_url": "https://api.github.com/repos/d33tah/wifiphisher/commits/18b8cc3a7f8c099fc30164cc85962927672a6f9d",
+      "created_at": "2016-12-28T12:57:14Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 906687878,
+      "node_id": "MDExOk1lcmdlZEV2ZW50OTA2Njg3ODc4",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/906687878",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "merged",
+      "commit_id": "6c14781a4436450728ea1952b29c27fd784e5974",
+      "commit_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/6c14781a4436450728ea1952b29c27fd784e5974",
+      "created_at": "2016-12-28T16:57:59Z",
+      "performed_via_github_app": null
+    },
+    {
+      "id": 906687879,
+      "node_id": "MDExOkNsb3NlZEV2ZW50OTA2Njg3ODc5",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/906687879",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2016-12-28T16:57:59Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ],
+  "pull": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/381",
+    "id": 99540990,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0OTk1NDA5OTA=",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/381",
+    "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/381.diff",
+    "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/381.patch",
+    "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/381",
+    "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/381/commits",
+    "review_comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/381/comments",
+    "review_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/381/comments",
+    "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/18b8cc3a7f8c099fc30164cc85962927672a6f9d",
+    "number": 381,
+    "state": "closed",
+    "locked": false,
+    "title": "Add Travis CI",
+    "user": {
+      "login": "d33tah",
+      "id": 295322,
+      "node_id": "MDQ6VXNlcjI5NTMyMg==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/295322?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/d33tah",
+      "html_url": "https://github.com/d33tah",
+      "followers_url": "https://api.github.com/users/d33tah/followers",
+      "following_url": "https://api.github.com/users/d33tah/following{/other_user}",
+      "gists_url": "https://api.github.com/users/d33tah/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/d33tah/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/d33tah/subscriptions",
+      "organizations_url": "https://api.github.com/users/d33tah/orgs",
+      "repos_url": "https://api.github.com/users/d33tah/repos",
+      "events_url": "https://api.github.com/users/d33tah/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/d33tah/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "",
+    "labels": [],
+    "milestone": null,
+    "active_lock_reason": null,
+    "created_at": "2016-12-28T11:57:56Z",
+    "updated_at": "2016-12-28T16:57:59Z",
+    "closed_at": "2016-12-28T16:57:59Z",
+    "merged_at": "2016-12-28T16:57:59Z",
+    "merge_commit_sha": "6c14781a4436450728ea1952b29c27fd784e5974",
+    "assignee": null,
+    "assignees": [],
+    "requested_reviewers": [],
+    "requested_teams": [],
+    "head": {
+      "label": "d33tah:master",
+      "ref": "master",
+      "repo": {
+        "id": 77528132,
+        "node_id": "MDEwOlJlcG9zaXRvcnk3NzUyODEzMg==",
+        "name": "wifiphisher",
+        "full_name": "d33tah/wifiphisher",
+        "owner": {
+          "login": "d33tah",
+          "id": 295322,
+          "node_id": "MDQ6VXNlcjI5NTMyMg==",
+          "avatar_url": "https://avatars.githubusercontent.com/u/295322?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/d33tah",
+          "html_url": "https://github.com/d33tah",
+          "followers_url": "https://api.github.com/users/d33tah/followers",
+          "following_url": "https://api.github.com/users/d33tah/following{/other_user}",
+          "gists_url": "https://api.github.com/users/d33tah/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/d33tah/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/d33tah/subscriptions",
+          "organizations_url": "https://api.github.com/users/d33tah/orgs",
+          "repos_url": "https://api.github.com/users/d33tah/repos",
+          "events_url": "https://api.github.com/users/d33tah/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/d33tah/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": true,
+        "archived": false,
+        "disabled": false,
+        "description": "Automated victim-customized phishing attacks against Wi-Fi clients",
+        "homepage": "https://wifiphisher.org",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [],
+        "forks_count": 1,
+        "forks": 1,
+        "stargazers_count": 0,
+        "watchers_count": 0,
+        "watchers": 0,
+        "open_issues_count": 0,
+        "open_issues": 0,
+        "size": 3721,
+        "default_branch": "master",
+        "has_issues": false,
+        "has_projects": true,
+        "has_wiki": true,
+        "has_pages": false,
+        "has_downloads": false,
+        "has_discussions": false,
+        "has_pull_requests": true,
+        "pushed_at": "2017-12-27T21:41:01Z",
+        "created_at": "2016-12-28T11:31:32Z",
+        "updated_at": "2024-08-12T19:26:48Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "spdx_id": "GPL-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "url": "https://api.github.com/repos/d33tah/wifiphisher",
+        "html_url": "https://github.com/d33tah/wifiphisher",
+        "archive_url": "https://api.github.com/repos/d33tah/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/d33tah/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/d33tah/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/d33tah/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/d33tah/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/d33tah/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/d33tah/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/d33tah/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/d33tah/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/d33tah/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/d33tah/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/d33tah/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/d33tah/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/d33tah/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/d33tah/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/d33tah/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/d33tah/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/d33tah/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/d33tah/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/d33tah/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/d33tah/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/d33tah/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/d33tah/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/d33tah/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/d33tah/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/d33tah/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/d33tah/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/d33tah/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/d33tah/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:d33tah/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/d33tah/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/d33tah/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/d33tah/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/d33tah/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/d33tah/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/d33tah/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/d33tah/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/d33tah/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/d33tah/wifiphisher/hooks",
+        "svn_url": "https://github.com/d33tah/wifiphisher"
+      },
+      "sha": "18b8cc3a7f8c099fc30164cc85962927672a6f9d",
+      "user": {
+        "login": "d33tah",
+        "id": 295322,
+        "node_id": "MDQ6VXNlcjI5NTMyMg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/295322?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/d33tah",
+        "html_url": "https://github.com/d33tah",
+        "followers_url": "https://api.github.com/users/d33tah/followers",
+        "following_url": "https://api.github.com/users/d33tah/following{/other_user}",
+        "gists_url": "https://api.github.com/users/d33tah/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/d33tah/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/d33tah/subscriptions",
+        "organizations_url": "https://api.github.com/users/d33tah/orgs",
+        "repos_url": "https://api.github.com/users/d33tah/repos",
+        "events_url": "https://api.github.com/users/d33tah/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/d33tah/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "base": {
+      "label": "wifiphisher:master",
+      "ref": "master",
+      "repo": {
+        "id": 24499174,
+        "node_id": "MDEwOlJlcG9zaXRvcnkyNDQ5OTE3NA==",
+        "name": "wifiphisher",
+        "full_name": "wifiphisher/wifiphisher",
+        "owner": {
+          "login": "wifiphisher",
+          "id": 25661467,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wifiphisher",
+          "html_url": "https://github.com/wifiphisher",
+          "followers_url": "https://api.github.com/users/wifiphisher/followers",
+          "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+          "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+          "repos_url": "https://api.github.com/users/wifiphisher/repos",
+          "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "description": "The Rogue Access Point Framework",
+        "homepage": "https://wifiphisher.org",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [
+          "access-point",
+          "attack",
+          "malware",
+          "phishing",
+          "python",
+          "redteaming",
+          "rogue",
+          "security",
+          "wifi",
+          "wifiphisher"
+        ],
+        "forks_count": 2762,
+        "forks": 2762,
+        "stargazers_count": 15155,
+        "watchers_count": 15155,
+        "watchers": 15155,
+        "open_issues_count": 355,
+        "open_issues": 355,
+        "size": 12891,
+        "default_branch": "master",
+        "has_issues": true,
+        "has_projects": false,
+        "has_wiki": false,
+        "has_pages": true,
+        "has_downloads": false,
+        "has_discussions": true,
+        "has_pull_requests": true,
+        "pushed_at": "2026-12-18T01:50:03Z",
+        "created_at": "2014-09-26T12:47:28Z",
+        "updated_at": "2026-12-31T16:02:30Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "spdx_id": "GPL-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+        "html_url": "https://github.com/wifiphisher/wifiphisher",
+        "archive_url": "https://api.github.com/repos/wifiphisher/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/wifiphisher/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/wifiphisher/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/wifiphisher/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/wifiphisher/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/wifiphisher/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/wifiphisher/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/wifiphisher/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/wifiphisher/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/wifiphisher/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wifiphisher/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/wifiphisher/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:wifiphisher/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/wifiphisher/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/wifiphisher/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/hooks",
+        "svn_url": "https://github.com/wifiphisher/wifiphisher"
+      },
+      "sha": "662db91b2f4806d7cf2f71727b13ff66f1e7b115",
+      "user": {
+        "login": "wifiphisher",
+        "id": 25661467,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/wifiphisher",
+        "html_url": "https://github.com/wifiphisher",
+        "followers_url": "https://api.github.com/users/wifiphisher/followers",
+        "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+        "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+        "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+        "repos_url": "https://api.github.com/users/wifiphisher/repos",
+        "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "_links": {
+      "comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/381/comments"
+      },
+      "commits": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/381/commits"
+      },
+      "statuses": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/18b8cc3a7f8c099fc30164cc85962927672a6f9d"
+      },
+      "html": {
+        "href": "https://github.com/wifiphisher/wifiphisher/pull/381"
+      },
+      "issue": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/381"
+      },
+      "review_comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/381/comments"
+      },
+      "review_comment": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/381"
+      }
+    },
+    "author_association": "CONTRIBUTOR",
+    "auto_merge": null,
+    "draft": false,
+    "merged": true,
+    "mergeable": null,
+    "rebaseable": null,
+    "mergeable_state": "unknown",
+    "merged_by": {
+      "login": "sophron",
+      "id": 554314,
+      "node_id": "MDQ6VXNlcjU1NDMxNA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/sophron",
+      "html_url": "https://github.com/sophron",
+      "followers_url": "https://api.github.com/users/sophron/followers",
+      "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+      "organizations_url": "https://api.github.com/users/sophron/orgs",
+      "repos_url": "https://api.github.com/users/sophron/repos",
+      "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/sophron/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "comments": 0,
+    "review_comments": 0,
+    "maintainer_can_modify": false,
+    "commits": 4,
+    "additions": 15,
+    "deletions": 0,
+    "changed_files": 2
+  },
+  "reviews": [],
+  "review_comments": [],
+  "files": [
+    {
+      "sha": "7469c4f103f4f057c25ac80d708920483360adaf",
+      "filename": ".travis.yml",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0,
+      "changes": 13,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/18b8cc3a7f8c099fc30164cc85962927672a6f9d/.travis.yml",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/18b8cc3a7f8c099fc30164cc85962927672a6f9d/.travis.yml",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/.travis.yml?ref=18b8cc3a7f8c099fc30164cc85962927672a6f9d",
+      "patch": "@@ -0,0 +1,13 @@\n+language: python\n+\n+python:\n+  - \"2.7\"\n+\n+before_install:\n+  - sudo apt-get install -y hostapd dnsmasq\n+\n+install:\n+  - python setup.py install\n+\n+script:\n+  - true  # do nothing for now."
+    },
+    {
+      "sha": "84ae534a5f3b78deef422a8ddb25cf004afdf371",
+      "filename": "README.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/18b8cc3a7f8c099fc30164cc85962927672a6f9d/README.md",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/18b8cc3a7f8c099fc30164cc85962927672a6f9d/README.md",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/README.md?ref=18b8cc3a7f8c099fc30164cc85962927672a6f9d",
+      "patch": "@@ -1,3 +1,5 @@\n+[![Build Status](https://travis-ci.org/sophron/wifiphisher.svg?branch=master)](https://travis-ci.org/sophron/wifiphisher)\n+\n <p align=\"center\"><img src=\"https://sophron.github.io/wifiphisher/wifiphisher.png\" /></p>\n \n ## About"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "59c3a904ae87b7067313f024624b2b1272c48e49",
+      "node_id": "MDY6Q29tbWl0Nzc1MjgxMzI6NTljM2E5MDRhZTg3YjcwNjczMTNmMDI0NjI0YjJiMTI3MmM0OGU0OQ==",
+      "commit": {
+        "author": {
+          "name": "Jacek Wielemborek",
+          "email": "d33tah@gmail.com",
+          "date": "2016-12-28T11:38:25Z"
+        },
+        "committer": {
+          "name": "Jacek Wielemborek",
+          "email": "d33tah@gmail.com",
+          "date": "2016-12-28T11:43:16Z"
+        },
+        "message": "Add the first version of .travis.yml.",
+        "tree": {
+          "sha": "e612d50d6aa7853203e3dd856f004ba0047c2309",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/e612d50d6aa7853203e3dd856f004ba0047c2309"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/59c3a904ae87b7067313f024624b2b1272c48e49",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/59c3a904ae87b7067313f024624b2b1272c48e49",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/59c3a904ae87b7067313f024624b2b1272c48e49",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/59c3a904ae87b7067313f024624b2b1272c48e49/comments",
+      "author": {
+        "login": "d33tah",
+        "id": 295322,
+        "node_id": "MDQ6VXNlcjI5NTMyMg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/295322?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/d33tah",
+        "html_url": "https://github.com/d33tah",
+        "followers_url": "https://api.github.com/users/d33tah/followers",
+        "following_url": "https://api.github.com/users/d33tah/following{/other_user}",
+        "gists_url": "https://api.github.com/users/d33tah/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/d33tah/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/d33tah/subscriptions",
+        "organizations_url": "https://api.github.com/users/d33tah/orgs",
+        "repos_url": "https://api.github.com/users/d33tah/repos",
+        "events_url": "https://api.github.com/users/d33tah/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/d33tah/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "d33tah",
+        "id": 295322,
+        "node_id": "MDQ6VXNlcjI5NTMyMg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/295322?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/d33tah",
+        "html_url": "https://github.com/d33tah",
+        "followers_url": "https://api.github.com/users/d33tah/followers",
+        "following_url": "https://api.github.com/users/d33tah/following{/other_user}",
+        "gists_url": "https://api.github.com/users/d33tah/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/d33tah/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/d33tah/subscriptions",
+        "organizations_url": "https://api.github.com/users/d33tah/orgs",
+        "repos_url": "https://api.github.com/users/d33tah/repos",
+        "events_url": "https://api.github.com/users/d33tah/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/d33tah/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "72bc14f2fea0fb8c62ffc09fa18fe96ecfa00833",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/72bc14f2fea0fb8c62ffc09fa18fe96ecfa00833",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/72bc14f2fea0fb8c62ffc09fa18fe96ecfa00833"
+        }
+      ]
+    },
+    {
+      "sha": "b4b55e385d0c1ef858e725d16487f025ee007fc3",
+      "node_id": "MDY6Q29tbWl0Nzc1MjgxMzI6YjRiNTVlMzg1ZDBjMWVmODU4ZTcyNWQxNjQ4N2YwMjVlZTAwN2ZjMw==",
+      "commit": {
+        "author": {
+          "name": "Jacek Wielemborek",
+          "email": "d33tah@gmail.com",
+          "date": "2016-12-28T11:45:17Z"
+        },
+        "committer": {
+          "name": "Jacek Wielemborek",
+          "email": "d33tah@gmail.com",
+          "date": "2016-12-28T11:50:41Z"
+        },
+        "message": "Install dnsmasq and hostapd so that setup.py build doesn't lock.",
+        "tree": {
+          "sha": "b1ccbb74e01d08bcc1e70ebb5c611a977a38df43",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/b1ccbb74e01d08bcc1e70ebb5c611a977a38df43"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b4b55e385d0c1ef858e725d16487f025ee007fc3",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b4b55e385d0c1ef858e725d16487f025ee007fc3",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b4b55e385d0c1ef858e725d16487f025ee007fc3",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b4b55e385d0c1ef858e725d16487f025ee007fc3/comments",
+      "author": {
+        "login": "d33tah",
+        "id": 295322,
+        "node_id": "MDQ6VXNlcjI5NTMyMg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/295322?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/d33tah",
+        "html_url": "https://github.com/d33tah",
+        "followers_url": "https://api.github.com/users/d33tah/followers",
+        "following_url": "https://api.github.com/users/d33tah/following{/other_user}",
+        "gists_url": "https://api.github.com/users/d33tah/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/d33tah/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/d33tah/subscriptions",
+        "organizations_url": "https://api.github.com/users/d33tah/orgs",
+        "repos_url": "https://api.github.com/users/d33tah/repos",
+        "events_url": "https://api.github.com/users/d33tah/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/d33tah/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "d33tah",
+        "id": 295322,
+        "node_id": "MDQ6VXNlcjI5NTMyMg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/295322?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/d33tah",
+        "html_url": "https://github.com/d33tah",
+        "followers_url": "https://api.github.com/users/d33tah/followers",
+        "following_url": "https://api.github.com/users/d33tah/following{/other_user}",
+        "gists_url": "https://api.github.com/users/d33tah/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/d33tah/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/d33tah/subscriptions",
+        "organizations_url": "https://api.github.com/users/d33tah/orgs",
+        "repos_url": "https://api.github.com/users/d33tah/repos",
+        "events_url": "https://api.github.com/users/d33tah/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/d33tah/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "59c3a904ae87b7067313f024624b2b1272c48e49",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/59c3a904ae87b7067313f024624b2b1272c48e49",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/59c3a904ae87b7067313f024624b2b1272c48e49"
+        }
+      ]
+    },
+    {
+      "sha": "260819c40e6a41673853cb75064a39df819d27ee",
+      "node_id": "MDY6Q29tbWl0Nzc1MjgxMzI6MjYwODE5YzQwZTZhNDE2NzM4NTNjYjc1MDY0YTM5ZGY4MTlkMjdlZQ==",
+      "commit": {
+        "author": {
+          "name": "Jacek Wielemborek",
+          "email": "d33tah@gmail.com",
+          "date": "2016-12-28T11:53:25Z"
+        },
+        "committer": {
+          "name": "Jacek Wielemborek",
+          "email": "d33tah@gmail.com",
+          "date": "2016-12-28T11:53:25Z"
+        },
+        "message": "Add a link to build status to README.md.",
+        "tree": {
+          "sha": "a8d3cf31156344878ae2d3688d845750d068440e",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/a8d3cf31156344878ae2d3688d845750d068440e"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/260819c40e6a41673853cb75064a39df819d27ee",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/260819c40e6a41673853cb75064a39df819d27ee",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/260819c40e6a41673853cb75064a39df819d27ee",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/260819c40e6a41673853cb75064a39df819d27ee/comments",
+      "author": {
+        "login": "d33tah",
+        "id": 295322,
+        "node_id": "MDQ6VXNlcjI5NTMyMg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/295322?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/d33tah",
+        "html_url": "https://github.com/d33tah",
+        "followers_url": "https://api.github.com/users/d33tah/followers",
+        "following_url": "https://api.github.com/users/d33tah/following{/other_user}",
+        "gists_url": "https://api.github.com/users/d33tah/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/d33tah/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/d33tah/subscriptions",
+        "organizations_url": "https://api.github.com/users/d33tah/orgs",
+        "repos_url": "https://api.github.com/users/d33tah/repos",
+        "events_url": "https://api.github.com/users/d33tah/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/d33tah/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "d33tah",
+        "id": 295322,
+        "node_id": "MDQ6VXNlcjI5NTMyMg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/295322?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/d33tah",
+        "html_url": "https://github.com/d33tah",
+        "followers_url": "https://api.github.com/users/d33tah/followers",
+        "following_url": "https://api.github.com/users/d33tah/following{/other_user}",
+        "gists_url": "https://api.github.com/users/d33tah/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/d33tah/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/d33tah/subscriptions",
+        "organizations_url": "https://api.github.com/users/d33tah/orgs",
+        "repos_url": "https://api.github.com/users/d33tah/repos",
+        "events_url": "https://api.github.com/users/d33tah/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/d33tah/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "b4b55e385d0c1ef858e725d16487f025ee007fc3",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b4b55e385d0c1ef858e725d16487f025ee007fc3",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b4b55e385d0c1ef858e725d16487f025ee007fc3"
+        }
+      ]
+    },
+    {
+      "sha": "18b8cc3a7f8c099fc30164cc85962927672a6f9d",
+      "node_id": "MDY6Q29tbWl0Nzc1MjgxMzI6MThiOGNjM2E3ZjhjMDk5ZmMzMDE2NGNjODU5NjI5Mjc2NzJhNmY5ZA==",
+      "commit": {
+        "author": {
+          "name": "Jacek Wielemborek",
+          "email": "d33tah@gmail.com",
+          "date": "2016-12-28T11:55:39Z"
+        },
+        "committer": {
+          "name": "Jacek Wielemborek",
+          "email": "d33tah@gmail.com",
+          "date": "2016-12-28T11:55:39Z"
+        },
+        "message": "Add the \"script\" section.",
+        "tree": {
+          "sha": "8b0a03f2fd3e951f45ec858c64664ae21147cdec",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/8b0a03f2fd3e951f45ec858c64664ae21147cdec"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/18b8cc3a7f8c099fc30164cc85962927672a6f9d",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/18b8cc3a7f8c099fc30164cc85962927672a6f9d",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/18b8cc3a7f8c099fc30164cc85962927672a6f9d",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/18b8cc3a7f8c099fc30164cc85962927672a6f9d/comments",
+      "author": {
+        "login": "d33tah",
+        "id": 295322,
+        "node_id": "MDQ6VXNlcjI5NTMyMg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/295322?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/d33tah",
+        "html_url": "https://github.com/d33tah",
+        "followers_url": "https://api.github.com/users/d33tah/followers",
+        "following_url": "https://api.github.com/users/d33tah/following{/other_user}",
+        "gists_url": "https://api.github.com/users/d33tah/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/d33tah/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/d33tah/subscriptions",
+        "organizations_url": "https://api.github.com/users/d33tah/orgs",
+        "repos_url": "https://api.github.com/users/d33tah/repos",
+        "events_url": "https://api.github.com/users/d33tah/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/d33tah/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "d33tah",
+        "id": 295322,
+        "node_id": "MDQ6VXNlcjI5NTMyMg==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/295322?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/d33tah",
+        "html_url": "https://github.com/d33tah",
+        "followers_url": "https://api.github.com/users/d33tah/followers",
+        "following_url": "https://api.github.com/users/d33tah/following{/other_user}",
+        "gists_url": "https://api.github.com/users/d33tah/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/d33tah/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/d33tah/subscriptions",
+        "organizations_url": "https://api.github.com/users/d33tah/orgs",
+        "repos_url": "https://api.github.com/users/d33tah/repos",
+        "events_url": "https://api.github.com/users/d33tah/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/d33tah/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "260819c40e6a41673853cb75064a39df819d27ee",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/260819c40e6a41673853cb75064a39df819d27ee",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/260819c40e6a41673853cb75064a39df819d27ee"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "number": 1138,
+  "is_pr": false,
+  "issue": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1138",
+    "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+    "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1138/labels{/name}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1138/comments",
+    "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1138/events",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/issues/1138",
+    "id": 451948108,
+    "node_id": "MDU6SXNzdWU0NTE5NDgxMDg=",
+    "number": 1138,
+    "title": "Am I able to deauth one target instead of every target on an AP?",
+    "user": {
+      "login": "arcticmunkii",
+      "id": 5089867,
+      "node_id": "MDQ6VXNlcjUwODk4Njc=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5089867?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/arcticmunkii",
+      "html_url": "https://github.com/arcticmunkii",
+      "followers_url": "https://api.github.com/users/arcticmunkii/followers",
+      "following_url": "https://api.github.com/users/arcticmunkii/following{/other_user}",
+      "gists_url": "https://api.github.com/users/arcticmunkii/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/arcticmunkii/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/arcticmunkii/subscriptions",
+      "organizations_url": "https://api.github.com/users/arcticmunkii/orgs",
+      "repos_url": "https://api.github.com/users/arcticmunkii/repos",
+      "events_url": "https://api.github.com/users/arcticmunkii/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/arcticmunkii/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 132748448,
+        "node_id": "MDU6TGFiZWwxMzI3NDg0NDg=",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/enhancement/suggestion",
+        "name": "enhancement/suggestion",
+        "color": "84b6eb",
+        "default": false,
+        "description": null,
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2019-06-04T11:42:27Z",
+    "updated_at": "2019-06-12T15:27:07Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": null,
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "There doesn't seem to be an option to target one device on a network, only every single one, which isnt something I want to do. I've tried starting wifiphisher with -nD and deauthing using aireplay-ng but it has conflicting issues. \r\n\r\nAny help would be appreciated \r\n\r\nEssentially I'd like to do something like this \r\naireplay-ng --deauth 0 -a APMAC -c SINGLEDEVICEMAC wlan0mon\r\n",
+    "closed_by": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1138/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1138/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null
+  },
+  "comments": [],
+  "timeline": [
+    {
+      "id": 2407783763,
+      "node_id": "MDEyOkxhYmVsZWRFdmVudDI0MDc3ODM3NjM=",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/2407783763",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "labeled",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2019-06-12T15:27:07Z",
+      "label": {
+        "name": "enhancement/suggestion",
+        "color": "84b6eb"
+      },
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ]
+}

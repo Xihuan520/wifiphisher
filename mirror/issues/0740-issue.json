@@ -1,0 +1,132 @@
+{
+  "number": 740,
+  "is_pr": false,
+  "issue": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/740",
+    "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+    "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/740/labels{/name}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/740/comments",
+    "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/740/events",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/issues/740",
+    "id": 257151378,
+    "node_id": "MDU6SXNzdWUyNTcxNTEzNzg=",
+    "number": 740,
+    "title": "Integration with BeEF",
+    "user": {
+      "login": "sophron",
+      "id": 554314,
+      "node_id": "MDQ6VXNlcjU1NDMxNA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/sophron",
+      "html_url": "https://github.com/sophron",
+      "followers_url": "https://api.github.com/users/sophron/followers",
+      "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+      "organizations_url": "https://api.github.com/users/sophron/orgs",
+      "repos_url": "https://api.github.com/users/sophron/repos",
+      "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/sophron/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 132748448,
+        "node_id": "MDU6TGFiZWwxMzI3NDg0NDg=",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/enhancement/suggestion",
+        "name": "enhancement/suggestion",
+        "color": "84b6eb",
+        "default": false,
+        "description": null,
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2017-09-12T19:15:55Z",
+    "updated_at": "2017-09-12T19:15:55Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "MEMBER",
+    "issue_field_values": [],
+    "type": null,
+    "status": null,
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "Our custom phishing pages are special because they can bridge information from the air (see beacon frames) and present a friendly user interface to the victim-user. For example, we present a firmware-upgrade scenario based on the target's router vendor or we mimic the Windows network manager of the victim and show the true nearby WLANs.\r\n\r\nHowever, for all other cases, the BeEF framework supports many and different kind client-side attacks. We need to make sure that Wifiphisher and BeEF framework work okay together and correct any potential issues.",
+    "closed_by": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/740/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/740/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null
+  },
+  "comments": [],
+  "timeline": [
+    {
+      "id": 1245926081,
+      "node_id": "MDEyOkxhYmVsZWRFdmVudDEyNDU5MjYwODE=",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1245926081",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "labeled",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2017-09-12T19:15:55Z",
+      "label": {
+        "name": "enhancement/suggestion",
+        "color": "84b6eb"
+      },
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ]
+}

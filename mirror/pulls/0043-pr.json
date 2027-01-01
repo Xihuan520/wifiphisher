@@ -1,0 +1,1832 @@
+{
+  "number": 43,
+  "is_pr": true,
+  "issue": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/43",
+    "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+    "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/43/labels{/name}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/43/comments",
+    "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/43/events",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43",
+    "id": 53969887,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0MjcxNTM5NDY=",
+    "number": 43,
+    "title": "adding support for wifi pineapple",
+    "user": {
+      "login": "tgalyean",
+      "id": 355280,
+      "node_id": "MDQ6VXNlcjM1NTI4MA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/tgalyean",
+      "html_url": "https://github.com/tgalyean",
+      "followers_url": "https://api.github.com/users/tgalyean/followers",
+      "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+      "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+      "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+      "repos_url": "https://api.github.com/users/tgalyean/repos",
+      "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "closed",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2015-01-10T20:16:15Z",
+    "updated_at": "2015-01-13T15:19:48Z",
+    "closed_at": "2015-01-13T15:19:24Z",
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "active_lock_reason": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43",
+      "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/43.diff",
+      "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/43.patch",
+      "merged_at": null
+    },
+    "body": "DD-WRT on the pineapple's dont have iproute2 installed.. added an if statement to utilize /proc to identify the default route if ip doesnt exist.. This should work on rpm, deb, and opkg based OS's..\n",
+    "closed_by": {
+      "login": "tgalyean",
+      "id": 355280,
+      "node_id": "MDQ6VXNlcjM1NTI4MA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/tgalyean",
+      "html_url": "https://github.com/tgalyean",
+      "followers_url": "https://api.github.com/users/tgalyean/followers",
+      "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+      "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+      "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+      "repos_url": "https://api.github.com/users/tgalyean/repos",
+      "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/43/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/43/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  "comments": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/69759731",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43#issuecomment-69759731",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/43",
+      "id": 69759731,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDY5NzU5NzMx",
+      "user": {
+        "login": "tgalyean",
+        "id": 355280,
+        "node_id": "MDQ6VXNlcjM1NTI4MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/tgalyean",
+        "html_url": "https://github.com/tgalyean",
+        "followers_url": "https://api.github.com/users/tgalyean/followers",
+        "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+        "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+        "repos_url": "https://api.github.com/users/tgalyean/repos",
+        "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2015-01-13T15:19:48Z",
+      "updated_at": "2015-01-13T15:19:48Z",
+      "body": "Splitting code into separate PR's\n",
+      "author_association": "CONTRIBUTOR",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/69759731/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null
+    }
+  ],
+  "timeline": [
+    {
+      "sha": "c3820a078f756b43413a26333c38314496aa52d0",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6YzM4MjBhMDc4Zjc1NmI0MzQxM2EyNjMzM2MzODMxNDQ5NmFhNTJkMA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/c3820a078f756b43413a26333c38314496aa52d0",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c3820a078f756b43413a26333c38314496aa52d0",
+      "author": {
+        "name": "aac",
+        "email": "aac@localhost.localdomain",
+        "date": "2015-01-10T19:51:23Z"
+      },
+      "committer": {
+        "name": "aac",
+        "email": "aac@localhost.localdomain",
+        "date": "2015-01-10T19:51:23Z"
+      },
+      "tree": {
+        "sha": "8145704ab5c6ccf42fc5dd4f1e3eca51db42eedf",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/8145704ab5c6ccf42fc5dd4f1e3eca51db42eedf"
+      },
+      "message": "adding support for wifi pineapple",
+      "parents": [
+        {
+          "sha": "eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/eb1371b6cb9149388e29f8e75b95ef83326f67ad"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "88c397638b8bcc3bfec8d65784583a64a4aab821",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ODhjMzk3NjM4YjhiY2MzYmZlYzhkNjU3ODQ1ODNhNjRhNGFhYjgyMQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/88c397638b8bcc3bfec8d65784583a64a4aab821",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/88c397638b8bcc3bfec8d65784583a64a4aab821",
+      "author": {
+        "name": "Tim Galyean",
+        "email": "tim.galyean@gmail.com",
+        "date": "2015-01-10T19:51:23Z"
+      },
+      "committer": {
+        "name": "Tim Galyean",
+        "email": "tim.galyean@gmail.com",
+        "date": "2015-01-10T20:02:45Z"
+      },
+      "tree": {
+        "sha": "8145704ab5c6ccf42fc5dd4f1e3eca51db42eedf",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/8145704ab5c6ccf42fc5dd4f1e3eca51db42eedf"
+      },
+      "message": "adding support for wifi pineapple",
+      "parents": [
+        {
+          "sha": "eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/eb1371b6cb9149388e29f8e75b95ef83326f67ad"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "7d3c4dda4090e06a842f74965a8d1683c9ed4a75",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6N2QzYzRkZGE0MDkwZTA2YTg0MmY3NDk2NWE4ZDE2ODNjOWVkNGE3NQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/7d3c4dda4090e06a842f74965a8d1683c9ed4a75",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/7d3c4dda4090e06a842f74965a8d1683c9ed4a75",
+      "author": {
+        "name": "Tim Galyean",
+        "email": "tim.galyean@gmail.com",
+        "date": "2015-01-10T22:26:22Z"
+      },
+      "committer": {
+        "name": "Tim Galyean",
+        "email": "tim.galyean@gmail.com",
+        "date": "2015-01-10T22:26:22Z"
+      },
+      "tree": {
+        "sha": "6ba1f497af7cf02ab57e0475a58de28d8a4df8ab",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/6ba1f497af7cf02ab57e0475a58de28d8a4df8ab"
+      },
+      "message": "adding sleep and mon_iface to start_ap output in order to be able to read the output provided.. and sleep to the main loop so that the rapid rate of screen refreshing does not cause issues with the display",
+      "parents": [
+        {
+          "sha": "88c397638b8bcc3bfec8d65784583a64a4aab821",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/88c397638b8bcc3bfec8d65784583a64a4aab821",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/88c397638b8bcc3bfec8d65784583a64a4aab821"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NGU0NWJmZWRiZDkyNTM1YWYyZDNkZjMxNzM1ZTI5MTU3NzM4MzJmNA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/4e45bfedbd92535af2d3df31735e2915773832f4",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/4e45bfedbd92535af2d3df31735e2915773832f4",
+      "author": {
+        "name": "Tim Galyean",
+        "email": "tim.galyean@gmail.com",
+        "date": "2015-01-10T22:26:51Z"
+      },
+      "committer": {
+        "name": "Tim Galyean",
+        "email": "tim.galyean@gmail.com",
+        "date": "2015-01-10T22:26:51Z"
+      },
+      "tree": {
+        "sha": "6ba1f497af7cf02ab57e0475a58de28d8a4df8ab",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/6ba1f497af7cf02ab57e0475a58de28d8a4df8ab"
+      },
+      "message": "Merge branch 'master' of https://github.com/tgalyean/wifiphisher",
+      "parents": [
+        {
+          "sha": "7d3c4dda4090e06a842f74965a8d1683c9ed4a75",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/7d3c4dda4090e06a842f74965a8d1683c9ed4a75",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/7d3c4dda4090e06a842f74965a8d1683c9ed4a75"
+        },
+        {
+          "sha": "c3820a078f756b43413a26333c38314496aa52d0",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/c3820a078f756b43413a26333c38314496aa52d0",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c3820a078f756b43413a26333c38314496aa52d0"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "node_id": "MDIzOlB1bGxSZXF1ZXN0UmV2aWV3VGhyZWFkMTg2MzU0OTM6djI=",
+      "comments": [
+        {
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22799008",
+          "pull_request_review_id": null,
+          "id": 22799008,
+          "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyNzk5MDA4",
+          "diff_hunk": "@@ -362,7 +383,8 @@ def copy_AP():\n     return channel, essid, mac\n \n def start_ap(mon_iface, channel, essid, args):\n-    print '['+T+'*'+W+'] Starting the fake access point...'\n+    print '['+T+'*'+W+'] Starting the fake access point on ' + mon_iface + '...'\n+    time.sleep(2)",
+          "path": "wifiphisher.py",
+          "commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+          "original_commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+          "user": {
+            "login": "sophron",
+            "id": 554314,
+            "node_id": "MDQ6VXNlcjU1NDMxNA==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/sophron",
+            "html_url": "https://github.com/sophron",
+            "followers_url": "https://api.github.com/users/sophron/followers",
+            "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+            "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+            "organizations_url": "https://api.github.com/users/sophron/orgs",
+            "repos_url": "https://api.github.com/users/sophron/repos",
+            "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/sophron/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "What is this for?\n",
+          "created_at": "2015-01-12T15:59:12Z",
+          "updated_at": "2015-01-12T15:59:12Z",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22799008",
+          "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22799008"
+            },
+            "html": {
+              "href": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22799008"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43"
+            }
+          },
+          "reactions": {
+            "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22799008/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "start_line": null,
+          "original_start_line": null,
+          "start_side": null,
+          "line": 387,
+          "original_line": null,
+          "side": "RIGHT",
+          "author_association": "MEMBER",
+          "original_position": 71,
+          "position": 71,
+          "subject_type": "line"
+        },
+        {
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22800421",
+          "pull_request_review_id": null,
+          "id": 22800421,
+          "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyODAwNDIx",
+          "diff_hunk": "@@ -362,7 +383,8 @@ def copy_AP():\n     return channel, essid, mac\n \n def start_ap(mon_iface, channel, essid, args):\n-    print '['+T+'*'+W+'] Starting the fake access point...'\n+    print '['+T+'*'+W+'] Starting the fake access point on ' + mon_iface + '...'\n+    time.sleep(2)",
+          "path": "wifiphisher.py",
+          "commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+          "original_commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+          "user": {
+            "login": "tgalyean",
+            "id": 355280,
+            "node_id": "MDQ6VXNlcjM1NTI4MA==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/tgalyean",
+            "html_url": "https://github.com/tgalyean",
+            "followers_url": "https://api.github.com/users/tgalyean/followers",
+            "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+            "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+            "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+            "repos_url": "https://api.github.com/users/tgalyean/repos",
+            "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "So, I added the sleep here and mon_iface because the print statement already existed in the code but it was unusable because as soon as the print occurred the screen would clear so you never got to see the information this provided. Also, I added the var for the iface so that you could confirm which interface was being used for monitor mode.\n",
+          "created_at": "2015-01-12T16:18:01Z",
+          "updated_at": "2015-01-12T16:18:01Z",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22800421",
+          "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22800421"
+            },
+            "html": {
+              "href": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22800421"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43"
+            }
+          },
+          "reactions": {
+            "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22800421/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "start_line": null,
+          "original_start_line": null,
+          "start_side": null,
+          "line": 387,
+          "original_line": null,
+          "side": "RIGHT",
+          "author_association": "CONTRIBUTOR",
+          "original_position": 71,
+          "position": 71,
+          "subject_type": "line"
+        }
+      ],
+      "event": "line-commented"
+    },
+    {
+      "node_id": "MDIzOlB1bGxSZXF1ZXN0UmV2aWV3VGhyZWFkMTg2MzU0OTc6djI=",
+      "comments": [
+        {
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22799031",
+          "pull_request_review_id": null,
+          "id": 22799031,
+          "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyNzk5MDMx",
+          "diff_hunk": "@@ -775,6 +797,7 @@ def get_hostapd():\n     # Main loop.\n     try:\n         while 1:\n+            time.sleep(5)",
+          "path": "wifiphisher.py",
+          "commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+          "original_commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+          "user": {
+            "login": "sophron",
+            "id": 554314,
+            "node_id": "MDQ6VXNlcjU1NDMxNA==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/sophron",
+            "html_url": "https://github.com/sophron",
+            "followers_url": "https://api.github.com/users/sophron/followers",
+            "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+            "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+            "organizations_url": "https://api.github.com/users/sophron/orgs",
+            "repos_url": "https://api.github.com/users/sophron/repos",
+            "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/sophron/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Also, what is this for?\n",
+          "created_at": "2015-01-12T15:59:25Z",
+          "updated_at": "2015-01-12T15:59:25Z",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22799031",
+          "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22799031"
+            },
+            "html": {
+              "href": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22799031"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43"
+            }
+          },
+          "reactions": {
+            "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22799031/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "start_line": null,
+          "original_start_line": null,
+          "start_side": null,
+          "line": 800,
+          "original_line": null,
+          "side": "RIGHT",
+          "author_association": "MEMBER",
+          "original_position": 79,
+          "position": 79,
+          "subject_type": "line"
+        },
+        {
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22800475",
+          "pull_request_review_id": null,
+          "id": 22800475,
+          "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyODAwNDc1",
+          "diff_hunk": "@@ -775,6 +797,7 @@ def get_hostapd():\n     # Main loop.\n     try:\n         while 1:\n+            time.sleep(5)",
+          "path": "wifiphisher.py",
+          "commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+          "original_commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+          "user": {
+            "login": "tgalyean",
+            "id": 355280,
+            "node_id": "MDQ6VXNlcjM1NTI4MA==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/tgalyean",
+            "html_url": "https://github.com/tgalyean",
+            "followers_url": "https://api.github.com/users/tgalyean/followers",
+            "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+            "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+            "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+            "repos_url": "https://api.github.com/users/tgalyean/repos",
+            "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "The rapid refresh rate of the os.system(\"clear\") causes periodic terminal hangs which disrupts the output therefore making the main status screen unusable (Kali Linux)\n",
+          "created_at": "2015-01-12T16:18:52Z",
+          "updated_at": "2015-01-12T16:18:52Z",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22800475",
+          "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22800475"
+            },
+            "html": {
+              "href": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22800475"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43"
+            }
+          },
+          "reactions": {
+            "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22800475/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "start_line": null,
+          "original_start_line": null,
+          "start_side": null,
+          "line": 800,
+          "original_line": null,
+          "side": "RIGHT",
+          "author_association": "CONTRIBUTOR",
+          "original_position": 79,
+          "position": 79,
+          "subject_type": "line"
+        },
+        {
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22861200",
+          "pull_request_review_id": null,
+          "id": 22861200,
+          "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyODYxMjAw",
+          "diff_hunk": "@@ -775,6 +797,7 @@ def get_hostapd():\n     # Main loop.\n     try:\n         while 1:\n+            time.sleep(5)",
+          "path": "wifiphisher.py",
+          "commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+          "original_commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+          "user": {
+            "login": "sophron",
+            "id": 554314,
+            "node_id": "MDQ6VXNlcjU1NDMxNA==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/sophron",
+            "html_url": "https://github.com/sophron",
+            "followers_url": "https://api.github.com/users/sophron/followers",
+            "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+            "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+            "organizations_url": "https://api.github.com/users/sophron/orgs",
+            "repos_url": "https://api.github.com/users/sophron/repos",
+            "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/sophron/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "This may makes sense but it is not relevant to the PR's purpose. Do you mind making this a different PR?\n",
+          "created_at": "2015-01-13T13:30:32Z",
+          "updated_at": "2015-01-13T13:30:32Z",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22861200",
+          "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22861200"
+            },
+            "html": {
+              "href": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22861200"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43"
+            }
+          },
+          "reactions": {
+            "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22861200/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "start_line": null,
+          "original_start_line": null,
+          "start_side": null,
+          "line": 800,
+          "original_line": null,
+          "side": "RIGHT",
+          "author_association": "MEMBER",
+          "original_position": 79,
+          "position": 79,
+          "subject_type": "line"
+        },
+        {
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22867794",
+          "pull_request_review_id": null,
+          "id": 22867794,
+          "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyODY3Nzk0",
+          "diff_hunk": "@@ -775,6 +797,7 @@ def get_hostapd():\n     # Main loop.\n     try:\n         while 1:\n+            time.sleep(5)",
+          "path": "wifiphisher.py",
+          "commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+          "original_commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+          "user": {
+            "login": "tgalyean",
+            "id": 355280,
+            "node_id": "MDQ6VXNlcjM1NTI4MA==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/tgalyean",
+            "html_url": "https://github.com/tgalyean",
+            "followers_url": "https://api.github.com/users/tgalyean/followers",
+            "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+            "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+            "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+            "repos_url": "https://api.github.com/users/tgalyean/repos",
+            "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "body": "Yep makes sense.\n",
+          "created_at": "2015-01-13T15:15:13Z",
+          "updated_at": "2015-01-13T15:15:13Z",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22867794",
+          "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43",
+          "_links": {
+            "self": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22867794"
+            },
+            "html": {
+              "href": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22867794"
+            },
+            "pull_request": {
+              "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43"
+            }
+          },
+          "reactions": {
+            "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22867794/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "start_line": null,
+          "original_start_line": null,
+          "start_side": null,
+          "line": 800,
+          "original_line": null,
+          "side": "RIGHT",
+          "author_association": "CONTRIBUTOR",
+          "original_position": 79,
+          "position": 79,
+          "subject_type": "line"
+        }
+      ],
+      "event": "line-commented"
+    },
+    {
+      "id": 218138735,
+      "node_id": "MDExOkNsb3NlZEV2ZW50MjE4MTM4NzM1",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/218138735",
+      "actor": {
+        "login": "tgalyean",
+        "id": 355280,
+        "node_id": "MDQ6VXNlcjM1NTI4MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/tgalyean",
+        "html_url": "https://github.com/tgalyean",
+        "followers_url": "https://api.github.com/users/tgalyean/followers",
+        "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+        "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+        "repos_url": "https://api.github.com/users/tgalyean/repos",
+        "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2015-01-13T15:19:24Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/69759731",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43#issuecomment-69759731",
+      "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/43",
+      "id": 69759731,
+      "node_id": "MDEyOklzc3VlQ29tbWVudDY5NzU5NzMx",
+      "user": {
+        "login": "tgalyean",
+        "id": 355280,
+        "node_id": "MDQ6VXNlcjM1NTI4MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/tgalyean",
+        "html_url": "https://github.com/tgalyean",
+        "followers_url": "https://api.github.com/users/tgalyean/followers",
+        "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+        "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+        "repos_url": "https://api.github.com/users/tgalyean/repos",
+        "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "created_at": "2015-01-13T15:19:48Z",
+      "updated_at": "2015-01-13T15:19:48Z",
+      "body": "Splitting code into separate PR's\n",
+      "author_association": "CONTRIBUTOR",
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments/69759731/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "performed_via_github_app": null,
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "tgalyean",
+        "id": 355280,
+        "node_id": "MDQ6VXNlcjM1NTI4MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/tgalyean",
+        "html_url": "https://github.com/tgalyean",
+        "followers_url": "https://api.github.com/users/tgalyean/followers",
+        "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+        "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+        "repos_url": "https://api.github.com/users/tgalyean/repos",
+        "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    }
+  ],
+  "pull": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43",
+    "id": 27153946,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0MjcxNTM5NDY=",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43",
+    "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/43.diff",
+    "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/43.patch",
+    "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/43",
+    "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43/commits",
+    "review_comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43/comments",
+    "review_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/43/comments",
+    "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/4e45bfedbd92535af2d3df31735e2915773832f4",
+    "number": 43,
+    "state": "closed",
+    "locked": false,
+    "title": "adding support for wifi pineapple",
+    "user": {
+      "login": "tgalyean",
+      "id": 355280,
+      "node_id": "MDQ6VXNlcjM1NTI4MA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/tgalyean",
+      "html_url": "https://github.com/tgalyean",
+      "followers_url": "https://api.github.com/users/tgalyean/followers",
+      "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+      "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+      "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+      "repos_url": "https://api.github.com/users/tgalyean/repos",
+      "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "DD-WRT on the pineapple's dont have iproute2 installed.. added an if statement to utilize /proc to identify the default route if ip doesnt exist.. This should work on rpm, deb, and opkg based OS's..\n",
+    "labels": [],
+    "milestone": null,
+    "active_lock_reason": null,
+    "created_at": "2015-01-10T20:16:15Z",
+    "updated_at": "2015-01-13T15:19:48Z",
+    "closed_at": "2015-01-13T15:19:24Z",
+    "merged_at": null,
+    "merge_commit_sha": "51ff3398b265a6207e4496bcd71764a9553a2c06",
+    "assignee": null,
+    "assignees": [],
+    "requested_reviewers": [],
+    "requested_teams": [],
+    "head": {
+      "label": "tgalyean:master",
+      "ref": "master",
+      "repo": null,
+      "sha": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "user": {
+        "login": "tgalyean",
+        "id": 355280,
+        "node_id": "MDQ6VXNlcjM1NTI4MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/tgalyean",
+        "html_url": "https://github.com/tgalyean",
+        "followers_url": "https://api.github.com/users/tgalyean/followers",
+        "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+        "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+        "repos_url": "https://api.github.com/users/tgalyean/repos",
+        "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "base": {
+      "label": "wifiphisher:master",
+      "ref": "master",
+      "repo": {
+        "id": 24499174,
+        "node_id": "MDEwOlJlcG9zaXRvcnkyNDQ5OTE3NA==",
+        "name": "wifiphisher",
+        "full_name": "wifiphisher/wifiphisher",
+        "owner": {
+          "login": "wifiphisher",
+          "id": 25661467,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wifiphisher",
+          "html_url": "https://github.com/wifiphisher",
+          "followers_url": "https://api.github.com/users/wifiphisher/followers",
+          "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+          "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+          "repos_url": "https://api.github.com/users/wifiphisher/repos",
+          "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "description": "The Rogue Access Point Framework",
+        "homepage": "https://wifiphisher.org",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [
+          "access-point",
+          "attack",
+          "malware",
+          "phishing",
+          "python",
+          "redteaming",
+          "rogue",
+          "security",
+          "wifi",
+          "wifiphisher"
+        ],
+        "forks_count": 2762,
+        "forks": 2762,
+        "stargazers_count": 15155,
+        "watchers_count": 15155,
+        "watchers": 15155,
+        "open_issues_count": 355,
+        "open_issues": 355,
+        "size": 12891,
+        "default_branch": "master",
+        "has_issues": true,
+        "has_projects": false,
+        "has_wiki": false,
+        "has_pages": true,
+        "has_downloads": false,
+        "has_discussions": true,
+        "has_pull_requests": true,
+        "pushed_at": "2026-12-18T01:50:03Z",
+        "created_at": "2014-09-26T12:47:28Z",
+        "updated_at": "2026-12-31T16:02:30Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "spdx_id": "GPL-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+        "html_url": "https://github.com/wifiphisher/wifiphisher",
+        "archive_url": "https://api.github.com/repos/wifiphisher/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/wifiphisher/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/wifiphisher/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/wifiphisher/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/wifiphisher/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/wifiphisher/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/wifiphisher/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/wifiphisher/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/wifiphisher/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/wifiphisher/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wifiphisher/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/wifiphisher/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:wifiphisher/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/wifiphisher/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/wifiphisher/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/hooks",
+        "svn_url": "https://github.com/wifiphisher/wifiphisher"
+      },
+      "sha": "eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+      "user": {
+        "login": "wifiphisher",
+        "id": 25661467,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/wifiphisher",
+        "html_url": "https://github.com/wifiphisher",
+        "followers_url": "https://api.github.com/users/wifiphisher/followers",
+        "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+        "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+        "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+        "repos_url": "https://api.github.com/users/wifiphisher/repos",
+        "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "_links": {
+      "comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/43/comments"
+      },
+      "commits": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43/commits"
+      },
+      "statuses": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/4e45bfedbd92535af2d3df31735e2915773832f4"
+      },
+      "html": {
+        "href": "https://github.com/wifiphisher/wifiphisher/pull/43"
+      },
+      "issue": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/43"
+      },
+      "review_comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43/comments"
+      },
+      "review_comment": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43"
+      }
+    },
+    "author_association": "CONTRIBUTOR",
+    "auto_merge": null,
+    "draft": false,
+    "merged": false,
+    "mergeable": false,
+    "rebaseable": false,
+    "mergeable_state": "dirty",
+    "merged_by": null,
+    "comments": 1,
+    "review_comments": 6,
+    "maintainer_can_modify": false,
+    "commits": 4,
+    "additions": 40,
+    "deletions": 17,
+    "changed_files": 1
+  },
+  "reviews": [],
+  "review_comments": [
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22799008",
+      "pull_request_review_id": null,
+      "id": 22799008,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyNzk5MDA4",
+      "diff_hunk": "@@ -362,7 +383,8 @@ def copy_AP():\n     return channel, essid, mac\n \n def start_ap(mon_iface, channel, essid, args):\n-    print '['+T+'*'+W+'] Starting the fake access point...'\n+    print '['+T+'*'+W+'] Starting the fake access point on ' + mon_iface + '...'\n+    time.sleep(2)",
+      "path": "wifiphisher.py",
+      "commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "original_commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "What is this for?\n",
+      "created_at": "2015-01-12T15:59:12Z",
+      "updated_at": "2015-01-12T15:59:12Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22799008",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22799008"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22799008"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22799008/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 387,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 71,
+      "position": 71,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22799031",
+      "pull_request_review_id": null,
+      "id": 22799031,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyNzk5MDMx",
+      "diff_hunk": "@@ -775,6 +797,7 @@ def get_hostapd():\n     # Main loop.\n     try:\n         while 1:\n+            time.sleep(5)",
+      "path": "wifiphisher.py",
+      "commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "original_commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Also, what is this for?\n",
+      "created_at": "2015-01-12T15:59:25Z",
+      "updated_at": "2015-01-12T15:59:25Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22799031",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22799031"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22799031"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22799031/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 800,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 79,
+      "position": 79,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22800421",
+      "pull_request_review_id": null,
+      "id": 22800421,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyODAwNDIx",
+      "diff_hunk": "@@ -362,7 +383,8 @@ def copy_AP():\n     return channel, essid, mac\n \n def start_ap(mon_iface, channel, essid, args):\n-    print '['+T+'*'+W+'] Starting the fake access point...'\n+    print '['+T+'*'+W+'] Starting the fake access point on ' + mon_iface + '...'\n+    time.sleep(2)",
+      "path": "wifiphisher.py",
+      "commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "original_commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "user": {
+        "login": "tgalyean",
+        "id": 355280,
+        "node_id": "MDQ6VXNlcjM1NTI4MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/tgalyean",
+        "html_url": "https://github.com/tgalyean",
+        "followers_url": "https://api.github.com/users/tgalyean/followers",
+        "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+        "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+        "repos_url": "https://api.github.com/users/tgalyean/repos",
+        "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "So, I added the sleep here and mon_iface because the print statement already existed in the code but it was unusable because as soon as the print occurred the screen would clear so you never got to see the information this provided. Also, I added the var for the iface so that you could confirm which interface was being used for monitor mode.\n",
+      "created_at": "2015-01-12T16:18:01Z",
+      "updated_at": "2015-01-12T16:18:01Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22800421",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22800421"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22800421"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22800421/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 387,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "CONTRIBUTOR",
+      "original_position": 71,
+      "position": 71,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22800475",
+      "pull_request_review_id": null,
+      "id": 22800475,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyODAwNDc1",
+      "diff_hunk": "@@ -775,6 +797,7 @@ def get_hostapd():\n     # Main loop.\n     try:\n         while 1:\n+            time.sleep(5)",
+      "path": "wifiphisher.py",
+      "commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "original_commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "user": {
+        "login": "tgalyean",
+        "id": 355280,
+        "node_id": "MDQ6VXNlcjM1NTI4MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/tgalyean",
+        "html_url": "https://github.com/tgalyean",
+        "followers_url": "https://api.github.com/users/tgalyean/followers",
+        "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+        "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+        "repos_url": "https://api.github.com/users/tgalyean/repos",
+        "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "The rapid refresh rate of the os.system(\"clear\") causes periodic terminal hangs which disrupts the output therefore making the main status screen unusable (Kali Linux)\n",
+      "created_at": "2015-01-12T16:18:52Z",
+      "updated_at": "2015-01-12T16:18:52Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22800475",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22800475"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22800475"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22800475/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 800,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "CONTRIBUTOR",
+      "original_position": 79,
+      "position": 79,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22861200",
+      "pull_request_review_id": null,
+      "id": 22861200,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyODYxMjAw",
+      "diff_hunk": "@@ -775,6 +797,7 @@ def get_hostapd():\n     # Main loop.\n     try:\n         while 1:\n+            time.sleep(5)",
+      "path": "wifiphisher.py",
+      "commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "original_commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "user": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "This may makes sense but it is not relevant to the PR's purpose. Do you mind making this a different PR?\n",
+      "created_at": "2015-01-13T13:30:32Z",
+      "updated_at": "2015-01-13T13:30:32Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22861200",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22861200"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22861200"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22861200/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 800,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "MEMBER",
+      "original_position": 79,
+      "position": 79,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    },
+    {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22867794",
+      "pull_request_review_id": null,
+      "id": 22867794,
+      "node_id": "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDIyODY3Nzk0",
+      "diff_hunk": "@@ -775,6 +797,7 @@ def get_hostapd():\n     # Main loop.\n     try:\n         while 1:\n+            time.sleep(5)",
+      "path": "wifiphisher.py",
+      "commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "original_commit_id": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "user": {
+        "login": "tgalyean",
+        "id": 355280,
+        "node_id": "MDQ6VXNlcjM1NTI4MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/tgalyean",
+        "html_url": "https://github.com/tgalyean",
+        "followers_url": "https://api.github.com/users/tgalyean/followers",
+        "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+        "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+        "repos_url": "https://api.github.com/users/tgalyean/repos",
+        "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Yep makes sense.\n",
+      "created_at": "2015-01-13T15:15:13Z",
+      "updated_at": "2015-01-13T15:15:13Z",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22867794",
+      "pull_request_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22867794"
+        },
+        "html": {
+          "href": "https://github.com/wifiphisher/wifiphisher/pull/43#discussion_r22867794"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/43"
+        }
+      },
+      "reactions": {
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments/22867794/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "start_line": null,
+      "original_start_line": null,
+      "start_side": null,
+      "line": 800,
+      "original_line": null,
+      "side": "RIGHT",
+      "author_association": "CONTRIBUTOR",
+      "original_position": 79,
+      "position": 79,
+      "subject_type": "line",
+      "is_copilot_code_review": false,
+      "copilot_code_review_severity": null,
+      "copilot_code_review_sources": []
+    }
+  ],
+  "files": [
+    {
+      "sha": "4f6a9a56b833a6cd4b96d2c0987a61e39f902ec8",
+      "filename": "wifiphisher.py",
+      "status": "modified",
+      "additions": 40,
+      "deletions": 17,
+      "changes": 57,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/4e45bfedbd92535af2d3df31735e2915773832f4/wifiphisher.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/4e45bfedbd92535af2d3df31735e2915773832f4/wifiphisher.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher.py?ref=4e45bfedbd92535af2d3df31735e2915773832f4",
+      "patch": "@@ -268,27 +268,48 @@ def reset_interfaces():\n def get_internet_interface():\n     '''return the wifi internet connected iface'''\n     inet_iface = None\n-    proc = Popen(['/sbin/ip', 'route'], stdout=PIPE, stderr=DN)\n-    def_route = proc.communicate()[0].split('\\n')#[0].split()\n-    for line in def_route:\n-        if 'wlan' in line and 'default via' in line:\n-            line = line.split()\n-            inet_iface = line[4]\n-            ipprefix = line[2][:2] # Just checking if it's 192, 172, or 10\n-            return inet_iface\n+\n+    if os.path.isfile(\"/sbin/ip\") == True:\n+        proc = Popen(['/sbin/ip', 'route'], stdout=PIPE, stderr=DN)\n+        def_route = proc.communicate()[0].split('\\n')#[0].split()\n+        for line in def_route:\n+            if 'wlan' in line and 'default via' in line:\n+                line = line.split()\n+                inet_iface = line[4]\n+                ipprefix = line[2][:2] # Just checking if it's 192, 172, or 10\n+                return inet_iface\n+    else:\n+        proc = open('/proc/net/route', 'r')\n+        default = proc.readlines()[1]\n+        if \"wlan\" in default:\n+            def_route = default.split()[0]\n+        x = iter(default.split()[2])\n+        res = [ ''.join(i) for i in zip(x, x) ]\n+        d = [ str(int(i, 16)) for i in res ]\n+        return inet_iface\n     return False\n \n def get_internet_ip_prefix():\n     '''return the wifi internet connected IP prefix'''\n     ipprefix = None\n-    proc = Popen(['/sbin/ip', 'route'], stdout=PIPE, stderr=DN)\n-    def_route = proc.communicate()[0].split('\\n')#[0].split()\n-    for line in def_route:\n-        if 'wlan' in line and 'default via' in line:\n-            line = line.split()\n-            inet_iface = line[4]\n-            ipprefix = line[2][:2] # Just checking if it's 192, 172, or 10\n-            return ipprefix\n+    if os.path.isfile(\"/sbin/ip\") == True:\n+        proc = Popen(['/sbin/ip', 'route'], stdout=PIPE, stderr=DN)\n+        def_route = proc.communicate()[0].split('\\n')#[0].split()\n+        for line in def_route:\n+            if 'wlan' in line and 'default via' in line:\n+                line = line.split()\n+                inet_iface = line[4]\n+                ipprefix = line[2][:2] # Just checking if it's 192, 172, or 10\n+                return inet_iface\n+    else:\n+        proc = open('/proc/net/route', 'r')\n+        default = proc.readlines()[1]\n+        if \"wlan\" in default:\n+            def_route = default.split()[0]\n+        x = iter(default.split()[2])\n+        res = [ ''.join(i) for i in zip(x, x) ]\n+        d = [ str(int(i, 16)) for i in res ]\n+        return ipprefix\n     return False\n \n def channel_hop(mon_iface):\n@@ -362,7 +383,8 @@ def copy_AP():\n     return channel, essid, mac\n \n def start_ap(mon_iface, channel, essid, args):\n-    print '['+T+'*'+W+'] Starting the fake access point...'\n+    print '['+T+'*'+W+'] Starting the fake access point on ' + mon_iface + '...'\n+    time.sleep(2)\n     config = ('interface=%s\\n'\n               'driver=nl80211\\n'\n               'ssid=%s\\n'\n@@ -775,6 +797,7 @@ def get_hostapd():\n     # Main loop.\n     try:\n         while 1:\n+            time.sleep(5)\n             os.system(\"clear\")\n             print \"Jamming devices: \"\n             if os.path.isfile('/tmp/wifiphisher-jammer.tmp'):"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "c3820a078f756b43413a26333c38314496aa52d0",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6YzM4MjBhMDc4Zjc1NmI0MzQxM2EyNjMzM2MzODMxNDQ5NmFhNTJkMA==",
+      "commit": {
+        "author": {
+          "name": "aac",
+          "email": "aac@localhost.localdomain",
+          "date": "2015-01-10T19:51:23Z"
+        },
+        "committer": {
+          "name": "aac",
+          "email": "aac@localhost.localdomain",
+          "date": "2015-01-10T19:51:23Z"
+        },
+        "message": "adding support for wifi pineapple",
+        "tree": {
+          "sha": "8145704ab5c6ccf42fc5dd4f1e3eca51db42eedf",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/8145704ab5c6ccf42fc5dd4f1e3eca51db42eedf"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/c3820a078f756b43413a26333c38314496aa52d0",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/c3820a078f756b43413a26333c38314496aa52d0",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c3820a078f756b43413a26333c38314496aa52d0",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/c3820a078f756b43413a26333c38314496aa52d0/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/eb1371b6cb9149388e29f8e75b95ef83326f67ad"
+        }
+      ]
+    },
+    {
+      "sha": "88c397638b8bcc3bfec8d65784583a64a4aab821",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ODhjMzk3NjM4YjhiY2MzYmZlYzhkNjU3ODQ1ODNhNjRhNGFhYjgyMQ==",
+      "commit": {
+        "author": {
+          "name": "Tim Galyean",
+          "email": "tim.galyean@gmail.com",
+          "date": "2015-01-10T19:51:23Z"
+        },
+        "committer": {
+          "name": "Tim Galyean",
+          "email": "tim.galyean@gmail.com",
+          "date": "2015-01-10T20:02:45Z"
+        },
+        "message": "adding support for wifi pineapple",
+        "tree": {
+          "sha": "8145704ab5c6ccf42fc5dd4f1e3eca51db42eedf",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/8145704ab5c6ccf42fc5dd4f1e3eca51db42eedf"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/88c397638b8bcc3bfec8d65784583a64a4aab821",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/88c397638b8bcc3bfec8d65784583a64a4aab821",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/88c397638b8bcc3bfec8d65784583a64a4aab821",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/88c397638b8bcc3bfec8d65784583a64a4aab821/comments",
+      "author": {
+        "login": "tgalyean",
+        "id": 355280,
+        "node_id": "MDQ6VXNlcjM1NTI4MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/tgalyean",
+        "html_url": "https://github.com/tgalyean",
+        "followers_url": "https://api.github.com/users/tgalyean/followers",
+        "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+        "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+        "repos_url": "https://api.github.com/users/tgalyean/repos",
+        "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "tgalyean",
+        "id": 355280,
+        "node_id": "MDQ6VXNlcjM1NTI4MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/tgalyean",
+        "html_url": "https://github.com/tgalyean",
+        "followers_url": "https://api.github.com/users/tgalyean/followers",
+        "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+        "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+        "repos_url": "https://api.github.com/users/tgalyean/repos",
+        "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/eb1371b6cb9149388e29f8e75b95ef83326f67ad"
+        }
+      ]
+    },
+    {
+      "sha": "7d3c4dda4090e06a842f74965a8d1683c9ed4a75",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6N2QzYzRkZGE0MDkwZTA2YTg0MmY3NDk2NWE4ZDE2ODNjOWVkNGE3NQ==",
+      "commit": {
+        "author": {
+          "name": "Tim Galyean",
+          "email": "tim.galyean@gmail.com",
+          "date": "2015-01-10T22:26:22Z"
+        },
+        "committer": {
+          "name": "Tim Galyean",
+          "email": "tim.galyean@gmail.com",
+          "date": "2015-01-10T22:26:22Z"
+        },
+        "message": "adding sleep and mon_iface to start_ap output in order to be able to read the output provided.. and sleep to the main loop so that the rapid rate of screen refreshing does not cause issues with the display",
+        "tree": {
+          "sha": "6ba1f497af7cf02ab57e0475a58de28d8a4df8ab",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/6ba1f497af7cf02ab57e0475a58de28d8a4df8ab"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/7d3c4dda4090e06a842f74965a8d1683c9ed4a75",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/7d3c4dda4090e06a842f74965a8d1683c9ed4a75",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/7d3c4dda4090e06a842f74965a8d1683c9ed4a75",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/7d3c4dda4090e06a842f74965a8d1683c9ed4a75/comments",
+      "author": {
+        "login": "tgalyean",
+        "id": 355280,
+        "node_id": "MDQ6VXNlcjM1NTI4MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/tgalyean",
+        "html_url": "https://github.com/tgalyean",
+        "followers_url": "https://api.github.com/users/tgalyean/followers",
+        "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+        "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+        "repos_url": "https://api.github.com/users/tgalyean/repos",
+        "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "tgalyean",
+        "id": 355280,
+        "node_id": "MDQ6VXNlcjM1NTI4MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/tgalyean",
+        "html_url": "https://github.com/tgalyean",
+        "followers_url": "https://api.github.com/users/tgalyean/followers",
+        "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+        "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+        "repos_url": "https://api.github.com/users/tgalyean/repos",
+        "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "88c397638b8bcc3bfec8d65784583a64a4aab821",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/88c397638b8bcc3bfec8d65784583a64a4aab821",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/88c397638b8bcc3bfec8d65784583a64a4aab821"
+        }
+      ]
+    },
+    {
+      "sha": "4e45bfedbd92535af2d3df31735e2915773832f4",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NGU0NWJmZWRiZDkyNTM1YWYyZDNkZjMxNzM1ZTI5MTU3NzM4MzJmNA==",
+      "commit": {
+        "author": {
+          "name": "Tim Galyean",
+          "email": "tim.galyean@gmail.com",
+          "date": "2015-01-10T22:26:51Z"
+        },
+        "committer": {
+          "name": "Tim Galyean",
+          "email": "tim.galyean@gmail.com",
+          "date": "2015-01-10T22:26:51Z"
+        },
+        "message": "Merge branch 'master' of https://github.com/tgalyean/wifiphisher",
+        "tree": {
+          "sha": "6ba1f497af7cf02ab57e0475a58de28d8a4df8ab",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/6ba1f497af7cf02ab57e0475a58de28d8a4df8ab"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/4e45bfedbd92535af2d3df31735e2915773832f4",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/4e45bfedbd92535af2d3df31735e2915773832f4",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/4e45bfedbd92535af2d3df31735e2915773832f4",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/4e45bfedbd92535af2d3df31735e2915773832f4/comments",
+      "author": {
+        "login": "tgalyean",
+        "id": 355280,
+        "node_id": "MDQ6VXNlcjM1NTI4MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/tgalyean",
+        "html_url": "https://github.com/tgalyean",
+        "followers_url": "https://api.github.com/users/tgalyean/followers",
+        "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+        "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+        "repos_url": "https://api.github.com/users/tgalyean/repos",
+        "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "tgalyean",
+        "id": 355280,
+        "node_id": "MDQ6VXNlcjM1NTI4MA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355280?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/tgalyean",
+        "html_url": "https://github.com/tgalyean",
+        "followers_url": "https://api.github.com/users/tgalyean/followers",
+        "following_url": "https://api.github.com/users/tgalyean/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tgalyean/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/tgalyean/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tgalyean/subscriptions",
+        "organizations_url": "https://api.github.com/users/tgalyean/orgs",
+        "repos_url": "https://api.github.com/users/tgalyean/repos",
+        "events_url": "https://api.github.com/users/tgalyean/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/tgalyean/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "7d3c4dda4090e06a842f74965a8d1683c9ed4a75",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/7d3c4dda4090e06a842f74965a8d1683c9ed4a75",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/7d3c4dda4090e06a842f74965a8d1683c9ed4a75"
+        },
+        {
+          "sha": "c3820a078f756b43413a26333c38314496aa52d0",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/c3820a078f756b43413a26333c38314496aa52d0",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c3820a078f756b43413a26333c38314496aa52d0"
+        }
+      ]
+    }
+  ]
+}

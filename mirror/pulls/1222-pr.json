@@ -1,0 +1,1508 @@
+{
+  "number": 1222,
+  "is_pr": true,
+  "issue": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1222",
+    "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+    "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1222/labels{/name}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1222/comments",
+    "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1222/events",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1222",
+    "id": 531685913,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0MzQ4MDkzMTY4",
+    "number": 1222,
+    "title": "Squanch",
+    "user": {
+      "login": "xcollantes",
+      "id": 21002967,
+      "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/xcollantes",
+      "html_url": "https://github.com/xcollantes",
+      "followers_url": "https://api.github.com/users/xcollantes/followers",
+      "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+      "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+      "repos_url": "https://api.github.com/users/xcollantes/repos",
+      "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "closed",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2019-12-03T03:17:00Z",
+    "updated_at": "2019-12-03T03:17:24Z",
+    "closed_at": "2019-12-03T03:17:24Z",
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "active_lock_reason": null,
+    "draft": true,
+    "pull_request": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1222",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1222",
+      "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/1222.diff",
+      "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/1222.patch",
+      "merged_at": null
+    },
+    "body": "",
+    "closed_by": {
+      "login": "xcollantes",
+      "id": 21002967,
+      "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/xcollantes",
+      "html_url": "https://github.com/xcollantes",
+      "followers_url": "https://api.github.com/users/xcollantes/followers",
+      "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+      "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+      "repos_url": "https://api.github.com/users/xcollantes/repos",
+      "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1222/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1222/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  "comments": [],
+  "timeline": [
+    {
+      "sha": "1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6MWViMWFlMjA2NGYzZDQwZTMyZWUxMmRkNGJkZmVmNmYyOTkxN2MzYg==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b",
+      "author": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@google.com",
+        "date": "2019-10-28T04:33:49Z"
+      },
+      "committer": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@google.com",
+        "date": "2019-11-27T04:16:35Z"
+      },
+      "tree": {
+        "sha": "03043967821e0bb5d4c1082fab83d21744bf935d",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/03043967821e0bb5d4c1082fab83d21744bf935d"
+      },
+      "message": "Convert pywifiphisher.py to python3.",
+      "parents": [
+        {
+          "sha": "21f09f443bf7331817d0a38f88fe97f7e8ca2466",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/21f09f443bf7331817d0a38f88fe97f7e8ca2466",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/21f09f443bf7331817d0a38f88fe97f7e8ca2466"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "73b2cc78d67de027cf542e3ab93cefd58e4f1808",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6NzNiMmNjNzhkNjdkZTAyN2NmNTQyZTNhYjkzY2VmZDU4ZTRmMTgwOA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/73b2cc78d67de027cf542e3ab93cefd58e4f1808",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/73b2cc78d67de027cf542e3ab93cefd58e4f1808",
+      "author": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@users.noreply.github.com",
+        "date": "2019-11-27T04:18:58Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2019-11-27T04:18:58Z"
+      },
+      "tree": {
+        "sha": "80b3dff95bf6216bdd5fd51c171189b5f13ccbfc",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/80b3dff95bf6216bdd5fd51c171189b5f13ccbfc"
+      },
+      "message": "Merge branch 'master' into py3_update",
+      "parents": [
+        {
+          "sha": "1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b"
+        },
+        {
+          "sha": "c1a386aae7a11d867ce059a97403c3e6de0d39c8",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/c1a386aae7a11d867ce059a97403c3e6de0d39c8",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c1a386aae7a11d867ce059a97403c3e6de0d39c8"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJd3fkyCRBK7hj4Ov3rIwAAdHIIAI5cQqenZZdY354SDF/qNRRE\n8y+Or3TjiFc0Y9F8ExR6OkpsXBCKHfbpFgepwTfKCrUOjv1f4qm2hLMcJH1dCVlr\nI1dFxBBws0xeW5823AX0qkJrS06kUugJUMBg4duOWUw8sZ6jJLhOI0nCBPYr9wJ8\n2BSezuOAhrWJeAEBWgFBfy/VIrCQ192x6hKiOKNmPOFNgZ6suiRpFREzqxBOnB6Z\nyVabBtEubIEbPrqjEncsmiMZEytZDrA65CHXyIPNtXKwW68IYAapoEICOLHwAi7r\nTd7amlnEjDJKx13XGwrZ0hhFhmjG167mTD3C8SGylNadamQjPcaDqwCQ+PRxsMo=\n=yAwd\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 80b3dff95bf6216bdd5fd51c171189b5f13ccbfc\nparent 1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b\nparent c1a386aae7a11d867ce059a97403c3e6de0d39c8\nauthor Xavier Collantes <xcollantes@users.noreply.github.com> 1574828338 +0000\ncommitter GitHub <noreply@github.com> 1574828338 +0000\n\nMerge branch 'master' into py3_update",
+        "verified_at": "2024-01-16T19:59:59Z"
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "ab007e18701358929872d37b7935ddd30cffc1fc",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6YWIwMDdlMTg3MDEzNTg5Mjk4NzJkMzdiNzkzNWRkZDMwY2ZmYzFmYw==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/ab007e18701358929872d37b7935ddd30cffc1fc",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/ab007e18701358929872d37b7935ddd30cffc1fc",
+      "author": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@google.com",
+        "date": "2019-10-28T04:33:49Z"
+      },
+      "committer": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@google.com",
+        "date": "2019-11-27T04:39:55Z"
+      },
+      "tree": {
+        "sha": "5858fc5dca6922a97028072d9df478b18a1c8516",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/5858fc5dca6922a97028072d9df478b18a1c8516"
+      },
+      "message": "Convert pywifiphisher.py to python3.\n\nChange wildcard import (*) to explicit",
+      "parents": [
+        {
+          "sha": "21f09f443bf7331817d0a38f88fe97f7e8ca2466",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/21f09f443bf7331817d0a38f88fe97f7e8ca2466",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/21f09f443bf7331817d0a38f88fe97f7e8ca2466"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "8447946412437c7c8ac354bdd9aefab095b577d9",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ODQ0Nzk0NjQxMjQzN2M3YzhhYzM1NGJkZDlhZWZhYjA5NWI1NzdkOQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/8447946412437c7c8ac354bdd9aefab095b577d9",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8447946412437c7c8ac354bdd9aefab095b577d9",
+      "author": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@google.com",
+        "date": "2019-11-27T04:46:28Z"
+      },
+      "committer": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@google.com",
+        "date": "2019-11-27T04:46:28Z"
+      },
+      "tree": {
+        "sha": "1a1ace07236208a0c7c73250d43dab70cc4c1d40",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/1a1ace07236208a0c7c73250d43dab70cc4c1d40"
+      },
+      "message": "Merge resolve",
+      "parents": [
+        {
+          "sha": "ab007e18701358929872d37b7935ddd30cffc1fc",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/ab007e18701358929872d37b7935ddd30cffc1fc",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/ab007e18701358929872d37b7935ddd30cffc1fc"
+        },
+        {
+          "sha": "73b2cc78d67de027cf542e3ab93cefd58e4f1808",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/73b2cc78d67de027cf542e3ab93cefd58e4f1808",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/73b2cc78d67de027cf542e3ab93cefd58e4f1808"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "c3e0831cd90455bb445be294ed618a09e497b685",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6YzNlMDgzMWNkOTA0NTViYjQ0NWJlMjk0ZWQ2MThhMDllNDk3YjY4NQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/c3e0831cd90455bb445be294ed618a09e497b685",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c3e0831cd90455bb445be294ed618a09e497b685",
+      "author": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@google.com",
+        "date": "2019-10-28T04:33:49Z"
+      },
+      "committer": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@google.com",
+        "date": "2019-11-27T06:11:18Z"
+      },
+      "tree": {
+        "sha": "5858fc5dca6922a97028072d9df478b18a1c8516",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/5858fc5dca6922a97028072d9df478b18a1c8516"
+      },
+      "message": "Convert pywifiphisher.py to python3.\n\nChange wildcard import (*) to explicit",
+      "parents": [
+        {
+          "sha": "21f09f443bf7331817d0a38f88fe97f7e8ca2466",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/21f09f443bf7331817d0a38f88fe97f7e8ca2466",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/21f09f443bf7331817d0a38f88fe97f7e8ca2466"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "3a53bec92a72ac9659804ca3d60accf5e77efcdd",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6M2E1M2JlYzkyYTcyYWM5NjU5ODA0Y2EzZDYwYWNjZjVlNzdlZmNkZA==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/3a53bec92a72ac9659804ca3d60accf5e77efcdd",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3a53bec92a72ac9659804ca3d60accf5e77efcdd",
+      "author": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@google.com",
+        "date": "2019-11-27T06:18:12Z"
+      },
+      "committer": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@google.com",
+        "date": "2019-11-27T06:18:12Z"
+      },
+      "tree": {
+        "sha": "1be2645558a263ef0951a04710675ea957d39f5e",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/1be2645558a263ef0951a04710675ea957d39f5e"
+      },
+      "message": "resolve merge conflicts",
+      "parents": [
+        {
+          "sha": "c3e0831cd90455bb445be294ed618a09e497b685",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/c3e0831cd90455bb445be294ed618a09e497b685",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c3e0831cd90455bb445be294ed618a09e497b685"
+        },
+        {
+          "sha": "8447946412437c7c8ac354bdd9aefab095b577d9",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/8447946412437c7c8ac354bdd9aefab095b577d9",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8447946412437c7c8ac354bdd9aefab095b577d9"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "b332925c17b186cb78dae8bcd423c06b76b6b073",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6YjMzMjkyNWMxN2IxODZjYjc4ZGFlOGJjZDQyM2MwNmI3NmI2YjA3Mw==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b332925c17b186cb78dae8bcd423c06b76b6b073",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b332925c17b186cb78dae8bcd423c06b76b6b073",
+      "author": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@google.com",
+        "date": "2019-10-28T04:33:49Z"
+      },
+      "committer": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@google.com",
+        "date": "2019-11-27T06:24:42Z"
+      },
+      "tree": {
+        "sha": "ff66272cbf559ea7dd3cfc49a1c1a6a1d17a636f",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/ff66272cbf559ea7dd3cfc49a1c1a6a1d17a636f"
+      },
+      "message": "Convert pywifiphisher.py to python3.\n\nChange wildcard import (*) to explicit",
+      "parents": [
+        {
+          "sha": "c27c2ab1ef9c5c3aad6f9643acb9170cf2c45a73",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/c27c2ab1ef9c5c3aad6f9643acb9170cf2c45a73",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c27c2ab1ef9c5c3aad6f9643acb9170cf2c45a73"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "sha": "8622ca66f6612c53ad2cc8b35ebe3f9fe75352a3",
+      "node_id": "MDY6Q29tbWl0MjQ0OTkxNzQ6ODYyMmNhNjZmNjYxMmM1M2FkMmNjOGIzNWViZTNmOWZlNzUzNTJhMw==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/8622ca66f6612c53ad2cc8b35ebe3f9fe75352a3",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8622ca66f6612c53ad2cc8b35ebe3f9fe75352a3",
+      "author": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@google.com",
+        "date": "2019-11-27T06:26:53Z"
+      },
+      "committer": {
+        "name": "Xavier Collantes",
+        "email": "xcollantes@google.com",
+        "date": "2019-11-27T06:26:53Z"
+      },
+      "tree": {
+        "sha": "2d1d29e8ab268ddb30a8f21749a6fef8b54a61f7",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/2d1d29e8ab268ddb30a8f21749a6fef8b54a61f7"
+      },
+      "message": "MERGE",
+      "parents": [
+        {
+          "sha": "b332925c17b186cb78dae8bcd423c06b76b6b073",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b332925c17b186cb78dae8bcd423c06b76b6b073",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b332925c17b186cb78dae8bcd423c06b76b6b073"
+        },
+        {
+          "sha": "3a53bec92a72ac9659804ca3d60accf5e77efcdd",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/3a53bec92a72ac9659804ca3d60accf5e77efcdd",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3a53bec92a72ac9659804ca3d60accf5e77efcdd"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      },
+      "event": "committed"
+    },
+    {
+      "id": 2848370535,
+      "node_id": "MDExOkNsb3NlZEV2ZW50Mjg0ODM3MDUzNQ==",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/2848370535",
+      "actor": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "closed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2019-12-03T03:17:24Z",
+      "state_reason": null,
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ],
+  "pull": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1222",
+    "id": 348093168,
+    "node_id": "MDExOlB1bGxSZXF1ZXN0MzQ4MDkzMTY4",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/pull/1222",
+    "diff_url": "https://github.com/wifiphisher/wifiphisher/pull/1222.diff",
+    "patch_url": "https://github.com/wifiphisher/wifiphisher/pull/1222.patch",
+    "issue_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1222",
+    "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1222/commits",
+    "review_comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1222/comments",
+    "review_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1222/comments",
+    "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/8622ca66f6612c53ad2cc8b35ebe3f9fe75352a3",
+    "number": 1222,
+    "state": "closed",
+    "locked": false,
+    "title": "Squanch",
+    "user": {
+      "login": "xcollantes",
+      "id": 21002967,
+      "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/xcollantes",
+      "html_url": "https://github.com/xcollantes",
+      "followers_url": "https://api.github.com/users/xcollantes/followers",
+      "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+      "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+      "repos_url": "https://api.github.com/users/xcollantes/repos",
+      "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "",
+    "labels": [],
+    "milestone": null,
+    "active_lock_reason": null,
+    "created_at": "2019-12-03T03:17:00Z",
+    "updated_at": "2019-12-03T03:17:24Z",
+    "closed_at": "2019-12-03T03:17:24Z",
+    "merged_at": null,
+    "merge_commit_sha": "9b0c9901aa477eb0f6ef64efc6db25372a7c9001",
+    "assignee": null,
+    "assignees": [],
+    "requested_reviewers": [],
+    "requested_teams": [],
+    "head": {
+      "label": "xcollantes:squanch",
+      "ref": "squanch",
+      "repo": {
+        "id": 213744187,
+        "node_id": "MDEwOlJlcG9zaXRvcnkyMTM3NDQxODc=",
+        "name": "wifiphisher",
+        "full_name": "xcollantes/wifiphisher",
+        "owner": {
+          "login": "xcollantes",
+          "id": 21002967,
+          "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/xcollantes",
+          "html_url": "https://github.com/xcollantes",
+          "followers_url": "https://api.github.com/users/xcollantes/followers",
+          "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+          "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+          "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+          "repos_url": "https://api.github.com/users/xcollantes/repos",
+          "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": true,
+        "archived": false,
+        "disabled": false,
+        "description": "The Rogue Access Point Framework",
+        "homepage": "https://wifiphisher.org",
+        "language": null,
+        "visibility": "public",
+        "is_template": false,
+        "topics": [],
+        "forks_count": 0,
+        "forks": 0,
+        "stargazers_count": 0,
+        "watchers_count": 0,
+        "watchers": 0,
+        "open_issues_count": 0,
+        "open_issues": 0,
+        "size": 12694,
+        "default_branch": "master",
+        "has_issues": false,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_pages": false,
+        "has_downloads": false,
+        "has_discussions": false,
+        "has_pull_requests": true,
+        "pushed_at": "2019-12-04T01:48:59Z",
+        "created_at": "2019-10-08T20:14:00Z",
+        "updated_at": "2019-10-08T20:14:01Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "spdx_id": "GPL-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "url": "https://api.github.com/repos/xcollantes/wifiphisher",
+        "html_url": "https://github.com/xcollantes/wifiphisher",
+        "archive_url": "https://api.github.com/repos/xcollantes/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/xcollantes/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/xcollantes/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/xcollantes/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/xcollantes/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/xcollantes/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/xcollantes/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/xcollantes/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/xcollantes/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/xcollantes/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/xcollantes/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/xcollantes/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/xcollantes/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/xcollantes/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/xcollantes/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/xcollantes/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/xcollantes/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/xcollantes/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/xcollantes/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/xcollantes/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/xcollantes/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/xcollantes/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/xcollantes/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/xcollantes/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/xcollantes/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/xcollantes/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/xcollantes/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/xcollantes/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/xcollantes/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:xcollantes/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/xcollantes/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/xcollantes/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/xcollantes/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/xcollantes/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/xcollantes/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/xcollantes/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/xcollantes/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/xcollantes/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/xcollantes/wifiphisher/hooks",
+        "svn_url": "https://github.com/xcollantes/wifiphisher"
+      },
+      "sha": "8622ca66f6612c53ad2cc8b35ebe3f9fe75352a3",
+      "user": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "base": {
+      "label": "wifiphisher:master",
+      "ref": "master",
+      "repo": {
+        "id": 24499174,
+        "node_id": "MDEwOlJlcG9zaXRvcnkyNDQ5OTE3NA==",
+        "name": "wifiphisher",
+        "full_name": "wifiphisher/wifiphisher",
+        "owner": {
+          "login": "wifiphisher",
+          "id": 25661467,
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/wifiphisher",
+          "html_url": "https://github.com/wifiphisher",
+          "followers_url": "https://api.github.com/users/wifiphisher/followers",
+          "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+          "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+          "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+          "repos_url": "https://api.github.com/users/wifiphisher/repos",
+          "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "private": false,
+        "fork": false,
+        "archived": false,
+        "disabled": false,
+        "description": "The Rogue Access Point Framework",
+        "homepage": "https://wifiphisher.org",
+        "language": "Python",
+        "visibility": "public",
+        "is_template": false,
+        "topics": [
+          "access-point",
+          "attack",
+          "malware",
+          "phishing",
+          "python",
+          "redteaming",
+          "rogue",
+          "security",
+          "wifi",
+          "wifiphisher"
+        ],
+        "forks_count": 2762,
+        "forks": 2762,
+        "stargazers_count": 15155,
+        "watchers_count": 15155,
+        "watchers": 15155,
+        "open_issues_count": 355,
+        "open_issues": 355,
+        "size": 12891,
+        "default_branch": "master",
+        "has_issues": true,
+        "has_projects": false,
+        "has_wiki": false,
+        "has_pages": true,
+        "has_downloads": false,
+        "has_discussions": true,
+        "has_pull_requests": true,
+        "pushed_at": "2026-12-18T01:50:03Z",
+        "created_at": "2014-09-26T12:47:28Z",
+        "updated_at": "2026-12-31T16:02:30Z",
+        "allow_forking": true,
+        "web_commit_signoff_required": false,
+        "pull_request_creation_policy": "all",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0",
+          "spdx_id": "GPL-3.0",
+          "node_id": "MDc6TGljZW5zZTk="
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+        "html_url": "https://github.com/wifiphisher/wifiphisher",
+        "archive_url": "https://api.github.com/repos/wifiphisher/wifiphisher/{archive_format}{/ref}",
+        "assignees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/wifiphisher/wifiphisher/branches{/branch}",
+        "collaborators_url": "https://api.github.com/repos/wifiphisher/wifiphisher/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/comments{/number}",
+        "commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/wifiphisher/wifiphisher/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contributors",
+        "deployments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/deployments",
+        "downloads_url": "https://api.github.com/repos/wifiphisher/wifiphisher/downloads",
+        "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/events",
+        "forks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/forks",
+        "git_commits_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/tags{/sha}",
+        "git_url": "git://github.com/wifiphisher/wifiphisher.git",
+        "issue_comment_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues{/number}",
+        "keys_url": "https://api.github.com/repos/wifiphisher/wifiphisher/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels{/name}",
+        "languages_url": "https://api.github.com/repos/wifiphisher/wifiphisher/languages",
+        "merges_url": "https://api.github.com/repos/wifiphisher/wifiphisher/merges",
+        "milestones_url": "https://api.github.com/repos/wifiphisher/wifiphisher/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/wifiphisher/wifiphisher/notifications{?since,all,participating}",
+        "pulls_url": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls{/number}",
+        "releases_url": "https://api.github.com/repos/wifiphisher/wifiphisher/releases{/id}",
+        "ssh_url": "git@github.com:wifiphisher/wifiphisher.git",
+        "stargazers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/stargazers",
+        "statuses_url": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscribers",
+        "subscription_url": "https://api.github.com/repos/wifiphisher/wifiphisher/subscription",
+        "tags_url": "https://api.github.com/repos/wifiphisher/wifiphisher/tags",
+        "teams_url": "https://api.github.com/repos/wifiphisher/wifiphisher/teams",
+        "trees_url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees{/sha}",
+        "clone_url": "https://github.com/wifiphisher/wifiphisher.git",
+        "mirror_url": null,
+        "hooks_url": "https://api.github.com/repos/wifiphisher/wifiphisher/hooks",
+        "svn_url": "https://github.com/wifiphisher/wifiphisher"
+      },
+      "sha": "c1a386aae7a11d867ce059a97403c3e6de0d39c8",
+      "user": {
+        "login": "wifiphisher",
+        "id": 25661467,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjI1NjYxNDY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/25661467?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/wifiphisher",
+        "html_url": "https://github.com/wifiphisher",
+        "followers_url": "https://api.github.com/users/wifiphisher/followers",
+        "following_url": "https://api.github.com/users/wifiphisher/following{/other_user}",
+        "gists_url": "https://api.github.com/users/wifiphisher/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/wifiphisher/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/wifiphisher/subscriptions",
+        "organizations_url": "https://api.github.com/users/wifiphisher/orgs",
+        "repos_url": "https://api.github.com/users/wifiphisher/repos",
+        "events_url": "https://api.github.com/users/wifiphisher/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/wifiphisher/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    },
+    "_links": {
+      "comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1222/comments"
+      },
+      "commits": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1222/commits"
+      },
+      "statuses": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/statuses/8622ca66f6612c53ad2cc8b35ebe3f9fe75352a3"
+      },
+      "html": {
+        "href": "https://github.com/wifiphisher/wifiphisher/pull/1222"
+      },
+      "issue": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/1222"
+      },
+      "review_comments": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1222/comments"
+      },
+      "review_comment": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/comments{/number}"
+      },
+      "self": {
+        "href": "https://api.github.com/repos/wifiphisher/wifiphisher/pulls/1222"
+      }
+    },
+    "author_association": "CONTRIBUTOR",
+    "auto_merge": null,
+    "draft": true,
+    "merged": false,
+    "mergeable": null,
+    "rebaseable": null,
+    "mergeable_state": "clean",
+    "merged_by": null,
+    "comments": 0,
+    "review_comments": 0,
+    "maintainer_can_modify": false,
+    "commits": 8,
+    "additions": 15,
+    "deletions": 6,
+    "changed_files": 1
+  },
+  "reviews": [],
+  "review_comments": [],
+  "files": [
+    {
+      "sha": "afb6549f89f35ff166fa44fa8d9d2f819939e600",
+      "filename": "wifiphisher/pywifiphisher.py",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 6,
+      "changes": 21,
+      "blob_url": "https://github.com/wifiphisher/wifiphisher/blob/8622ca66f6612c53ad2cc8b35ebe3f9fe75352a3/wifiphisher%2Fpywifiphisher.py",
+      "raw_url": "https://github.com/wifiphisher/wifiphisher/raw/8622ca66f6612c53ad2cc8b35ebe3f9fe75352a3/wifiphisher%2Fpywifiphisher.py",
+      "contents_url": "https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fpywifiphisher.py?ref=8622ca66f6612c53ad2cc8b35ebe3f9fe75352a3",
+      "patch": "@@ -1,6 +1,7 @@\n #!/usr/bin/env python2\n # -*- coding: utf-8 -*-\n # pylint: skip-file\n+from __future__ import absolute_import\n from __future__ import print_function\n \n import argparse\n@@ -31,7 +32,15 @@\n import wifiphisher.common.recon as recon\n import wifiphisher.common.tui as tui\n import wifiphisher.common.victim as victim\n-from wifiphisher.common.constants import *\n+\n+from six.moves import range, input\n+\n+from wifiphisher.common.constants import (BIRTHDAY, CHANNEL, DEAUTH_EXTENSION, DEFAULT_EXTENSIONS,\n+                                          DEV, DN, G, HANDSHAKE_VALIDATE_EXTENSION,\n+                                          INTERFERING_PROCS, KNOWN_BEACONS_EXTENSION,\n+                                          LOGGING_CONFIG, LURE10_EXTENSION, MAC_PREFIX_FILE,\n+                                          NETWORK_GW_IP, NEW_YEAR, O, PORT, R, ROGUEHOSTAPDINFO,\n+                                          SSL_PORT, T, W, WEBSITE, WPSPBC)\n \n logger = logging.getLogger(__name__)\n \n@@ -254,13 +263,13 @@ def set_channel_range():\n         print('[' + G + '+' + W + \"] \" + \\\n               \"JST timezone detected. \" + \\\n               \"Setting channel range to 1-14\")\n-        universal.ALL_2G_CHANNELS = range(1,15)\n+        universal.ALL_2G_CHANNELS = list(range(1,15))\n         return\n \n     print('[' + G + '+' + W + \"] \" + \\\n           \"Timezone detected. \" + \\\n           \"Setting channel range to 1-13\")\n-    universal.ALL_2G_CHANNELS = range(1,14)\n+    universal.ALL_2G_CHANNELS = list(range(1,14))\n     return\n \n \n@@ -348,8 +357,8 @@ def stop(self):\n     def start(self):\n \n         today = time.strftime(\"%Y-%m-%d %H:%M\")\n-        print ('[' + T + '*' + W + '] Starting Wifiphisher %s ( %s ) at %s' %\n-               (VERSION, WEBSITE, today))\n+        print('[' + T + '*' + W + '] Starting Wifiphisher %s ( %s ) at %s' %\n+              (VERSION, WEBSITE, today))\n \n         # Show some emotions.\n         if BIRTHDAY in today:\n@@ -546,7 +555,7 @@ def start(self):\n             # copy payload to update directory\n             while not payload_path or not os.path.isfile(payload_path):\n                 # get payload path\n-                payload_path = raw_input(\n+                payload_path = input(\n                     \"[\" + G + \"+\" + W + \"] Enter the [\" + G + \"full path\" + W +\n                     \"] to the payload you wish to serve: \")\n                 if not os.path.isfile(payload_path):"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b",
+      "node_id": "MDY6Q29tbWl0MjEzNzQ0MTg3OjFlYjFhZTIwNjRmM2Q0MGUzMmVlMTJkZDRiZGZlZjZmMjk5MTdjM2I=",
+      "commit": {
+        "author": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@google.com",
+          "date": "2019-10-28T04:33:49Z"
+        },
+        "committer": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@google.com",
+          "date": "2019-11-27T04:16:35Z"
+        },
+        "message": "Convert pywifiphisher.py to python3.",
+        "tree": {
+          "sha": "03043967821e0bb5d4c1082fab83d21744bf935d",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/03043967821e0bb5d4c1082fab83d21744bf935d"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b/comments",
+      "author": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "21f09f443bf7331817d0a38f88fe97f7e8ca2466",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/21f09f443bf7331817d0a38f88fe97f7e8ca2466",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/21f09f443bf7331817d0a38f88fe97f7e8ca2466"
+        }
+      ]
+    },
+    {
+      "sha": "73b2cc78d67de027cf542e3ab93cefd58e4f1808",
+      "node_id": "MDY6Q29tbWl0MjEzNzQ0MTg3OjczYjJjYzc4ZDY3ZGUwMjdjZjU0MmUzYWI5M2NlZmQ1OGU0ZjE4MDg=",
+      "commit": {
+        "author": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@users.noreply.github.com",
+          "date": "2019-11-27T04:18:58Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2019-11-27T04:18:58Z"
+        },
+        "message": "Merge branch 'master' into py3_update",
+        "tree": {
+          "sha": "80b3dff95bf6216bdd5fd51c171189b5f13ccbfc",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/80b3dff95bf6216bdd5fd51c171189b5f13ccbfc"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/73b2cc78d67de027cf542e3ab93cefd58e4f1808",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsBcBAABCAAQBQJd3fkyCRBK7hj4Ov3rIwAAdHIIAI5cQqenZZdY354SDF/qNRRE\n8y+Or3TjiFc0Y9F8ExR6OkpsXBCKHfbpFgepwTfKCrUOjv1f4qm2hLMcJH1dCVlr\nI1dFxBBws0xeW5823AX0qkJrS06kUugJUMBg4duOWUw8sZ6jJLhOI0nCBPYr9wJ8\n2BSezuOAhrWJeAEBWgFBfy/VIrCQ192x6hKiOKNmPOFNgZ6suiRpFREzqxBOnB6Z\nyVabBtEubIEbPrqjEncsmiMZEytZDrA65CHXyIPNtXKwW68IYAapoEICOLHwAi7r\nTd7amlnEjDJKx13XGwrZ0hhFhmjG167mTD3C8SGylNadamQjPcaDqwCQ+PRxsMo=\n=yAwd\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 80b3dff95bf6216bdd5fd51c171189b5f13ccbfc\nparent 1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b\nparent c1a386aae7a11d867ce059a97403c3e6de0d39c8\nauthor Xavier Collantes <xcollantes@users.noreply.github.com> 1574828338 +0000\ncommitter GitHub <noreply@github.com> 1574828338 +0000\n\nMerge branch 'master' into py3_update",
+          "verified_at": "2024-01-16T19:59:59Z"
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/73b2cc78d67de027cf542e3ab93cefd58e4f1808",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/73b2cc78d67de027cf542e3ab93cefd58e4f1808",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/73b2cc78d67de027cf542e3ab93cefd58e4f1808/comments",
+      "author": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/1eb1ae2064f3d40e32ee12dd4bdfef6f29917c3b"
+        },
+        {
+          "sha": "c1a386aae7a11d867ce059a97403c3e6de0d39c8",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/c1a386aae7a11d867ce059a97403c3e6de0d39c8",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c1a386aae7a11d867ce059a97403c3e6de0d39c8"
+        }
+      ]
+    },
+    {
+      "sha": "ab007e18701358929872d37b7935ddd30cffc1fc",
+      "node_id": "MDY6Q29tbWl0MjEzNzQ0MTg3OmFiMDA3ZTE4NzAxMzU4OTI5ODcyZDM3Yjc5MzVkZGQzMGNmZmMxZmM=",
+      "commit": {
+        "author": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@google.com",
+          "date": "2019-10-28T04:33:49Z"
+        },
+        "committer": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@google.com",
+          "date": "2019-11-27T04:39:55Z"
+        },
+        "message": "Convert pywifiphisher.py to python3.\n\nChange wildcard import (*) to explicit",
+        "tree": {
+          "sha": "5858fc5dca6922a97028072d9df478b18a1c8516",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/5858fc5dca6922a97028072d9df478b18a1c8516"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/ab007e18701358929872d37b7935ddd30cffc1fc",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/ab007e18701358929872d37b7935ddd30cffc1fc",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/ab007e18701358929872d37b7935ddd30cffc1fc",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/ab007e18701358929872d37b7935ddd30cffc1fc/comments",
+      "author": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "21f09f443bf7331817d0a38f88fe97f7e8ca2466",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/21f09f443bf7331817d0a38f88fe97f7e8ca2466",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/21f09f443bf7331817d0a38f88fe97f7e8ca2466"
+        }
+      ]
+    },
+    {
+      "sha": "8447946412437c7c8ac354bdd9aefab095b577d9",
+      "node_id": "MDY6Q29tbWl0MjEzNzQ0MTg3Ojg0NDc5NDY0MTI0MzdjN2M4YWMzNTRiZGQ5YWVmYWIwOTViNTc3ZDk=",
+      "commit": {
+        "author": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@google.com",
+          "date": "2019-11-27T04:46:28Z"
+        },
+        "committer": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@google.com",
+          "date": "2019-11-27T04:46:28Z"
+        },
+        "message": "Merge resolve",
+        "tree": {
+          "sha": "1a1ace07236208a0c7c73250d43dab70cc4c1d40",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/1a1ace07236208a0c7c73250d43dab70cc4c1d40"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/8447946412437c7c8ac354bdd9aefab095b577d9",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/8447946412437c7c8ac354bdd9aefab095b577d9",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8447946412437c7c8ac354bdd9aefab095b577d9",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/8447946412437c7c8ac354bdd9aefab095b577d9/comments",
+      "author": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "ab007e18701358929872d37b7935ddd30cffc1fc",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/ab007e18701358929872d37b7935ddd30cffc1fc",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/ab007e18701358929872d37b7935ddd30cffc1fc"
+        },
+        {
+          "sha": "73b2cc78d67de027cf542e3ab93cefd58e4f1808",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/73b2cc78d67de027cf542e3ab93cefd58e4f1808",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/73b2cc78d67de027cf542e3ab93cefd58e4f1808"
+        }
+      ]
+    },
+    {
+      "sha": "c3e0831cd90455bb445be294ed618a09e497b685",
+      "node_id": "MDY6Q29tbWl0MjEzNzQ0MTg3OmMzZTA4MzFjZDkwNDU1YmI0NDViZTI5NGVkNjE4YTA5ZTQ5N2I2ODU=",
+      "commit": {
+        "author": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@google.com",
+          "date": "2019-10-28T04:33:49Z"
+        },
+        "committer": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@google.com",
+          "date": "2019-11-27T06:11:18Z"
+        },
+        "message": "Convert pywifiphisher.py to python3.\n\nChange wildcard import (*) to explicit",
+        "tree": {
+          "sha": "5858fc5dca6922a97028072d9df478b18a1c8516",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/5858fc5dca6922a97028072d9df478b18a1c8516"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/c3e0831cd90455bb445be294ed618a09e497b685",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/c3e0831cd90455bb445be294ed618a09e497b685",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c3e0831cd90455bb445be294ed618a09e497b685",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/c3e0831cd90455bb445be294ed618a09e497b685/comments",
+      "author": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "21f09f443bf7331817d0a38f88fe97f7e8ca2466",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/21f09f443bf7331817d0a38f88fe97f7e8ca2466",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/21f09f443bf7331817d0a38f88fe97f7e8ca2466"
+        }
+      ]
+    },
+    {
+      "sha": "3a53bec92a72ac9659804ca3d60accf5e77efcdd",
+      "node_id": "MDY6Q29tbWl0MjEzNzQ0MTg3OjNhNTNiZWM5MmE3MmFjOTY1OTgwNGNhM2Q2MGFjY2Y1ZTc3ZWZjZGQ=",
+      "commit": {
+        "author": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@google.com",
+          "date": "2019-11-27T06:18:12Z"
+        },
+        "committer": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@google.com",
+          "date": "2019-11-27T06:18:12Z"
+        },
+        "message": "resolve merge conflicts",
+        "tree": {
+          "sha": "1be2645558a263ef0951a04710675ea957d39f5e",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/1be2645558a263ef0951a04710675ea957d39f5e"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/3a53bec92a72ac9659804ca3d60accf5e77efcdd",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3a53bec92a72ac9659804ca3d60accf5e77efcdd",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3a53bec92a72ac9659804ca3d60accf5e77efcdd",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3a53bec92a72ac9659804ca3d60accf5e77efcdd/comments",
+      "author": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "c3e0831cd90455bb445be294ed618a09e497b685",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/c3e0831cd90455bb445be294ed618a09e497b685",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c3e0831cd90455bb445be294ed618a09e497b685"
+        },
+        {
+          "sha": "8447946412437c7c8ac354bdd9aefab095b577d9",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/8447946412437c7c8ac354bdd9aefab095b577d9",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8447946412437c7c8ac354bdd9aefab095b577d9"
+        }
+      ]
+    },
+    {
+      "sha": "b332925c17b186cb78dae8bcd423c06b76b6b073",
+      "node_id": "MDY6Q29tbWl0MjEzNzQ0MTg3OmIzMzI5MjVjMTdiMTg2Y2I3OGRhZThiY2Q0MjNjMDZiNzZiNmIwNzM=",
+      "commit": {
+        "author": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@google.com",
+          "date": "2019-10-28T04:33:49Z"
+        },
+        "committer": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@google.com",
+          "date": "2019-11-27T06:24:42Z"
+        },
+        "message": "Convert pywifiphisher.py to python3.\n\nChange wildcard import (*) to explicit",
+        "tree": {
+          "sha": "ff66272cbf559ea7dd3cfc49a1c1a6a1d17a636f",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/ff66272cbf559ea7dd3cfc49a1c1a6a1d17a636f"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/b332925c17b186cb78dae8bcd423c06b76b6b073",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b332925c17b186cb78dae8bcd423c06b76b6b073",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b332925c17b186cb78dae8bcd423c06b76b6b073",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b332925c17b186cb78dae8bcd423c06b76b6b073/comments",
+      "author": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "c27c2ab1ef9c5c3aad6f9643acb9170cf2c45a73",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/c27c2ab1ef9c5c3aad6f9643acb9170cf2c45a73",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/c27c2ab1ef9c5c3aad6f9643acb9170cf2c45a73"
+        }
+      ]
+    },
+    {
+      "sha": "8622ca66f6612c53ad2cc8b35ebe3f9fe75352a3",
+      "node_id": "MDY6Q29tbWl0MjEzNzQ0MTg3Ojg2MjJjYTY2ZjY2MTJjNTNhZDJjYzhiMzVlYmUzZjlmZTc1MzUyYTM=",
+      "commit": {
+        "author": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@google.com",
+          "date": "2019-11-27T06:26:53Z"
+        },
+        "committer": {
+          "name": "Xavier Collantes",
+          "email": "xcollantes@google.com",
+          "date": "2019-11-27T06:26:53Z"
+        },
+        "message": "MERGE",
+        "tree": {
+          "sha": "2d1d29e8ab268ddb30a8f21749a6fef8b54a61f7",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/trees/2d1d29e8ab268ddb30a8f21749a6fef8b54a61f7"
+        },
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/git/commits/8622ca66f6612c53ad2cc8b35ebe3f9fe75352a3",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/8622ca66f6612c53ad2cc8b35ebe3f9fe75352a3",
+      "html_url": "https://github.com/wifiphisher/wifiphisher/commit/8622ca66f6612c53ad2cc8b35ebe3f9fe75352a3",
+      "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/8622ca66f6612c53ad2cc8b35ebe3f9fe75352a3/comments",
+      "author": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "xcollantes",
+        "id": 21002967,
+        "node_id": "MDQ6VXNlcjIxMDAyOTY3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/21002967?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/xcollantes",
+        "html_url": "https://github.com/xcollantes",
+        "followers_url": "https://api.github.com/users/xcollantes/followers",
+        "following_url": "https://api.github.com/users/xcollantes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/xcollantes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/xcollantes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/xcollantes/subscriptions",
+        "organizations_url": "https://api.github.com/users/xcollantes/orgs",
+        "repos_url": "https://api.github.com/users/xcollantes/repos",
+        "events_url": "https://api.github.com/users/xcollantes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/xcollantes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "b332925c17b186cb78dae8bcd423c06b76b6b073",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b332925c17b186cb78dae8bcd423c06b76b6b073",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/b332925c17b186cb78dae8bcd423c06b76b6b073"
+        },
+        {
+          "sha": "3a53bec92a72ac9659804ca3d60accf5e77efcdd",
+          "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3a53bec92a72ac9659804ca3d60accf5e77efcdd",
+          "html_url": "https://github.com/wifiphisher/wifiphisher/commit/3a53bec92a72ac9659804ca3d60accf5e77efcdd"
+        }
+      ]
+    }
+  ]
+}

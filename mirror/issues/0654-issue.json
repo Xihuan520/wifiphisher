@@ -1,0 +1,132 @@
+{
+  "number": 654,
+  "is_pr": false,
+  "issue": {
+    "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/654",
+    "repository_url": "https://api.github.com/repos/wifiphisher/wifiphisher",
+    "labels_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/654/labels{/name}",
+    "comments_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/654/comments",
+    "events_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/654/events",
+    "html_url": "https://github.com/wifiphisher/wifiphisher/issues/654",
+    "id": 238348304,
+    "node_id": "MDU6SXNzdWUyMzgzNDgzMDQ=",
+    "number": 654,
+    "title": "Suggestion Upload Files Over Rouge AP",
+    "user": {
+      "login": "JavaRockstar",
+      "id": 20056967,
+      "node_id": "MDQ6VXNlcjIwMDU2OTY3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/20056967?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/JavaRockstar",
+      "html_url": "https://github.com/JavaRockstar",
+      "followers_url": "https://api.github.com/users/JavaRockstar/followers",
+      "following_url": "https://api.github.com/users/JavaRockstar/following{/other_user}",
+      "gists_url": "https://api.github.com/users/JavaRockstar/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/JavaRockstar/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/JavaRockstar/subscriptions",
+      "organizations_url": "https://api.github.com/users/JavaRockstar/orgs",
+      "repos_url": "https://api.github.com/users/JavaRockstar/repos",
+      "events_url": "https://api.github.com/users/JavaRockstar/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/JavaRockstar/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 132748448,
+        "node_id": "MDU6TGFiZWwxMzI3NDg0NDg=",
+        "url": "https://api.github.com/repos/wifiphisher/wifiphisher/labels/enhancement/suggestion",
+        "name": "enhancement/suggestion",
+        "color": "84b6eb",
+        "default": false,
+        "description": null,
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2017-06-24T22:59:16Z",
+    "updated_at": "2018-07-16T11:07:46Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": null,
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "In Wifiphisher is is possible for me to create a fake scenario instead of prompting the target for passwords instead send them to a fake cloud hosting service that asks for files to be uploaded I have a lot of nice ideas for phishing scenarios the way I was thinking of the method working is by the target uploading a file via phishing page it being sent over the rouge AP to storage within the scripts directory for target_uploads would love to create some cloud hosts scenarios on this if its possible I first though of prompting an upload and for it to be uploaded to a remote server but Internet routing would be needed for that if it was possible to do it locally in wifiphisher it would be better transfer speeds to the attacking  device. ",
+    "closed_by": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/654/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/654/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null
+  },
+  "comments": [],
+  "timeline": [
+    {
+      "id": 1735046423,
+      "node_id": "MDEyOkxhYmVsZWRFdmVudDE3MzUwNDY0MjM=",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/issues/events/1735046423",
+      "actor": {
+        "login": "sophron",
+        "id": 554314,
+        "node_id": "MDQ6VXNlcjU1NDMxNA==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/554314?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sophron",
+        "html_url": "https://github.com/sophron",
+        "followers_url": "https://api.github.com/users/sophron/followers",
+        "following_url": "https://api.github.com/users/sophron/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sophron/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sophron/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sophron/subscriptions",
+        "organizations_url": "https://api.github.com/users/sophron/orgs",
+        "repos_url": "https://api.github.com/users/sophron/repos",
+        "events_url": "https://api.github.com/users/sophron/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sophron/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "event": "labeled",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2018-07-16T11:07:45Z",
+      "label": {
+        "name": "enhancement/suggestion",
+        "color": "84b6eb"
+      },
+      "intent": null,
+      "performed_via_github_app": null
+    }
+  ]
+}

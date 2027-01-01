@@ -1,0 +1,22 @@
+{
+  "upstream_default_branch": "master",
+  "upstream_description": "The Rogue Access Point Framework",
+  "upstream_license": "GPL-3.0",
+  "threads": 1640,
+  "issues": 1351,
+  "pull_requests": 289,
+  "forks": 2833,
+  "upstream_commit": "8416364ebcc3282d3b8d144b3419c9c03c4f0bb2",
+  "commits": 1469,
+  "branches": 14,
+  "tags": 4,
+  "pr_git_refs": 410,
+  "external_urls": 103,
+  "attachments_downloaded": 10,
+  "attachment_failures": 1,
+  "generated_at": "2027-01-01T06:15:23.451173+00:00",
+  "release_tag": "mirror-archive-20270101-051938",
+  "release_url": "https://github.com/Xihuan520/wifiphisher/releases/tag/mirror-archive-20270101-051938",
+  "failures": 1024,
+  "final_target_sha": null
+}

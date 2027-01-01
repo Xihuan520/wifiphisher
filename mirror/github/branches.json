@@ -1,0 +1,114 @@
+[
+  {
+    "name": "add_protectinterface_argument",
+    "commit": {
+      "sha": "3196c03ac7cf0d9bd1677a3c44f2ab0af7137269",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/3196c03ac7cf0d9bd1677a3c44f2ab0af7137269"
+    },
+    "protected": false
+  },
+  {
+    "name": "automation",
+    "commit": {
+      "sha": "05f8a43dbef08888af83702410e441ab330a9a1f",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/05f8a43dbef08888af83702410e441ab330a9a1f"
+    },
+    "protected": false
+  },
+  {
+    "name": "dependency_fix",
+    "commit": {
+      "sha": "ab43ef8625353e948fde6bf1bc6c477e76cb64c5",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/ab43ef8625353e948fde6bf1bc6c477e76cb64c5"
+    },
+    "protected": false
+  },
+  {
+    "name": "docs",
+    "commit": {
+      "sha": "b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1"
+    },
+    "protected": false
+  },
+  {
+    "name": "gh-pages",
+    "commit": {
+      "sha": "161fc1ddb6e50b20aa49260a551a9c6ef341f6f8",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/161fc1ddb6e50b20aa49260a551a9c6ef341f6f8"
+    },
+    "protected": false
+  },
+  {
+    "name": "interface_redesign",
+    "commit": {
+      "sha": "ad369bef453f90d44d6070f21e5f59a861ff674d",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/ad369bef453f90d44d6070f21e5f59a861ff674d"
+    },
+    "protected": false
+  },
+  {
+    "name": "issues",
+    "commit": {
+      "sha": "fbbae959b1b8aadad0ba572e82f94bd1117bc547",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/fbbae959b1b8aadad0ba572e82f94bd1117bc547"
+    },
+    "protected": false
+  },
+  {
+    "name": "linters",
+    "commit": {
+      "sha": "2b3531ec551cd7f2b2be94c83a9216d43f45d1d5",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/2b3531ec551cd7f2b2be94c83a9216d43f45d1d5"
+    },
+    "protected": false
+  },
+  {
+    "name": "macmatcher_refactor",
+    "commit": {
+      "sha": "b57f289cd9eae9bad220f7914e1f25f52630d068",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/b57f289cd9eae9bad220f7914e1f25f52630d068"
+    },
+    "protected": false
+  },
+  {
+    "name": "master",
+    "commit": {
+      "sha": "8416364ebcc3282d3b8d144b3419c9c03c4f0bb2",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/8416364ebcc3282d3b8d144b3419c9c03c4f0bb2"
+    },
+    "protected": false
+  },
+  {
+    "name": "package_management",
+    "commit": {
+      "sha": "310fed1acc2bf74277fa48b2957f564cfa6c9434",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/310fed1acc2bf74277fa48b2957f564cfa6c9434"
+    },
+    "protected": false
+  },
+  {
+    "name": "pipfile",
+    "commit": {
+      "sha": "99d4342f4035077f01e10225f2c11090f2a7dd72",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/99d4342f4035077f01e10225f2c11090f2a7dd72"
+    },
+    "protected": false
+  },
+  {
+    "name": "python3",
+    "commit": {
+      "sha": "5ff8db33e4db0aaef9e6b71dcd98ab2d51b41096",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/5ff8db33e4db0aaef9e6b71dcd98ab2d51b41096"
+    },
+    "protected": false
+  },
+  {
+    "name": "revert-1207-isort-the-Python-imports",
+    "commit": {
+      "sha": "44d4713360f4183210564e80342347e8bba0ca2f",
+      "url": "https://api.github.com/repos/wifiphisher/wifiphisher/commits/44d4713360f4183210564e80342347e8bba0ca2f"
+    },
+    "protected": false
+  }
+]

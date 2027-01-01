@@ -1,0 +1,987 @@
+[
+  {
+    "url": "http://10.0.0.1:{}/",
+    "sources": [
+      "wifiphisher/common/phishinghttp.py"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "10.0.0.1:{}"
+  },
+  {
+    "url": "http://blindsignals.com/index.php/2009/07/jquery-delay/",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "blindsignals.com"
+  },
+  {
+    "url": "http://bugs.jquery.com/ticket/12282#comment:15",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "bugs.jquery.com"
+  },
+  {
+    "url": "http://bugs.jquery.com/ticket/12359",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "bugs.jquery.com"
+  },
+  {
+    "url": "http://bugs.jquery.com/ticket/13378",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "bugs.jquery.com"
+  },
+  {
+    "url": "http://codepen.io/andytran/pen/PwoQgO",
+    "sources": [
+      "wifiphisher/data/phishing-pages/oauth-login/html/index.html",
+      "wifiphisher/data/phishing-pages/oauth-login/html/login.html"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "codepen.io"
+  },
+  {
+    "url": "http://connectivitycheck.android.com/generate_204/gener/plox/",
+    "sources": [
+      "tests/test_victims.py"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "connectivitycheck.android.com"
+  },
+  {
+    "url": "http://contributor-covenant.org",
+    "sources": [
+      "CODE_OF_CONDUCT.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "contributor-covenant.org"
+  },
+  {
+    "url": "http://contributor-covenant.org/version/1/4/",
+    "sources": [
+      "CODE_OF_CONDUCT.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "contributor-covenant.org"
+  },
+  {
+    "url": "http://contributor-covenant.org/version/1/4][version]",
+    "sources": [
+      "CODE_OF_CONDUCT.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "contributor-covenant.org"
+  },
+  {
+    "url": "http://dev.w3.org/csswg/cssom/#resolved-values",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "dev.w3.org"
+  },
+  {
+    "url": "http://erik.eae.net/archives/2007/07/27/18.54.15/#comment-102291",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": ".15",
+    "host": "erik.eae.net"
+  },
+  {
+    "url": "http://fluidproject.org/blog/2008/01/09/getting-setting-and-removing-tabindex-values-with-javascript/",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "fluidproject.org"
+  },
+  {
+    "url": "http://fontawesome.io",
+    "sources": [
+      "wifiphisher/data/phishing-pages/firmware-upgrade/html/static/font-awesome-4.7.0/css/font-awesome.css",
+      "wifiphisher/data/phishing-pages/firmware-upgrade/html/static/font-awesome-4.7.0/css/font-awesome.min.css",
+      "wifiphisher/data/phishing-pages/oauth-login/html/static/css/font-awesome.css",
+      "wifiphisher/data/phishing-pages/oauth-login/html/static/css/font-awesome.min.css"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "fontawesome.io"
+  },
+  {
+    "url": "http://fontawesome.io/license",
+    "sources": [
+      "wifiphisher/data/phishing-pages/firmware-upgrade/html/static/font-awesome-4.7.0/css/font-awesome.css",
+      "wifiphisher/data/phishing-pages/firmware-upgrade/html/static/font-awesome-4.7.0/css/font-awesome.min.css",
+      "wifiphisher/data/phishing-pages/oauth-login/html/static/css/font-awesome.css",
+      "wifiphisher/data/phishing-pages/oauth-login/html/static/css/font-awesome.min.css"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "fontawesome.io"
+  },
+  {
+    "url": "http://fonts.gstatic.com/s/roboto/v15/Hgo13k-tfSpn0qi1SFdUfaCWcynf_cDxXwCLxiixG1c.ttf",
+    "sources": [
+      "wifiphisher/data/phishing-pages/oauth-login/html/static/css/roboto.css"
+    ],
+    "likely_asset": false,
+    "extension": ".ttf",
+    "host": "fonts.gstatic.com"
+  },
+  {
+    "url": "http://fonts.gstatic.com/s/roboto/v15/Jzo62I39jc0gQRrbndN6nfesZW2xOQ-xsNqO47m55DA.ttf",
+    "sources": [
+      "wifiphisher/data/phishing-pages/oauth-login/html/static/css/roboto.css"
+    ],
+    "likely_asset": false,
+    "extension": ".ttf",
+    "host": "fonts.gstatic.com"
+  },
+  {
+    "url": "http://fonts.gstatic.com/s/roboto/v15/RxZJdnzeo3R5zSexge8UUaCWcynf_cDxXwCLxiixG1c.ttf",
+    "sources": [
+      "wifiphisher/data/phishing-pages/oauth-login/html/static/css/roboto.css"
+    ],
+    "likely_asset": false,
+    "extension": ".ttf",
+    "host": "fonts.gstatic.com"
+  },
+  {
+    "url": "http://fonts.gstatic.com/s/roboto/v15/d-6IYplOFocCacKzxwXSOKCWcynf_cDxXwCLxiixG1c.ttf",
+    "sources": [
+      "wifiphisher/data/phishing-pages/oauth-login/html/static/css/roboto.css"
+    ],
+    "likely_asset": false,
+    "extension": ".ttf",
+    "host": "fonts.gstatic.com"
+  },
+  {
+    "url": "http://fonts.gstatic.com/s/roboto/v15/mnpfi9pxYH-Go5UiibESIqCWcynf_cDxXwCLxiixG1c.ttf",
+    "sources": [
+      "wifiphisher/data/phishing-pages/oauth-login/html/static/css/roboto.css"
+    ],
+    "likely_asset": false,
+    "extension": ".ttf",
+    "host": "fonts.gstatic.com"
+  },
+  {
+    "url": "http://fonts.gstatic.com/s/roboto/v15/zN7GBFwfMP4uA6AR0HCoLQ.ttf",
+    "sources": [
+      "wifiphisher/data/phishing-pages/oauth-login/html/static/css/roboto.css"
+    ],
+    "likely_asset": false,
+    "extension": ".ttf",
+    "host": "fonts.gstatic.com"
+  },
+  {
+    "url": "http://fsf.org/",
+    "sources": [
+      "LICENSE.txt"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "fsf.org"
+  },
+  {
+    "url": "http://getbootstrap.com",
+    "sources": [
+      "wifiphisher/data/phishing-pages/firmware-upgrade/html/bootstrap.min.css",
+      "wifiphisher/data/phishing-pages/firmware-upgrade/html/bootstrap.min.js",
+      "wifiphisher/data/phishing-pages/firmware-upgrade/html/static/bootstrap.min.css",
+      "wifiphisher/data/phishing-pages/firmware-upgrade/html/static/bootstrap.min.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/css/bootstrap.min.css",
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/bootstrap.min.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/css/bootstrap.min.css",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/bootstrap.min.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "getbootstrap.com"
+  },
+  {
+    "url": "http://github.com/sophron/pyric/tarball/master#egg=pyric-0.5.0",
+    "sources": [
+      "setup.py"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "http://github.com/wifiphisher/roguehostapd/tarball/master#egg=roguehostapd-1.9.0",
+    "sources": [
+      "setup.py"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "http://gstatic.com/generate_204/",
+    "sources": [
+      "tests/test_victims.py"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "gstatic.com"
+  },
+  {
+    "url": "http://javascript.nwbox.com/IEContentLoaded/",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "javascript.nwbox.com"
+  },
+  {
+    "url": "http://jquery.com/",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "jquery.com"
+  },
+  {
+    "url": "http://jquery.org/license",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "jquery.org"
+  },
+  {
+    "url": "http://jsperf.com/getall-vs-sizzle/2",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "jsperf.com"
+  },
+  {
+    "url": "http://msdn.microsoft.com/en-us/library/ie/hh465388.aspx#attribute_section",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": ".aspx",
+    "host": "msdn.microsoft.com"
+  },
+  {
+    "url": "http://msdn.microsoft.com/en-us/library/ie/ms536648(v=vs.85",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": ".85",
+    "host": "msdn.microsoft.com"
+  },
+  {
+    "url": "http://msdn.microsoft.com/en-us/library/ms536429%28VS.85%29.aspx",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": ".aspx",
+    "host": "msdn.microsoft.com"
+  },
+  {
+    "url": "http://msftncsi.com/lalala/loulou/sasasas.php",
+    "sources": [
+      "tests/test_victims.py"
+    ],
+    "likely_asset": false,
+    "extension": ".php",
+    "host": "msftncsi.com"
+  },
+  {
+    "url": "http://sizzlejs.com/",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "sizzlejs.com"
+  },
+  {
+    "url": "http://standards.ieee.org/faqs/OUI.html",
+    "sources": [
+      "wifiphisher/common/macmatcher.py"
+    ],
+    "likely_asset": false,
+    "extension": ".html",
+    "host": "standards.ieee.org"
+  },
+  {
+    "url": "http://standards.ieee.org/regauth/",
+    "sources": [
+      "wifiphisher/common/macmatcher.py"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "standards.ieee.org"
+  },
+  {
+    "url": "http://weblogs.java.net/blog/driscoll/archive/2009/09/08/eval-javascript-global-context",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "weblogs.java.net"
+  },
+  {
+    "url": "http://wifiphisher.readthedocs.io/en/latest/?badge=latest",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "wifiphisher.readthedocs.io"
+  },
+  {
+    "url": "http://wifiphisher.readthedocs.io/en/latest/custom_phishing_scenario.html",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": ".html",
+    "host": "wifiphisher.readthedocs.io"
+  },
+  {
+    "url": "http://wifiphisher.readthedocs.io/en/latest/extensions.html",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": ".html",
+    "host": "wifiphisher.readthedocs.io"
+  },
+  {
+    "url": "http://www.gnu.org/licenses/",
+    "sources": [
+      "LICENSE.txt"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "www.gnu.org"
+  },
+  {
+    "url": "http://www.gnu.org/philosophy/why-not-lgpl.html",
+    "sources": [
+      "LICENSE.txt"
+    ],
+    "likely_asset": false,
+    "extension": ".html",
+    "host": "www.gnu.org"
+  },
+  {
+    "url": "http://www.sphinx-doc.org/en/stable/config",
+    "sources": [
+      "docs/conf.py"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "www.sphinx-doc.org"
+  },
+  {
+    "url": "http://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": ".html",
+    "host": "www.w3.org"
+  },
+  {
+    "url": "http://www.w3.org/TR/2003/WD-DOM-Level-3-Events-20030331/ecma-script-binding.html",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": ".html",
+    "host": "www.w3.org"
+  },
+  {
+    "url": "http://www.w3.org/TR/2011/REC-css3-selectors-20110929/#checked",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "www.w3.org"
+  },
+  {
+    "url": "http://www.w3.org/TR/CSS21/syndata.html#escaped-characters",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": ".html",
+    "host": "www.w3.org"
+  },
+  {
+    "url": "http://www.w3.org/TR/CSS21/syndata.html#value-def-identifier",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": ".html",
+    "host": "www.w3.org"
+  },
+  {
+    "url": "http://www.w3.org/TR/css3-selectors/#attribute-selectors",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "www.w3.org"
+  },
+  {
+    "url": "http://www.w3.org/TR/css3-selectors/#whitespace",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "www.w3.org"
+  },
+  {
+    "url": "http://www.w3.org/TR/css3-syntax/#characters",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "www.w3.org"
+  },
+  {
+    "url": "http://www.w3.org/TR/selectors/#attribute-selectors",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "www.w3.org"
+  },
+  {
+    "url": "http://www.w3.org/TR/selectors/#empty-pseudo",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "www.w3.org"
+  },
+  {
+    "url": "http://www.w3.org/TR/selectors/#lang-pseudo",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "www.w3.org"
+  },
+  {
+    "url": "http://www.w3.org/TR/selectors/#pseudo-classes",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "www.w3.org"
+  },
+  {
+    "url": "https://bugs.webkit.org/show_bug.cgi?id=29084",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": ".cgi",
+    "host": "bugs.webkit.org"
+  },
+  {
+    "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=491668",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": ".cgi",
+    "host": "bugzilla.mozilla.org"
+  },
+  {
+    "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=649285",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": ".cgi",
+    "host": "bugzilla.mozilla.org"
+  },
+  {
+    "url": "https://code.google.com/p/python-ntlm/source/browse/trunk/python26/ntlm/ntlm.py",
+    "sources": [
+      "wifiphisher/common/sniffer.py"
+    ],
+    "likely_asset": false,
+    "extension": ".py",
+    "host": "code.google.com"
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/CSS/display",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "developer.mozilla.org"
+  },
+  {
+    "url": "https://developer.mozilla.org/en/Security/CSP",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "developer.mozilla.org"
+  },
+  {
+    "url": "https://github.com/DanMcInerney",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/DanMcInerney/net-creds",
+    "sources": [
+      "wifiphisher/common/sniffer.py"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/h5bp/html5-boilerplate/blob/master/src/css/main.css",
+    "sources": [
+      "wifiphisher/data/phishing-pages/firmware-upgrade/html/bootstrap.min.css",
+      "wifiphisher/data/phishing-pages/firmware-upgrade/html/static/bootstrap.min.css",
+      "wifiphisher/data/phishing-pages/plugin_update/html/css/bootstrap.min.css",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/css/bootstrap.min.css"
+    ],
+    "likely_asset": false,
+    "extension": ".css",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/jquery/jquery/pull/557",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/jquery/jquery/pull/764",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/jquery/sizzle/pull/225",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/jrburke/requirejs/wiki/Updating-existing-libraries#wiki-anon",
+    "sources": [
+      "wifiphisher/data/phishing-pages/plugin_update/html/js/jquery.js",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/js/jquery.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/riversun/JSFrame.js",
+    "sources": [
+      "wifiphisher/data/phishing-pages/oauth-login/config.ini"
+    ],
+    "likely_asset": false,
+    "extension": ".js",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/twbs/bootstrap/blob/master/LICENSE",
+    "sources": [
+      "wifiphisher/data/phishing-pages/firmware-upgrade/html/bootstrap.min.css",
+      "wifiphisher/data/phishing-pages/firmware-upgrade/html/static/bootstrap.min.css",
+      "wifiphisher/data/phishing-pages/plugin_update/html/css/bootstrap.min.css",
+      "wifiphisher/data/phishing-pages/plugin_update/html/static/css/bootstrap.min.css"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/webpack-contrib/style-loader#insertat",
+    "sources": [
+      "wifiphisher/data/phishing-pages/oauth-login/html/static/js/jsframe.js"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/wifiphisher/roguehostapd",
+    "sources": [
+      "wifiphisher/common/accesspoint.py"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/wifiphisher/wifiphisher",
+    "sources": [
+      "setup.py"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/wifiphisher/wifiphisher.git",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": ".git",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/wifiphisher/wifiphisher/graphs/contributors",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/wifiphisher/wifiphisher/issues",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/wifiphisher/wifiphisher/releases",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "github.com"
+  },
+  {
+    "url": "https://github.com/wifiphisher/wifiphisher/releases/tag/v1.4",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": ".4",
+    "host": "github.com"
+  },
+  {
+    "url": "https://img.shields.io/badge/license-GPL-blue.svg",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": true,
+    "extension": ".svg",
+    "host": "img.shields.io"
+  },
+  {
+    "url": "https://img.shields.io/badge/python-3.7-blue.svg",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": true,
+    "extension": ".svg",
+    "host": "img.shields.io"
+  },
+  {
+    "url": "https://readthedocs.org/projects/wifiphisher/badge/?version=latest",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "readthedocs.org"
+  },
+  {
+    "url": "https://travis-ci.org/wifiphisher/wifiphisher",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "travis-ci.org"
+  },
+  {
+    "url": "https://travis-ci.org/wifiphisher/wifiphisher.svg?branch=master",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": true,
+    "extension": ".svg",
+    "host": "travis-ci.org"
+  },
+  {
+    "url": "https://twitter.com/wifiphisher",
+    "sources": [
+      "wifiphisher/pywifiphisher.py"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "twitter.com"
+  },
+  {
+    "url": "https://wifiphisher.github.io/wifiphisher/diagram.jpg",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": true,
+    "extension": ".jpg",
+    "host": "wifiphisher.github.io"
+  },
+  {
+    "url": "https://wifiphisher.github.io/wifiphisher/ss-webphishing.png",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": true,
+    "extension": ".png",
+    "host": "wifiphisher.github.io"
+  },
+  {
+    "url": "https://wifiphisher.github.io/wifiphisher/ss2.png",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": true,
+    "extension": ".png",
+    "host": "wifiphisher.github.io"
+  },
+  {
+    "url": "https://wifiphisher.github.io/wifiphisher/ss4.png",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": true,
+    "extension": ".png",
+    "host": "wifiphisher.github.io"
+  },
+  {
+    "url": "https://wifiphisher.github.io/wifiphisher/ss5.png",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": true,
+    "extension": ".png",
+    "host": "wifiphisher.github.io"
+  },
+  {
+    "url": "https://wifiphisher.github.io/wifiphisher/ss6.png",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": true,
+    "extension": ".png",
+    "host": "wifiphisher.github.io"
+  },
+  {
+    "url": "https://wifiphisher.github.io/wifiphisher/ss7.png",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": true,
+    "extension": ".png",
+    "host": "wifiphisher.github.io"
+  },
+  {
+    "url": "https://wifiphisher.github.io/wifiphisher/wifiphisher.png",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": true,
+    "extension": ".png",
+    "host": "wifiphisher.github.io"
+  },
+  {
+    "url": "https://wifiphisher.org",
+    "sources": [
+      "README.md",
+      "wifiphisher/common/constants.py"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "wifiphisher.org"
+  },
+  {
+    "url": "https://wifiphisher.org/ps/firmware-upgrade/",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "wifiphisher.org"
+  },
+  {
+    "url": "https://wifiphisher.org/ps/oauth-login/",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "wifiphisher.org"
+  },
+  {
+    "url": "https://wifiphisher.org/ps/plugin_update/",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "wifiphisher.org"
+  },
+  {
+    "url": "https://wifiphisher.org/ps/wifi_connect/",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "wifiphisher.org"
+  },
+  {
+    "url": "https://wifiphisher.readthedocs.io/en/latest/faq.html",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": ".html",
+    "host": "wifiphisher.readthedocs.io"
+  },
+  {
+    "url": "https://www.facebook.com/Wifiphisher",
+    "sources": [
+      "wifiphisher/pywifiphisher.py"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "www.facebook.com"
+  },
+  {
+    "url": "https://www.facebook.com/Wifiphisher-129914317622032/",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "www.facebook.com"
+  },
+  {
+    "url": "https://www.facebook.com/login",
+    "sources": [
+      "wifiphisher/data/phishing-pages/oauth-login/html/template.html"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "www.facebook.com"
+  },
+  {
+    "url": "https://www.twitter.com/wifiphisher",
+    "sources": [
+      "README.md"
+    ],
+    "likely_asset": false,
+    "extension": "",
+    "host": "www.twitter.com"
+  }
+]
