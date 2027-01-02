@@ -1,0 +1,16 @@
+{
+  "number": 33,
+  "generated_at": "2027-01-02T01:35:34.812831+00:00",
+  "pr_state": "closed",
+  "merged": false,
+  "commits_api": 0,
+  "changed_files_api": 0,
+  "head_sha": "eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+  "base_sha": "eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+  "status": "empty_pr_no_commits_or_files",
+  "note": "GitHub PR API reports zero commits/files and head/base produce no diff.",
+  "diff_size": 0,
+  "patch_size": 0,
+  "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

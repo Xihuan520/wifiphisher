@@ -1,0 +1,36 @@
+{
+  "generated_at": "2027-01-02T01:35:36.923900+00:00",
+  "attachments": {
+    "generated_at": "2027-01-02T01:35:34.666779+00:00",
+    "source": "post-final git history recovery",
+    "candidate_urls": 1236,
+    "candidate_failed_urls": 251,
+    "github_history_urls": 328,
+    "failed_github_history_urls": 175,
+    "failed_recovered_blobs": 169,
+    "failed_recovered_empty_files": 6,
+    "failed_still_missing": 0,
+    "already_downloaded_urls_verified_or_copied": 153,
+    "url_kinds": {
+      "api-contents": 187,
+      "blob": 141
+    },
+    "fetched_commits": [],
+    "counts": {
+      "recovered": 314,
+      "empty": 14
+    }
+  },
+  "patches": {
+    "generated_at": "2027-01-02T01:35:36.859565+00:00",
+    "pull_metadata_files": 289,
+    "complete_patch_or_explicit_empty_status": 289,
+    "missing": [],
+    "empty_pr_numbers": [
+      33
+    ],
+    "reconstructed_numbers": [
+      761
+    ]
+  }
+}

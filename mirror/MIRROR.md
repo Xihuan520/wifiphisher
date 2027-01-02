@@ -267,3 +267,11 @@ git bundle verify <bundle-file>
 - 最终镜像提交：`b5222b2b2aa3579b4088888e73107f09c5b4e087`。
 
 讨论仅做只读归档；未在目标仓库自动创建同名 Issue/PR/Discussion，避免产生重复协作记录或冒充原作者。
+
+## 事后恢复与一致性复核（20270102）
+
+- Issue/PR 线程索引与本地 JSON 均为 **1640** 个，编号缺口对应 GitHub 编号序列，不代表缺失线程。
+- 远端实际引用为 **432** 个：14 个分支、7 个标签、410 个归档 PR/线程引用；本地额外的 27 个是 `refs/remotes/*` 跟踪引用，无需推送到远端。
+- 对最终下载失败的 GitHub 源码/历史文件 URL 进行 Git 历史恢复：定位到 **175** 个失败的提交路径，其中 **169** 个为二进制/文本 Blob、**6** 个确认为空文件，未恢复数为 **0**。恢复文件位于 `attachments/threads/git-history/`，明细见 `../report/post-final/git-history-attachments.json`。
+- PR 补丁覆盖 **289/289**：`#33` 经 GitHub API 与 Git 核对为零提交、零文件变更的空 PR；`#761` 的 GitHub `.diff/.patch` 端点不可用，已根据文件级 patch hunk 重建，状态和来源见 `pull-patches/*.patch-status.json` 与 `../report/post-final/pr-patch-recovery.json`。
+- 第三方图床、已删除外链、过期签名、GitHub Actions 过期日志等无法恢复项仍保留原始 URL、HTTP 状态、错误正文和失败记录；未用来源不明的文件替换。

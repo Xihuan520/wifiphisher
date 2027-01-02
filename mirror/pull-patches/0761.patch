@@ -1,0 +1,70 @@
+diff --git a/tests/test_macmatcher.py b/tests/test_macmatcher.py
+--- a/tests/test_macmatcher.py
++++ b/tests/test_macmatcher.py
+@@ -19,3 +19,31 @@ def test_parse_oui_file(mock_open):
+     message = "Failed to parse the oui file"
+ 
+     assert actual == expected, message
++
++
++def test_get_vendor_1():
++    """
++    Test get_vendor function when MAC address is known
++    """
++    vendor_name = "Fake Inc."
++    vendors = {"112233": vendor_name}
++    mac_address = "11:22:33:44:55:66"
++
++    result = macmatcher.get_vendor(vendors, mac_address)
++    message = "Failed to get correct vendor"
++
++    assert result == vendor_name, message
++
++
++def test_get_vendor_2():
++    """
++    Test get_vendor function when MAC address is unknown
++    """
++    vendor_name = "Fake Inc."
++    vendors = {"112233": vendor_name}
++    mac_address = "00:11:22:33:44:55"
++
++    result = macmatcher.get_vendor(vendors, mac_address)
++    message = "Failed to get correct vendor"
++
++    assert result == "Unknown", message
+diff --git a/wifiphisher/common/macmatcher.py b/wifiphisher/common/macmatcher.py
+--- a/wifiphisher/common/macmatcher.py
++++ b/wifiphisher/common/macmatcher.py
+@@ -166,3 +166,31 @@ def parse_oui_file(oui_file):
+     file_handler.close()
+ 
+     return vendor_information
++
++
++def get_vendor(vendors, mac_address):
++    """
++    Return the vendor for the specified MAC address if available
++    and Unknown otherwise
++
++    :param vendors: A dictionary containing all vendors
++    :param mac_address: MAC address for the device
++    :type vendors: dict
++    :type mac_address: str
++    :return: Vendor name or Unknown
++    :rtype: str
++    :Example:
++
++        >>> mac_address = "11:22:33:44:55:66"
++        >>> vendors = {"112233": "Fake Inc."}
++        >>> get_vendor(vendors, mac_address)
++        Fake Inc.
++
++        >>> mac_address = "11:22:33:44:55:66"
++        >>> vendors = {"112244": "Fake Inc."}
++        >>> get_vendor(vendors, mac_address)
++        Unknown
++    """
++    mac_identifier = mac_address.replace(':', '').upper()[0:6]
++
++    return vendors.get(mac_identifier, "Unknown")

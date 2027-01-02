@@ -1,0 +1,1083 @@
+{
+  "status": "completed_with_warnings",
+  "generated_at": "2027-01-01T07:00:16.701535+00:00",
+  "upstream": "wifiphisher/wifiphisher",
+  "target": "Xihuan520/wifiphisher",
+  "run_dir": "/home/user/wifiphisher-mirror-20270101-051938",
+  "final_tag": "mirror-finalization-20270101-063456",
+  "release_url": "https://github.com/Xihuan520/wifiphisher/releases/tag/mirror-finalization-20270101-063456",
+  "target_sha": "2fae18e0294c9bc735d470b3fc71e6937f063a3f",
+  "discussions": 13,
+  "discussion_comments_and_replies": 10,
+  "thread_attachment_urls": 222370,
+  "thread_attachments_downloaded": 985,
+  "thread_attachment_failures": 203,
+  "pr_patches_exported": 574,
+  "release_actions": 4,
+  "pypi_actions": 3,
+  "bundle_verify_returncode": 0,
+  "bundle_verify_stderr": "/home/user/wifiphisher-mirror-20270101-051938/archive-final/wifiphisher-all-refs-final-20270101-063456.bundle is okay\n",
+  "uploaded": [
+    {
+      "name": "wifiphisher-metadata-final-20270101-063456.tar.gz",
+      "action": "uploaded",
+      "size": 347402978,
+      "sha256": "49f36fe70911e2a780cf5ea3c8804665a0082ae3a08ed6bf05e74c21b005cc66"
+    },
+    {
+      "name": "wifiphisher-source-final-2fae18e0294c-20270101-063456.tar.gz",
+      "action": "uploaded",
+      "size": 349254501,
+      "sha256": "5508fe75cd4e1bece54a36dc3ffe06ec672db73548c9803a7fbb918558305c5b"
+    },
+    {
+      "name": "wifiphisher-all-refs-final-20270101-063456.bundle",
+      "action": "uploaded",
+      "size": 339884801,
+      "sha256": "95f9d14d7816e1829f350d0d3ffd9e90a19654a40d11bbcc430d58078cf82cf1"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "action": "uploaded",
+      "size": 359,
+      "sha256": "e2068724a5260f1aba194479250403f21dc7a86b0f48a4d3a59d823d5c4f2772"
+    }
+  ],
+  "failures": [
+    {
+      "where": "thread-attachment:http://go.microsoft.com/logos/facebook-logo.png",
+      "error": "HTTP 404 for http://go.microsoft.com/logos/facebook-logo.png: b'<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\\n<head>\\n<meta http-equiv=\"C'",
+      "at": "2027-01-01T06:35:15.537518+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.travis-ci.org/wifiphisher/wifiphisher.svg?branch=master",
+      "error": "HTTP 404 for https://api.travis-ci.org/wifiphisher/wifiphisher.svg?branch=master: b'{}\\n'",
+      "at": "2027-01-01T06:35:17.255140+00:00"
+    },
+    {
+      "where": "thread-attachment:https://travis-ci.org/wifiphisher/wifiphisher.svg?branch=master",
+      "error": "HTTP 404 for https://travis-ci.org/wifiphisher/wifiphisher.svg?branch=master: b'file not found'",
+      "at": "2027-01-01T06:35:19.641726+00:00"
+    },
+    {
+      "where": "thread-attachment:https://abload.de/img/data2epjn.jpg",
+      "error": "HTTP 410 for https://abload.de/img/data2epjn.jpg: b'<!DOCTYPE html>\\n<html lang=\"de\">\\n<head>\\n<meta charset=\"utf-8\">\\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\\n<meta name=\"viewport\" content=\"width=device-width, initial-scal'",
+      "at": "2027-01-01T06:35:31.829086+00:00"
+    },
+    {
+      "where": "thread-attachment:https://www.ucl.ac.uk/isd/how-to/wifi-networks/images/win10-2-connect-eduroam-.png",
+      "error": "HTTP 403 for https://www.ucl.ac.uk/isd/how-to/wifi-networks/images/win10-2-connect-eduroam-.png: b'<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content'",
+      "at": "2027-01-01T06:35:32.852142+00:00"
+    },
+    {
+      "where": "thread-attachment:http://imgpost.me/img/p/jpg/2inIRLRdEKXyBRebTVq1JT8ge8Vx8WeY.jpg",
+      "error": "network error for http://imgpost.me/img/p/jpg/2inIRLRdEKXyBRebTVq1JT8ge8Vx8WeY.jpg: <urlopen error [Errno -2] Name or service not known>",
+      "at": "2027-01-01T06:35:38.841021+00:00"
+    },
+    {
+      "where": "thread-attachment:https://i.imgur.com/MdYVPQ0.png",
+      "error": "network error for https://i.imgur.com/MdYVPQ0.png: Remote end closed connection without response",
+      "at": "2027-01-01T06:35:39.797547+00:00"
+    },
+    {
+      "where": "thread-attachment:http://s17.postimg.org/n00nox4sf/Screenshot_from_2015_08_17_00_00_17.png",
+      "error": "network error for http://s17.postimg.org/n00nox4sf/Screenshot_from_2015_08_17_00_00_17.png: <urlopen error [Errno -2] Name or service not known>",
+      "at": "2027-01-01T06:35:41.282308+00:00"
+    },
+    {
+      "where": "thread-attachment:https://github.com/caixiawang/wifiphisher/blob/master/image/9.png?raw=true",
+      "error": "HTTP 404 for https://github.com/caixiawang/wifiphisher/blob/master/image/9.png?raw=true: b'\\n\\n\\n\\n\\n\\n\\n\\n<!DOCTYPE html>\\n<html\\n  lang=\"en\"\\n  \\n  data-color-mode=\"auto\" data-light-theme=\"light\" data-dark-theme=\"dark\"\\n  data-a11y-animated-images=\"system\" data-a11y-link-underlines'",
+      "at": "2027-01-01T06:35:42.239738+00:00"
+    },
+    {
+      "where": "thread-attachment:https://github.com/caixiawang/wifiphisher/blob/master/image/8.png?raw=true",
+      "error": "HTTP 404 for https://github.com/caixiawang/wifiphisher/blob/master/image/8.png?raw=true: b'\\n\\n\\n\\n\\n\\n\\n\\n<!DOCTYPE html>\\n<html\\n  lang=\"en\"\\n  \\n  data-color-mode=\"auto\" data-light-theme=\"light\" data-dark-theme=\"dark\"\\n  data-a11y-animated-images=\"system\" data-a11y-link-underlines'",
+      "at": "2027-01-01T06:35:46.931154+00:00"
+    },
+    {
+      "where": "thread-attachment:https://s29.postimg.org/d1aiv9cx3/Screenshot_from_2017_01_11_22_09_01.png",
+      "error": "network error for https://s29.postimg.org/d1aiv9cx3/Screenshot_from_2017_01_11_22_09_01.png: <urlopen error [Errno -2] Name or service not known>",
+      "at": "2027-01-01T06:35:47.689357+00:00"
+    },
+    {
+      "where": "thread-attachment:http://www.howtogeek.com/wp-content/uploads/2014/11/img_54668625eabd3.png",
+      "error": "HTTP 503 for http://www.howtogeek.com/wp-content/uploads/2014/11/img_54668625eabd3.png: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'",
+      "at": "2027-01-01T06:35:54.580316+00:00"
+    },
+    {
+      "where": "thread-attachment:http://10.0.0.1:8080/static/payload/file.dmg",
+      "error": "HTTP 503 for http://10.0.0.1:8080/static/payload/file.dmg: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'",
+      "at": "2027-01-01T06:35:58.898628+00:00"
+    },
+    {
+      "where": "thread-attachment:https://github.com/sophron/wifiphisher/blob/master/docs/wifiphisher.txt",
+      "error": "HTTP 404 for https://github.com/sophron/wifiphisher/blob/master/docs/wifiphisher.txt: b'\\n\\n\\n\\n  \\n\\n<!DOCTYPE html>\\n<html\\n  lang=\"en\"\\n  \\n  data-color-mode=\"auto\" data-light-theme=\"light\" data-dark-theme=\"dark\"\\n  data-a11y-animated-images=\"system\" data-a11y-link-underlines'",
+      "at": "2027-01-01T06:36:00.375975+00:00"
+    },
+    {
+      "where": "thread-attachment:http://4.bp.blogspot.com/-dw9MiaM5GmE/VaFd4t_QmZI/AAAAAAAAFuM/OTMfLTcdUeA/s320/starbucks.png",
+      "error": "HTTP 503 for http://4.bp.blogspot.com/-dw9MiaM5GmE/VaFd4t_QmZI/AAAAAAAAFuM/OTMfLTcdUeA/s320/starbucks.png: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'",
+      "at": "2027-01-01T06:36:01.861610+00:00"
+    },
+    {
+      "where": "thread-attachment:http://i.ebayimg.com/images/i/201536977655-0-1/s-l1000.jpg",
+      "error": "HTTP 404 for http://i.ebayimg.com/images/i/201536977655-0-1/s-l1000.jpg: b''",
+      "at": "2027-01-01T06:36:02.407137+00:00"
+    },
+    {
+      "where": "thread-attachment:http://s23.postimg.org/hqsaz1zyj/image.png",
+      "error": "network error for http://s23.postimg.org/hqsaz1zyj/image.png: <urlopen error [Errno -2] Name or service not known>",
+      "at": "2027-01-01T06:36:10.595793+00:00"
+    },
+    {
+      "where": "thread-attachment:https://anonimag.es/i/Screenshot_20170228_145135e7160.png",
+      "error": "network error for https://anonimag.es/i/Screenshot_20170228_145135e7160.png: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "at": "2027-01-01T06:36:15.551323+00:00"
+    },
+    {
+      "where": "thread-attachment:https://anonimag.es/i/Screenshot_20170228_1451319d3a6.png",
+      "error": "network error for https://anonimag.es/i/Screenshot_20170228_1451319d3a6.png: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "at": "2027-01-01T06:36:15.563753+00:00"
+    },
+    {
+      "where": "thread-attachment:http://i57.tinypic.com/avsrc9.png",
+      "error": "network error for http://i57.tinypic.com/avsrc9.png: <urlopen error [Errno -5] No address associated with hostname>",
+      "at": "2027-01-01T06:36:15.945152+00:00"
+    },
+    {
+      "where": "thread-attachment:https://i.stack.imgur.com/ExYdl.png",
+      "error": "HTTP 503 for https://i.stack.imgur.com/ExYdl.png: b'upstream connect error or disconnect/reset before headers. reset reason: connection timeout'",
+      "at": "2027-01-01T06:36:21.162335+00:00"
+    },
+    {
+      "where": "thread-attachment:http://s23.postimg.org/iewk499aj/image.png",
+      "error": "network error for http://s23.postimg.org/iewk499aj/image.png: <urlopen error [Errno -2] Name or service not known>",
+      "at": "2027-01-01T06:36:21.936634+00:00"
+    },
+    {
+      "where": "thread-attachment:http://i.imgur.com/AcEioYf.jpg",
+      "error": "HTTP 503 for http://i.imgur.com/AcEioYf.jpg: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'",
+      "at": "2027-01-01T06:36:26.251596+00:00"
+    },
+    {
+      "where": "thread-attachment:http://i.snag.gy/sWMgL.jpg",
+      "error": "HTTP 503 for http://i.snag.gy/sWMgL.jpg: b'upstream connect error or disconnect/reset before headers. reset reason: remote connection failure'",
+      "at": "2027-01-01T06:36:28.449815+00:00"
+    },
+    {
+      "where": "thread-attachment:https://s12.postimg.org/le6p6yq2l/Screenshot_at_2017-05-10_02-49-43.png",
+      "error": "network error for https://s12.postimg.org/le6p6yq2l/Screenshot_at_2017-05-10_02-49-43.png: <urlopen error [Errno -2] Name or service not known>",
+      "at": "2027-01-01T06:36:30.214183+00:00"
+    },
+    {
+      "where": "thread-attachment:http://s10.postimg.org/fktlp4oll/image.png",
+      "error": "network error for http://s10.postimg.org/fktlp4oll/image.png: <urlopen error [Errno -2] Name or service not known>",
+      "at": "2027-01-01T06:36:30.849241+00:00"
+    },
+    {
+      "where": "thread-attachment:http://i62.tinypic.com/23r01z9.png",
+      "error": "network error for http://i62.tinypic.com/23r01z9.png: <urlopen error [Errno -5] No address associated with hostname>",
+      "at": "2027-01-01T06:36:50.063721+00:00"
+    },
+    {
+      "where": "thread-attachment:http://s16.postimg.org/6p7ckbkut/20150829_004026.jpg",
+      "error": "network error for http://s16.postimg.org/6p7ckbkut/20150829_004026.jpg: <urlopen error [Errno -2] Name or service not known>",
+      "at": "2027-01-01T06:36:52.203766+00:00"
+    },
+    {
+      "where": "thread-attachment:https://s29.postimg.org/4q59wp207/Screenshot_from_2017_01_11_22_11_30.png",
+      "error": "network error for https://s29.postimg.org/4q59wp207/Screenshot_from_2017_01_11_22_11_30.png: <urlopen error [Errno -2] Name or service not known>",
+      "at": "2027-01-01T06:36:53.375748+00:00"
+    },
+    {
+      "where": "thread-attachment:https://s2.postimg.org/n6jzjsy7t/Screenshot_at_2017-05-10_02-34-55.png",
+      "error": "network error for https://s2.postimg.org/n6jzjsy7t/Screenshot_at_2017-05-10_02-34-55.png: <urlopen error [Errno -2] Name or service not known>",
+      "at": "2027-01-01T06:36:55.404512+00:00"
+    },
+    {
+      "where": "thread-attachment:https://github.com/caixiawang/wifiphisher/blob/master/image/7.png?raw=true",
+      "error": "HTTP 404 for https://github.com/caixiawang/wifiphisher/blob/master/image/7.png?raw=true: b'\\n\\n\\n\\n\\n\\n\\n\\n<!DOCTYPE html>\\n<html\\n  lang=\"en\"\\n  \\n  data-color-mode=\"auto\" data-light-theme=\"light\" data-dark-theme=\"dark\"\\n  data-a11y-animated-images=\"system\" data-a11y-link-underlines'",
+      "at": "2027-01-01T06:36:55.495383+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.travis-ci.com/wifiphisher/wifiphisher.svg?branch=master",
+      "error": "HTTP 404 for https://api.travis-ci.com/wifiphisher/wifiphisher.svg?branch=master: b'file not found'",
+      "at": "2027-01-01T06:37:00.148537+00:00"
+    },
+    {
+      "where": "thread-attachment:http://10.0.0.1:8080/static/payload/file.apk",
+      "error": "HTTP 503 for http://10.0.0.1:8080/static/payload/file.apk: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'",
+      "at": "2027-01-01T06:37:07.165187+00:00"
+    },
+    {
+      "where": "thread-attachment:https://s3.postimg.org/svb5mi4wj/Screenshot_from_2017_03_04_10_47_12.png",
+      "error": "network error for https://s3.postimg.org/svb5mi4wj/Screenshot_from_2017_03_04_10_47_12.png: <urlopen error [Errno -2] Name or service not known>",
+      "at": "2027-01-01T06:37:09.278175+00:00"
+    },
+    {
+      "where": "thread-attachment:http://users.suse.com/~lnussel/The_Evil_Twin_problem_with_WPA2-Enterprise_v1.1.pdf",
+      "error": "HTTP 403 for http://users.suse.com/~lnussel/The_Evil_Twin_problem_with_WPA2-Enterprise_v1.1.pdf: b'<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content'",
+      "at": "2027-01-01T06:37:17.711925+00:00"
+    },
+    {
+      "where": "thread-attachment:http://10.0.0.1:8080/static/payload/file.ipa",
+      "error": "HTTP 503 for http://10.0.0.1:8080/static/payload/file.ipa: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'",
+      "at": "2027-01-01T06:37:20.181137+00:00"
+    },
+    {
+      "where": "thread-attachment:https://upload.wikimedia.org/wikipedia/de/6/68/Fritz%21_Logo.svg",
+      "error": "HTTP 503 for https://upload.wikimedia.org/wikipedia/de/6/68/Fritz%21_Logo.svg: b'upstream connect error or disconnect/reset before headers. reset reason: connection timeout'",
+      "at": "2027-01-01T06:37:23.389743+00:00"
+    },
+    {
+      "where": "thread-attachment:http://www.ieee.org/netstorage/standards/oui.txt",
+      "error": "empty response from http://www.ieee.org/netstorage/standards/oui.txt",
+      "at": "2027-01-01T06:37:23.901116+00:00"
+    },
+    {
+      "where": "thread-attachment:http://wind8apps.com/wp-content/uploads/2014/10/DNS-PROBE-FINISHED-NO-INTERNET-issue-on-Windows-8-and-Windows-10.png",
+      "error": "network error for http://wind8apps.com/wp-content/uploads/2014/10/DNS-PROBE-FINISHED-NO-INTERNET-issue-on-Windows-8-and-Windows-10.png: <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "at": "2027-01-01T06:37:26.064813+00:00"
+    },
+    {
+      "where": "thread-attachment:http://s3.postimg.org/oesa6ez9e/anbqybrv_Ghostbin_2015_01_08_22_30_24.jpg",
+      "error": "network error for http://s3.postimg.org/oesa6ez9e/anbqybrv_Ghostbin_2015_01_08_22_30_24.jpg: <urlopen error [Errno -2] Name or service not known>",
+      "at": "2027-01-01T06:37:28.246557+00:00"
+    },
+    {
+      "where": "thread-attachment:http://s23.postimg.org/50o2lys0b/image.png",
+      "error": "network error for http://s23.postimg.org/50o2lys0b/image.png: <urlopen error [Errno -2] Name or service not known>",
+      "at": "2027-01-01T06:37:34.197710+00:00"
+    },
+    {
+      "where": "thread-attachment:http://10.0.0.1:8080/static/payload/file.exe",
+      "error": "HTTP 503 for http://10.0.0.1:8080/static/payload/file.exe: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'",
+      "at": "2027-01-01T06:37:46.708807+00:00"
+    },
+    {
+      "where": "thread-attachment:https://i.imgur.com/vuD2fCD.jpg",
+      "error": "HTTP 503 for https://i.imgur.com/vuD2fCD.jpg: b'upstream connect error or disconnect/reset before headers. reset reason: connection timeout'",
+      "at": "2027-01-01T06:37:55.219904+00:00"
+    },
+    {
+      "where": "thread-attachment:https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/5050023654/original/Screenshot_2015-07-09-10-04-25.jpg?1449521621",
+      "error": "HTTP 403 for https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/5050023654/original/Screenshot_2015-07-09-10-04-25.jpg?1449521621: b'<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>6HN5RVXR1RC9VYZF</RequestId><HostId>ipgKkTh8Yg/44HA4feIELfAFAxqj6t'",
+      "at": "2027-01-01T06:37:56.763027+00:00"
+    },
+    {
+      "where": "thread-attachment:http://standards-oui.ieee.org/oui.txt",
+      "error": "HTTP 503 for http://standards-oui.ieee.org/oui.txt: b'upstream connect error or disconnect/reset before headers. reset reason: remote connection failure'",
+      "at": "2027-01-01T06:37:57.322657+00:00"
+    },
+    {
+      "where": "thread-attachment:https://github.com/minanagehsalalma/local-router-crsf-/edit/master/todo%20ideas.txt#3",
+      "error": "HTTP 404 for https://github.com/minanagehsalalma/local-router-crsf-/edit/master/todo%20ideas.txt#3: b'\\n\\n\\n\\n\\n\\n\\n\\n<!DOCTYPE html>\\n<html\\n  lang=\"en\"\\n  \\n  data-color-mode=\"auto\" data-light-theme=\"light\" data-dark-theme=\"dark\"\\n  data-a11y-animated-images=\"system\" data-a11y-link-underlines'",
+      "at": "2027-01-01T06:37:58.266804+00:00"
+    },
+    {
+      "where": "thread-attachment:https://github.com/minanagehsalalma/local-router-crsf-/blob/master/todo%20ideas.txt",
+      "error": "HTTP 404 for https://github.com/minanagehsalalma/local-router-crsf-/blob/master/todo%20ideas.txt: b'\\n\\n\\n\\n\\n\\n\\n\\n<!DOCTYPE html>\\n<html\\n  lang=\"en\"\\n  \\n  data-color-mode=\"auto\" data-light-theme=\"light\" data-dark-theme=\"dark\"\\n  data-a11y-animated-images=\"system\" data-a11y-link-underlines'",
+      "at": "2027-01-01T06:37:58.271711+00:00"
+    },
+    {
+      "where": "thread-attachment:http://http.kali.org/kali/pool/main/w/wpa/hostapd_2.6-15_i386.deb",
+      "error": "HTTP 404 for http://http.kali.org/kali/pool/main/w/wpa/hostapd_2.6-15_i386.deb: b'Not Found\\n'",
+      "at": "2027-01-01T06:38:00.959080+00:00"
+    },
+    {
+      "where": "thread-attachment:https://i.imgur.com/OsvBCqG.png",
+      "error": "network error for https://i.imgur.com/OsvBCqG.png: Remote end closed connection without response",
+      "at": "2027-01-01T06:38:15.243128+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fminimal%2Fmasthead.jpg?ref=689a2f829d5bcad90fad020feb8ca6103894b863",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fminimal%2Fmasthead.jpg?ref=689a2f829d5bcad90fad020feb8ca6103894b863: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:26.963438+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fminimal%2Flogo.png?ref=689a2f829d5bcad90fad020feb8ca6103894b863",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fminimal%2Flogo.png?ref=689a2f829d5bcad90fad020feb8ca6103894b863: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:27.007906+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fminimal%2Flogo.jpg?ref=eb1371b6cb9149388e29f8e75b95ef83326f67ad",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fminimal%2Flogo.jpg?ref=eb1371b6cb9149388e29f8e75b95ef83326f67ad: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:27.431698+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fconnection_reset%2Ficon%2Fchrome_fav.ico?ref=9148621d5e77c45cde36d78a96f322b9",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fconnection_reset%2Ficon%2Fchrome_fav.ico?ref=9148621d5e77c45cde36d78a96f322b90648f73b: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:27.726420+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fconnection_reset%2Ficon%2Fie.png?ref=9148621d5e77c45cde36d78a96f322b90648f73b",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fconnection_reset%2Ficon%2Fie.png?ref=9148621d5e77c45cde36d78a96f322b90648f73b: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:28.226445+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fconnection_reset%2Ficon%2Fchrome.png?ref=9148621d5e77c45cde36d78a96f322b90648",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fconnection_reset%2Ficon%2Fchrome.png?ref=9148621d5e77c45cde36d78a96f322b90648f73b: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:28.692565+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fminimal%2Fbg.jpg?ref=844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/access-point-pages%2Fminimal%2Fbg.jpg?ref=844fb22f4e9a0f1bfc0906b4b0f96fd24d71eae3: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:30.200559+00:00"
+    },
+    {
+      "where": "thread-attachment:https://secure.aadcdn.microsoftonline-p.com/aadbranding/1.0.1/aadlogin/Office365/illustration.jpg",
+      "error": "HTTP 404 for https://secure.aadcdn.microsoftonline-p.com/aadbranding/1.0.1/aadlogin/Office365/illustration.jpg: b'\\xef\\xbb\\xbf<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>ResourceNotFound</Code><Message>The specified resource does not exist.\\nRequestId:4b7e5d9a-b01e-0052-0cba-997bbb000000\\nTime:202'",
+      "at": "2027-01-01T06:38:31.789892+00:00"
+    },
+    {
+      "where": "thread-attachment:https://secure.aadcdn.microsoftonline-p.com/aadbranding/1.0.1/aadlogin/Office365/logo.png",
+      "error": "HTTP 404 for https://secure.aadcdn.microsoftonline-p.com/aadbranding/1.0.1/aadlogin/Office365/logo.png: b'\\xef\\xbb\\xbf<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>ResourceNotFound</Code><Message>The specified resource does not exist.\\nRequestId:52fc87a1-c01e-0015-48ba-9910e0000000\\nTime:202'",
+      "at": "2027-01-01T06:38:31.930425+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/phishing-pages%2Fplugin_update%2Fimages%2Ffavicon.ico?ref=636335c9bd119227311a6d8865cff56ce44f3383",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/phishing-pages%2Fplugin_update%2Fimages%2Ffavicon.ico?ref=636335c9bd119227311a6d8865cff56ce44f3383: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:32.195610+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/phishing-pages%2Fplugin_update%2Fupdate%2Fupdate.exe?ref=636335c9bd119227311a6d8865cff56ce44f3383",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/phishing-pages%2Fplugin_update%2Fupdate%2Fupdate.exe?ref=636335c9bd119227311a6d8865cff56ce44f3383: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:32.336840+00:00"
+    },
+    {
+      "where": "thread-attachment:https://github.com/wifiphisher/wifiphisher/raw/636335c9bd119227311a6d8865cff56ce44f3383/phishing-pages%2Fplugin_update%2Fupdate%2Fupdate.exe",
+      "error": "empty response from https://github.com/wifiphisher/wifiphisher/raw/636335c9bd119227311a6d8865cff56ce44f3383/phishing-pages%2Fplugin_update%2Fupdate%2Fupdate.exe",
+      "at": "2027-01-01T06:38:32.649975+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/phishing-pages%2Fplugin_update%2Fimages%2Fplugins.png?ref=c026813b95f9eed972bd71bfce26a5da4f7a76e5",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/phishing-pages%2Fplugin_update%2Fimages%2Fplugins.png?ref=c026813b95f9eed972bd71bfce26a5da4f7a76e5: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:33.705735+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/phishing-pages%2Fplugin_update%2Fupdate%2Fupdate.exe?ref=c026813b95f9eed972bd71bfce26a5da4f7a76e5",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/phishing-pages%2Fplugin_update%2Fupdate%2Fupdate.exe?ref=c026813b95f9eed972bd71bfce26a5da4f7a76e5: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:34.209567+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fphishing-pages%2Fwifi_connect%2Fosx%2Fdinosaur.png?ref=40f32156706f271aae9ae2675b016",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fphishing-pages%2Fwifi_connect%2Fosx%2Fdinosaur.png?ref=40f32156706f271aae9ae2675b016d5990f38c99: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:35.191422+00:00"
+    },
+    {
+      "where": "thread-attachment:https://github.com/wifiphisher/wifiphisher/raw/c026813b95f9eed972bd71bfce26a5da4f7a76e5/phishing-pages%2Fplugin_update%2Fupdate%2Fupdate.exe",
+      "error": "empty response from https://github.com/wifiphisher/wifiphisher/raw/c026813b95f9eed972bd71bfce26a5da4f7a76e5/phishing-pages%2Fplugin_update%2Fupdate%2Fupdate.exe",
+      "at": "2027-01-01T06:38:35.273033+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fphishing-pages%2Fwifi_connect%2Fosx%2Fquestion.png?ref=40f32156706f271aae9ae2675b016",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fphishing-pages%2Fwifi_connect%2Fosx%2Fquestion.png?ref=40f32156706f271aae9ae2675b016d5990f38c99: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:35.595790+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fphishing-pages%2Fwifi_connect%2Fosx%2Fwifi-icon.png?ref=40f32156706f271aae9ae2675b01",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fphishing-pages%2Fwifi_connect%2Fosx%2Fwifi-icon.png?ref=40f32156706f271aae9ae2675b016d5990f38c99: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:35.805302+00:00"
+    },
+    {
+      "where": "thread-attachment:http://lorempixel.com/output/people-q-c-100-100-7.jpg",
+      "error": "HTTP 404 for http://lorempixel.com/output/people-q-c-100-100-7.jpg: b'404 - Not found | We searched the space, but we could not find the page you are looking for.\\n'",
+      "at": "2027-01-01T06:38:36.985219+00:00"
+    },
+    {
+      "where": "thread-attachment:http://lorempixel.com/output/people-q-c-100-100-9.jpg",
+      "error": "HTTP 404 for http://lorempixel.com/output/people-q-c-100-100-9.jpg: b'404 - Not found | We searched the space, but we could not find the page you are looking for.\\n'",
+      "at": "2027-01-01T06:38:37.315773+00:00"
+    },
+    {
+      "where": "thread-attachment:https://sophron.github.io/wifiphisher/wifiphisher.png",
+      "error": "HTTP 404 for https://sophron.github.io/wifiphisher/wifiphisher.png: b'<!DOCTYPE html>\\n<html>\\n  <head>\\n    <meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8\">\\n    <meta http-equiv=\"Content-Security-Policy\" content=\"default-src \\'none\\'; '",
+      "at": "2027-01-01T06:38:37.560852+00:00"
+    },
+    {
+      "where": "thread-attachment:http://lorempixel.com/output/people-q-c-200-200-6.jpg",
+      "error": "HTTP 404 for http://lorempixel.com/output/people-q-c-200-200-6.jpg: b'404 - Not found | We searched the space, but we could not find the page you are looking for.\\n'",
+      "at": "2027-01-01T06:38:37.649773+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fgopro-phish%2Fstatic%2Flogo.jpg?ref=b01438bee3cc201ff0cca035",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fgopro-phish%2Fstatic%2Flogo.jpg?ref=b01438bee3cc201ff0cca035a4d9c3861a12b730: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:39.762179+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fgopro-phish%2Fstatic%2Fattention.png?ref=b01438bee3cc201ff0c",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fgopro-phish%2Fstatic%2Fattention.png?ref=b01438bee3cc201ff0cca035a4d9c3861a12b73: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:41.089254+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_git.gif?ref=e7f105c5c04e0c01445e0dcfabf5e69c3987b163",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_git.gif?ref=e7f105c5c04e0c01445e0dcfabf5e69c3987b163: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:41.601982+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fwifiphisher_logo.png?ref=e7f105c5c04e0c01445e0dcfabf5e69c3987b163",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fwifiphisher_logo.png?ref=e7f105c5c04e0c01445e0dcfabf5e69c3987b163: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:42.019822+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_open.gif?ref=e7f105c5c04e0c01445e0dcfabf5e69c39",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_open.gif?ref=e7f105c5c04e0c01445e0dcfabf5e69c3987b163: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:42.266997+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_zip.gif?ref=e7f105c5c04e0c01445e0dcfabf5e69c398",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_zip.gif?ref=e7f105c5c04e0c01445e0dcfabf5e69c3987b163: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:42.697102+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_pip.gif?ref=e7f105c5c04e0c01445e0dcfabf5e69c3987b163",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_pip.gif?ref=e7f105c5c04e0c01445e0dcfabf5e69c3987b163: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:43.097091+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_download.gif?ref=e7f105c5c04e0c01445e0dcfabf5e6",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_download.gif?ref=e7f105c5c04e0c01445e0dcfabf5e69c3987b163: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:44.024450+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_page.gif?ref=e7f105c5c04e0c01445e0dcfabf5e69c39",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_page.gif?ref=e7f105c5c04e0c01445e0dcfabf5e69c3987b163: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:44.884432+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/LICENSE.txt?ref=98509d407d7edbe11d3027f64ce569a898263393",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/LICENSE.txt?ref=98509d407d7edbe11d3027f64ce569a898263393: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:47.111634+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware-upgrade%2Fstatic%2Fnetgear.png?ref=9b24ed7c30edda0e",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware-upgrade%2Fstatic%2Fnetgear.png?ref=9b24ed7c30edda0e0188e766ed3fe98db1a8: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:48.088144+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2Fwifiphisher.txt?ref=7fca07b255c7b97091ba880e1228e2419a05491d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2Fwifiphisher.txt?ref=7fca07b255c7b97091ba880e1228e2419a05491d: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:49.951858+00:00"
+    },
+    {
+      "where": "thread-attachment:https://i.imgur.com/slBTPcu.png",
+      "error": "HTTP 503 for https://i.imgur.com/slBTPcu.png: b'upstream connect error or disconnect/reset before headers. reset reason: connection timeout'",
+      "at": "2027-01-01T06:38:58.278949+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Ftplink.png?ref=8f9443b20c584b4164e05da9f3c744ceca9a5961",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Ftplink.png?ref=8f9443b20c584b4164e05da9f3c744ceca9a5961: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:58.713895+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fdlink.png?ref=8f9443b20c584b4164e05da9f3c744ceca9a5961",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fdlink.png?ref=8f9443b20c584b4164e05da9f3c744ceca9a5961: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:58.924622+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Ftp_link.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Ftp_link.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:38:59.808885+00:00"
+    },
+    {
+      "where": "thread-attachment:http://i.imgur.com/tXSoThF.png",
+      "error": "HTTP 503 for http://i.imgur.com/tXSoThF.png: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'",
+      "at": "2027-01-01T06:39:01.146445+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Falps_electric.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Falps_electric.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:01.481865+00:00"
+    },
+    {
+      "where": "thread-attachment:http://security.ubuntu.com/ubuntu/pool/main/d/dbus/libdbus-1-dev_1.4.18-1ubuntu1.8_amd64.deb",
+      "error": "HTTP 503 for http://security.ubuntu.com/ubuntu/pool/main/d/dbus/libdbus-1-dev_1.4.18-1ubuntu1.8_amd64.deb: b'upstream connect error or disconnect/reset before headers. reset reason: connection termination'",
+      "at": "2027-01-01T06:39:02.797909+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fsamsung_electronics.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fsamsung_electronics.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:02.888714+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fcisco.png?ref=8f9443b20c584b4164e05da9f3c744ceca9a5961",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fcisco.png?ref=8f9443b20c584b4164e05da9f3c744ceca9a5961: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:03.345321+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Ftexas-instruments.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Ftexas-instruments.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:04.167895+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fhewlett-packard.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fhewlett-packard.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:04.690532+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fcisco.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fcisco.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:05.544281+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fjuniper_networks.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fjuniper_networks.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:06.644574+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fsagemcom_broadband_sas.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a6",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fsagemcom_broadband_sas.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:07.014708+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Flinksys.png?ref=8f9443b20c584b4164e05da9f3c744ceca9a5961",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Flinksys.png?ref=8f9443b20c584b4164e05da9f3c744ceca9a5961: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:07.494056+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fhuawei.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fhuawei.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:08.967397+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fhon-hai-precision-industry.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea18",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fhon-hai-precision-industry.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:09.369964+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fintel.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fintel.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:09.504667+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Flinksys.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Flinksys.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:09.721356+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fxiaomi.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fxiaomi.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:09.752812+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fsamsung.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fsamsung.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:10.819949+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Farris.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Farris.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:10.930949+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fd_link.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fd_link.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:11.279367+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fmicrosoft.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fmicrosoft.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:11.424932+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fsamsung_heavy_industries.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fsamsung_heavy_industries.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:11.531186+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fasus.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fasus.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:12.015219+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fnetgear.png?ref=8f9443b20c584b4164e05da9f3c744ceca9a5961",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fnetgear.png?ref=8f9443b20c584b4164e05da9f3c744ceca9a5961: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:12.513285+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fnetgear.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fnetgear.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:12.977689+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Faerohive_networks.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Faerohive_networks.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:13.011928+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fasus.png?ref=8f9443b20c584b4164e05da9f3c744ceca9a5961",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fasus.png?ref=8f9443b20c584b4164e05da9f3c744ceca9a5961: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:13.315425+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fdell.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fdell.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:13.459578+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fgoogle.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fgoogle.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:13.757331+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fsamsung_electro-mechanics.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea180",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fsamsung_electro-mechanics.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:13.917156+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fnokia.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fnokia.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:14.214469+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fapple.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fapple.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:15.118938+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fzte.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Fzte.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:16.204996+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Flg.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Flogos%2Flg.svg?ref=9fdca6397cfd2cd9c49e07d1861206ea1806a66d: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:16.225328+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fxfinitywifi%2Fstatic%2Fwifi-logo.png?ref=e7d4880bd4013419e43",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fxfinitywifi%2Fstatic%2Fwifi-logo.png?ref=e7d4880bd4013419e43c8e0fafdcbf71090601f: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:16.683774+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fxfinitywifi%2Fstatic%2Ftax-day-large.jpg?ref=e7d4880bd401341",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fxfinitywifi%2Fstatic%2Ftax-day-large.jpg?ref=e7d4880bd4013419e43c8e0fafdcbf71090: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:16.683869+00:00"
+    },
+    {
+      "where": "thread-attachment:https://bvasiles.github.io/papers/msr15.pdf",
+      "error": "HTTP 404 for https://bvasiles.github.io/papers/msr15.pdf: b'<!DOCTYPE html>\\n<html>\\n  <head>\\n    <meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8\">\\n    <meta http-equiv=\"Content-Security-Policy\" content=\"default-src \\'none\\'; '",
+      "at": "2027-01-01T06:39:16.747351+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fxfinitywifi%2Fstatic%2Ftax-day-small.jpg?ref=e7d4880bd401341",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fxfinitywifi%2Fstatic%2Ftax-day-small.jpg?ref=e7d4880bd4013419e43c8e0fafdcbf71090: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:18.134540+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fxfinitywifi%2Flicense.txt?ref=e7d4880bd4013419e43c8e0fafdcbf",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fxfinitywifi%2Flicense.txt?ref=e7d4880bd4013419e43c8e0fafdcbf71090601fb: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:18.179575+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fhilton%2Fstatic%2Fbackground.jpg?ref=e7d4880bd4013419e43c8e0",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fhilton%2Fstatic%2Fbackground.jpg?ref=e7d4880bd4013419e43c8e0fafdcbf71090601fb: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:18.228952+00:00"
+    },
+    {
+      "where": "thread-attachment:https://upload.wikimedia.org/wikipedia/commons/9/94/MAC-48_Address.svg",
+      "error": "HTTP 503 for https://upload.wikimedia.org/wikipedia/commons/9/94/MAC-48_Address.svg: b'upstream connect error or disconnect/reset before headers. reset reason: connection timeout'",
+      "at": "2027-01-01T06:39:18.350931+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fhilton%2Fstatic%2Fhilton.png?ref=e7d4880bd4013419e43c8e0fafd",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fhilton%2Fstatic%2Fhilton.png?ref=e7d4880bd4013419e43c8e0fafdcbf71090601fb: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:18.557929+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fxfinitywifi%2Fstatic%2Fdropdown-arrow.png?ref=e7d4880bd40134",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fxfinitywifi%2Fstatic%2Fdropdown-arrow.png?ref=e7d4880bd4013419e43c8e0fafdcbf7109: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:18.757635+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware-upgrade%2Fhtml%2Fstatic%2Ffont-awesome-4.7.0%2Ffont",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware-upgrade%2Fhtml%2Fstatic%2Ffont-awesome-4.7.0%2Ffonts%2Ffontawesome-webf: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:19.736979+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/requirements-dev.txt?ref=957266fa9210829bed03c982afd4a73e5c871e1f",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/requirements-dev.txt?ref=957266fa9210829bed03c982afd4a73e5c871e1f: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:20.190398+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/requirements.txt?ref=957266fa9210829bed03c982afd4a73e5c871e1f",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/requirements.txt?ref=957266fa9210829bed03c982afd4a73e5c871e1f: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:21.026419+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/requirements-dev.txt?ref=be6429801ca23ad2e56a54263eca6279d6d6c9be",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/requirements-dev.txt?ref=be6429801ca23ad2e56a54263eca6279d6d6c9be: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:21.392655+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/requirements.txt?ref=be6429801ca23ad2e56a54263eca6279d6d6c9be",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/requirements.txt?ref=be6429801ca23ad2e56a54263eca6279d6d6c9be: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:21.443333+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_download.gif?ref=99bbd74e4c7ab9c7035e94730b45d3",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_download.gif?ref=99bbd74e4c7ab9c7035e94730b45d3b099b64e0e: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:22.474156+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_open.gif?ref=99bbd74e4c7ab9c7035e94730b45d3b099",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_open.gif?ref=99bbd74e4c7ab9c7035e94730b45d3b099b64e0e: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:22.937793+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_zip.gif?ref=99bbd74e4c7ab9c7035e94730b45d3b099b",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_zip.gif?ref=99bbd74e4c7ab9c7035e94730b45d3b099b64e0e: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:23.002621+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_page.gif?ref=99bbd74e4c7ab9c7035e94730b45d3b099",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fgetting_started%2Finstall_browser_page.gif?ref=99bbd74e4c7ab9c7035e94730b45d3b099b64e0e: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:23.469335+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2FSVG%2Fmeter.svg?ref=b10441",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2FSVG%2Fmeter.svg?ref=b104413ae41cd8140595ac3eb5: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:23.922203+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2FSVG%2Fconnection.svg?ref=b",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2FSVG%2Fconnection.svg?ref=b104413ae41cd8140595a: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:25.170467+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2Ffavicon.png?ref=b104413ae4",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2Ffavicon.png?ref=b104413ae41cd8140595ac3eb58b3f: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:25.299928+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2Fsea-small.jpg?ref=b104413a",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2Fsea-small.jpg?ref=b104413ae41cd8140595ac3eb58b: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:25.330707+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2Fsea-large.jpg?ref=b104413a",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2Fsea-large.jpg?ref=b104413ae41cd8140595ac3eb58b: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:25.622798+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2FSVG%2Fshield.svg?ref=b1044",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2FSVG%2Fshield.svg?ref=b104413ae41cd8140595ac3eb: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:25.745198+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2Fsprites.svg?ref=b104413ae4",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2Fsprites.svg?ref=b104413ae41cd8140595ac3eb58b3f: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:25.853102+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2FSVG%2Fbug.svg?ref=b104413a",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2FSVG%2Fbug.svg?ref=b104413ae41cd8140595ac3eb58b: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:26.046666+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2Fstars.jpg?ref=b104413ae41c",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware_upgrade_2%2Fhtml%2Fimg%2Fstars.jpg?ref=b104413ae41cd8140595ac3eb58b3ffa: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:26.330818+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fplugin_update_mobile2.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fplugin_update_mobile2.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:27.521939+00:00"
+    },
+    {
+      "where": "thread-attachment:https://commons.wikimedia.org/wiki/File:Samsung_Logo.svg",
+      "error": "HTTP 503 for https://commons.wikimedia.org/wiki/File:Samsung_Logo.svg: b'upstream connect error or disconnect/reset before headers. reset reason: connection timeout'",
+      "at": "2027-01-01T06:39:27.542669+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Foauth_desktop.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Foauth_desktop.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:27.982645+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fplugin_update_mobile1.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fplugin_update_mobile1.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:27.998220+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Ffirmware_upgrade_mobile.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Ffirmware_upgrade_mobile.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:28.446613+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fnetwork_manager_desktop.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fnetwork_manager_desktop.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:28.452599+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fnetwork_manager_mobile.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fnetwork_manager_mobile.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:29.145548+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Ffirmware_upgrade_desktop.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Ffirmware_upgrade_desktop.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:29.954183+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Foauth_mobile.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Foauth_mobile.png?ref=b2273c41c33fcc17ef9a6154aa15f7f5ba2896c1: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:30.447450+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fpush.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fpush.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:31.238181+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fcommit.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fcommit.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:31.327776+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fpull_request.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fpull_request.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:31.631439+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fcleanup.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fcleanup.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:31.733706+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fmake_changes.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fmake_changes.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:32.187284+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Ftox_success.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Ftox_success.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:32.739006+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fvs_changes.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fvs_changes.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:33.762295+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Ffork.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Ffork.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:34.282538+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Ftox_fail.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Ftox_fail.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:34.607779+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fvs_commit.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fvs_commit.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:35.079662+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fclone.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fclone.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:35.183167+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fvs_push.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/docs%2F_static%2Fvs_push.gif?ref=2b3531ec551cd7f2b2be94c83a9216d43f45d1d5: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:35.548093+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Foauth-login%2Fhtml%2Flicense.txt?ref=e694589ad869bae5df8f6a2",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Foauth-login%2Fhtml%2Flicense.txt?ref=e694589ad869bae5df8f6a2b49a543c63f66e2c0: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:35.962803+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Foauth-login%2Fhtml%2Fstatic%2Fssl.png?ref=5e39754964f4677727",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Foauth-login%2Fhtml%2Fstatic%2Fssl.png?ref=5e39754964f4677727d2a521a40a4469600f8c: b'{\"message\":\"API rate limit exceeded for 101.47.179.242. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:36.419961+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/Screenshot_20191224-054144.png?ref=2aa5b715dfd6801dac4ca0b7b7dd8258f2f1aca6",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/Screenshot_20191224-054144.png?ref=2aa5b715dfd6801dac4ca0b7b7dd8258f2f1aca6: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:37.147072+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fstatic%2Fheart.png?ref=270213affe967ad",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fstatic%2Fheart.png?ref=270213affe967ad4e3078d06fbd71776490: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:37.587722+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fstatic%2Fdown.png?ref=270213affe967ad4",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fstatic%2Fdown.png?ref=270213affe967ad4e3078d06fbd717764909: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:39.090636+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fstatic%2Fufo.png?ref=270213affe967ad4e",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fstatic%2Fufo.png?ref=270213affe967ad4e3078d06fbd7177649096: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:39.948943+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fnavigator.png?ref=270213affe967ad4e307",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fnavigator.png?ref=270213affe967ad4e3078d06fbd71776490963e8: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:39.956613+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fheart.png?ref=270213affe967ad4e3078d06",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fheart.png?ref=270213affe967ad4e3078d06fbd71776490963e8: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:40.409255+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fufo.png?ref=270213affe967ad4e3078d06fb",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fufo.png?ref=270213affe967ad4e3078d06fbd71776490963e8: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:40.495608+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fen%2Fimages%2Fplugins.png?ref=10f93b1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fen%2Fimages%2Fplugins.png?ref=10f93b1bce7c957cf81e3337ea8: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:40.856888+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fen%2Fimages%2Ffavicon.ico?ref=10f93b1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fen%2Fimages%2Ffavicon.ico?ref=10f93b1bce7c957cf81e3337ea8: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:41.042343+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fen%2Fquestion.png?ref=10f93b1bce7c957c",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fen%2Fquestion.png?ref=10f93b1bce7c957cf81e3337ea8c8febbb53: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:41.400409+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fen%2Fstatic%2Fimages%2Fplugins.png?re",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fen%2Fstatic%2Fimages%2Fplugins.png?ref=10f93b1bce7c957cf8: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:41.768147+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fes%2Fimages%2Fplugins.png?ref=10f93b1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fes%2Fimages%2Fplugins.png?ref=10f93b1bce7c957cf81e3337ea8: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:42.176984+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fes%2Fwifi-icon.png?ref=10f93b1bce7c957",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fes%2Fwifi-icon.png?ref=10f93b1bce7c957cf81e3337ea8c8febbb5: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:42.578335+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fen%2Fupdate%2Fupdate.exe?ref=10f93b1b",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fen%2Fupdate%2Fupdate.exe?ref=10f93b1bce7c957cf81e3337ea8c: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:43.229627+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware-upgrade%2Fhtml%2Fen%2Fstatic%2Ffont-awesome-4.7.0%2",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware-upgrade%2Fhtml%2Fen%2Fstatic%2Ffont-awesome-4.7.0%2Ffonts%2Ffontawesome: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:43.332015+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fen%2Fstatic%2Fwifi-icon.png?ref=10f93b",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fen%2Fstatic%2Fwifi-icon.png?ref=10f93b1bce7c957cf81e3337ea: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:44.690611+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fes%2Fquestion.png?ref=10f93b1bce7c957c",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fes%2Fquestion.png?ref=10f93b1bce7c957cf81e3337ea8c8febbb53: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:44.886377+00:00"
+    },
+    {
+      "where": "thread-attachment:https://github.com/wifiphisher/wifiphisher/raw/10f93b1bce7c957cf81e3337ea8c8febbb53251f/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fen%2Fupdate",
+      "error": "empty response from https://github.com/wifiphisher/wifiphisher/raw/10f93b1bce7c957cf81e3337ea8c8febbb53251f/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fen%2Fupdate%2Fupdate.exe",
+      "at": "2027-01-01T06:39:45.459928+00:00"
+    },
+    {
+      "where": "thread-attachment:https://github.com/wifiphisher/wifiphisher/raw/10f93b1bce7c957cf81e3337ea8c8febbb53251f/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fes%2Fstatic",
+      "error": "empty response from https://github.com/wifiphisher/wifiphisher/raw/10f93b1bce7c957cf81e3337ea8c8febbb53251f/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fes%2Fstatic%2Fupdate%2Fupdate.e",
+      "at": "2027-01-01T06:39:45.987863+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fen%2Fdinosaur.png?ref=10f93b1bce7c957c",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fen%2Fdinosaur.png?ref=10f93b1bce7c957cf81e3337ea8c8febbb53: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:46.723357+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fes%2Fstatic%2Fimages%2Fplugins.png?re",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fes%2Fstatic%2Fimages%2Fplugins.png?ref=10f93b1bce7c957cf8: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:46.744444+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fes%2Fstatic%2Fquestion.png?ref=10f93b1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fes%2Fstatic%2Fquestion.png?ref=10f93b1bce7c957cf81e3337ea8: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:47.178884+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fes%2Fstatic%2Fimages%2Ffavicon.ico?re",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fes%2Fstatic%2Fimages%2Ffavicon.ico?ref=10f93b1bce7c957cf8: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:47.424250+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fen%2Fstatic%2Fimages%2Ffavicon.ico?re",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fen%2Fstatic%2Fimages%2Ffavicon.ico?ref=10f93b1bce7c957cf8: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:47.438287+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fes%2Fimages%2Ffavicon.ico?ref=10f93b1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fes%2Fimages%2Ffavicon.ico?ref=10f93b1bce7c957cf81e3337ea8: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:47.572897+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fes%2Fstatic%2Fdinosaur.png?ref=10f93b1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fes%2Fstatic%2Fdinosaur.png?ref=10f93b1bce7c957cf81e3337ea8: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:47.850025+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware-upgrade%2Fhtml%2Fes%2Fstatic%2Ffont-awesome-4.7.0%2",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Ffirmware-upgrade%2Fhtml%2Fes%2Fstatic%2Ffont-awesome-4.7.0%2Ffonts%2Ffontawesome: b'{\"message\":\"API rate limit exceeded for 101.47.168.213. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:47.955445+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fes%2Fdinosaur.png?ref=10f93b1bce7c957c",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fes%2Fdinosaur.png?ref=10f93b1bce7c957cf81e3337ea8c8febbb53: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:48.039867+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fen%2Fwifi-icon.png?ref=10f93b1bce7c957",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fen%2Fwifi-icon.png?ref=10f93b1bce7c957cf81e3337ea8c8febbb5: b'{\"message\":\"API rate limit exceeded for 101.47.168.210. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:48.293822+00:00"
+    },
+    {
+      "where": "thread-attachment:https://github.com/wifiphisher/wifiphisher/raw/10f93b1bce7c957cf81e3337ea8c8febbb53251f/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fes%2Fupdate",
+      "error": "empty response from https://github.com/wifiphisher/wifiphisher/raw/10f93b1bce7c957cf81e3337ea8c8febbb53251f/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fes%2Fupdate%2Fupdate.exe",
+      "at": "2027-01-01T06:39:48.858536+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fes%2Fupdate%2Fupdate.exe?ref=10f93b1b",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fes%2Fupdate%2Fupdate.exe?ref=10f93b1bce7c957cf81e3337ea8c: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:49.244035+00:00"
+    },
+    {
+      "where": "thread-attachment:https://github.com/wifiphisher/wifiphisher/raw/10f93b1bce7c957cf81e3337ea8c8febbb53251f/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fen%2Fstatic",
+      "error": "empty response from https://github.com/wifiphisher/wifiphisher/raw/10f93b1bce7c957cf81e3337ea8c8febbb53251f/wifiphisher%2Fdata%2Fphishing-pages%2Fplugin_update%2Fhtml%2Fen%2Fstatic%2Fupdate%2Fupdate.e",
+      "at": "2027-01-01T06:39:49.392307+00:00"
+    },
+    {
+      "where": "thread-attachment:https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fen%2Fstatic%2Fdinosaur.png?ref=10f93b1",
+      "error": "HTTP 403 for https://api.github.com/repos/wifiphisher/wifiphisher/contents/wifiphisher%2Fdata%2Fphishing-pages%2Fwifi_connect%2Fhtml%2Fen%2Fstatic%2Fdinosaur.png?ref=10f93b1bce7c957cf81e3337ea8: b'{\"message\":\"API rate limit exceeded for 101.47.168.179. (But here\\'s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)\",\"'",
+      "at": "2027-01-01T06:39:49.868204+00:00"
+    },
+    {
+      "where": "pr-33-diff",
+      "error": "empty response from https://github.com/wifiphisher/wifiphisher/pull/33.diff",
+      "at": "2027-01-01T06:40:37.421756+00:00"
+    },
+    {
+      "where": "pr-33-patch",
+      "error": "empty response from https://github.com/wifiphisher/wifiphisher/pull/33.patch",
+      "at": "2027-01-01T06:40:39.039559+00:00"
+    },
+    {
+      "where": "pr-761-diff",
+      "error": "HTTP 404 for https://github.com/wifiphisher/wifiphisher/pull/761.diff: b'Sorry, this diff is unavailable.'",
+      "at": "2027-01-01T06:48:07.269879+00:00"
+    },
+    {
+      "where": "pr-761-patch",
+      "error": "HTTP 404 for https://github.com/wifiphisher/wifiphisher/pull/761.patch: b'Sorry, this diff is unavailable.'",
+      "at": "2027-01-01T06:48:08.604604+00:00"
+    }
+  ]
+}

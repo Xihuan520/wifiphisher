@@ -1,0 +1,32 @@
+{
+  "number": 761,
+  "generated_at": "2027-01-02T01:32:10.965626+00:00",
+  "pr_state": "closed",
+  "merged": false,
+  "commits_api": 0,
+  "changed_files_api": 0,
+  "head_sha": "4cc2d3e64efbb81769d2e36d8b4bbc43675713a0",
+  "base_sha": "57bcc6e38d38852de36ab504af3a4e407160d06a",
+  "status": "reconstructed_from_github_file_hunks",
+  "note": "GitHub .diff/.patch endpoint was unavailable; unified hunks were reconstructed from pull files API. Commit messages are not included because the commits API returned zero commits.",
+  "files": [
+    {
+      "filename": "tests/test_macmatcher.py",
+      "status": "modified",
+      "additions": 28,
+      "deletions": 0,
+      "patch_sha256": "a533073481f1b28839d653901c85d3a5208daae6a4ee8bda9a523410bcc06cb0"
+    },
+    {
+      "filename": "wifiphisher/common/macmatcher.py",
+      "status": "modified",
+      "additions": 28,
+      "deletions": 0,
+      "patch_sha256": "c22b37dd9b8726548aa3b18a4a5f8ba4e3211834958c4065889fa2aa58814b2b"
+    }
+  ],
+  "diff_size": 2091,
+  "patch_size": 2091,
+  "diff_sha256": "1973a65a98dbc7a304a5ebd8f2e82970116e1eb1ee26e2e50c5d1720a08c9e61",
+  "patch_sha256": "1973a65a98dbc7a304a5ebd8f2e82970116e1eb1ee26e2e50c5d1720a08c9e61"
+}
