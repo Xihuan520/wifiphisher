@@ -1,0 +1,318 @@
+{
+  "generated_at": "2027-01-02T07:06:21.446293+00:00",
+  "started_at": "2027-01-02T07:05:55.425728+00:00",
+  "run_dir": "/home/user/wifiphisher-mirror-20270101-051938",
+  "target_repo": "Xihuan520/wifiphisher",
+  "local_head": "8b8faaba89aedf83104ce25b009898c0ecb95f9c",
+  "remote_ref_count": 432,
+  "status": "passed",
+  "checks": [
+    {
+      "name": "git_fsck",
+      "status": "pass",
+      "detail": {
+        "exit_code": 0,
+        "missing_or_errors": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "name": "git_count_objects",
+      "status": "pass",
+      "detail": {
+        "stdout": "count: 26\nsize: 228\nin-pack: 10799\npacks: 4\nsize-pack: 346951\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "local_git_refs",
+      "status": "pass",
+      "detail": {
+        "exit_code": 0,
+        "stderr": "",
+        "total": 460,
+        "counts": {
+          "archive": 410,
+          "heads": 14,
+          "remotes": 28,
+          "tags": 8
+        },
+        "sample": [
+          {
+            "sha": "52f3b7fab1ecdafc55bb9bfaaa2625f847fadd6c",
+            "ref": "refs/archive/pr/10/head"
+          },
+          {
+            "sha": "578ceef5e39fdd573d96e99e1ebde36ae474e6e4",
+            "ref": "refs/archive/pr/10/merge"
+          },
+          {
+            "sha": "27c28d9c7ebd916ff370b16092cb46482726aafa",
+            "ref": "refs/archive/pr/1000/head"
+          },
+          {
+            "sha": "964a3ce99cf8ae2c6551591bd42704c622128710",
+            "ref": "refs/archive/pr/1001/head"
+          },
+          {
+            "sha": "e8e9dd660c24cbe47f0d462a678c1f268ad7ab14",
+            "ref": "refs/archive/pr/1001/merge"
+          }
+        ]
+      }
+    },
+    {
+      "name": "target_remote_refs",
+      "status": "pass",
+      "detail": {
+        "exit_code": 0,
+        "count": 432,
+        "stderr_tail": ""
+      }
+    },
+    {
+      "name": "metadata_head",
+      "status": "pass",
+      "detail": {
+        "sha": "8b8faaba89aedf83104ce25b009898c0ecb95f9c",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "all_metadata_json_parse",
+      "status": "pass",
+      "detail": {
+        "json_files": 1684,
+        "errors": [],
+        "error_count": 0
+      }
+    },
+    {
+      "name": "issue_pr_thread_files",
+      "status": "pass",
+      "detail": {
+        "index": 1640,
+        "issues": 1351,
+        "pulls": 289,
+        "missing": [],
+        "missing_count": 0
+      }
+    },
+    {
+      "name": "pr_patch_pair_coverage",
+      "status": "pass",
+      "detail": {
+        "pr_metadata": 289,
+        "patch_files": 578,
+        "missing_pr_numbers": [],
+        "missing_count": 0
+      }
+    },
+    {
+      "name": "original_pr_manifest_hashes",
+      "status": "pass",
+      "detail": {
+        "entries": 574,
+        "mismatches": [],
+        "mismatch_count": 0
+      }
+    },
+    {
+      "name": "recovered_git_attachments",
+      "status": "pass",
+      "detail": {
+        "records": 328,
+        "missing": [],
+        "missing_count": 0,
+        "hash_errors": [],
+        "hash_error_count": 0,
+        "parse_error": null
+      }
+    },
+    {
+      "name": "attachment_file_inventory",
+      "status": "pass",
+      "detail": {
+        "files": 1330,
+        "by_extension": {
+          ".png": 730,
+          ".jpg": 162,
+          ".svg": 158,
+          ".gif": 102,
+          ".txt": 64,
+          ".ico": 33,
+          ".exe": 22,
+          ".gz": 16,
+          ".whl": 14,
+          ".jpeg": 12,
+          ".zip": 10,
+          ".jsonl": 4,
+          ".pdf": 3
+        },
+        "by_top_directory": {
+          "threads": 1316,
+          "pypi": 3,
+          "15f0e640ecdfe9a1.png": 1,
+          "1aec5eece0e1c573.jpg": 1,
+          "1fb9d7146b7e52fd.png": 1,
+          "30b3373c09d5686f.svg": 1,
+          "8ac31e1365d6dffc.png": 1,
+          "a13696db34ea906a.svg": 1,
+          "aacfe9430b32c82d.png": 1,
+          "d5497758e3fd2db4.png": 1,
+          "d686eea439ed1103.png": 1,
+          "d8e33209431b78a6.png": 1,
+          "manifest.jsonl": 1
+        }
+      }
+    },
+    {
+      "name": "discussion_metadata",
+      "status": "pass",
+      "detail": {
+        "json_files": 1,
+        "discussion_records": 13,
+        "index_exists": true,
+        "parse_error": null
+      }
+    },
+    {
+      "name": "github_releases",
+      "status": "pass",
+      "detail": {
+        "releases": 8,
+        "rows": [
+          {
+            "tag": "mirror-post-recovery-20270102-013652",
+            "name": "wifiphisher 事后恢复归档 20270102-013652",
+            "draft": false,
+            "prerelease": false,
+            "published_at": "2027-01-02T01:37:12Z",
+            "asset_count": 4,
+            "asset_bytes": 69760690,
+            "assets": "RELEASE-NOTES-20270102-013652.md; SHA256SUMS-20270102-013652.txt; wifiphisher-post-recovery-20270102-013652.tar.gz; wifiphisher-post-recovery-commits-20270102-013652.bundle",
+            "url": "https://github.com/Xihuan520/wifiphisher/releases/tag/mirror-post-recovery-20270102-013652"
+          },
+          {
+            "tag": "pypi-backfill",
+            "name": "PyPI 历史发行包补档",
+            "draft": false,
+            "prerelease": false,
+            "published_at": "2027-01-01T06:55:03Z",
+            "asset_count": 3,
+            "asset_bytes": 3701720,
+            "assets": "wifiphisher-1.2.tar.gz; wifiphisher-1.3.tar.gz; wifiphisher-1.4.tar.gz",
+            "url": "https://github.com/Xihuan520/wifiphisher/releases/tag/pypi-backfill"
+          },
+          {
+            "tag": "mirror-finalization-20270101-063456",
+            "name": "wifiphisher 补充完整归档 20270101-063456",
+            "draft": false,
+            "prerelease": false,
+            "published_at": "2027-01-01T06:58:29Z",
+            "asset_count": 5,
+            "asset_bytes": 1036655612,
+            "assets": "FINALIZATION.json; SHA256SUMS.txt; wifiphisher-all-refs-final-20270101-063456.bundle; wifiphisher-metadata-final-20270101-063456.tar.gz; wifiphisher-source-final-2fae18e0294c-20270101-063456.tar.gz",
+            "url": "https://github.com/Xihuan520/wifiphisher/releases/tag/mirror-finalization-20270101-063456"
+          },
+          {
+            "tag": "mirror-archive-20270101-051938",
+            "name": "wifiphisher 完整镜像归档 20270101-051938",
+            "draft": false,
+            "prerelease": false,
+            "published_at": "2027-01-01T06:16:38Z",
+            "asset_count": 8,
+            "asset_bytes": 54572293,
+            "assets": "full_github_mirror.py; MIRROR.md; SHA256SUMS-FINAL.txt; SHA256SUMS.txt; VERIFY.json; wifiphisher-all-refs-20270101-051938.bundle; wifiphisher-github-metadata-20270101-051938.tar.gz; wifiphisher-source-8f240720c185-20270101-051938.tar.gz",
+            "url": "https://github.com/Xihuan520/wifiphisher/releases/tag/mirror-archive-20270101-051938"
+          },
+          {
+            "tag": "v1.4",
+            "name": "wifiphisher v1.4",
+            "draft": false,
+            "prerelease": false,
+            "published_at": "2027-01-01T06:54:37Z",
+            "asset_count": 1,
+            "asset_bytes": 2025918,
+            "assets": "wifiphisher-source-v1.4.tar.gz",
+            "url": "https://github.com/Xihuan520/wifiphisher/releases/tag/v1.4"
+          },
+          {
+            "tag": "v1.3",
+            "name": "wifiphisher v1.3",
+            "draft": false,
+            "prerelease": false,
+            "published_at": "2027-01-01T06:54:43Z",
+            "asset_count": 1,
+            "asset_bytes": 1057712,
+            "assets": "wifiphisher-source-v1.3.tar.gz",
+            "url": "https://github.com/Xihuan520/wifiphisher/releases/tag/v1.3"
+          },
+          {
+            "tag": "v1.2",
+            "name": "wifiphisher v1.2",
+            "draft": false,
+            "prerelease": false,
+            "published_at": "2027-01-01T06:54:50Z",
+            "asset_count": 1,
+            "asset_bytes": 693281,
+            "assets": "wifiphisher-source-v1.2.tar.gz",
+            "url": "https://github.com/Xihuan520/wifiphisher/releases/tag/v1.2"
+          },
+          {
+            "tag": "v1.1",
+            "name": "wifiphisher v1.1",
+            "draft": false,
+            "prerelease": false,
+            "published_at": "2027-01-01T06:54:56Z",
+            "asset_count": 1,
+            "asset_bytes": 132278,
+            "assets": "wifiphisher-source-v1.1.tar.gz",
+            "url": "https://github.com/Xihuan520/wifiphisher/releases/tag/v1.1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "thread_rate_limit_repair",
+      "status": "pass",
+      "detail": {
+        "unresolved_thread_endpoints": 0,
+        "parse_error": null,
+        "finalization_failures_retained": 207
+      }
+    }
+  ],
+  "counts": {
+    "metadata_json_files": 1684,
+    "issue_index": 1640,
+    "issue_files": 1351,
+    "pull_metadata": 289,
+    "pr_patch_rows": 578,
+    "recovered_git_attachments": 328,
+    "attachment_files_excluding_json": 1330,
+    "discussion_json_files": 1,
+    "discussions": 13,
+    "releases": 8
+  },
+  "not_executed": [
+    {
+      "area": "active wireless/AP/deauthentication/captive-portal behavior",
+      "reason": "Cloud audit host does not provide an authorized physical wireless test environment; active frames or access-point behavior can affect third-party networks. This audit intentionally does not import/execute attack modules, change interfaces, or send packets.",
+      "safe_alternative": "Use only an isolated, explicitly authorized lab with disposable adapters, consent, network names and channels, and evaluate capture/log/configuration behavior without targeting third parties."
+    },
+    {
+      "area": "remote phone/PC control or login automation",
+      "reason": "No device login was required; GitHub CLI is already authenticated and the requested work is read-only metadata verification plus local artifact generation. Remote device control would introduce credential and privacy risk."
+    },
+    {
+      "area": "disk/system partition creation",
+      "reason": "No destructive partition, formatting, mount, or system-directory replacement was performed. Outputs are isolated under the existing data disk run directory."
+    }
+  ],
+  "limitations": [
+    "Metadata and Git integrity cannot prove runtime compatibility with every Wi-Fi adapter, driver, firmware, Linux distribution, browser or phone OS.",
+    "Third-party image hosts, expired Actions logs and externally deleted resources remain unavailable; their HTTP errors and URLs are preserved in earlier reports.",
+    "Python 3.12 is not the upstream CI version (upstream used Python 3.7); dependency installation and runtime tests were intentionally not forced because they require native wireless/network dependencies and privileged operations."
+  ]
+}

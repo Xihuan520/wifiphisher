@@ -275,3 +275,9 @@ git bundle verify <bundle-file>
 - 对最终下载失败的 GitHub 源码/历史文件 URL 进行 Git 历史恢复：定位到 **175** 个失败的提交路径，其中 **169** 个为二进制/文本 Blob、**6** 个确认为空文件，未恢复数为 **0**。恢复文件位于 `mirror/attachments/threads/git-history/`，明细见 `report/post-final/git-history-attachments.json`。
 - PR 补丁覆盖 **289/289**：`#33` 经 GitHub API 与 Git 核对为零提交、零文件变更的空 PR；`#761` 的 GitHub `.diff/.patch` 端点不可用，已根据文件级 patch hunk 重建，状态和来源见 `mirror/pull-patches/*.patch-status.json` 与 `report/post-final/pr-patch-recovery.json`。
 - 第三方图床、已删除外链、过期签名、GitHub Actions 过期日志等无法恢复项仍保留原始 URL、HTTP 状态、错误正文和失败记录；未用来源不明的文件替换。
+
+## 安全只读元数据验收（20270102-070555）
+
+本轮审计脚本：`mirror/scripts/safe_metadata_audit.py`；报告目录：`mirror/safe-audit/20270102-070555/`。
+
+结果为 **passed**：1684 个 JSON、1640 个线程、289 个 PR、578 个补丁文件、328 个 Git 历史恢复附件、1330 个非 JSON 附件、13 个 Discussions、8 个 Release；未执行真实无线网卡、伪造热点、发包、手机/电脑远程控制或磁盘分区操作。
